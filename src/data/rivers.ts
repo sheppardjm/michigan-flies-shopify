@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { RiverList, type River } from "./schema";
+import { River, RiverList } from "./schema";
+import stockedStreams from "./stocked-streams.json";
 
 /**
  * River seed data. Every URL below appears in
@@ -2133,5 +2134,21 @@ const raw: z.input<typeof RiverList> = [
   },
 ];
 
-export const rivers: River[] = RiverList.parse(raw);
+/** The rivers above, researched by hand. */
+export const researchedRivers: River[] = RiverList.parse(raw);
+
+/**
+ * Streams the Michigan DNR plants with trout that have no hand-written record,
+ * generated from DNR and USGS data by `scripts/build-stocked-streams.ts`.
+ */
+export const stockedStreamRivers: River[] = RiverList.parse((stockedStreams.streams as { river: z.input<typeof River> }[]).map((s) => s.river));
+
+/** When the generated streams were built, the plant window that qualified them, and how fresh the DNR regulation layer was. */
+export const STOCKED_STREAMS_META = {
+  builtAt: stockedStreams.builtAt as string | null,
+  recentFromYear: (stockedStreams as { recentFromYear?: number }).recentFromYear ?? null,
+  regulationLayerEdited: (stockedStreams as { regulationLayerEdited?: string | null }).regulationLayerEdited ?? null,
+};
+
+export const rivers: River[] = [...researchedRivers, ...stockedStreamRivers];
 export const riverById = new Map(rivers.map((r) => [r.id, r]));

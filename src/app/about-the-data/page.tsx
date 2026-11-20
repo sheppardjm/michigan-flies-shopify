@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EvidenceBadge } from "@/components/evidence-badge";
+import { STOCKED_STREAMS_META, researchedRivers, stockedStreamRivers } from "@/data";
 
 export const metadata: Metadata = {
   title: "About the data",
@@ -81,6 +82,33 @@ export default function AboutDataPage() {
         unless the strain says otherwise. Average lengths are converted from the DNR&apos;s centimeters.
       </p>
 
+      <h2>Streams built from DNR records</h2>
+      <p>
+        We profiled {researchedRivers.length} river reaches by hand. The other {stockedStreamRivers.length} river pages cover every other stream
+        where the Michigan DNR itself has planted brown, rainbow or brook trout since {STOCKED_STREAMS_META.recentFromYear}; plants made by
+        private parties under permit do not count. Those pages are generated from agency records, and each one says so. The plants and plant
+        sites come from the DNR Fish Stocking Database. The regulation type and season are read at the plant sites from the DNR&apos;s trout
+        and salmon regulation map layer, the river class from the DNR Institute for Fisheries Research river classification, the region from
+        the DNR fishing report zones, and the subbasin from the USGS Watershed Boundary Dataset.
+      </p>
+      <p>
+        Three things on those pages are our inference, not data. The hatch offset follows latitude bands fitted to the hand-profiled rivers.
+        The months shown for steelhead and salmon are the months that at least two thirds of the profiled rivers in the same region and on
+        the same Great Lake share, and they carry confidence C. And the hatch calendar is the statewide baseline, because nobody has read a
+        local chart or guide report for these streams. The fish table lists only what the DNR plants there; wild trout may be present too.
+      </p>
+
+      <h2>River maps</h2>
+      <p>
+        The plate on each river page is drawn from public data: the state outline from the Census Bureau, river lines from the USGS National
+        Hydrography Dataset for the reaches we profiled and from the Michigan DNR&apos;s own stream lines for the streams built from its
+        records, and town names with their 2020 populations from the Census Bureau. Where a plate marks the two ends of a river, we ranked
+        the ends of the drawn line by USGS ground elevation and called the lowest the mouth and the highest the source; where they sit within
+        two meters of each other the ends are left unmarked. &ldquo;Begins&rdquo; and &ldquo;Ends&rdquo; describe the line as drawn, which
+        follows the river&apos;s main stem or, on the DNR stream pages, the stream as far as its name carries. Distances in the key are
+        straight lines to the center of the nearest city, village or census place.
+      </p>
+
       <h2>Insect photos</h2>
       <p>
         Insect photographs come from <a href="https://www.inaturalist.org">iNaturalist</a> observers who released them under CC0, CC BY, or CC BY-SA
@@ -97,8 +125,9 @@ export default function AboutDataPage() {
 
       <h2>Regulations</h2>
       <p>
-        Gear rules are transcribed from the 2026 Michigan Fishing Regulations digest. Two reaches have conflicting sources and are flagged. Always
-        confirm with the current DNR guide.
+        Gear rules are transcribed from the 2026 Michigan Fishing Regulations digest. Two reaches have conflicting sources and are flagged. On
+        the stream pages built from DNR records, the rules are read from the DNR&apos;s regulation-type map layer at the plant sites instead, and
+        other reaches of the same stream can differ. Always confirm with the current DNR guide.
       </p>
 
       <p>

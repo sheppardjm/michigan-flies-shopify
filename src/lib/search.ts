@@ -103,8 +103,10 @@ function buildIndex(): Entry[] {
           ...r.sections.map((s) => s.name),
           ...r.species.map((s) => speciesById.get(s.speciesId)?.name ?? ""),
           ...r.signatureHatches.map((id) => hatchById.get(id)?.commonName ?? ""),
+          ...(r.basis === "dnr-records" ? ["DNR planted", "stocked trout stream", r.dnrRiverType ?? ""] : []),
         ],
-        boost: 3,
+        // A hand-profiled river edges out a namesake stream built from DNR records.
+        boost: r.basis === "dnr-records" ? 2.5 : 3,
       }),
     );
   }

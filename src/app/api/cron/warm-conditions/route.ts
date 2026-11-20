@@ -16,9 +16,10 @@ export async function GET(request: Request) {
   }
   const started = Date.now();
   const results: { riverId: string; ok: boolean; agdd50?: number; waterTempF?: number | null; errors?: string[] }[] = [];
-  // Modest concurrency to stay polite to gridMET's THREDDS server.
+  // Modest concurrency to stay polite to gridMET's THREDDS server. Six workers, not four: with 140
+  // rivers, four took 235 s of the 300 s limit when measured locally on November 20, 2026.
   const queue = [...rivers];
-  const workers = Array.from({ length: 4 }, async () => {
+  const workers = Array.from({ length: 6 }, async () => {
     while (queue.length) {
       const river = queue.shift()!;
       try {
