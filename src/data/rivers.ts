@@ -44,6 +44,10 @@ const S = {
     url: "https://quod.lib.umich.edu/f/fishery/4992510.0076.016?rgn=main;view=fulltext",
     year: 1976,
   },
+  ownerBigSable: {
+    title: "Michigan Flies field note: float fishing below Hamlin Lake Dam, recorded November 2026",
+    url: "https://michiganflies.com/rivers/big-sable-below-hamlin",
+  },
   ownerTwoHearted: {
     title: "Michigan Flies field note: Chinook salmon caught in the Two Hearted River, late September 2026",
     url: "https://michiganflies.com/rivers/two-hearted",
@@ -1224,7 +1228,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.03, lon: -86.49 },
     locale: "Ludington State Park, Mason County",
     character:
-      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water with sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October, and steelhead follow in fall and spring. Warm summer outflow from Hamlin Lake makes this a run-timing fishery rather than trout water. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15.",
+      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water with sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October, and steelhead follow in fall and spring. Warm summer outflow from Hamlin Lake makes this a run-timing fishery rather than trout water. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15. Field note: float fishing with centerpin gear is the only method we have seen take fish below the dam.",
     sections: [
       {
         name: "Mouth upstream to Hamlin Lake Dam",
@@ -1265,7 +1269,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.dnrStocking, S.digest2026],
+    sources: [S.dnrStocking, S.digest2026, S.ownerBigSable],
   },
   {
     id: "white",

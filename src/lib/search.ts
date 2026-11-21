@@ -41,6 +41,7 @@ const PAGES: { title: string; subtitle: string; href: string; keywords: string[]
   { title: "Hatch calendar", subtitle: "What is hatching now, by river", href: "/calendar", keywords: ["calendar", "emergence", "degree days", "gdd", "timing", "when"] },
   { title: "Shop", subtitle: "Hand-tied flies for Michigan water", href: "/shop", keywords: ["buy", "store", "order", "products"] },
   { title: "FAQ and glossary", subtitle: "Setups, rigging, water, bugs and fish", href: "/faq", keywords: ["questions", "help", "glossary", "terms", "rigging"] },
+  { title: "Spawn sacs and skein", subtitle: "Float rigs, where bait is legal, and how to tie a sac", href: "/spawn", keywords: ["spawn", "spawn bag", "roe", "eggs", "skein", "bait", "centerpin", "float fishing", "chumming"] },
   { title: "About the data", subtitle: "Sources and how the calendar works", href: "/about-the-data", keywords: ["sources", "methodology", "evidence"] },
   { title: "Cart", subtitle: "Your order", href: "/cart", keywords: ["checkout", "bag", "basket"] },
 ];

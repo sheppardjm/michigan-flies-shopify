@@ -31,7 +31,11 @@ export function SiteFooter() {
           <p className="woodtype-caps text-[0.76rem]">Regulations and credits</p>
           <p className="leading-relaxed md:max-w-prose">
             Gear rules quoted here come from the 2026 Michigan Fishing Regulations digest and can change; confirm with the current DNR guide before you
-            fish. Insect photographs are Creative Commons from iNaturalist observers, credited on each page. Stocking history is from the Michigan DNR
+            fish.{" "}
+            <Link href="/spawn" className="underline">
+              Where spawn is legal bait
+            </Link>
+            . Insect photographs are Creative Commons from iNaturalist observers, credited on each page. Stocking history is from the Michigan DNR
             Fish Stocking Database.
           </p>
         </div>

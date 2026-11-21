@@ -61,9 +61,23 @@ export const Technique = z.enum([
   "streamer",
   "swing-spey",
   "chuck-and-duck",
+  "float",
   "mousing",
 ]);
 export type Technique = z.infer<typeof Technique>;
+
+/**
+ * Setups that fish another setup's fly box. Float gear (centerpin or spinning
+ * rod) dead-drifts the same eggs and nymphs as an indicator rig, so flies are
+ * never tagged "float"; it resolves to "nymph-indicator" wherever a setup is
+ * matched against `Fly.techniques`.
+ */
+const FLY_BOX_ALIAS: Partial<Record<Technique, Technique>> = { float: "nymph-indicator" };
+
+/** The technique whose flies this setup fishes. */
+export function flyBoxTechnique(t: Technique): Technique {
+  return FLY_BOX_ALIAS[t] ?? t;
+}
 
 export const FlyCategory = z.enum([
   "dry",
