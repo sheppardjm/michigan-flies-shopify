@@ -304,7 +304,7 @@ export const EggSource = z.object({
   eatenBy: z.array(SpeciesId),
   regions: z.array(Region).default([]),
   /**
-   * The spawner comes up from a Great Lake (walleye, lake trout, redhorse), so
+   * The spawner comes up from a Great Lake (walleye, redhorse), so
    * these eggs only drift on reaches open to the lake. Salmonid sources are
    * gated by the river's species list instead.
    */

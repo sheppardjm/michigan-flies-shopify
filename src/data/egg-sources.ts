@@ -5,11 +5,14 @@ import { EggSourceList, type EggSource } from "./schema";
  * Egg availability calendar for Michigan rivers.
  *
  * Eggs drift roughly ten months a year: pink and Chinook from late August,
- * coho into November, brown, brook and lake trout in fall, Atlantic salmon in
+ * coho into November, brown and brook trout in fall, Atlantic salmon in
  * late October (St. Marys), steelhead March to May, walleye in April, and
  * suckers and redhorse from late April into June. Most of what drifts is
  * non-viable, and unfertilized eggs go milky with patches of color (USGS),
  * which is the basis for veiled Nuke Eggs and cream "dead egg" yarns.
+ *
+ * Lake trout are left out on purpose: they spawn on lake shoals and reefs and
+ * enter rivers only incidentally, so their eggs are not a river food source.
  *
  * `months` = when eggs are actually drifting and available to fish, so fall
  * salmon eggs run past the spawn as aging eggs wash out of redds.
@@ -127,10 +130,6 @@ const SRC = {
   mdnrBrook: {
     title: "Michigan DNR: Brook trout",
     url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/brook-trout",
-  },
-  mdnrLakeTrout: {
-    title: "Michigan DNR: Lake trout",
-    url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/lake-trout",
   },
   mdnr2021Salmon: {
     title: "Michigan DNR release: Chinook and coho salmon runs begin as DNR gears up for egg takes",
@@ -328,23 +327,6 @@ const raw: z.input<typeof EggSourceList> = [
     notes:
       "DNR: spawning generally occurs in October and November on gravel in spring-fed streams and groundwater seepages. Lab work puts ovulation at 16 C (61 F) and below, but no field spawning temperature was found so none is given. This is a small-stream food source for resident trout on headwater and Upper Peninsula brook trout water, not a steelhead-river event; its importance to fly selection is inferred. The 4.1 to 4.6 mm size is from a secondary source and the color names are inferred from the general trout-egg palette.",
     sources: [SRC.mdnrBrook, SRC.hokanson, SRC.biologyInsightsTroutEggs, SRC.usgsEggColor],
-  },
-  {
-    id: "lake-trout-eggs",
-    name: "Lake trout eggs",
-    months: [10, 11],
-    peakMonths: [10, 11],
-    waterTempF: [40, 55],
-    freshColors: ["Oregon Cheese", "Pale Yellow", "Apricot"],
-    deadColors: ["Cream/Dead Egg"],
-    hookSizes: [10, 12],
-    eatenBy: ["steelhead", "brown-trout"],
-    regions: [],
-    lakeRun: true,
-    evidence: "I",
-    notes:
-      "DNR: lake trout spawn in the fall, usually on shoals and reefs, but some migrate upstream and create short-term fisheries in drowned river mouths and lower rivers where they are caught incidentally by steelhead anglers; the Boardman weir passes lake trout upstream and the St. Marys rapids were historic spawning grounds. Lake trout prefer 40 to 55 F. Because most spawning is on lake shoals, this is a minor river food source, relevant mainly in drowned river mouths (Manistee Lake, Pere Marquette Lake, Betsie, Boardman, St. Marys) in October and November. No documented lake trout egg diameter was found beyond vendor ranges, so none is given, and the color names are inferred.",
-    sources: [SRC.mdnrLakeTrout, SRC.usgsEggColor],
   },
   {
     id: "atlantic-salmon-eggs",
