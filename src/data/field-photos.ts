@@ -8,6 +8,11 @@ import { SpeciesId } from "./schema";
  * carries it. Files live in public/photos/field/<river>/ as stripped JPEGs with a
  * credit comment; originals stay in the untracked design/photos folder.
  *
+ * `subject` picks the grade: "fish" for a clear portrait of a fish, which keeps
+ * its color under a light print grade; "scene" for everything else (water,
+ * camp, valley, an angler casting), which is toned down to a blue haze and
+ * used as ground.
+ *
  * `peopleVisible` marks photographs in which a person other than the owner
  * may be recognizable; publish those only with that person's say-so.
  */
@@ -20,6 +25,8 @@ export const FieldPhoto = z.object({
   takenOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   riverId: z.string(),
   speciesIds: z.array(SpeciesId).default([]),
+  /** "fish" for a clear fish portrait (light print grade), "scene" for everything else (heavy haze grade). Required, so every new photograph is decided. */
+  subject: z.enum(["fish", "scene"]),
   /** Short caption in the field-guide voice; no claims the photo does not show. */
   caption: z.string(),
   alt: z.string(),
@@ -39,6 +46,8 @@ export type FieldPhoto = z.infer<typeof FieldPhoto>;
 const raw: z.input<typeof FieldPhoto>[] = [
   {
     id: "river-valley-2025-05-14",
+
+    subject: "scene",
     file: "/photos/field/two-hearted/river-valley-2025-05-14.jpg",
     width: 1200,
     height: 1600,
@@ -51,6 +60,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "tannin-bank-2025-05-09",
+
+    subject: "scene",
     file: "/photos/field/two-hearted/tannin-bank-2025-05-09.jpg",
     width: 1200,
     height: 1600,
@@ -63,6 +74,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "hummock-2025-05-09",
+
+    subject: "scene",
     file: "/photos/field/two-hearted/hummock-2025-05-09.jpg",
     width: 1200,
     height: 1600,
@@ -74,6 +87,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "casting-2025-05-17",
+
+    subject: "scene",
     file: "/photos/field/two-hearted/casting-2025-05-17.jpg",
     width: 1200,
     height: 1600,
@@ -86,6 +101,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "wading-2025-05-14",
+
+    subject: "scene",
     file: "/photos/field/two-hearted/wading-2025-05-14.jpg",
     width: 1200,
     height: 1600,
@@ -98,6 +115,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "steelhead-net-2025-05-09",
+
+    subject: "fish",
     file: "/photos/field/two-hearted/steelhead-net-2025-05-09.jpg",
     width: 1200,
     height: 1600,
@@ -110,6 +129,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "steelhead-2025-05-14",
+
+    subject: "fish",
     file: "/photos/field/two-hearted/steelhead-2025-05-14.jpg",
     width: 1200,
     height: 1600,
@@ -123,6 +144,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "steelhead-2026-05-12",
+
+    subject: "fish",
     file: "/photos/field/two-hearted/steelhead-2026-05-12.jpg",
     width: 1200,
     height: 1600,
@@ -136,6 +159,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "chinook-2025-09-25",
+
+    subject: "fish",
     file: "/photos/field/two-hearted/chinook-2025-09-25.jpg",
     width: 1200,
     height: 1600,
@@ -149,6 +174,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "chinook-2024-09-27",
+
+    subject: "fish",
     file: "/photos/field/two-hearted/chinook-2024-09-27.jpg",
     width: 1200,
     height: 1600,
@@ -162,6 +189,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "on-the-reel-2025-09-28",
+
+    subject: "fish",
     file: "/photos/field/two-hearted/on-the-reel-2025-09-28.jpg",
     width: 1200,
     height: 1600,
@@ -173,6 +202,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "camp-2025-05-09",
+
+    subject: "scene",
     file: "/photos/field/two-hearted/camp-2025-05-09.jpg",
     width: 1200,
     height: 1600,
@@ -184,6 +215,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "chinook-2026-10-25",
+
+    subject: "fish",
     file: "/photos/field/big-sable/chinook-2026-10-25.jpg",
     width: 1200,
     height: 1600,
@@ -200,6 +233,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "steelhead-hen-2026-12-13",
+
+    subject: "fish",
     file: "/photos/field/big-sable/steelhead-hen-2026-12-13.jpg",
     width: 1200,
     height: 1600,
@@ -215,6 +250,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
   },
   {
     id: "steelhead-2026-12-14",
+
+    subject: "fish",
     file: "/photos/field/big-sable/steelhead-2026-12-14.jpg",
     width: 1200,
     height: 1600,

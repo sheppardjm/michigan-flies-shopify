@@ -34,11 +34,11 @@ export default function HomePage() {
 
   return (
     <div className="wall">
-      {/* Rear plane: the river valley at full strength behind the first viewport, fading to the white page */}
+      {/* Rear plane: the river valley in the haze grade behind the first viewport, fading to the white page */}
       {(() => {
         const ground = fieldPhotoById.get("river-valley-2025-05-14");
         return ground ? (
-          <div className="plane-plate plane-photo" aria-hidden="true">
+          <div className="plane-plate plane-photo grade grade-ground" aria-hidden="true">
             <Image src={ground.file} alt="" fill sizes="100vw" priority className="plane-photo-image" />
           </div>
         ) : null;
@@ -104,7 +104,9 @@ export default function HomePage() {
         };
         return (
           <section className="catch-band plane-content mb-16 py-14 sm:py-20" aria-labelledby="catch-title">
-            <Image src={ground.file} alt="" fill sizes="100vw" className="catch-band-photo" aria-hidden="true" />
+            <div className="band-ground grade grade-ground" aria-hidden="true">
+              <Image src={ground.file} alt="" fill sizes="100vw" className="catch-band-photo" />
+            </div>
             <div className="mx-auto w-full max-w-6xl px-4">
               <div className="max-w-2xl">
                 <h2 id="catch-title" className="headline text-3xl sm:text-5xl">
@@ -283,7 +285,9 @@ export default function HomePage() {
         if (!prints.length || !ground) return null;
         return (
           <section className="river-band plane-content mb-16 py-12 sm:py-16" aria-labelledby="river-title">
-            <Image src={ground.file} alt="" fill sizes="100vw" className="river-band-photo" aria-hidden="true" />
+            <div className="band-ground grade grade-ground" aria-hidden="true">
+              <Image src={ground.file} alt="" fill sizes="100vw" className="river-band-photo" />
+            </div>
             <div className="mx-auto w-full max-w-6xl px-4">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <h2 id="river-title" className="headline text-3xl sm:text-4xl">

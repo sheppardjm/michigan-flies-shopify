@@ -13,6 +13,8 @@ export interface LightboxPhoto {
   height?: number | null;
   /** The line under the photograph: caption, date, credit. May hold links. */
   caption: ReactNode;
+  /** Classes for the picture box, e.g. a field photograph's grade. */
+  frameClassName?: string;
 }
 
 const OpenContext = createContext<((index: number, opener: HTMLElement) => void) | null>(null);
@@ -90,7 +92,7 @@ export function LightboxGroup({ photos, children }: { photos: LightboxPhoto[]; c
         {photo ? (
           <div className="lightbox-frame">
             <div className="lightbox-stage" data-loaded={loaded ? "true" : "false"}>
-              <div className="lightbox-picture" style={{ aspectRatio: `${pw} / ${ph}`, "--pw": pw, "--ph": ph } as React.CSSProperties}>
+              <div className={photo.frameClassName ? `lightbox-picture ${photo.frameClassName}` : "lightbox-picture"} style={{ aspectRatio: `${pw} / ${ph}`, "--pw": pw, "--ph": ph } as React.CSSProperties}>
                 <Image
                   key={photo.src}
                   src={photo.src}

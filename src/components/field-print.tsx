@@ -4,8 +4,17 @@ import { formatTakenOn } from "@/data/field-photos";
 import { cn } from "@/lib/utils";
 
 /**
- * One of our photographs, full-bleed and unfiltered, with a caption beneath
- * in the field-guide voice and the date in mono.
+ * The grade a photograph carries: a clear fish portrait keeps its color under
+ * the light print grade; every other photograph is toned to the blue haze
+ * and reads as ground. See "The photograph grade" in globals.css.
+ */
+export function gradeClass(photo: Pick<FieldPhoto, "subject">): string {
+  return photo.subject === "fish" ? "grade grade-portrait" : "grade grade-ground";
+}
+
+/**
+ * One of our photographs under its grade, with a caption beneath in the
+ * field-guide voice and the date in mono.
  */
 export function FieldPrint({
   photo,
@@ -25,7 +34,7 @@ export function FieldPrint({
 }) {
   return (
     <figure className={cn("field-print", className)}>
-      <div className="field-print-image" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
+      <div className={cn("field-print-image", gradeClass(photo))} style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
         <Image src={photo.file} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: photo.focus }} />
       </div>
       {caption ? (
@@ -42,7 +51,7 @@ export function FieldPrint({
 /** A wide banner cropped from a photograph, for the top of a river or collection page. */
 export function FieldBanner({ photo, className, children }: { photo: FieldPhoto; className?: string; children?: React.ReactNode }) {
   return (
-    <figure className={cn("field-banner", className)}>
+    <figure className={cn("field-banner", gradeClass(photo), className)}>
       <Image src={photo.file} alt={photo.alt} fill sizes="(min-width: 1152px) 1152px, 100vw" priority className="object-cover" style={{ objectPosition: photo.focus }} />
       <figcaption className="field-banner-caption">
         <span>{photo.caption}</span>

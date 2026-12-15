@@ -1,6 +1,6 @@
 import type { FieldPhoto } from "@/data/field-photos";
 import { formatTakenOn } from "@/data/field-photos";
-import { FieldPrint } from "@/components/field-print";
+import { FieldPrint, gradeClass } from "@/components/field-print";
 import { LightboxGroup, LightboxTrigger } from "@/components/lightbox";
 
 /**
@@ -25,6 +25,7 @@ export function FieldGallery({
         alt: p.alt,
         width: p.width,
         height: p.height,
+        frameClassName: gradeClass(p),
         caption: (
           <p>
             <span>{p.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".")}</span>{" "}
