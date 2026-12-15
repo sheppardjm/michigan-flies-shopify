@@ -58,7 +58,8 @@ export default function AboutDataPage() {
       <p>
         Spawn timing and egg sizes come from Michigan DNR egg-take dates, Great Lakes fisheries literature, and Detroit River spawning studies.
         Suckers spawn near 43 to 45 °F with a peak around the second week of May; Chinook drop 7 mm orange eggs in late September and October;
-        steelhead spawn in March and April. Egg fly colors and sizes follow what Michigan shops recommend for each.
+        most steelhead spawn in March and April, but Lake Michigan&rsquo;s Skamania strain starts in mid-December, so steelhead eggs drift from
+        December everywhere but Lake Superior, where the fall fish hold green until spring. Egg fly colors and sizes follow what Michigan shops recommend for each.
       </p>
       <p>
         Each river page lists only the eggs that river can carry. Salmon and trout eggs appear where that fish is documented on the river. Walleye

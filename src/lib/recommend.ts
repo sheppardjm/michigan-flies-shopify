@@ -209,11 +209,16 @@ export function eggSourcesForRiver(river: River): EggSource[] {
   });
 }
 
+/** The months an egg drifts on this river: its Great Lake's own calendar when the source gives one, else the statewide one. */
+export function eggMonthsOn(egg: EggSource, river: River): number[] {
+  return egg.basinMonths[river.basin] ?? egg.months;
+}
+
 export function eggStatusesForRiver(river: River, date: Date, speciesId?: SpeciesId): EggStatus[] {
   const month = monthOf(date);
   const out: EggStatus[] = [];
   for (const egg of eggSourcesForRiver(river)) {
-    if (!egg.months.includes(month)) continue;
+    if (!eggMonthsOn(egg, river).includes(month)) continue;
     if (speciesId && !egg.eatenBy.includes(speciesId)) continue;
     const entry = egg.speciesId ? river.species.find((s) => s.speciesId === egg.speciesId) : undefined;
     const spawnerPresent = !entry || entry.months.includes(month);

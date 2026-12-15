@@ -6,7 +6,7 @@ import { EvidenceBadge } from "@/components/evidence-badge";
 import { MonthGrid } from "@/components/month-grid";
 import { RowTable } from "@/components/row-table";
 import { REGION_LABELS, Region, eggSources, hatches, regionOffsetByRegion, regionOffsets, riverById, rivers } from "@/data";
-import { eggSourcesForRiver } from "@/lib/recommend";
+import { eggMonthsOn, eggSourcesForRiver } from "@/lib/recommend";
 import { formatPeak, formatWindow, windowMonths } from "@/lib/season";
 
 export const metadata: Metadata = {
@@ -135,7 +135,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
           rows={eggRows.map((e) => ({
             key: e.id,
             title: <span className="font-medium">{e.name}</span>,
-            strip: <MonthGrid active={e.months} peak={e.peakMonths} compact />,
+            strip: <MonthGrid active={riverParam ? eggMonthsOn(e, riverParam) : e.months} peak={e.peakMonths} compact />,
             facts: [
               { label: "Size", value: e.eggDiameterMm ? `${e.eggDiameterMm[0]}–${e.eggDiameterMm[1]} mm` : "—", cellClassName: "font-mono text-xs whitespace-nowrap" },
               { label: "Fresh colors", value: e.freshColors.join(", "), cellClassName: "text-xs" },

@@ -308,6 +308,12 @@ export const EggSource = z.object({
   speciesId: SpeciesId.optional(),
   months: z.array(Month),
   peakMonths: z.array(Month).default([]),
+  /**
+   * Months that replace `months` on rivers draining to one Great Lake, when a
+   * source puts the spawn there on its own calendar (Lake Superior steelhead
+   * hold green through the winter while Lake Michigan fish start in December).
+   */
+  basinMonths: z.partialRecord(Basin, z.array(Month)).default({}),
   waterTempF: z.tuple([z.number(), z.number()]).optional(),
   eggDiameterMm: z.tuple([z.number(), z.number()]).optional(),
   freshColors: z.array(z.string()),

@@ -23,7 +23,7 @@ import { fieldPhotosFor } from "@/data/field-photos";
 import { getRiverConditions } from "@/lib/conditions";
 import { getRiverTrends } from "@/lib/river-trends";
 import { getHatchHero } from "@/lib/photos";
-import { eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
+import { eggMonthsOn, eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
 import { getRiverStocking, unmodeledStockedSpecies } from "@/lib/stocking";
 import { MONTH_NAMES, formatPeak, formatWindow, isYearRound, monthDayToDate, monthOf, toIsoDate, toUtcDay, windowMonths } from "@/lib/season";
 
@@ -210,7 +210,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                         ) : null}
                       </div>
                     ),
-                    strip: <MonthGrid active={egg.months} peak={egg.peakMonths} highlight={month} compact />,
+                    strip: <MonthGrid active={eggMonthsOn(egg, river)} peak={egg.peakMonths} highlight={month} compact />,
                     facts: [
                       { label: MONTH_NAMES[month - 1], value: <EggStatusLabel status={status} />, cellClassName: "text-xs whitespace-nowrap" },
                       {
@@ -392,7 +392,7 @@ interface EggRow {
 function eggRowsFor(river: River, statuses: EggStatus[], month: number): EggRow[] {
   const byId = new Map(statuses.map((s) => [s.egg.id, s]));
   const rank = (r: EggRow) => (!r.status ? 3 : r.status.peak ? 0 : r.status.spawnerPresent ? 1 : 2);
-  const monthsUntil = (egg: EggSource) => Math.min(...egg.months.map((m) => (m - month + 12) % 12));
+  const monthsUntil = (egg: EggSource) => Math.min(...eggMonthsOn(egg, river).map((m) => (m - month + 12) % 12));
   return eggSourcesForRiver(river)
     .map((egg) => ({ egg, status: byId.get(egg.id) }))
     .sort((a, b) => rank(a) - rank(b) || monthsUntil(a.egg) - monthsUntil(b.egg));

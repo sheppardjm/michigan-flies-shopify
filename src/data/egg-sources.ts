@@ -6,8 +6,9 @@ import { EggSourceList, type EggSource } from "./schema";
  *
  * Eggs drift roughly ten months a year: pink and Chinook from late August,
  * coho into November, brown and brook trout in fall, Atlantic salmon in
- * late October (St. Marys), steelhead March to May, walleye in April, and
- * suckers and redhorse from late April into June. Most of what drifts is
+ * late October (St. Marys), steelhead December to May (Lake Superior April
+ * and May), walleye in April, and suckers and redhorse from late April into
+ * June. Most of what drifts is
  * non-viable, and unfertilized eggs go milky with patches of color (USGS),
  * which is the basis for veiled Nuke Eggs and cream "dead egg" yarns.
  *
@@ -135,6 +136,15 @@ const SRC = {
     title: "Michigan DNR release: Chinook and coho salmon runs begin as DNR gears up for egg takes",
     url: "https://www.michigan.gov/dnr/about/newsroom/releases/2021/09/30/chinook-and-coho-salmon-runs-begin-as-dnr-gears-up-for-egg-takes",
     year: 2021,
+  },
+  wiSteelheadStrains: {
+    title: "Wisconsin DNR: Wisconsin's Lake Michigan steelhead strains (Skamania, Chambers Creek, Ganaraska)",
+    url: "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/Species_steelhead.pdf",
+  },
+  miller1974: {
+    title: "Michigan DNR Fisheries Technical Report 74-10: The spawning migration and age and growth studies of steelhead in the Huron River, Baraga County, 1966-1970 (Barry Miller)",
+    url: "https://www.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/TechnicalReports/TR74-10.pdf",
+    year: 1974,
   },
   mdnr2026Steelhead: {
     title: "Michigan DNR release: Spring steelhead egg collection on Little Manistee River, April 14",
@@ -353,8 +363,9 @@ const raw: z.input<typeof EggSourceList> = [
     id: "steelhead-eggs",
     name: "Steelhead eggs",
     speciesId: "steelhead",
-    months: [2, 3, 4, 5],
+    months: [12, 1, 2, 3, 4, 5],
     peakMonths: [3, 4],
+    basinMonths: { "lake-superior": [4, 5] },
     waterTempF: [40, 43],
     eggDiameterMm: [4, 5],
     freshColors: ["Apricot", "Peach", "Pale Yellow", "Oregon Cheese", "Light Pink"],
@@ -364,8 +375,8 @@ const raw: z.input<typeof EggSourceList> = [
     regions: [],
     evidence: "S",
     notes:
-      "DNR: fall-run steelhead spawn first, often in March, followed by spring-run fish in April; the Little Manistee weir is boarded in mid-March and eggs are taken in mid-April (April 14 to 22, 2026). Upper Peninsula fish spawn into early and mid May, and Skamania spawn February to mid-March on the St. Joseph, which is why February is included. Active spawning begins near 42 F (angler press; no agency temperature found). Eggs are translucent yellow to yellow-orange and about 4 to 5 mm (vendor figure), so spring boxes run to apricot, peach, light pink and pale yellow Nuke Eggs and Glo Bugs in sizes 10 to 14, with a dime-sized Clown egg pre-runoff, quarter-sized chartreuse, orange or bright yellow in runoff, and muted naturals post-runoff. Drop-back steelhead, resident browns and rainbows feed behind active redds; walleye and suckers eat them too.",
-    sources: [SRC.mdnrSteelhead, SRC.mdnr2026Steelhead, SRC.littleManisteeWeir, SRC.glaStraw, SRC.indianaDnr, SRC.midcurrentEggFlies, SRC.orvisSpring, SRC.cwEggPatterns, SRC.fishSite],
+      "Steelhead eggs drift from December into May. Wisconsin DNR puts Lake Michigan's Skamania summer-run fish spawning from mid-December through mid-March, peaking in January and February (St. Joseph anglers report early February to mid-March), so the window opens in December. The bulk of the spawn is still March and April: Michigan DNR says fall-run fish spawn first, often in March, followed by spring-run fish in April, and the Little Manistee weir is boarded in mid-March with eggs taken in mid-April (April 14 to 22, 2026). Lake Huron and Lake Erie rivers follow the Lake Michigan calendar; we found no spawning study for those lakes. Lake Superior is the exception: a Michigan DNR study of the Huron River in Baraga County (1966 to 1970) found the fall fish stay sexually green in deep pools until spring, then ripen and move upstream to spawn, and the spring run enters from early April, so Lake Superior rivers carry steelhead eggs in April and May, with Upper Peninsula fish spawning into early and mid May. Active spawning begins near 42 F (angler press; no agency temperature found). Eggs are translucent yellow to yellow-orange and about 4 to 5 mm (vendor figure), so spring boxes run to apricot, peach, light pink and pale yellow Nuke Eggs and Glo Bugs in sizes 10 to 14, with a dime-sized Clown egg pre-runoff, quarter-sized chartreuse, orange or bright yellow in runoff, and muted naturals post-runoff. Drop-back steelhead, resident browns and rainbows feed behind active redds; walleye and suckers eat them too.",
+    sources: [SRC.mdnrSteelhead, SRC.wiSteelheadStrains, SRC.miller1974, SRC.mdnr2026Steelhead, SRC.littleManisteeWeir, SRC.glaStraw, SRC.indianaDnr, SRC.midcurrentEggFlies, SRC.orvisSpring, SRC.cwEggPatterns, SRC.fishSite],
   },
   {
     id: "walleye-eggs",
