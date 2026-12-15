@@ -1088,6 +1088,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [G.pmBaldwin, G.pmScottville],
     proxyTempSiteId: "04126195",
+    proxyTempSiteName: "Little Manistee River at Nine Mile Bridge near Freesoil",
     species: [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "wild", confidence: "A", notes: "MDNR names the PM among the premier brown trout rivers; lake-run browns follow salmon late October-November but are uncommon." },
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Wild and stocked; 1-fish limit Mar. 15 - May 15; summer fish June-September are angler-reported only." },

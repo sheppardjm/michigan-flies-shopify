@@ -448,6 +448,8 @@ export const River = z.object({
   gauges: z.array(UsgsGauge).default([]),
   /** USGS site id on a thermally similar river to use when this river has no temperature gauge. */
   proxyTempSiteId: z.string().optional(),
+  /** That gauge's name as the page shows it (USGS abbreviates its own station names). */
+  proxyTempSiteName: z.string().optional(),
   species: z.array(RiverSpecies),
   /** Hatch ids this river is known for. */
   signatureHatches: z.array(z.string()).default([]),

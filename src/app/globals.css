@@ -1173,6 +1173,118 @@ a:focus-visible > .map-dot {
 }
 
 /* ------------------------------------------------------------------ */
+/* River pages: the last 30 days at a USGS gauge                        */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* The plot stretches to its box; lines keep their weight through non-scaling strokes, labels are HTML. */
+  .trend-plot {
+    position: relative;
+    height: 5.5rem;
+    /* Room above for the top rule's value and the readout, clear of the sentence over the plot. */
+    margin: 1rem 0 0 2.25rem;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .trend-plot:focus-visible {
+    outline-offset: 4px;
+  }
+  .trend-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .trend-rule {
+    fill: none;
+    stroke: color-mix(in oklch, var(--ink) 12%, transparent);
+    stroke-width: 1px;
+  }
+  .trend-cross {
+    fill: none;
+    stroke: color-mix(in oklch, var(--ink) 45%, transparent);
+    stroke-width: 1px;
+  }
+  .trend-line {
+    fill: none;
+    stroke: var(--trout-steel);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .trend-ring,
+  .trend-dot {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .trend-ring {
+    stroke: var(--card);
+    stroke-width: 12px;
+  }
+  .trend-dot {
+    stroke: var(--trout-steel);
+    stroke-width: 8px;
+  }
+  .trend-ring-small {
+    stroke-width: 9px;
+  }
+  .trend-dot-small {
+    stroke-width: 5px;
+  }
+  /* Tick values sit in the gutter to the left of their rule, clear of the focus ring. */
+  .trend-tick {
+    position: absolute;
+    right: calc(100% + 0.6rem);
+    translate: 0 -50%;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    line-height: 1;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .trend-axis {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.35rem 0 0 2.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+  /* The readout: value first and strong, the day after it, like the map's hover label.
+     It hangs under the plot, over the date axis it stands in for, so it never hides the line. */
+  .trend-tip {
+    position: absolute;
+    top: calc(100% + 0.1rem);
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid color-mix(in oklch, var(--ink) 50%, transparent);
+    border-radius: 2px;
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.6);
+  }
+  .trend-tip strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  /* While a day is read out, the readout carries the date and the axis steps aside. */
+  .trend-chart[data-reading] .trend-axis {
+    visibility: hidden;
+  }
+  .trend-table summary {
+    width: fit-content;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Field photographs: prints hung on the wall, a banner, the river band */
 /* ------------------------------------------------------------------ */
 .field-print {

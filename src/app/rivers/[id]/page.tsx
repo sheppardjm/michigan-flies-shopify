@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConditionsPanel } from "@/components/conditions-panel";
+import { RiverTrendsPanel } from "@/components/river-trends-panel";
 import { MonthGrid } from "@/components/month-grid";
 import { MonthPicker } from "@/components/month-picker";
 import { RiverMapDefs, RiverProfilePlate } from "@/components/river-map";
@@ -20,6 +21,7 @@ import { FieldBanner } from "@/components/field-print";
 import { FieldGallery } from "@/components/field-gallery";
 import { fieldPhotosFor } from "@/data/field-photos";
 import { getRiverConditions } from "@/lib/conditions";
+import { getRiverTrends } from "@/lib/river-trends";
 import { getHatchHero } from "@/lib/photos";
 import { eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
 import { getRiverStocking, unmodeledStockedSpecies } from "@/lib/stocking";
@@ -332,6 +334,11 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             <Suspense fallback={<Skeleton className="h-72" />}>
               <LiveConditions river={river} />
             </Suspense>
+            {river.gauges.length || river.proxyTempSiteId ? (
+              <Suspense fallback={<Skeleton className="h-80" />}>
+                <RiverHistory river={river} />
+              </Suspense>
+            ) : null}
             {river.localShops.length ? (
               <Card>
                 <CardHeader>
@@ -420,6 +427,11 @@ function EggStatusLabel({ status }: { status?: EggStatus }) {
 async function LiveConditions({ river }: { river: River }) {
   const conditions = await getRiverConditions(river);
   return <ConditionsPanel conditions={conditions} />;
+}
+
+async function RiverHistory({ river }: { river: River }) {
+  const trends = await getRiverTrends(river);
+  return <RiverTrendsPanel trends={trends} />;
 }
 
 function formatIsoDate(iso: string): string {
