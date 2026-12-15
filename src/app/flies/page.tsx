@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { FlyCard } from "@/components/fly-card";
-import { CATEGORY_LABELS, FlyCategory, SpeciesId, Technique, TECHNIQUE_LABELS, flies, speciesById } from "@/data";
+import { CATEGORY_LABELS, FlyCategory, SpeciesId, Technique, TECHNIQUE_LABELS, flies, flyBoxTechnique, speciesById } from "@/data";
 import { getProductsByHandles } from "@/lib/shopify/products";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export default async function FliesPage({ searchParams }: PageProps<"/flies">) {
   const list = flies
     .filter((f) => !category.success || f.category === category.data)
     .filter((f) => !speciesId.success || f.species.includes(speciesId.data))
-    .filter((f) => !technique.success || f.techniques.includes(technique.data))
+    .filter((f) => !technique.success || f.techniques.includes(flyBoxTechnique(technique.data)))
     .sort((a, b) => b.priority - a.priority || a.name.localeCompare(b.name));
   const products = await getProductsByHandles(list.slice(0, 60).map((f) => f.shopifyHandle ?? f.id)).catch(() => new Map());
 

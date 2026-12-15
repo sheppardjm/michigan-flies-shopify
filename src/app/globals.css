@@ -883,6 +883,408 @@ a:focus-visible > .map-dot {
 }
 
 /* ------------------------------------------------------------------ */
+/* The statewide river map (/rivers/map)                                */
+/* ------------------------------------------------------------------ */
+/* In the components layer, so a utility on one instance (a smaller chip) can refine it. */
+@layer components {
+  /* The plate hangs on the wall like the counter card: card paper, an Ink edge, a downward cast.
+     On phones it leaves a strip of page below it, so the page still scrolls past a map that pans. */
+  .atlas-plate {
+    height: max(24rem, calc(100svh - 19rem));
+    border: 2px solid var(--ink);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow:
+      0 18px 30px -14px oklch(0.2 0.02 60 / 0.5),
+      0 1px 0 0 oklch(0.2 0.02 60 / 0.25);
+  }
+  @media (min-width: 1024px) {
+    .atlas-plate {
+      height: clamp(32rem, calc(100svh - 18.75rem), 58rem);
+    }
+  }
+  .atlas-surface:focus-visible {
+    outline-offset: -5px;
+  }
+  /* Region buttons share the fish chips' pill. */
+  .atlas-chip {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2.25rem;
+    padding: 0 0.75rem;
+    border: 1px solid color-mix(in oklch, var(--ink) 60%, transparent);
+    border-radius: 9999px;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      border-color 140ms,
+      background-color 140ms;
+  }
+  .atlas-chip:hover {
+    border-color: var(--ink);
+    background: var(--plank);
+  }
+  /* A pressed filter chip is the fly finder's selected fish chip: olive, cream lettering, full Ink edge. */
+  .atlas-chip[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--trout-back);
+    color: var(--trout-belly);
+  }
+  .atlas-chip[aria-pressed="true"]:hover {
+    background: var(--trout-back-deep);
+  }
+  .atlas-filter {
+    display: grid;
+    /* minmax(0, …) so the fish row scrolls inside the page on phones instead of widening it. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  /* As tall as a chip, so the label sits on the first line when the fish chips wrap. */
+  .atlas-filter-label {
+    align-items: center;
+    width: 3.75rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+  }
+  /* The month strip: the card's month cells as buttons. Each is filled from the foot in lake steel to the share
+     of the chosen fish's rivers that hold it that month, so the strip reads as the run before a month is picked. */
+  .atlas-month {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 2.25rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklch, var(--ink) 60%, transparent);
+    border-radius: 0.4rem;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition:
+      border-color 140ms,
+      background-color 140ms;
+  }
+  .atlas-month::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--share, 0) * 100%);
+    background: color-mix(in oklch, var(--trout-steel) 30%, var(--card));
+  }
+  .atlas-month > span {
+    position: relative;
+  }
+  /* This month: a small Ink notch over the label, like the ring on the card's strip but never mistaken for focus. */
+  .atlas-month[data-now]::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 50%;
+    width: 0.7rem;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
+    translate: -50% 0;
+  }
+  .atlas-month:hover {
+    border-color: var(--ink);
+  }
+  .atlas-month[aria-pressed="true"] {
+    border-color: var(--ink);
+    background: var(--trout-back);
+    color: var(--trout-belly);
+  }
+  .atlas-month[aria-pressed="true"]::before {
+    background: var(--trout-back-deep);
+  }
+  @media (min-width: 640px) {
+    .atlas-month {
+      width: 2.6rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .atlas-month::before {
+      transition:
+        height 320ms cubic-bezier(0.25, 1, 0.5, 1),
+        background-color 140ms;
+    }
+  }
+  /* On wide plates the region buttons hang under the zoom buttons as the map's key: the same edge and cast, one
+     region a line, its dot in the region's color. */
+  .atlas-regions {
+    flex-direction: column;
+    padding: 0.25rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 0.4rem;
+    background: var(--card);
+    box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.55);
+  }
+  .atlas-region {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 2rem;
+    padding: 0 0.6rem;
+    border-radius: 0.25rem;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    text-align: left;
+    transition: background-color 140ms;
+  }
+  .atlas-region:hover {
+    background: var(--plank);
+  }
+  .atlas-region:focus-visible {
+    outline-offset: -2px;
+  }
+  .atlas-zoom {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1.5px solid var(--ink);
+    border-radius: 0.4rem;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.55);
+    transition:
+      background-color 140ms,
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .atlas-zoom:hover:not(:disabled) {
+    background: var(--plank);
+  }
+  .atlas-zoom:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .atlas-zoom:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  /* The river card: a plain wall card pinned over the open water at the right; on phones a sheet from the bottom edge. */
+  .atlas-card {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 22rem;
+    /* Never taller than the window either, so its actions show once the page brings the plate on screen. */
+    max-height: min(calc(100% - 1.5rem), calc(100svh - 1.5rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow:
+      0 12px 22px -14px oklch(0.2 0.02 60 / 0.55),
+      0 1px 0 0 oklch(0.2 0.02 60 / 0.2);
+  }
+  @media (max-width: 639.98px) {
+    .atlas-card {
+      top: auto;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      max-height: 66%;
+      padding: 1rem 1rem 1.25rem;
+      border-width: 2px 0 0;
+      border-radius: 0.75rem 0.75rem 0 0;
+      box-shadow: 0 -10px 22px -14px oklch(0.2 0.02 60 / 0.55);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .atlas-card {
+      animation: atlas-card-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+  @keyframes atlas-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  /* The card's actions ride the bottom edge while its fish and rules scroll under them, so the
+     way on to the fly finder is never below the fold, and the cut line says there is more above. */
+  .atlas-card-foot {
+    position: sticky;
+    bottom: -1.25rem;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem -1.25rem -1.25rem;
+    padding: 0.875rem 1.25rem 1.25rem;
+    border-top: 1px solid color-mix(in oklch, var(--ink) 15%, transparent);
+    background: var(--card);
+    box-shadow: 0 -10px 14px -12px oklch(0.2 0.02 60 / 0.45);
+  }
+  @media (max-width: 639.98px) {
+    .atlas-card-foot {
+      flex-wrap: nowrap;
+      margin: 0.875rem -1rem -1.25rem;
+      padding: 0.625rem 1rem 1rem;
+    }
+    .atlas-card-foot .atlas-action {
+      height: 2.25rem;
+    }
+  }
+  .atlas-action {
+    display: inline-flex;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 0.6rem;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 14px -9px oklch(0.2 0.02 60 / 0.5);
+    transition:
+      background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .atlas-action:hover {
+    background: var(--plank);
+    transform: translateY(-1px);
+  }
+  .atlas-action:active {
+    transform: translateY(1px);
+  }
+  .atlas-action-primary {
+    background: var(--trout-back);
+    color: var(--trout-belly);
+  }
+  .atlas-action-primary:hover {
+    background: var(--trout-back-deep);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* River pages: the last 30 days at a USGS gauge                        */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* The plot stretches to its box; lines keep their weight through non-scaling strokes, labels are HTML. */
+  .trend-plot {
+    position: relative;
+    height: 5.5rem;
+    /* Room above for the top rule's value and the readout, clear of the sentence over the plot. */
+    margin: 1rem 0 0 2.25rem;
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .trend-plot:focus-visible {
+    outline-offset: 4px;
+  }
+  .trend-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .trend-rule {
+    fill: none;
+    stroke: color-mix(in oklch, var(--ink) 12%, transparent);
+    stroke-width: 1px;
+  }
+  .trend-cross {
+    fill: none;
+    stroke: color-mix(in oklch, var(--ink) 45%, transparent);
+    stroke-width: 1px;
+  }
+  .trend-line {
+    fill: none;
+    stroke: var(--trout-steel);
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .trend-ring,
+  .trend-dot {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .trend-ring {
+    stroke: var(--card);
+    stroke-width: 12px;
+  }
+  .trend-dot {
+    stroke: var(--trout-steel);
+    stroke-width: 8px;
+  }
+  .trend-ring-small {
+    stroke-width: 9px;
+  }
+  .trend-dot-small {
+    stroke-width: 5px;
+  }
+  /* Tick values sit in the gutter to the left of their rule, clear of the focus ring. */
+  .trend-tick {
+    position: absolute;
+    right: calc(100% + 0.6rem);
+    translate: 0 -50%;
+    white-space: nowrap;
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    line-height: 1;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .trend-axis {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.35rem 0 0 2.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.7rem;
+    line-height: 1;
+  }
+  /* The readout: value first and strong, the day after it, like the map's hover label.
+     It hangs under the plot, over the date axis it stands in for, so it never hides the line. */
+  .trend-tip {
+    position: absolute;
+    top: calc(100% + 0.1rem);
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.2rem 0.45rem;
+    border: 1px solid color-mix(in oklch, var(--ink) 50%, transparent);
+    border-radius: 2px;
+    background: var(--card);
+    color: var(--muted-foreground);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.6);
+  }
+  .trend-tip strong {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  /* While a day is read out, the readout carries the date and the axis steps aside. */
+  .trend-chart[data-reading] .trend-axis {
+    visibility: hidden;
+  }
+  .trend-table summary {
+    width: fit-content;
+  }
+}
+
+/* ------------------------------------------------------------------ */
 /* Field photographs: prints hung on the wall, a banner, the river band */
 /* ------------------------------------------------------------------ */
 .field-print {

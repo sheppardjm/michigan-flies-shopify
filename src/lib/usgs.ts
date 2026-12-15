@@ -4,7 +4,7 @@
  * - Instantaneous values (latest water temperature and discharge) from the
  *   legacy NWIS IV service, which still returns the most recent reading in one call.
  * - Daily statistics from the new OGC API (api.waterdata.usgs.gov/ogcapi/v1),
- *   used for water degree-days and trend lines.
+ *   used for water degree-days and the river pages' last-30-days traces.
  *
  * Parameter codes: 00010 water temperature (°C), 00060 discharge (cfs).
  * All USGS real-time data are provisional and subject to revision.
@@ -92,43 +92,131 @@ export async function fetchLatestConditions(siteIds: string[]): Promise<Map<stri
   return out;
 }
 
-type OgcDaily = {
-  features: Array<{
-    properties: {
-      time: string;
-      value: string | null;
-      statistic_id: string;
-      parameter_code: string;
-    };
-  }>;
+type OgcDailyFeature = {
+  properties: {
+    time: string;
+    value: string | null;
+    statistic_id: string;
+    parameter_code: string;
+    unit_of_measure?: string | null;
+    /** A string ("Provisional", "Approved"); older USGS examples show an array. */
+    approval_status?: string | string[] | null;
+    qualifier?: string[] | string | null;
+  };
 };
+type OgcDaily = { features: OgcDailyFeature[]; links?: Array<{ rel: string; href: string }> };
 
-export async function fetchDailyWaterTemps(siteId: string, start: string, end: string): Promise<DailyWaterTemp[]> {
+const OGC_DAILY = "https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items";
+/** USGS statistic codes for the daily collection. */
+const STATISTIC: Record<string, "mean" | "max" | "min"> = { "00003": "mean", "00001": "max", "00002": "min" };
+/** A month of daily rows for three statistics fits one page; the cap only guards a runaway `next` chain. */
+const MAX_PAGES = 5;
+
+/** One day's statistics at a gauge, on the station's own local day. */
+export interface DailyValue {
+  date: string;
+  mean: number | null;
+  max: number | null;
+  min: number | null;
+  /** Not yet reviewed by USGS (true for nearly all recent data). */
+  provisional: boolean;
+  /** USGS qualifiers as given, e.g. ESTIMATED for ice-affected winter flow. */
+  qualifiers: string[];
+}
+
+export interface DailySeries {
+  siteId: string;
+  parameterCode: string;
+  /** As USGS gives it, e.g. "ft^3/s" or "degC"; null if no rows came back. */
+  unit: string | null;
+  days: DailyValue[];
+}
+
+/** A daily value: a number, or null when USGS sent none. An empty string is missing, never zero. */
+function parseValue(v: string | null): number | null {
+  if (v === null || v.trim() === "") return null;
+  const n = Number(v);
+  // USGS has used -999999 for missing.
+  return Number.isFinite(n) && n > -999 ? n : null;
+}
+
+/** Group the OGC rows into one entry per day; exported for tests. */
+export function parseDailyFeatures(siteId: string, parameterCode: string, features: OgcDailyFeature[]): DailySeries {
+  const byDate = new Map<string, DailyValue>();
+  let unit: string | null = null;
+  for (const f of features) {
+    const p = f.properties;
+    if (p.parameter_code && p.parameter_code !== parameterCode) continue;
+    const stat = STATISTIC[p.statistic_id];
+    if (!stat) continue;
+    unit ??= p.unit_of_measure ?? null;
+    const day = byDate.get(p.time) ?? { date: p.time, mean: null, max: null, min: null, provisional: false, qualifiers: [] };
+    day[stat] = parseValue(p.value);
+    const approval = Array.isArray(p.approval_status) ? p.approval_status : p.approval_status ? [p.approval_status] : [];
+    if (approval.some((a) => a !== "Approved")) day.provisional = true;
+    const q = Array.isArray(p.qualifier) ? p.qualifier : p.qualifier ? [p.qualifier] : [];
+    for (const one of q) if (!day.qualifiers.includes(one)) day.qualifiers.push(one);
+    byDate.set(p.time, day);
+  }
+  return { siteId, parameterCode, unit, days: [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date)) };
+}
+
+/** A USGS answer other than 200, kept with its status so callers can tell a rate limit (429) from an outage. */
+export class UsgsHttpError extends Error {
+  constructor(
+    readonly status: number,
+    what: string,
+  ) {
+    super(`USGS ${what} request failed: ${status}`);
+  }
+}
+
+/**
+ * The API key from api.data.gov, if the deployment has one: it raises the
+ * hourly limit past what an unkeyed address gets. Sent as the X-Api-Key
+ * header, as USGS documents (api.waterdata.usgs.gov/docs/ogcapi/keys/).
+ */
+function ogcHeaders(): HeadersInit {
+  const key = process.env.USGS_API_KEY;
+  return key ? { "X-Api-Key": key } : {};
+}
+
+/**
+ * Daily statistics for one parameter at one gauge, `start` to `end`
+ * inclusive (YYYY-MM-DD), following the API's `next` links.
+ */
+export async function fetchDailySeries(siteId: string, parameterCode: string, start: string, end: string): Promise<DailySeries> {
   const params = new URLSearchParams({
     f: "json",
     monitoring_location_id: `USGS-${siteId}`,
-    parameter_code: "00010",
+    parameter_code: parameterCode,
     time: `${start}/${end}`,
     limit: "2000",
   });
-  const res = await fetch(`https://api.waterdata.usgs.gov/ogcapi/v1/collections/daily/items?${params}`, {
-    next: { revalidate: REVALIDATE_DAILY },
-  } as RequestInit);
-  if (!res.ok) throw new Error(`USGS daily request failed: ${res.status}`);
-  const json = (await res.json()) as OgcDaily;
-  const byDate = new Map<string, DailyWaterTemp>();
-  for (const f of json.features) {
-    const p = f.properties;
-    const v = p.value === null ? null : Number(p.value);
-    const row = byDate.get(p.time) ?? { date: p.time, meanC: null, maxC: null, minC: null };
-    if (v !== null && Number.isFinite(v)) {
-      if (p.statistic_id === "00003") row.meanC = v;
-      else if (p.statistic_id === "00001") row.maxC = v;
-      else if (p.statistic_id === "00002") row.minC = v;
-    }
-    byDate.set(p.time, row);
+  const features: OgcDailyFeature[] = [];
+  let url: string | null = `${OGC_DAILY}?${params}`;
+  for (let page = 0; url && page < MAX_PAGES; page++) {
+    const res: Response = await fetch(url, {
+      headers: ogcHeaders(),
+      next: { revalidate: REVALIDATE_DAILY },
+      signal: AbortSignal.timeout(15_000),
+    } as RequestInit);
+    if (!res.ok) throw new UsgsHttpError(res.status, "daily");
+    const json = (await res.json()) as OgcDaily;
+    features.push(...json.features);
+    url = json.links?.find((l) => l.rel === "next")?.href ?? null;
   }
-  return [...byDate.values()].sort((a, b) => a.date.localeCompare(b.date));
+  return parseDailyFeatures(siteId, parameterCode, features);
+}
+
+/** Daily mean discharge in cubic feet per second. */
+export function fetchDailyDischarge(siteId: string, start: string, end: string): Promise<DailySeries> {
+  return fetchDailySeries(siteId, "00060", start, end);
+}
+
+export async function fetchDailyWaterTemps(siteId: string, start: string, end: string): Promise<DailyWaterTemp[]> {
+  const series = await fetchDailySeries(siteId, "00010", start, end);
+  return series.days.map((d) => ({ date: d.date, meanC: d.mean, maxC: d.max, minC: d.min }));
 }
 
 /**

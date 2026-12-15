@@ -2,7 +2,10 @@
  * Validates every seed table against the Zod schema and checks cross-references.
  * Run with `pnpm validate-data`.
  */
-import { eggSourceById, flies, flyById, forageById, hatchById, rivers, speciesById, eggSources, forage, hatches, species, tyingSheets } from "../src/data";
+import { eggSourceById, flies, flyById, forageById, hatchById, rivers, speciesById, eggSources, forage, hatches, species, stockedStreamRivers, tyingSheets } from "../src/data";
+import riverMaps from "../src/data/river-maps.json";
+import { HAND_STOCKING_WATERS, STOCKING_WATERS } from "../src/data/stocking-waters";
+import stocking from "../src/data/stocking.json";
 
 const problems: string[] = [];
 
@@ -22,7 +25,29 @@ for (const [name, list] of Object.entries({ flies, rivers, hatches, eggSources, 
   for (const d of dupes(list.map((x) => x.id))) problems.push(`${name}: duplicate id ${d}`);
 }
 
-console.log(`hatches ${hatches.length}, species ${species.length}, eggSources ${eggSources.length}, forage ${forage.length}, flies ${flies.length}, rivers ${rivers.length}`);
+// Every river has its DNR waters mapped (an empty list is a decision, a missing key is an oversight),
+// a stocking snapshot and a map plate; every generated stream has at least one water of its own.
+{
+  const snapshot = (stocking as unknown as { rivers: Record<string, { waters: unknown[] }> }).rivers;
+  const plates = (riverMaps as unknown as { rivers: Record<string, unknown> }).rivers;
+  for (const river of rivers) {
+    if (!(river.id in STOCKING_WATERS)) problems.push(`river ${river.id}: no entry in STOCKING_WATERS`);
+    if (!(river.id in snapshot)) problems.push(`river ${river.id}: not in stocking.json; run pnpm fetch-stocking`);
+    else if (snapshot[river.id].waters.length !== STOCKING_WATERS[river.id]?.length) problems.push(`river ${river.id}: stocking.json is stale; run pnpm fetch-stocking`);
+    if (!(river.id in plates)) problems.push(`river ${river.id}: no map plate; run pnpm exec tsx scripts/build-river-maps.ts ${river.id}`);
+    else if (!(plates[river.id] as { towns?: unknown }).towns) problems.push(`river ${river.id}: map plate has no towns or ends; run pnpm exec tsx scripts/build-river-maps.ts --context`);
+  }
+  const handIds = new Set(Object.values(HAND_STOCKING_WATERS).flatMap((ws) => ws.filter((w) => !w.counties?.length).map((w) => w.watersId)));
+  for (const river of stockedStreamRivers) {
+    const waters = STOCKING_WATERS[river.id] ?? [];
+    if (!waters.length) problems.push(`stream ${river.id}: generated without a DNR water`);
+    if (river.basis !== "dnr-records") problems.push(`stream ${river.id}: generated record not marked dnr-records`);
+    for (const w of waters) if (handIds.has(w.watersId)) problems.push(`stream ${river.id}: water ${w.watersId} is already mapped whole to a hand-written river`);
+  }
+  for (const id of Object.keys(snapshot)) if (!rivers.some((r) => r.id === id)) problems.push(`stocking.json: ${id} is not a river; run pnpm fetch-stocking`);
+}
+
+console.log(`hatches ${hatches.length}, species ${species.length}, eggSources ${eggSources.length}, forage ${forage.length}, flies ${flies.length}, rivers ${rivers.length} (${stockedStreamRivers.length} from DNR records)`);
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);

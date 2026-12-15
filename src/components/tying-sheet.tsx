@@ -9,18 +9,27 @@ const LICENSE_LINE: Record<Sheet["license"], string> = {
   own: "Our own write-up of the standard tie, checked against the sources below.",
 };
 
+/** Wording for a sheet that is not a fly pattern (the spawn sac page reuses this layout). */
+export interface TyingSheetLabels {
+  heading?: string;
+  comments?: string;
+  /** Lead-in before the linked source author, e.g. "Recipe by". */
+  credit?: string;
+}
+
 /** A pattern's tying sheet: materials, steps in order, the tier's comments, and where it came from. */
-export function TyingSheet({ sheet, flyName }: { sheet: Sheet; flyName: string }) {
+export function TyingSheet({ sheet, flyName, labels = {} }: { sheet: Sheet; flyName: string; labels?: TyingSheetLabels }) {
+  const { heading = "How it's tied", comments = "From the tier", credit = "Recipe by" } = labels;
   return (
     <Card>
       <CardHeader>
         <div className="flex flex-wrap items-start justify-between gap-2">
-          <CardTitle className="text-base">How it&apos;s tied</CardTitle>
+          <CardTitle className="text-base">{heading}</CardTitle>
           <EvidenceBadge evidence={sheet.evidence} />
         </div>
         <CardDescription>
           {sheet.title && sheet.title !== flyName ? `${sheet.title}. ` : ""}
-          {sheet.summary ?? ""} {LICENSE_LINE[sheet.license]} Recipe by{" "}
+          {sheet.summary ?? ""} {LICENSE_LINE[sheet.license]} {credit}{" "}
           <a href={sheet.source.url} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
             {sheet.source.author}
           </a>
@@ -69,7 +78,7 @@ export function TyingSheet({ sheet, flyName }: { sheet: Sheet; flyName: string }
         {sheet.comments.length ? (
           <section aria-labelledby="tying-comments">
             <h3 id="tying-comments" className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              From the tier
+              {comments}
             </h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-foreground">
               {sheet.comments.map((c) => (

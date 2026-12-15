@@ -38,9 +38,11 @@ const ORDER_LABELS = { mayfly: "Mayfly", caddis: "Caddis", stonefly: "Stonefly",
 
 const PAGES: { title: string; subtitle: string; href: string; keywords: string[] }[] = [
   { title: "Fly finder", subtitle: "Pick a river, month and fish; get a box", href: "/quiz", keywords: ["quiz", "recommend", "what fly", "wizard"] },
+  { title: "River map", subtitle: "Every river on one map of Michigan", href: "/rivers/map", keywords: ["map", "atlas", "where", "locate", "near", "streams"] },
   { title: "Hatch calendar", subtitle: "What is hatching now, by river", href: "/calendar", keywords: ["calendar", "emergence", "degree days", "gdd", "timing", "when"] },
   { title: "Shop", subtitle: "Hand-tied flies for Michigan water", href: "/shop", keywords: ["buy", "store", "order", "products"] },
   { title: "FAQ and glossary", subtitle: "Setups, rigging, water, bugs and fish", href: "/faq", keywords: ["questions", "help", "glossary", "terms", "rigging"] },
+  { title: "Spawn sacs and skein", subtitle: "Float rigs, where bait is legal, and how to tie a sac", href: "/spawn", keywords: ["spawn", "spawn bag", "roe", "eggs", "skein", "bait", "centerpin", "float fishing", "chumming"] },
   { title: "About the data", subtitle: "Sources and how the calendar works", href: "/about-the-data", keywords: ["sources", "methodology", "evidence"] },
   { title: "Cart", subtitle: "Your order", href: "/cart", keywords: ["checkout", "bag", "basket"] },
 ];
@@ -103,8 +105,10 @@ function buildIndex(): Entry[] {
           ...r.sections.map((s) => s.name),
           ...r.species.map((s) => speciesById.get(s.speciesId)?.name ?? ""),
           ...r.signatureHatches.map((id) => hatchById.get(id)?.commonName ?? ""),
+          ...(r.basis === "dnr-records" ? ["DNR planted", "stocked trout stream", r.dnrRiverType ?? ""] : []),
         ],
-        boost: 3,
+        // A hand-profiled river edges out a namesake stream built from DNR records.
+        boost: r.basis === "dnr-records" ? 2.5 : 3,
       }),
     );
   }

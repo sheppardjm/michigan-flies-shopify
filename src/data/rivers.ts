@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { RiverList, type River } from "./schema";
+import { River, RiverList } from "./schema";
+import stockedStreams from "./stocked-streams.json";
 
 /**
  * River seed data. Every URL below appears in
@@ -42,6 +43,10 @@ const S = {
     title: "Michigan DNR Fisheries Division Technical Report 76-16, The Blind Sucker River (Trout Streams of Michigan No. 27), Leland Anderson",
     url: "https://quod.lib.umich.edu/f/fishery/4992510.0076.016?rgn=main;view=fulltext",
     year: 1976,
+  },
+  ownerBigSable: {
+    title: "Michigan Flies field note: float fishing below Hamlin Lake Dam, recorded November 2026",
+    url: "https://michiganflies.com/rivers/big-sable-below-hamlin",
   },
   ownerTwoHearted: {
     title: "Michigan Flies field note: Chinook salmon caught in the Two Hearted River, late September 2026",
@@ -1083,6 +1088,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [G.pmBaldwin, G.pmScottville],
     proxyTempSiteId: "04126195",
+    proxyTempSiteName: "Little Manistee River at Nine Mile Bridge near Freesoil",
     species: [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "wild", confidence: "A", notes: "MDNR names the PM among the premier brown trout rivers; lake-run browns follow salmon late October-November but are uncommon." },
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Wild and stocked; 1-fish limit Mar. 15 - May 15; summer fish June-September are angler-reported only." },
@@ -1223,7 +1229,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.03, lon: -86.49 },
     locale: "Ludington State Park, Mason County",
     character:
-      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water with sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October, and steelhead follow in fall and spring. Warm summer outflow from Hamlin Lake makes this a run-timing fishery rather than trout water. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15.",
+      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water with sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October, and steelhead follow in fall and spring. Warm summer outflow from Hamlin Lake makes this a run-timing fishery rather than trout water. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15. Field note: float fishing with centerpin gear is the only method we have seen take fish below the dam.",
     sections: [
       {
         name: "Mouth upstream to Hamlin Lake Dam",
@@ -1264,7 +1270,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.dnrStocking, S.digest2026],
+    sources: [S.dnrStocking, S.digest2026, S.ownerBigSable],
   },
   {
     id: "white",
@@ -2133,5 +2139,21 @@ const raw: z.input<typeof RiverList> = [
   },
 ];
 
-export const rivers: River[] = RiverList.parse(raw);
+/** The rivers above, researched by hand. */
+export const researchedRivers: River[] = RiverList.parse(raw);
+
+/**
+ * Streams the Michigan DNR plants with trout that have no hand-written record,
+ * generated from DNR and USGS data by `scripts/build-stocked-streams.ts`.
+ */
+export const stockedStreamRivers: River[] = RiverList.parse((stockedStreams.streams as { river: z.input<typeof River> }[]).map((s) => s.river));
+
+/** When the generated streams were built, the plant window that qualified them, and how fresh the DNR regulation layer was. */
+export const STOCKED_STREAMS_META = {
+  builtAt: stockedStreams.builtAt as string | null,
+  recentFromYear: (stockedStreams as { recentFromYear?: number }).recentFromYear ?? null,
+  regulationLayerEdited: (stockedStreams as { regulationLayerEdited?: string | null }).regulationLayerEdited ?? null,
+};
+
+export const rivers: River[] = [...researchedRivers, ...stockedStreamRivers];
 export const riverById = new Map(rivers.map((r) => [r.id, r]));

@@ -155,12 +155,16 @@ export default function HomePage() {
               Pick your river
             </h2>
             <p className="max-w-md text-sm text-muted-foreground">
-              {rivers.length} reaches in the five regions of the DNR weekly fishing report. The U.P. runs about three weeks behind the Au Sable; the southwest
-              runs ten days ahead. Every dot on the plate is a river page.
+              {rivers.length} rivers and streams in the five regions of the DNR weekly fishing report. The U.P. runs about three weeks behind the Au Sable; the
+              southwest runs ten days ahead. Every dot on the plate is a river page: the large dots are the {rivers.filter((r) => r.basis === "researched").length}{" "}
+              reaches we have profiled by hand, the small ones are streams the DNR plants with trout.
             </p>
           </div>
           <div>
-            <MichiganMap className="plate-ink mx-auto w-64 sm:w-full" rivers={rivers.map((r) => ({ id: r.id, name: r.name, lat: r.centroid.lat, lon: r.centroid.lon, region: r.region }))} />
+            <MichiganMap
+              className="plate-ink mx-auto w-64 sm:w-full"
+              rivers={rivers.map((r) => ({ id: r.id, name: r.name, lat: r.centroid.lat, lon: r.centroid.lon, region: r.region, minor: r.basis === "dnr-records" }))}
+            />
             <ul className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.72rem] text-muted-foreground sm:justify-end" aria-label="Region key">
               {SHELF_ORDER.map((region) => (
                 <li key={region} className="flex items-center gap-1.5">
@@ -171,20 +175,27 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-2 text-center text-xs sm:text-right">
+              <Link href="/rivers/map" className="font-medium underline underline-offset-4">
+                Open the river map
+              </Link>
+            </p>
           </div>
         </div>
         <MichiganOutlineDefs />
         <div className="mt-6 space-y-10">
           {SHELF_ORDER.map((region) => {
-            const list = rivers.filter((r) => r.region === region);
+            // The shelf holds the reaches profiled by hand; the streams built from DNR records are on the rivers page.
+            const all = rivers.filter((r) => r.region === region);
+            const list = all.filter((r) => r.basis === "researched");
             if (!list.length) return null;
             return (
               <div key={region} className="shelf">
                 <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
                   <h3 className="woodtype-caps basis-full text-sm sm:basis-auto">{REGION_LABELS[region]}</h3>
                   <span className="whitespace-nowrap rounded-sm border border-ink/40 bg-card px-2 py-1 text-[0.76rem] font-medium leading-none text-ink">{formatOffset(list.map((r) => r.offsetDays))}</span>
-                  <Link href={`/rivers#${region}`} className="ml-auto whitespace-nowrap text-xs underline underline-offset-4 sm:hidden">
-                    All {list.length} rivers
+                  <Link href={`/rivers#${region}`} className={`ml-auto whitespace-nowrap text-xs underline underline-offset-4${all.length > list.length ? "" : " sm:hidden"}`}>
+                    {all.length > list.length ? `All ${all.length} rivers and streams` : `All ${list.length} rivers`}
                   </Link>
                 </div>
                 <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-5 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3 lg:grid-cols-4">

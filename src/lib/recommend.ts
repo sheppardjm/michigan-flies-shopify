@@ -15,6 +15,7 @@ import {
   SpeciesId,
   Technique,
   type WaterClarity,
+  flyBoxTechnique,
 } from "@/data";
 import { evaluateWindow, monthOf, type WindowEvaluation, type WindowStatus } from "./season";
 
@@ -152,6 +153,8 @@ const TECHNIQUE_COMPAT: Record<Technique, Technique[]> = {
   streamer: ["streamer", "swing-spey"],
   "swing-spey": ["swing-spey", "streamer"],
   "chuck-and-duck": ["chuck-and-duck", "nymph-indicator"],
+  // Never looked up: recommend() resolves float to nymph-indicator first. Kept equal to it so the map stays total.
+  float: ["nymph-indicator", "euro-nymph", "chuck-and-duck"],
   mousing: ["mousing"],
 };
 
@@ -282,7 +285,7 @@ export function recommend(input: QuizInput, limit = 12): QuizResult {
   const eggById = new Map(eggStatuses.map((e) => [e.egg.id, e]));
   const forageNow = forageForMonth(input.date, input.speciesId);
   const forageIds = new Set(forageNow.map((f) => f.id));
-  const selected = input.setup.techniques;
+  const selected = [...new Set(input.setup.techniques.map(flyBoxTechnique))];
   const neutral = input.setup.other || selected.length === 0;
   const compat = new Set(selected.flatMap((t) => TECHNIQUE_COMPAT[t]));
 

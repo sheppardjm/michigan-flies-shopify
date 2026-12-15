@@ -39,6 +39,8 @@ export interface MapRiver {
   lat: number;
   lon: number;
   region: Region;
+  /** Drawn smaller and underneath: a stream page built from DNR records rather than profiled by hand. */
+  minor?: boolean;
 }
 
 export function MichiganMap({ rivers, className, title = "Michigan, with every river on this site marked" }: { rivers: MapRiver[]; className?: string; title?: string }) {
@@ -58,12 +60,12 @@ export function MichiganMap({ rivers, className, title = "Michigan, with every r
       <path d={toPath(UP)} fill="url(#mi-hatch)" stroke="currentColor" strokeWidth="0.55" strokeLinejoin="round" />
       <path d={toPath(LP)} fill="url(#mi-hatch)" stroke="currentColor" strokeWidth="0.55" strokeLinejoin="round" />
       {/* Rivers */}
-      {rivers.map((r) => {
+      {[...rivers.filter((r) => r.minor), ...rivers.filter((r) => !r.minor)].map((r) => {
         const p = project(r.lat, r.lon);
         return (
           <Link key={r.id} href={`/rivers/${r.id}`} aria-label={r.name}>
             <title>{r.name}</title>
-            <circle cx={p.x} cy={p.y} r="1.5" className={`map-dot map-dot-${r.region}`} />
+            <circle cx={p.x} cy={p.y} r={r.minor ? "0.85" : "1.5"} className={`map-dot map-dot-${r.region}`} />
           </Link>
         );
       })}

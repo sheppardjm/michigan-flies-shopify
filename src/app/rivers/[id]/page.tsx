@@ -7,18 +7,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ConditionsPanel } from "@/components/conditions-panel";
+import { RiverTrendsPanel } from "@/components/river-trends-panel";
 import { MonthGrid } from "@/components/month-grid";
 import { MonthPicker } from "@/components/month-picker";
+import { RiverMapDefs, RiverProfilePlate } from "@/components/river-map";
 import { InsectThumb } from "@/components/insect-photo";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { StatusBadge } from "@/components/status-badge";
-import { REGION_LABELS, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River } from "@/data";
+import { REGION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River } from "@/data";
 import { StockingSection } from "@/components/stocking-section";
 import { FieldBanner } from "@/components/field-print";
 import { FieldGallery } from "@/components/field-gallery";
 import { fieldPhotosFor } from "@/data/field-photos";
 import { getRiverConditions } from "@/lib/conditions";
+import { getRiverTrends } from "@/lib/river-trends";
 import { getHatchHero } from "@/lib/photos";
 import { eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
 import { getRiverStocking, unmodeledStockedSpecies } from "@/lib/stocking";
@@ -55,42 +58,54 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
+      <RiverMapDefs />
       {hero ? <FieldBanner photo={hero} /> : null}
-      <div className="space-y-3">
-        <p className="text-sm text-muted-foreground">
-          <Link href="/rivers" className="hover:underline">
-            Rivers
-          </Link>{" "}
-          / {REGION_LABELS[river.region]}
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight">{river.name}</h1>
-        <p className="max-w-3xl text-muted-foreground">{river.character}</p>
-        <div className="flex flex-wrap gap-1.5">
-          <Badge variant="secondary">{river.locale}</Badge>
-          <Badge variant="secondary">{river.thermalClass}</Badge>
-          <Badge variant="secondary">{river.basin.replace(/-/g, " ")}</Badge>
-          <Badge variant="outline" className="font-mono">
-            hatch offset {river.offsetDays > 0 ? "+" : ""}
-            {river.offsetDays} d
-          </Badge>
-        </div>
-        <div className="flex flex-wrap gap-2 pt-1">
-          <Button asChild>
-            <Link href={`/quiz?river=${river.id}&date=${toIsoDate(tripDate)}`}>{isCurrent ? "Find flies for this river" : `Find flies for ${MONTH_NAMES[month - 1]}`}</Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link href={`/calendar?river=${river.id}`}>Full-year calendar</Link>
-          </Button>
-          {siblings.map((s) => (
-            <Button key={s.id} asChild variant="ghost" size="sm">
-              <Link href={`/rivers/${s.id}`}>{s.name}</Link>
-            </Button>
-          ))}
-        </div>
-      </div>
-
+      {/*
+        One grid, two columns from lg up: the header and the page body on the left, and on the right the river's
+        plate over the live conditions, like the portrait column of a field-guide entry. The right column is
+        `contents` below lg, so on a phone its two parts take their own places in the order: header, plate, body, sidebar.
+      */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-8">
+        <div className="order-1 space-y-3 lg:order-none lg:col-start-1 lg:row-start-1">
+          <p className="text-sm text-muted-foreground">
+            <Link href="/rivers" className="hover:underline">
+              Rivers
+            </Link>{" "}
+            / {REGION_LABELS[river.region]}
+          </p>
+          <h1 className="text-3xl font-semibold tracking-tight">{river.name}</h1>
+          <p className="max-w-3xl text-muted-foreground">{river.character}</p>
+          <div className="flex flex-wrap gap-1.5">
+            <Badge variant="secondary">{river.locale}</Badge>
+            {/* Generated pages show the DNR's own river class, or nothing: the site's thermal class for them is only mapped from it. */}
+            {river.basis === "dnr-records" ? (
+              river.dnrRiverType ? (
+                <Badge variant="secondary">DNR class: {river.dnrRiverType.toLowerCase()}</Badge>
+              ) : null
+            ) : (
+              <Badge variant="secondary">{river.thermalClass}</Badge>
+            )}
+            <Badge variant="secondary">{river.basin.replace(/-/g, " ")}</Badge>
+            <Badge variant="outline" className="font-mono">
+              hatch offset {river.offsetDays > 0 ? "+" : ""}
+              {river.offsetDays} d
+            </Badge>
+          </div>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Button asChild>
+              <Link href={`/quiz?river=${river.id}&date=${toIsoDate(tripDate)}`}>{isCurrent ? "Find flies for this river" : `Find flies for ${MONTH_NAMES[month - 1]}`}</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href={`/calendar?river=${river.id}`}>Full-year calendar</Link>
+            </Button>
+            {siblings.map((s) => (
+              <Button key={s.id} asChild variant="ghost" size="sm">
+                <Link href={`/rivers/${s.id}`}>{s.name}</Link>
+              </Button>
+            ))}
+          </div>
+        </div>
+        <div className="order-3 space-y-8 lg:order-none lg:col-start-1 lg:row-start-2">
           <MonthPicker basePath={`/rivers/${river.id}`} selected={month} current={currentMonth} />
 
           <section className="space-y-3">
@@ -266,7 +281,13 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           {river.sections.length ? (
             <section className="space-y-3">
               <h2 className="text-xl font-semibold tracking-tight">Gear rules</h2>
-              <p className="text-sm text-muted-foreground">Transcribed from the 2026 Michigan Fishing Regulations digest. Confirm with the DNR before fishing.</p>
+              <p className="text-sm text-muted-foreground">
+                {river.basis === "dnr-records"
+                  ? `Read at the plant sites from the DNR's regulation-type map layer${
+                      STOCKED_STREAMS_META.regulationLayerEdited ? `, last edited ${formatIsoDate(STOCKED_STREAMS_META.regulationLayerEdited)}` : ""
+                    }. Other reaches of the stream can carry different rules. Confirm with the DNR before fishing.`
+                  : "Transcribed from the 2026 Michigan Fishing Regulations digest. Confirm with the DNR before fishing."}
+              </p>
               <RowTable
                 titleLabel="Reach"
                 factLabels={["Tackle", "Season", "Notes"]}
@@ -302,34 +323,47 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           ) : null}
         </div>
 
-        <aside className="space-y-4">
-          <Suspense fallback={<Skeleton className="h-72" />}>
-            <LiveConditions river={river} />
-          </Suspense>
-          {river.localShops.length ? (
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Local shops and guides</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-1 text-sm">
-                  {river.localShops.map((s) => (
-                    <li key={s.name}>
-                      {s.url ? (
-                        <a href={s.url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-                          {s.name}
-                        </a>
-                      ) : (
-                        s.name
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ) : null}
-          <SourceList sources={river.sources} />
-        </aside>
+        <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block lg:space-y-4">
+          <RiverProfilePlate
+            riverId={river.id}
+            region={river.region}
+            dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
+            className="order-2 lg:order-none"
+          />
+          <aside className="order-4 space-y-4 lg:order-none">
+            <Suspense fallback={<Skeleton className="h-72" />}>
+              <LiveConditions river={river} />
+            </Suspense>
+            {river.gauges.length || river.proxyTempSiteId ? (
+              <Suspense fallback={<Skeleton className="h-80" />}>
+                <RiverHistory river={river} />
+              </Suspense>
+            ) : null}
+            {river.localShops.length ? (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">Local shops and guides</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-1 text-sm">
+                    {river.localShops.map((s) => (
+                      <li key={s.name}>
+                        {s.url ? (
+                          <a href={s.url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+                            {s.name}
+                          </a>
+                        ) : (
+                          s.name
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ) : null}
+            <SourceList sources={river.sources} />
+          </aside>
+        </div>
       </div>
     </div>
   );
@@ -393,6 +427,16 @@ function EggStatusLabel({ status }: { status?: EggStatus }) {
 async function LiveConditions({ river }: { river: River }) {
   const conditions = await getRiverConditions(river);
   return <ConditionsPanel conditions={conditions} />;
+}
+
+async function RiverHistory({ river }: { river: River }) {
+  const trends = await getRiverTrends(river);
+  return <RiverTrendsPanel trends={trends} />;
+}
+
+function formatIsoDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
 function formatYearSpan(dates: string[]): string {

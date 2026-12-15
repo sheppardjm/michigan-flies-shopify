@@ -23,6 +23,7 @@ const SETUP_WHEN: Record<Technique, string> = {
   streamer: "For big browns and aggressive fish, especially in high or stained water, on cloudy days, and at first and last light.",
   "swing-spey": "The classic way to cover big water for steelhead and salmon: cast across, let the current swing the fly, take a step, repeat.",
   "chuck-and-duck": "A Michigan steelhead and salmon method for deep, fast runs with a single-hand rod. Check the gear rules for the water you fish.",
+  float: "For steelhead and salmon in slow, deep runs and river-mouth water, where a long float drift covers more than a fly line can. It fishes the same eggs and nymphs as indicator nymphing.",
   mousing: "Summer nights for the biggest brown trout, which feed after dark. Learn the pool in daylight first.",
 };
 
@@ -75,6 +76,20 @@ const ON_THE_LINE: Term[] = [
     id: "strike-indicator",
     term: "Strike indicator",
     definition: "A small float on the leader that suspends nymphs at a set depth and dips or stops when a fish takes. The fly fisher's bobber.",
+  },
+  {
+    id: "spawn-sac",
+    term: "Spawn sac and skein",
+    definition: (
+      <>
+        Real salmon or trout eggs used as bait. A spawn sac (or spawn bag) is a small cluster of loose eggs tied in nylon netting; skein is eggs left in
+        their membrane and cut into chunks. Both are bait, not flies, so they are banned on flies-only water.{" "}
+        <Link href="/spawn" className={LINK}>
+          How spawn is fished, where it is legal, and how to tie a sac
+        </Link>
+        .
+      </>
+    ),
   },
   { id: "split-shot", term: "Split shot", definition: "Small weights pinched onto the leader above the flies to get them down." },
   {
