@@ -4,11 +4,11 @@ import { Suspense } from "react";
 import { EvidenceBadge } from "@/components/evidence-badge";
 import { InsectThumb } from "@/components/insect-photo";
 import { Skeleton } from "@/components/ui/skeleton";
-import { BoardReveal } from "@/components/wall/board-reveal";
+import { PlateReveal } from "@/components/wall/plate-reveal";
 import { CounterCard, type CounterRiver } from "@/components/wall/counter-card";
 import { HatchBoard } from "@/components/wall/hatch-board";
-import { MichiganOutlineDefs, RiverBadge, REGION_SHORT } from "@/components/wall/river-badge";
-import { TroutSign } from "@/components/wall/trout-sign";
+import { MichiganOutlineDefs, RiverCard, REGION_SHORT } from "@/components/wall/river-card";
+import { HeroLockup } from "@/components/brand/hero-lockup";
 import { MichiganMap } from "@/components/wall/michigan-map";
 import { CATEGORY_LABELS, REGION_LABELS, Region, TECHNIQUE_LABELS, Technique, eggSourceById, flies, flyById, forageById, hatchById, rivers, species, speciesById } from "@/data";
 import { collectionById } from "@/data/collections";
@@ -34,7 +34,7 @@ export default function HomePage() {
 
   return (
     <div className="wall">
-      {/* Rear plane: the river valley itself, faded into the wall, behind the first viewport */}
+      {/* Rear plane: the river valley at full strength behind the first viewport, fading to the white page */}
       {(() => {
         const ground = fieldPhotoById.get("river-valley-2025-05-14");
         return ground ? (
@@ -44,17 +44,17 @@ export default function HomePage() {
         ) : null;
       })()}
 
-      {/* First viewport: sign, counter card, hatch board */}
+      {/* First viewport: the name over the valley, the fly finder's key card, and Plate 1 */}
       <section className="plane-content mx-auto w-full max-w-6xl px-4 pt-6 pb-16 sm:pt-8">
         <div className="plane-near">
-          <TroutSign />
+          <HeroLockup />
         </div>
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-stretch">
           <div className="plane-front">
             <CounterCard rivers={riverOptions} species={speciesOptions} techniques={techniqueOptions} regionLabels={REGION_LABELS} today={toIsoDate(today)}>
-              <div className="border-t border-ink/15 pt-4">
-                <p className="counter-label">How much to trust the answer</p>
-                <ul className="mt-2 grid gap-x-4 gap-y-1.5 text-xs text-muted-foreground sm:grid-cols-3">
+              <div className="border-t border-rule pt-5">
+                <p className="field-label">How much to trust the answer</p>
+                <ul className="mt-2.5 grid gap-x-4 gap-y-2 text-xs text-muted-foreground sm:grid-cols-3">
                   <li className="flex items-start gap-2">
                     <EvidenceBadge evidence="S" />
                     <span>
@@ -84,10 +84,10 @@ export default function HomePage() {
             </CounterCard>
           </div>
           <div className="plane-near">
-            <Suspense fallback={<Skeleton className="h-[28rem] rounded-lg bg-board/70" />}>
-              <BoardReveal>
+            <Suspense fallback={<Skeleton className="h-[28rem] rounded-md bg-teal/80" />}>
+              <PlateReveal>
                 <HatchBoard today={today} />
-              </BoardReveal>
+              </PlateReveal>
             </Suspense>
           </div>
         </div>
@@ -107,17 +107,16 @@ export default function HomePage() {
             <Image src={ground.file} alt="" fill sizes="100vw" className="catch-band-photo" aria-hidden="true" />
             <div className="mx-auto w-full max-w-6xl px-4">
               <div className="max-w-2xl">
-                <h2 id="catch-title" className="woodtype text-3xl sm:text-5xl">
+                <h2 id="catch-title" className="headline text-3xl sm:text-5xl">
                   Caught on our flies
                 </h2>
-                <p className="mt-3 text-base text-trout-belly/85 sm:text-lg">
+                <p className="mt-3 text-base text-cream/85 sm:text-lg">
                   Spring steelhead in May, fall Chinook in September, on the Two Hearted, on patterns tied at our bench. The calendar behind this site is the
                   same one we fish.
                 </p>
               </div>
               <FieldGallery
                 photos={heroes.slice(0, 2)}
-                tilts={[-0.6, 0.6]}
                 listClassName="mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8"
                 itemClassName="catch-hero"
                 sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
@@ -127,7 +126,7 @@ export default function HomePage() {
                   const link = links[p.speciesIds[0] ?? ""];
                   return link ? (
                     <li key={p.id}>
-                      <Link href={link.href} className="underline underline-offset-4 hover:text-trout-belly/80">
+                      <Link href={link.href} className="underline underline-offset-4 hover:text-cream/80">
                         {link.label}
                       </Link>
                     </li>
@@ -141,17 +140,9 @@ export default function HomePage() {
 
       {/* The shelf of river patches */}
       <section className="shelf-section plane-content mx-auto w-full max-w-6xl px-4 pb-16" aria-labelledby="shelf-title">
-        {(() => {
-          const ground = fieldPhotoById.get("hummock-2025-05-09");
-          return ground ? (
-            <div className="shelf-ground" aria-hidden="true">
-              <Image src={ground.file} alt="" fill sizes="100vw" />
-            </div>
-          ) : null;
-        })()}
         <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_380px] sm:items-center">
           <div className="space-y-3">
-            <h2 id="shelf-title" className="woodtype text-3xl sm:text-4xl">
+            <h2 id="shelf-title" className="headline text-3xl sm:text-4xl">
               Pick your river
             </h2>
             <p className="max-w-md text-sm text-muted-foreground">
@@ -165,7 +156,7 @@ export default function HomePage() {
               className="plate-ink mx-auto w-64 sm:w-full"
               rivers={rivers.map((r) => ({ id: r.id, name: r.name, lat: r.centroid.lat, lon: r.centroid.lon, region: r.region, minor: r.basis === "dnr-records" }))}
             />
-            <ul className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.72rem] text-muted-foreground sm:justify-end" aria-label="Region key">
+            <ul className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.75rem] text-muted-foreground sm:justify-end" aria-label="Region key">
               {SHELF_ORDER.map((region) => (
                 <li key={region} className="flex items-center gap-1.5">
                   <svg viewBox="0 0 10 10" className="size-2.5" aria-hidden="true" focusable="false">
@@ -192,16 +183,16 @@ export default function HomePage() {
             return (
               <div key={region} className="shelf">
                 <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-                  <h3 className="woodtype-caps basis-full text-sm sm:basis-auto">{REGION_LABELS[region]}</h3>
-                  <span className="whitespace-nowrap rounded-sm border border-ink/40 bg-card px-2 py-1 text-[0.76rem] font-medium leading-none text-ink">{formatOffset(list.map((r) => r.offsetDays))}</span>
+                  <h3 className="label-caps basis-full text-sm sm:basis-auto">{REGION_LABELS[region]}</h3>
+                  <span className="whitespace-nowrap rounded-sm bg-wash px-2 py-1 font-mono text-[0.75rem] leading-none text-ink-2">{formatOffset(list.map((r) => r.offsetDays))}</span>
                   <Link href={`/rivers#${region}`} className={`ml-auto whitespace-nowrap text-xs underline underline-offset-4${all.length > list.length ? "" : " sm:hidden"}`}>
                     {all.length > list.length ? `All ${all.length} rivers and streams` : `All ${list.length} rivers`}
                   </Link>
                 </div>
-                <ul className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-5 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3 lg:grid-cols-4">
+                <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-5 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3 lg:grid-cols-4">
                   {list.map((r) => (
                     <li key={r.id} className="w-[14.5rem] shrink-0 snap-start sm:w-auto">
-                      <RiverBadge name={badgeName(r.name)} sub={badgeSub(r.name, region)} region={region} href={`/rivers/${r.id}`} lat={r.centroid.lat} lon={r.centroid.lon} />
+                      <RiverCard name={badgeName(r.name)} sub={badgeSub(r.name, region)} region={region} href={`/rivers/${r.id}`} lat={r.centroid.lat} lon={r.centroid.lon} />
                     </li>
                   ))}
                 </ul>
@@ -214,7 +205,7 @@ export default function HomePage() {
       {/* Popular flies with their naturals */}
       <section className="plane-content mx-auto w-full max-w-6xl px-4 pb-16" aria-labelledby="popular-title">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="popular-title" className="woodtype text-3xl sm:text-4xl">
+          <h2 id="popular-title" className="headline text-3xl sm:text-4xl">
             Most asked for
           </h2>
           <p className="max-w-md text-sm text-muted-foreground">
@@ -233,13 +224,13 @@ export default function HomePage() {
               eggSourceById.get(fly.eggSourceIds[0] ?? "")?.name ??
               `${CATEGORY_LABELS[fly.category]}, no single natural`;
             return (
-              <li key={fly.id} className="group relative overflow-hidden rounded-lg border-2 border-ink bg-card shadow-[0_12px_22px_-14px_oklch(0.2_0.02_60/0.55)]">
+              <li key={fly.id} className="group relative overflow-hidden rounded-md border border-rule bg-card transition-[border-color,box-shadow] duration-200 hover:border-teal/50 hover:shadow-[0_16px_28px_-18px_oklch(0.2_0.045_206/0.5)]">
                 <Link href={`/shop/${fly.id}`} className="block">
-                  <div className="relative aspect-[4/3] bg-plank">
+                  <div className="relative aspect-[4/3] bg-wash">
                     {photo ? (
                       <>
                         <Image src={flyPhotoSrc(photo, "thumb")} alt={`${fly.name} (reference photo)`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-                        <span className="absolute left-1.5 top-1.5 rounded-sm border border-ink/50 bg-card/95 px-1.5 py-0.5 text-[0.7rem] font-medium leading-none text-ink">
+                        <span className="absolute left-2 top-2 rounded-sm bg-paper/95 px-1.5 py-1 text-[0.75rem] font-medium leading-none text-ink-2">
                           Reference photo, not our tie
                         </span>
                       </>
@@ -247,9 +238,9 @@ export default function HomePage() {
                       <FlyPlaceholder category={fly.category} name={fly.name} />
                     )}
                   </div>
-                  <div className="p-2.5 sm:p-3">
+                  <div className="p-3 sm:p-4">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-semibold leading-tight group-hover:underline sm:text-base">{fly.name}</h3>
+                      <h3 className="product-name text-[0.875rem] leading-tight decoration-1 underline-offset-[0.2em] group-hover:underline sm:text-[0.9375rem]">{fly.name}</h3>
                       <EvidenceBadge evidence={fly.evidence} />
                     </div>
                     <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
@@ -260,14 +251,14 @@ export default function HomePage() {
                       {fly.species.length > 3 ? ` · +${fly.species.length - 3}` : ""}
                     </p>
                     <div className="mt-1.5 flex h-6 items-center gap-1.5 text-xs text-muted-foreground">
-                      {naturalPhoto && natural ? <InsectThumb photo={naturalPhoto} alt="" className="size-6 shrink-0 rounded border border-ink/30" sizes="24px" /> : null}
+                      {naturalPhoto && natural ? <InsectThumb photo={naturalPhoto} alt="" className="size-6 shrink-0 rounded-sm border border-rule" sizes="24px" /> : null}
                       <span className="line-clamp-1">
                         <span className="text-ink">{naturalLabel}</span>
                         {natural || fly.forageIds.length || fly.eggSourceIds.length ? " · the natural" : ""}
                       </span>
                     </div>
-                    <p className="mt-2 text-sm tabular-nums">
-                      <span className="font-semibold">{formatUsd(priceFor(fly))}</span> <span className="text-muted-foreground">each, provisional</span>
+                    <p className="mt-3 text-sm tabular-nums">
+                      <span className="text-base font-bold text-ink">{formatUsd(priceFor(fly))}</span> <span className="text-muted-foreground">each, provisional</span>
                     </p>
                   </div>
                 </Link>
@@ -290,28 +281,27 @@ export default function HomePage() {
         const prints = fieldPhotosFor({ role: "home" });
         const ground = fieldPhotoById.get("tannin-bank-2025-05-09");
         if (!prints.length || !ground) return null;
-        const tilts = [-1.2, 0.8, -0.6, 1.1, -0.9];
         return (
           <section className="river-band plane-content mb-16 py-12 sm:py-16" aria-labelledby="river-title">
             <Image src={ground.file} alt="" fill sizes="100vw" className="river-band-photo" aria-hidden="true" />
             <div className="mx-auto w-full max-w-6xl px-4">
               <div className="flex flex-wrap items-end justify-between gap-3">
-                <h2 id="river-title" className="woodtype text-3xl sm:text-4xl">
+                <h2 id="river-title" className="headline text-3xl sm:text-4xl">
                   From the river
                 </h2>
-                <p className="max-w-md text-sm text-trout-belly/85">
+                <p className="max-w-md text-sm text-cream/85">
                   Our own photographs from the Two Hearted, 2022 to 2026. Every fish in them took a fly we tied. The water behind them is the river&apos;s
                   own tannin over sand.
                 </p>
               </div>
               <FieldGallery
                 photos={prints.slice(0, 5)}
-                tilts={tilts}
-                listClassName="-mx-4 mt-8 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5"
-                itemClassName="w-[15.5rem] shrink-0 snap-start sm:w-auto"
+                listClassName="field-strip -mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 sm:gap-6"
+                itemClassName="w-[16.5rem] shrink-0 snap-start sm:w-[19rem] lg:w-[21rem]"
+                sizes="(min-width: 1024px) 336px, (min-width: 640px) 304px, 264px"
               />
               <p className="mt-6 text-sm">
-                <Link href="/rivers/two-hearted" className="underline underline-offset-4 hover:text-trout-belly/80">
+                <Link href="/rivers/two-hearted" className="underline underline-offset-4 hover:text-cream/80">
                   More from our trips on the Two Hearted page
                 </Link>
               </p>
@@ -322,8 +312,8 @@ export default function HomePage() {
 
       {/* How to read the board */}
       <section className="plane-content mx-auto w-full max-w-6xl px-4 pb-20" aria-labelledby="evidence-title">
-        <div className="rounded-lg border-2 border-ink bg-card p-6 shadow-[0_12px_22px_-14px_oklch(0.2_0.02_60/0.55)] sm:p-8">
-          <h2 id="evidence-title" className="woodtype text-2xl sm:text-3xl">
+        <div className="rounded-md border border-rule bg-wash p-6 sm:p-8">
+          <h2 id="evidence-title" className="headline text-2xl sm:text-3xl">
             How much to trust each line
           </h2>
           <div className="mt-4 grid gap-6 sm:grid-cols-3">

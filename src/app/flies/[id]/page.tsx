@@ -227,7 +227,7 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
                     <Link href={`/shop/${fly.id}`}>Reserve this pattern</Link>
                   </Button>
                   <p className="text-xs text-muted-foreground">
-                    Pick size, colour and quantity on the store page. We tie to order and confirm by email before anything is charged; checkout opens with the
+                    Pick size, color and quantity on the store page. We tie to order and confirm by email before anything is charged; checkout opens with the
                     first batch.
                   </p>
                 </div>

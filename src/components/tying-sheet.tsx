@@ -47,7 +47,7 @@ export function TyingSheet({ sheet, flyName, labels = {} }: { sheet: Sheet; flyN
                 <dt className="font-medium">
                   {m.part}
                   {m.optional ? (
-                    <Badge variant="outline" className="ml-1.5 align-middle text-[0.7rem]">
+                    <Badge variant="outline" className="ml-1.5 align-middle text-[0.75rem]">
                       optional
                     </Badge>
                   ) : null}

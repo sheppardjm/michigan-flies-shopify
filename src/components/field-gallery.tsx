@@ -4,18 +4,16 @@ import { FieldPrint } from "@/components/field-print";
 import { LightboxGroup, LightboxTrigger } from "@/components/lightbox";
 
 /**
- * A row or grid of field prints that open into a lightbox holding the
+ * A row or grid of field photographs that open into a lightbox holding the
  * photograph at full size with its caption, date and credit.
  */
 export function FieldGallery({
   photos,
-  tilts = [-1.2, 0.8, -0.6, 1.1, -0.9, 0.5],
   listClassName,
   itemClassName,
   sizes,
 }: {
   photos: FieldPhoto[];
-  tilts?: number[];
   listClassName?: string;
   itemClassName?: string;
   sizes?: string;
@@ -40,7 +38,7 @@ export function FieldGallery({
         {photos.map((p, i) => (
           <li key={p.id} className={itemClassName}>
             <LightboxTrigger index={i} label={`Open larger: ${p.caption}`} className="field-print-button">
-              <FieldPrint photo={p} tilt={tilts[i % tilts.length]} sizes={sizes} />
+              <FieldPrint photo={p} sizes={sizes} />
             </LightboxTrigger>
           </li>
         ))}

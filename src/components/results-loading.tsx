@@ -1,9 +1,11 @@
+import { Check } from "lucide-react";
+
 /**
- * The wait for fly finder results, shown as the shop's chalkboard being
- * written: a small engraved fly is drawn on stroke by stroke, and beneath it
- * the steps the server is actually taking appear one at a time in chalk.
+ * The wait for fly finder results, shown as a plate being drawn: a small
+ * engraved fly is drawn on stroke by stroke, and beneath it the steps the
+ * server is actually taking appear one at a time.
  * Everything is CSS-timed to the typical wait, not tied to real progress, so
- * the last line holds until the results replace the board. Reduced motion
+ * the last line holds until the results replace the plate. Reduced motion
  * shows all lines at once with no drawing. A server component: no state.
  */
 const STEPS = [
@@ -18,16 +20,9 @@ export function ResultsLoading({ river, live }: { river: string; live: boolean }
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_320px]" aria-busy="true">
-      <section className="board results-board p-6 sm:p-8" role="status" aria-live="polite" aria-label="Finding your flies">
-        {/* The chalk edge filter, so this board's marks are roughened like the home board's. */}
-        <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
-          <filter id="chalk-rough" x="-10%" y="-40%" width="120%" height="180%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.9 1.6" numOctaves="2" seed="7" result="noise" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
-        <div className="results-board-inner">
-          <svg viewBox="0 0 240 120" className="results-board-fly" aria-hidden="true" focusable="false">
+      <section className="plate results-plate p-6 sm:p-8" role="status" aria-live="polite" aria-label="Finding your flies">
+        <div className="results-plate-inner">
+          <svg viewBox="0 0 240 120" className="results-plate-fly" aria-hidden="true" focusable="false">
             <g fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
               {/* hook */}
               <path className="stroke s1" d="M178 26 v 38 c 0 20 -18 32 -38 30 c -14 -1.5 -22 -12 -20 -24" strokeWidth="2.4" />
@@ -42,15 +37,15 @@ export function ResultsLoading({ river, live }: { river: string; live: boolean }
               <path className="stroke s6" d="M178 40 l 26 14 M178 40 l 28 6 M178 40 l 22 20" strokeWidth="1.6" />
             </g>
           </svg>
-          <p className="board-title text-lg sm:text-xl">Finding your flies</p>
-          <p className="results-board-river live">{river}</p>
-          <ol className="results-board-steps">
+          <p className="plate-title text-xl sm:text-2xl">Finding your flies</p>
+          <p className="results-plate-river">{river}</p>
+          <ol className="results-plate-steps">
             {steps.map((s, i) => (
               <li key={s} style={{ "--i": i, "--n": steps.length } as React.CSSProperties}>
-                <span className="results-board-tick" aria-hidden="true">
-                  ✓
+                <span className="results-plate-tick" aria-hidden="true">
+                  <Check strokeWidth={2.5} />
                 </span>
-                <span className="results-board-text">{s}</span>
+                <span className="results-plate-text">{s}</span>
               </li>
             ))}
           </ol>

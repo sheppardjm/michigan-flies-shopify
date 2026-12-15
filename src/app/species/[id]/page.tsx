@@ -12,7 +12,7 @@ import { FlyCard } from "@/components/fly-card";
 import { MonthGrid } from "@/components/month-grid";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
-import { SpeciesId, eggSources, flies, rivers, species, speciesById } from "@/data";
+import { SpeciesId, eggSources, flies, riverById, rivers, species, speciesById } from "@/data";
 import { getSpeciesPhotos } from "@/lib/photos";
 import { monthName } from "@/lib/recommend";
 
@@ -61,12 +61,16 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
         <div className="space-y-8">
           <section>
             {(() => {
-              const ours = fieldPhotosFor({ speciesId: s.id, role: "species" });
+              const ours = fieldPhotosFor({ speciesId: s.id, role: "species" }).slice(0, 4);
               if (!ours.length) return null;
+              const waters = [...new Set(ours.map((p) => (riverById.get(p.riverId)?.name ?? p.riverId).replace(/\s*\(.*\)$/, "")))];
+              const from = waters.length > 1 ? `${waters.slice(0, -1).join(", ")} and the ${waters[waters.length - 1]}` : waters[0];
               return (
                 <div className="mb-6 space-y-2">
-                  <p className="text-sm text-muted-foreground">Ours, from the Two Hearted. Each took a fly we tied.</p>
-                  <FieldGallery photos={ours.slice(0, 2)} tilts={[-0.7, 0.7]} listClassName="grid grid-cols-2 gap-4 sm:max-w-md" sizes="(min-width: 640px) 220px, 45vw" />
+                  <p className="text-sm text-muted-foreground">
+                    Ours, from the {from}.{ours.every((p) => p.tookOurFly) ? " Each took a fly we tied." : ""}
+                  </p>
+                  <FieldGallery photos={ours} listClassName="grid grid-cols-2 gap-4 sm:max-w-md" sizes="(min-width: 640px) 220px, 45vw" />
                 </div>
               );
             })()}

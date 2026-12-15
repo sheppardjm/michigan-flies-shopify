@@ -2,11 +2,12 @@
 
 The site loads its web fonts through `next/font/google`. The link-preview
 image (`src/app/opengraph-image.tsx`) is rendered server-side by Satori, which
-needs raw font files, so two faces are vendored here as WOFF (v1):
+needs static font files (it cannot read variable fonts), so two static cuts of
+Archivo are vendored here as TrueType:
 
-- `zilla-slab-600.woff`: Zilla Slab SemiBold, by Typotheque for Mozilla.
-- `mr-dafoe-400.woff`: Mr Dafoe Regular, by Sudtipos.
+- `archivo-expanded-800.ttf`: Archivo Expanded ExtraBold (width 125), for the name.
+- `archivo-500.ttf`: Archivo Medium (width 100), for the line beneath.
 
-Both are released under the SIL Open Font License 1.1 and were downloaded
-from Google Fonts on September 28, 2026. They are used only to draw the
-preview card; nothing else reads them.
+Archivo is by Omnibus-Type and released under the SIL Open Font License 1.1.
+Both cuts were downloaded from Google Fonts on December 15, 2026. They are used
+only to draw the preview card; nothing else reads them.

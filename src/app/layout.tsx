@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Courier_Prime, Jost, Mr_Dafoe, Zilla_Slab } from "next/font/google";
+import { Archivo, Martian_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 // Each font registers its @font-face under its own family name; globals.css references those names literally.
-const jost = Jost({ subsets: ["latin"], weight: ["400", "500", "600", "700"], display: "swap", variable: "--font-jost" });
-const zilla = Zilla_Slab({ subsets: ["latin"], weight: ["500", "600", "700"], display: "swap", variable: "--font-zilla" });
-const dafoe = Mr_Dafoe({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-dafoe" });
-const courier = Courier_Prime({ subsets: ["latin"], weight: ["400", "700"], display: "swap", variable: "--font-courier" });
+// Both are variable with a width axis: Archivo runs from regular text to the wide capitals of the name and titles,
+// and Martian Mono is narrowed for measured numbers.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-archivo" });
+const martian = Martian_Mono({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-martian" });
 
 /**
  * Absolute base for canonical and preview URLs. Follows the Vercel production
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jost.variable} ${zilla.variable} ${dafoe.variable} ${courier.variable} h-full antialiased`}>
+    <html lang="en" className={`${archivo.variable} ${martian.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background text-foreground font-sans">
         <TooltipProvider>
           <SiteHeader />

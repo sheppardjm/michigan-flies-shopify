@@ -7,7 +7,7 @@ import { MonthGrid } from "@/components/month-grid";
 import { RowTable } from "@/components/row-table";
 import { REGION_LABELS, Region, eggSources, hatches, regionOffsetByRegion, regionOffsets, riverById, rivers } from "@/data";
 import { eggMonthsOn, eggSourcesForRiver } from "@/lib/recommend";
-import { formatPeak, formatWindow, windowMonths } from "@/lib/season";
+import { formatPeak, formatWindow, monthOf, toUtcDay, windowMonths } from "@/lib/season";
 
 export const metadata: Metadata = {
   title: "Hatch calendar",
@@ -18,6 +18,8 @@ const ORDER: Region[] = ["southeast-lp", "southwest-lp", "northeast-lp", "northw
 
 export default async function CalendarPage({ searchParams }: PageProps<"/calendar">) {
   const sp = await searchParams;
+  // The calendar renders per request, so it can ring this month on every strip, as the river pages do.
+  const currentMonth = monthOf(toUtcDay(new Date()));
   const riverParam = typeof sp.river === "string" ? riverById.get(sp.river) : undefined;
   const regionParam = Region.safeParse(sp.region);
   const region: Region = riverParam?.region ?? (regionParam.success ? regionParam.data : "northeast-lp");
@@ -50,7 +52,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
             <Button key={r} asChild size="sm" variant={r === region && !riverParam ? "default" : "outline"}>
               <Link href={`/calendar?region=${r}`}>
                 {REGION_LABELS[r]}
-                <span className="ml-1 font-mono text-[0.7rem] opacity-70">
+                <span className="ml-1 font-mono text-[0.75rem] opacity-70">
                   {(regionOffsetByRegion.get(r)?.offsetDays ?? 0) === 0 ? "0" : `${(regionOffsetByRegion.get(r)?.offsetDays ?? 0) > 0 ? "+" : ""}${regionOffsetByRegion.get(r)?.offsetDays}d`}
                 </span>
               </Link>
@@ -95,14 +97,14 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
                 <span className="text-xs italic text-muted-foreground">{hatch.scientificName}</span>
               </div>
             ),
-            strip: <MonthGrid active={months} peak={window.peakStart && window.peakEnd ? windowMonths({ start: window.peakStart, end: window.peakEnd }, off) : []} compact />,
+            strip: <MonthGrid active={months} peak={window.peakStart && window.peakEnd ? windowMonths({ start: window.peakStart, end: window.peakEnd }, off) : []} highlight={currentMonth} compact />,
             facts: [
               {
                 label: "Window",
                 value: (
                   <>
                     {formatWindow(window, off)}
-                    {overridden ? <Badge variant="outline" className="ml-1 text-[0.7rem]">local</Badge> : null}
+                    {overridden ? <Badge variant="outline" className="ml-1 text-[0.75rem]">local</Badge> : null}
                   </>
                 ),
                 cellClassName: "font-mono text-xs whitespace-nowrap",
@@ -135,7 +137,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
           rows={eggRows.map((e) => ({
             key: e.id,
             title: <span className="font-medium">{e.name}</span>,
-            strip: <MonthGrid active={riverParam ? eggMonthsOn(e, riverParam) : e.months} peak={e.peakMonths} compact />,
+            strip: <MonthGrid active={riverParam ? eggMonthsOn(e, riverParam) : e.months} peak={e.peakMonths} highlight={currentMonth} compact />,
             facts: [
               { label: "Size", value: e.eggDiameterMm ? `${e.eggDiameterMm[0]}–${e.eggDiameterMm[1]} mm` : "—", cellClassName: "font-mono text-xs whitespace-nowrap" },
               { label: "Fresh colors", value: e.freshColors.join(", "), cellClassName: "text-xs" },

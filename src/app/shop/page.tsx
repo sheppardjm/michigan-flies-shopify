@@ -45,12 +45,12 @@ function CollectionGrid() {
 const CATALOGUE_ORDER: FlyCategory[] = ["dry", "emerger", "nymph", "larva", "wet", "egg", "worm", "streamer", "attractor", "terrestrial", "mouse"];
 
 /** Every pattern, grouped by category, each with its reserve link (or a live product when Shopify has one). */
-async function Catalogue() {
+async function Catalog() {
   const products = await getProductsByHandles(flies.map((f) => f.shopifyHandle ?? f.id)).catch(() => new Map());
   return (
-    <section className="space-y-8" aria-labelledby="catalogue-title">
+    <section className="space-y-8" aria-labelledby="catalog-title">
       <div className="space-y-1">
-        <h2 id="catalogue-title" className="text-xl font-semibold tracking-tight">
+        <h2 id="catalog-title" className="text-xl font-semibold tracking-tight">
           Every pattern, by the piece
         </h2>
         <p className="max-w-2xl text-sm text-muted-foreground">
@@ -89,14 +89,14 @@ export default async function ShopPage() {
         <Alert>
           <AlertTitle>Reserve now, pay when checkout opens</AlertTitle>
           <AlertDescription>
-            Each store page takes a size, colour and quantity and sends us a note. Nothing is charged until we confirm. Use the{" "}
+            Each store page takes a size, color and quantity and sends us a note. Nothing is charged until we confirm. Use the{" "}
             <Link href="/quiz" className="underline underline-offset-4">
               fly finder
             </Link>{" "}
             to build a box for a river and date first.
           </AlertDescription>
         </Alert>
-        <Catalogue />
+        <Catalog />
       </div>
     );
   }

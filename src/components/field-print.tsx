@@ -4,38 +4,33 @@ import { formatTakenOn } from "@/data/field-photos";
 import { cn } from "@/lib/utils";
 
 /**
- * One of our photographs, hung on the wall as a print: a cream matte, an ink
- * edge, a soft cast shadow, and a caption in the field-guide voice with the
- * date in mono. `tilt` lets a row of prints hang a degree or two off square.
+ * One of our photographs, full-bleed and unfiltered, with a caption beneath
+ * in the field-guide voice and the date in mono.
  */
 export function FieldPrint({
   photo,
   className,
-  tilt = 0,
   sizes = "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 70vw",
   priority = false,
   caption = true,
 }: {
   photo: FieldPhoto;
   className?: string;
-  tilt?: number;
   sizes?: string;
   priority?: boolean;
   caption?: boolean;
 }) {
   return (
-    <figure className={cn("field-print", className)} style={{ "--tilt": `${tilt}deg` } as React.CSSProperties}>
-      <div className="field-print-matte">
-        <div className="field-print-image" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
-          <Image src={photo.file} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: photo.focus }} />
-        </div>
-        {caption ? (
-          <figcaption className="field-print-caption">
-            <span className="block">{photo.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".")}</span>
-            <span className="live block text-ink/70">{formatTakenOn(photo.takenOn)}</span>
-          </figcaption>
-        ) : null}
+    <figure className={cn("field-print", className)}>
+      <div className="field-print-image" style={{ aspectRatio: `${photo.width} / ${photo.height}` }}>
+        <Image src={photo.file} alt={photo.alt} fill sizes={sizes} priority={priority} className="object-cover" style={{ objectPosition: photo.focus }} />
       </div>
+      {caption ? (
+        <figcaption className="field-print-caption">
+          <span className="block">{photo.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".")}</span>
+          <span className="live block">{formatTakenOn(photo.takenOn)}</span>
+        </figcaption>
+      ) : null}
     </figure>
   );
 }

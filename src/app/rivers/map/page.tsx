@@ -20,7 +20,7 @@ export default function RiverMapPage() {
           data={data}
           intro={
             <div className="space-y-2">
-              <h1 className="woodtype text-3xl sm:text-4xl">River map</h1>
+              <h1 className="headline text-3xl sm:text-4xl">River map</h1>
               <p className="max-w-2xl text-sm text-muted-foreground">
                 Every river and stream on the site, {rivers.length} in all. Tap or click a river for its fish by month and its gear rules, or pick a fish
                 and a month to see where it runs.
@@ -65,7 +65,7 @@ export default function RiverMapPage() {
 
 /** A short stretch of river in the map's own line weights. */
 function KeyLine({ heavy = false, selected = false }: { heavy?: boolean; selected?: boolean }) {
-  const [halo, line, color] = selected ? [7, 3.6, "var(--trout-band)"] : heavy ? [5, 2.4, "var(--trout-steel)"] : [0, 1.3, "var(--trout-steel)"];
+  const [halo, line, color] = selected ? [7, 3.6, "var(--ink)"] : heavy ? [5, 2.4, "var(--marine)"] : [0, 1.3, "var(--marine)"];
   const d = "M2 8 C 9 2, 15 12, 26 4";
   return (
     <svg viewBox="0 0 28 12" className="h-3 w-7 shrink-0" aria-hidden="true" focusable="false">

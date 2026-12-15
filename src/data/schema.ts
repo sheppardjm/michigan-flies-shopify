@@ -149,7 +149,7 @@ export const BillItem = z.object({
   kind: z.enum(["hook", "shank", "line", "thread", "eyes", "feather", "fur", "synthetic", "flash", "legs", "adhesive", "other"]),
   /** Quantity for one fly, in the tier's terms: "1", "2 feathers", "5 or 6 strands", "a pinch", "about 6 in". */
   quantity: z.string(),
-  /** Size, weight, or colour choices. */
+  /** Size, weight, or color choices. */
   variant: z.string().optional(),
   /** Maker or brand, only when the sheet names one. */
   maker: z.string().optional(),
@@ -174,7 +174,7 @@ export const TyingSheet = z.object({
   summary: z.string().optional(),
   materials: z.array(TyingMaterial).min(1),
   steps: z.array(z.string()).min(1),
-  /** The tier's comments: how to fish it, colour by season, variations. */
+  /** The tier's comments: how to fish it, color by season, variations. */
   comments: z.array(z.string()).default([]),
   /** The shopping list: each material once, with quantity for one fly. Seed for the component pages in the product-breakdown plan. */
   bill: z.array(BillItem).default([]),

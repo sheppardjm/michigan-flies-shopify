@@ -42,7 +42,7 @@ What a fly shop or big retailer cannot truthfully copy: per-river, per-date reco
 
 ## Capabilities and Constraints
 
-Confirmed capabilities: fly finder with multi-species selection and a whatever's-biting option; hatch calendar by region or river; river pages with species-by-month, signature hatches, live conditions, DNR stocking history, gear rules, and a map plate that marks where the river begins and ends and names the towns around it; hatch pages with photos, regional timing, triggers, and matching flies; fly pattern pages with tying sheets and materials lists; species pages; collection pages (river boxes); a store page for every pattern with a reserve form at a provisional price (since September 29, 2026), plus a full catalogue on the shop index; About the Data page.
+Confirmed capabilities: fly finder with multi-species selection and a whatever's-biting option; hatch calendar by region or river; river pages with species-by-month, signature hatches, live conditions, DNR stocking history, gear rules, and a map plate that marks where the river begins and ends and names the towns around it; hatch pages with photos, regional timing, triggers, and matching flies; fly pattern pages with tying sheets and materials lists; species pages; collection pages (river boxes); a store page for every pattern with a reserve form at a provisional price (since September 29, 2026), plus a full catalog on the shop index; About the Data page.
 
 Constraints future work must preserve:
 
@@ -58,7 +58,8 @@ Undecided: real pricing (current prices are placeholders by category); which col
 
 ## Brand Commitments
 
-- Name: Michigan Flies. The owner drew the leaping rainbow trout logo themselves and added it on September 28, 2026 (`public/photos/illustration/trout-logo.svg`; `logo.svg` is the full lockup); it is owner-owned original work, needs no third-party license, and is the mark on the sign and footer. No final wordmark lettering yet; the script face is a placeholder. Do not invent a wordmark as a binding asset.
+- Name: Michigan Flies. The mark is the flat rainbow trout in `public/photos/logo.svg`, added by the owner on December 15, 2026 and used everywhere: header, footer, home page, favicon and the link-preview card. Its six colors (deep teal #104D54, marine blue #105C88, olive #9A9F51, coral #FF806C, cream #FCEAC8, golden yellow #F4B42F) are the site's palette. It replaced the owner's earlier leaping trout (drawn September 28, 2026; the files remain unused under `public/photos/illustration/`). The name is set in Archivo wide capitals; there is no separate lettered wordmark, and none should be invented as a binding asset.
+- Type: Archivo for everything, wide capitals for the name, primary buttons and product titles, wide sentence case for page and section titles, regular width for text; Martian Mono only for measured numbers. Chosen by the owner from rendered specimens on December 15, 2026, replacing Jost, which read as generic.
 - Voice: field guide. Precise, sourced, slightly formal, like a good hatch guide or DNR report. States uncertainty plainly and cites where a number came from. No hype, no exclamation, no invented enthusiasm.
 - Terminology follows Michigan usage: Hex, Hendrickson, Grannom, chuck and duck, Holy Waters, Trophy Water, Tip of the Mitt, the U.P.; river regions are the DNR weekly fishing-report regions (Southeast, Southwest, Northeast, Northwest Lower Peninsula, Upper Peninsula), not invented ones.
 

@@ -3,8 +3,9 @@ import { SpeciesId } from "./schema";
 
 /**
  * The owner's own field photographs, taken on the water. These are the only
- * photographs on the site that are ours: every fish in them took a fly we
- * tied. Files live in public/photos/field/<river>/ as stripped JPEGs with a
+ * photographs on the site that are ours. A fish took a fly we tied unless
+ * `tookOurFly` is false; pages make that claim only when every print shown
+ * carries it. Files live in public/photos/field/<river>/ as stripped JPEGs with a
  * credit comment; originals stay in the untracked design/photos folder.
  *
  * `peopleVisible` marks photographs in which a person other than the owner
@@ -24,6 +25,8 @@ export const FieldPhoto = z.object({
   alt: z.string(),
   credit: z.string().default("Jamison Sheppard"),
   peopleVisible: z.boolean().default(false),
+  /** False for a fish we did not catch on our own fly (found, or caught on another fly), so no page claims it did. */
+  tookOurFly: z.boolean().default(true),
   /** Where the print is used. */
   roles: z.array(z.enum(["river-hero", "collection-hero", "home", "river", "species", "texture", "hero"])).default([]),
   /** CSS object-position for cropped uses (banners). */
@@ -176,6 +179,52 @@ const raw: z.input<typeof FieldPhoto>[] = [
     caption: "Camp in the pines, opening week, May 9, 2025.",
     alt: "Tents and a shelter pitched under red pines on a sandy campsite with blue sky",
     roles: ["river"],
+  },
+  {
+    id: "chinook-2026-10-25",
+    file: "/photos/field/big-sable/chinook-2026-10-25.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-10-25",
+    riverId: "big-sable-below-hamlin",
+    speciesIds: ["chinook"],
+    caption: "A Chinook at the end of its run, taken on spinning gear, October 25, 2026.",
+    alt: "An angler in waders and sunglasses holding up a large, heavily spotted Chinook salmon on a yellow rope, its skin worn through in patches, in front of a concrete wall",
+    roles: ["species", "river"],
+    focus: "50% 55%",
+    peopleVisible: true,
+    // Caught on spinning gear, not a fly.
+    tookOurFly: false,
+  },
+  {
+    id: "steelhead-hen-2026-12-13",
+    file: "/photos/field/big-sable/steelhead-hen-2026-12-13.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-12-13",
+    riverId: "big-sable-below-hamlin",
+    speciesIds: ["steelhead"],
+    caption: "A dark winter hen, December 13, 2026.",
+    alt: "A dark hen steelhead hanging by the jaw from a yellow rope beside wooden pilings and rock riprap at the water's edge",
+    roles: ["species", "river"],
+    focus: "50% 45%",
+    // Found, not caught by us.
+    tookOurFly: false,
+  },
+  {
+    id: "steelhead-2026-12-14",
+    file: "/photos/field/big-sable/steelhead-2026-12-14.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-12-14",
+    riverId: "big-sable-below-hamlin",
+    speciesIds: ["steelhead"],
+    caption: "A small rainbow, most likely a young steelhead, December 14, 2026.",
+    alt: "A small silver rainbow trout with a feathered fly in its jaw, lying in a rubber landing net on wet concrete",
+    roles: ["species", "river"],
+    focus: "50% 50%",
+    // Not yet confirmed as one of our flies.
+    tookOurFly: false,
   },
 ];
 
