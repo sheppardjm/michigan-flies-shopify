@@ -50,3 +50,6 @@ design/inspiration/
 
 # Owner photo originals and other design source material; never served or committed
 design/
+
+# Owner's private trip logs and handoff notes from other agents: not for the repo.
+michigan-flies-handoff/
