@@ -653,9 +653,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Tippy Dam to Railroad Bridge below M-55",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 3 with a year-round limit that shall not include more than one rainbow trout (verify wording); Manistee County special artificial-lure (single-hook) regulations apply; listed salmon river with single-hook terminal-gear rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        notes: "Bait allowed all year (2026 Guide, p. 59). Type 3 with a year-round limit that shall not include more than one rainbow trout (verify wording); Manistee County special artificial-lure (single-hook) regulations apply; listed salmon river with single-hook terminal-gear rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
         needsVerification: true,
       },
     ],
@@ -699,9 +699,9 @@ const raw: z.input<typeof RiverList> = [
       },
       {
         name: "Johnson Rd. to Manistee Lake",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4; weir closures 300 ft each side all year; above weir to Spencer's closed Jan. 1 - Mar. 31; below weir to mouth closed Sep. 1 - Nov. 14 and Jan. 1 - Mar. 31; river-wide special artificial-lure definition (body bait, plug, spinner or spoon) and single-hook rules; listed salmon river.",
+        notes: "Bait allowed where open (2026 Guide, p. 30). Type 4; weir closures 300 ft each side all year; above weir to Spencer's closed Jan. 1 - Mar. 31; below weir to mouth closed Sep. 1 - Nov. 14 and Jan. 1 - Mar. 31; river-wide special artificial-lure definition (body bait, plug, spinner or spoon) and single-hook rules; listed salmon river.",
         needsVerification: true,
       },
     ],
@@ -970,9 +970,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "US-31 bridge at Veteran's Park to Lake Michigan",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4; single-pointed unweighted hook no larger than 1/2 in; weir closures; US-31 to Platte Lake closed Jan. 1 - Mar. 31.",
+        notes: "Bait allowed on the single hook (2026 Guide, p. 51). Type 4; single-pointed unweighted hook no larger than 1/2 in; weir closures; US-31 to Platte Lake closed Jan. 1 - Mar. 31.",
       },
     ],
     gauges: [],
@@ -1003,9 +1003,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Kurick Rd. to M-22",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4; Homestead Dam closures (Nov. 16 - July 31 within 100 ft; Aug. 1 - Nov. 15 within 300 ft); Betsie-wide special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
+        notes: "Bait allowed (2026 Guide, pp. 28, 50). Type 4; Homestead Dam closures (Nov. 16 - July 31 within 100 ft; Aug. 1 - Nov. 15 within 300 ft); Betsie-wide special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
       },
     ],
     gauges: [],
@@ -1085,14 +1085,21 @@ const raw: z.input<typeof RiverList> = [
         name: "Gleason's Landing to Rainbow Rapids boat ramp (10.5 mi)",
         regulation: "artificial-lures-only",
         openAllYear: true,
-        notes: "2026 digest text: last Sat. April - Aug. 31 gear restricted, artificial lures only, 2 trout or salmon (no more than 1 brown at or over 18 in and no more than 1 rainbow); Sep. 1 - Fri. before last Sat. April managed under Type 4 with exceptions (1 rainbow, 0 brook, 0 brown). eRegulations 2025 summarized this reach as flies only; conflict to resolve with DNR.",
-        needsVerification: true,
+        season: "Last Sat. in April to Aug. 31",
+        notes: "Gear restricted: artificial lures only, and no bait in your possession on the water or on shore (2026 Guide, p. 46). 2 trout or salmon, no more than 1 brown at or over 18 in and no more than 1 rainbow.",
       },
       {
-        name: "All waters of the Pere Marquette (county exception)",
-        regulation: "gear-restricted",
+        name: "Gleason's Landing to Rainbow Rapids boat ramp (10.5 mi)",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "An artificial lure is defined as a body bait, plug, spinner or spoon; special artificial-lure single-hook rules apply river-wide; listed salmon river with single-hook rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        season: "Sep. 1 to the Fri. before the last Sat. in April",
+        notes: "Type 4 rules with exceptions, so bait is allowed (2026 Guide, p. 46). Possession: 1 rainbow, and no brook or brown trout. The Pere Marquette single-hook rules apply Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+      },
+      {
+        name: "Rainbow Rapids to Old US-31",
+        regulation: "hook-rules",
+        openAllYear: true,
+        notes: "Type 4 from Rainbow Rapids to Reek Rd. (Indian Bridge), Type 3 from there to Old US-31; bait allowed (2026 Guide, pp. 57, 60). On all Pere Marquette waters an artificial lure is defined as a body bait, plug, spinner or spoon, and the special single-hook rules apply Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
       },
     ],
     gauges: [G.pmBaldwin, G.pmScottville],
@@ -1137,9 +1144,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Croton Dam downstream (Newaygo County)",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 3 with up to five rainbow trout allowed (boundary likely Croton Dam downstream; verify); special artificial-lure rules Croton Dam downstream; listed salmon river with single-hook rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        notes: "Bait allowed all year (2026 Guide, p. 62). Type 3 with up to five rainbow trout allowed (boundary likely Croton Dam downstream; verify); special artificial-lure rules Croton Dam downstream; listed salmon river with single-hook rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
         needsVerification: true,
       },
       {
@@ -1242,10 +1249,10 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Mouth upstream to Hamlin Lake Dam",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
         notes:
-          "2026 digest salmon-river rules Aug 1 to Nov 15: single hooks or jigs no larger than 1/2 inch gap; treble hooks no larger than 3/8 inch only on body baits, plugs, spinners and spoons; lead-bodied devices are not lures. Statewide Aug 1 to May 31 hook-gap limits also apply.",
+          "Type 3, bait allowed all year (2026 Guide, p. 60). 2026 digest salmon-river rules Aug 1 to Nov 15: single hooks or jigs no larger than 1/2 inch gap; treble hooks no larger than 3/8 inch only on body baits, plugs, spinners and spoons; lead-bodied devices are not lures. Statewide Aug 1 to May 31 hook-gap limits also apply.",
       },
     ],
     gauges: [],
@@ -1296,9 +1303,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Hesperia Dam to White Lake",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4 with special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
+        notes: "Bait allowed (2026 Guide, pp. 62-63). Type 4 with special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
       },
     ],
     gauges: [],

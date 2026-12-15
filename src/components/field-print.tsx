@@ -13,12 +13,15 @@ export function FieldPrint({
   sizes = "(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 70vw",
   priority = false,
   caption = true,
+  detail,
 }: {
   photo: FieldPhoto;
   className?: string;
   sizes?: string;
   priority?: boolean;
   caption?: boolean;
+  /** An extra caption line, e.g. the tackle on a page about that rig. */
+  detail?: React.ReactNode;
 }) {
   return (
     <figure className={cn("field-print", className)}>
@@ -28,6 +31,7 @@ export function FieldPrint({
       {caption ? (
         <figcaption className="field-print-caption">
           <span className="block">{photo.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".")}</span>
+          {detail ? <span className="block text-muted-foreground">{detail}</span> : null}
           <span className="live block">{formatTakenOn(photo.takenOn)}</span>
         </figcaption>
       ) : null}

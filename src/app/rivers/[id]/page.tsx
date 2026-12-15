@@ -15,7 +15,7 @@ import { InsectThumb } from "@/components/insect-photo";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { StatusBadge } from "@/components/status-badge";
-import { REGION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River } from "@/data";
+import { REGION_LABELS, REGULATION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River } from "@/data";
 import { StockingSection } from "@/components/stocking-section";
 import { FieldBanner } from "@/components/field-print";
 import { FieldGallery } from "@/components/field-gallery";
@@ -293,20 +293,20 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 titleLabel="Reach"
                 factLabels={["Tackle", "Season", "Notes"]}
                 rows={river.sections.map((s) => ({
-                  key: s.name,
+                  key: `${s.name}|${s.season ?? ""}`,
                   title: <span className="font-medium">{s.name}</span>,
                   facts: [
                     {
                       label: "Tackle",
                       value: (
                         <>
-                          {s.regulation.replace(/-/g, " ")}
+                          {REGULATION_LABELS[s.regulation]}
                           {s.catchAndRelease ? " · C&R" : ""}
                         </>
                       ),
                       cellClassName: "text-xs",
                     },
-                    { label: "Season", value: s.openAllYear ? "All year" : "Trout season", cellClassName: "text-xs" },
+                    { label: "Season", value: s.season ?? (s.openAllYear ? "All year" : "Trout season"), cellClassName: "text-xs" },
                     {
                       label: "Notes",
                       value: (

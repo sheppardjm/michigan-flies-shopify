@@ -15,7 +15,7 @@ import { ResultsLoading } from "@/components/results-loading";
 import { InsectThumb } from "@/components/insect-photo";
 import { StatusBadge } from "@/components/status-badge";
 import { getHatchHero } from "@/lib/photos";
-import { REGION_LABELS, SpeciesId, TECHNIQUE_LABELS, riverById, speciesById, type River } from "@/data";
+import { REGION_LABELS, REGULATION_LABELS, SpeciesId, TECHNIQUE_LABELS, riverById, speciesById, type River } from "@/data";
 import { getRiverConditions } from "@/lib/conditions";
 import { ANY_FISH, describeSetup, parseSetup, recommendMulti, resolveSpecies, serializeSetup, type Setup } from "@/lib/recommend";
 import { formatDate, formatPeak, formatWindow, parseIsoDate, toUtcDay } from "@/lib/season";
@@ -274,12 +274,12 @@ async function Results({
             <CardContent>
               <ul className="space-y-2 text-sm">
                 {river.sections.map((s) => (
-                  <li key={s.name}>
+                  <li key={`${s.name}|${s.season ?? ""}`}>
                     <p className="font-medium">{s.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {s.regulation.replace(/-/g, " ")}
+                      {REGULATION_LABELS[s.regulation]}
                       {s.catchAndRelease ? " · catch and release" : ""}
-                      {s.openAllYear ? " · open all year" : ""}
+                      {s.season ? ` · ${s.season}` : s.openAllYear ? " · open all year" : ""}
                       {s.needsVerification ? " · conflicting sources" : ""}
                     </p>
                   </li>

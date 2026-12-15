@@ -21,7 +21,7 @@ import { filterParams, isFiltered, matches, monthCounts, NO_FILTER, readFilter, 
 import { buildHitShape, centerIn, fitBox, hitTest, NO_INSETS, toMap, toScreen, unionBox, zoomAround, type Box, type Insets, type Pt, type View } from "@/lib/atlas-geometry";
 import { MONTH_NAMES } from "@/lib/season";
 import type { AtlasData, AtlasLabel, AtlasRiver } from "@/lib/river-atlas-data";
-import type { Region, RegulationType, SpeciesId } from "@/data/schema";
+import { REGULATION_LABELS, type Region, type RegulationType, type SpeciesId } from "@/data/schema";
 
 /**
  * The statewide river map: Michigan engraved in the plates' ink-2, the
@@ -52,12 +52,7 @@ const REGION_INK: Record<Region, string> = {
   "southeast-lp": "var(--region-se)",
 };
 
-const TACKLE: Record<RegulationType, string> = {
-  "flies-only": "Flies only",
-  "artificial-lures-only": "Artificial lures only",
-  "gear-restricted": "Gear restricted",
-  general: "General rules",
-};
+const TACKLE: Record<RegulationType, string> = REGULATION_LABELS;
 
 const CONFIDENCE: Record<"A" | "B" | "C", string> = {
   A: "A: DNR weir or stocking data",
@@ -1291,10 +1286,10 @@ function RiverCard({
         {river.rules.length ? (
           <ul className="mt-2 space-y-2">
             {river.rules.map((rule) => (
-              <li key={rule.reach} className="text-sm">
+              <li key={`${rule.reach}|${rule.season ?? ""}`} className="text-sm">
                 <div className="font-medium leading-snug">{rule.reach}</div>
                 <div className="text-xs text-muted-foreground">
-                  {[TACKLE[rule.tackle], rule.allYear ? "Open all year" : "Trout season", rule.catchAndRelease ? "Catch and release" : null].filter(Boolean).join(" · ")}
+                  {[TACKLE[rule.tackle], rule.season ?? (rule.allYear ? "Open all year" : "Trout season"), rule.catchAndRelease ? "Catch and release" : null].filter(Boolean).join(" · ")}
                   {rule.verify ? (
                     <span className="ml-1.5 rounded-[2px] border border-destructive/50 px-1 text-[0.75rem] font-medium text-destructive">Sources disagree</span>
                   ) : null}

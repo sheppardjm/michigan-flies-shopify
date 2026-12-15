@@ -31,6 +31,7 @@ export interface AtlasRule {
   reach: string;
   tackle: RegulationType;
   allYear: boolean;
+  season?: string;
   catchAndRelease: boolean;
   verify: boolean;
 }
@@ -123,6 +124,7 @@ export function buildAtlasData(regulationLayerEdited: string | null): AtlasData 
         reach: s.name,
         tackle: s.regulation,
         allYear: s.openAllYear,
+        ...(s.season ? { season: s.season } : {}),
         catchAndRelease: s.catchAndRelease,
         verify: s.needsVerification,
       })),

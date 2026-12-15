@@ -28,7 +28,9 @@ export const FieldPhoto = z.object({
   /** False for a fish we did not catch on our own fly (found, or caught on another fly), so no page claims it did. */
   tookOurFly: z.boolean().default(true),
   /** Where the print is used. */
-  roles: z.array(z.enum(["river-hero", "collection-hero", "home", "river", "species", "texture", "hero"])).default([]),
+  roles: z.array(z.enum(["river-hero", "collection-hero", "home", "river", "species", "spawn", "texture", "hero"])).default([]),
+  /** Terminal tackle the fish took, as the owner reports it, for pages about that rig. */
+  tackle: z.string().optional(),
   /** CSS object-position for cropped uses (banners). */
   focus: z.string().default("50% 50%"),
 });
@@ -219,11 +221,12 @@ const raw: z.input<typeof FieldPhoto>[] = [
     takenOn: "2026-12-14",
     riverId: "big-sable-below-hamlin",
     speciesIds: ["steelhead"],
-    caption: "A small rainbow, most likely a young steelhead, December 14, 2026.",
-    alt: "A small silver rainbow trout with a feathered fly in its jaw, lying in a rubber landing net on wet concrete",
-    roles: ["species", "river"],
+    caption: "A small rainbow, most likely a young steelhead, on a spawn sac we tied, fished under a float, December 14, 2026.",
+    alt: "A small silver rainbow trout lying in a rubber landing net on wet concrete, a small orange spawn sac at its mouth",
+    roles: ["species", "river", "spawn"],
+    tackle: "#6 Gamakatsu Octopus hook",
     focus: "50% 50%",
-    // Not yet confirmed as one of our flies.
+    // Took a spawn sac we tied on a #6 Gamakatsu Octopus: bait, not a fly.
     tookOurFly: false,
   },
 ];
