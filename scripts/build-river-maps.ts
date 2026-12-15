@@ -120,12 +120,15 @@ const NAMES: Record<string, string[]> = {
  * Rivers whose main stem has no GNIS name in the medium-resolution flowlines:
  * take the largest flowline (by drainage area) at a point on the river instead.
  * `clip` (degrees) keeps only the stem near that point, for the St. Marys,
- * whose level path runs on up through Lake Superior.
+ * whose level path runs on up through Lake Superior. `keep` drops the points of
+ * the stem it rejects, splitting the line there.
  */
-const AT: Record<string, { lon: number; lat: number; clip?: number }> = {
+const AT: Record<string, { lon: number; lat: number; clip?: number; keep?: (p: Pt) => boolean }> = {
   rifle: { lon: -83.87, lat: 44.08 }, // near the mouth; the centroid falls on Whitney Creek
   fox: { lon: -85.95, lat: 46.35 },
-  "st-marys-rapids": { lon: -84.35, lat: 46.5, clip: 0.3 },
+  // Inside the clip the St. Marys level path also climbs the Waiska River south from Waiska Bay at Brimley
+  // (46.44 N); the St. Marys itself never runs south of that bay west of Sault Ste. Marie.
+  "st-marys-rapids": { lon: -84.35, lat: 46.5, clip: 0.3, keep: ([lon, lat]) => !(lon < -84.5 && lat < 46.44) },
 };
 
 /** No flowline within reach of the centroid at this resolution: draw the dot only. */
@@ -308,7 +311,7 @@ async function dnrStem(stream: GeneratedStream): Promise<Pt[][]> {
   return [];
 }
 
-async function stemAt({ lon, lat, clip }: { lon: number; lat: number; clip?: number }): Promise<Pt[][]> {
+async function stemAt({ lon, lat, clip, keep }: { lon: number; lat: number; clip?: number; keep?: (p: Pt) => boolean }): Promise<Pt[][]> {
   const r = 0.04;
   const near = await query(NHD_URL, {
     where: "FTYPE IN ('StreamRiver','ArtificialPath')",
@@ -324,7 +327,17 @@ async function stemAt({ lon, lat, clip }: { lon: number; lat: number; clip?: num
     ? { geometry: `${lon - clip / COS},${lat - clip},${lon + clip / COS},${lat + clip}`, geometryType: "esriGeometryEnvelope", inSR: "4326" }
     : {};
   const stem = await query(NHD_URL, { where: `LevelPathI=${top.properties.LevelPathI}`, outFields: "LevelPathI", ...box });
-  return stem.features.flatMap((f) => lines(f.geometry));
+  const all = stem.features.flatMap((f) => lines(f.geometry));
+  if (!keep) return all;
+  // Split each line where it leaves the kept water, so a dropped stretch never leaves a straight jump behind.
+  return all.flatMap((l) => {
+    const pieces: Pt[][] = [[]];
+    for (const p of l) {
+      if (keep(p)) pieces[pieces.length - 1].push(p);
+      else if (pieces[pieces.length - 1].length) pieces.push([]);
+    }
+    return pieces.filter((piece) => piece.length > 1);
+  });
 }
 
 /** `M1 2L3 4M5 6L7 8` back into its lines. */

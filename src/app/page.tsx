@@ -175,6 +175,11 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-2 text-center text-xs sm:text-right">
+              <Link href="/rivers/map" className="font-medium underline underline-offset-4">
+                Open the river map
+              </Link>
+            </p>
           </div>
         </div>
         <MichiganOutlineDefs />

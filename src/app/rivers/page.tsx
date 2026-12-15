@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Map as MapIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RiverMap, RiverMapDefs } from "@/components/river-map";
@@ -25,6 +26,10 @@ export default function RiversPage() {
           hatches, live gauges, and the gear rules from the 2026 digest. The other {planted} are every other stream the Michigan DNR has planted with brown,
           rainbow or brook trout since {STOCKED_STREAMS_META.recentFromYear}, each built from the DNR&apos;s own stocking, regulation and river-class records.
         </p>
+        <Link href="/rivers/map" className="atlas-action mt-2">
+          <MapIcon className="mr-2 size-4" aria-hidden="true" />
+          See them all on the river map
+        </Link>
       </div>
       {ORDER.map((region) => {
         const list = rivers.filter((r) => r.region === region);
