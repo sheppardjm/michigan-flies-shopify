@@ -61,7 +61,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
         <div className="space-y-8">
           <section>
             {(() => {
-              const ours = fieldPhotosFor({ speciesId: s.id, role: "species" }).slice(0, 4);
+              const ours = fieldPhotosFor({ speciesId: s.id, role: "species" }).slice(0, 6);
               if (!ours.length) return null;
               const waters = [...new Set(ours.map((p) => (riverById.get(p.riverId)?.name ?? p.riverId).replace(/\s*\(.*\)$/, "")))];
               const from = waters.length > 1 ? `${waters.slice(0, -1).join(", ")} and the ${waters[waters.length - 1]}` : waters[0];

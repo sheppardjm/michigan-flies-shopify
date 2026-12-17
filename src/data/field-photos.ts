@@ -267,6 +267,21 @@ const raw: z.input<typeof FieldPhoto>[] = [
     // Took a spawn sac we tied on a #6 Gamakatsu Octopus: bait, not a fly.
     tookOurFly: false,
   },
+  {
+    id: "steelhead-2026-12-16",
+
+    subject: "fish",
+    file: "/photos/field/big-sable/steelhead-2026-12-16.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-12-16",
+    riverId: "big-sable-below-hamlin",
+    speciesIds: ["steelhead"],
+    caption: "A young steelhead on a marabou jig we tied, December 16, 2026.",
+    alt: "A small silver steelhead on wet concrete, a pink jig at its mouth, held by the tail in a gloved hand beside a rod",
+    roles: ["species", "river"],
+    // Took a marabou jig we tied (the owner, December 17, 2026). Shot from above; the print is turned to portrait.
+  },
 ];
 
 export const fieldPhotos: FieldPhoto[] = z.array(FieldPhoto).parse(raw);
