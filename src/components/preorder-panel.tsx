@@ -21,8 +21,8 @@ export function PreorderPanel({ fly, price }: { fly: { id: string; name: string;
 
   return (
     <div className="space-y-3 rounded-lg border border-border p-4">
-      <div className="grid gap-3 sm:grid-cols-3">
-        <div className="grid gap-1.5">
+      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="size">Size</Label>
           <Select value={size} onValueChange={setSize}>
             <SelectTrigger id="size" className="w-full">
@@ -37,7 +37,7 @@ export function PreorderPanel({ fly, price }: { fly: { id: string; name: string;
             </SelectContent>
           </Select>
         </div>
-        <div className="grid gap-1.5">
+        <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="color">Color</Label>
           <Select value={color} onValueChange={setColor}>
             <SelectTrigger id="color" className="w-full">
@@ -52,7 +52,7 @@ export function PreorderPanel({ fly, price }: { fly: { id: string; name: string;
             </SelectContent>
           </Select>
         </div>
-        <div className="grid gap-1.5">
+        <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="qty">Quantity</Label>
           <Select value={qty} onValueChange={setQty}>
             <SelectTrigger id="qty" className="w-full">

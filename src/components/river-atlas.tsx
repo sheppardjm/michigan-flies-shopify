@@ -21,10 +21,10 @@ import { filterParams, isFiltered, matches, monthCounts, NO_FILTER, readFilter, 
 import { buildHitShape, centerIn, fitBox, hitTest, NO_INSETS, toMap, toScreen, unionBox, zoomAround, type Box, type Insets, type Pt, type View } from "@/lib/atlas-geometry";
 import { MONTH_NAMES } from "@/lib/season";
 import type { AtlasData, AtlasLabel, AtlasRiver } from "@/lib/river-atlas-data";
-import type { Region, RegulationType, SpeciesId } from "@/data/schema";
+import { REGULATION_LABELS, type Region, type RegulationType, type SpeciesId } from "@/data/schema";
 
 /**
- * The statewide river map: Michigan engraved in the plates' Dirt ink, the
+ * The statewide river map: Michigan engraved in the plates' ink-2, the
  * Great Lakes water-lined in lake steel against the far shores, and every
  * river on the site drawn in lake steel with a region-colored dot at each
  * river page's reach. Pan by dragging, zoom by pinching, scrolling or the
@@ -45,19 +45,14 @@ const NORTH_TO_SOUTH: Region[] = ["upper-peninsula", "northwest-lp", "northeast-
 
 /** The region colors of the home page plate's `.map-dot` classes, as strokes. */
 const REGION_INK: Record<Region, string> = {
-  "upper-peninsula": "var(--trout-steel)",
-  "northwest-lp": "oklch(0.56 0.08 118)",
-  "northeast-lp": "var(--trout-back)",
-  "southwest-lp": "var(--trout-fin)",
-  "southeast-lp": "var(--trout-gill)",
+  "upper-peninsula": "var(--region-up)",
+  "northwest-lp": "var(--region-nw)",
+  "northeast-lp": "var(--region-ne)",
+  "southwest-lp": "var(--region-sw)",
+  "southeast-lp": "var(--region-se)",
 };
 
-const TACKLE: Record<RegulationType, string> = {
-  "flies-only": "Flies only",
-  "artificial-lures-only": "Artificial lures only",
-  "gear-restricted": "Gear restricted",
-  general: "General rules",
-};
+const TACKLE: Record<RegulationType, string> = REGULATION_LABELS;
 
 const CONFIDENCE: Record<"A" | "B" | "C", string> = {
   A: "A: DNR weir or stocking data",
@@ -82,7 +77,7 @@ const SHORE_INSET = 6;
 const NAME_SCALE = 4.2;
 
 /** Lake water and its lines: lake steel laid into the plate's card paper. */
-const steel = (pct: number) => `color-mix(in oklch, var(--trout-steel) ${pct}%, var(--card))`;
+const steel = (pct: number) => `color-mix(in oklch, var(--marine) ${pct}%, var(--card))`;
 const WATER = steel(15);
 /**
  * Engraved water-lining: three lines following every shore at 5, 9.5 and 15
@@ -488,11 +483,11 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
     }
   };
 
-  const endPointer = (e: ReactPointerEvent<HTMLDivElement>, cancelled: boolean) => {
+  const endPointer = (e: ReactPointerEvent<HTMLDivElement>, canceled: boolean) => {
     if (!pointers.current.has(e.pointerId)) return;
     const g = gesture.current;
     pointers.current.delete(e.pointerId);
-    if (!cancelled && g?.kind === "press" && !g.moved) onTap(g.x0, g.y0, g.type);
+    if (!canceled && g?.kind === "press" && !g.moved) onTap(g.x0, g.y0, g.type);
     if (pointers.current.size === 1 && g?.kind === "pinch") {
       // The lifted finger ends the pinch; the one still down carries on as a drag, never a tap.
       const [rest] = [...pointers.current.values()];
@@ -687,7 +682,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
 
       <div className="atlas-filter">
         <div className="flex items-start gap-2">
-          <span className="counter-label atlas-filter-label hidden sm:flex" aria-hidden="true">
+          <span className="field-label atlas-filter-label hidden sm:flex" aria-hidden="true">
             Fish
           </span>
           <div
@@ -723,7 +718,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
 
         <div className="flex flex-col gap-1.5 lg:flex-row lg:items-center lg:gap-4">
           <div className="flex items-center gap-2">
-            <span className="counter-label atlas-filter-label hidden sm:flex" aria-hidden="true">
+            <span className="field-label atlas-filter-label hidden sm:flex" aria-hidden="true">
               Month
             </span>
             <div
@@ -803,7 +798,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
             <defs>
               {/* The hatch is drawn inside the grid-unit group, so its spacing is in grid units: six screen pixels apart at any zoom. */}
               <pattern id="atlas-hatch" width={unit * q * 6} height={unit * q * 6} patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-                <rect width={unit * q * 6} height={unit * q * 1.2} fill="var(--dirt)" opacity="0.26" />
+                <rect width={unit * q * 6} height={unit * q * 1.2} fill="var(--ink-2)" opacity="0.26" />
               </pattern>
             </defs>
             <Shores shores={data.shores} outline={data.outline} q={q} />
@@ -824,7 +819,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
 
         {hover && hover.id !== selectedId && !dragging ? (
           <div
-            className="pointer-events-none absolute z-10 max-w-56 rounded-[2px] border border-ink/50 bg-card px-2 py-1 text-xs font-medium leading-tight text-ink shadow-[0_6px_12px_-8px_oklch(0.2_0.02_60/0.6)]"
+            className="pointer-events-none absolute z-10 max-w-56 rounded-[2px] border border-ink/50 bg-card px-2 py-1 text-xs font-medium leading-tight text-ink shadow-[0_6px_12px_-8px_oklch(0.2_0.045_206/0.6)]"
             // Right of the pointer on the map's left half, left of it on the right half, where the card hangs.
             style={
               hover.x < (size?.W ?? 0) / 2
@@ -884,7 +879,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
 /**
  * The lakes and the land across them: a water wash over the window the far
  * shores were cut to, three engraved lines following every shore, the
- * neighboring states and provinces in plain paper with a faint Dirt edge,
+ * neighboring states and provinces in plain paper with a faint ink-2 edge,
  * and a margin where all of it fades into the plate's paper, so the cut edge
  * of the land is never seen (the view is kept clear of that margin on every
  * plate narrower than the window). Michigan is drawn over this by `Land`.
@@ -924,7 +919,7 @@ const Shores = memo(function Shores({ shores, outline, q }: { shores: AtlasData[
         ))}
         {/* The paper-colored stroke closes the hairline seams where two border datasets meet. */}
         <use href="#atlas-far" style={{ fill: "var(--card)", stroke: "var(--card)" }} strokeWidth={2} />
-        <use href="#atlas-far" stroke="var(--dirt)" strokeWidth={0.8} opacity={0.5} />
+        <use href="#atlas-far" stroke="var(--ink-2)" strokeWidth={0.8} opacity={0.5} />
       </g>
       <rect x={o[0]} y={-far} width={f} height={2 * far} fill="url(#atlas-fade-left)" />
       <rect x={o[2] - f} y={-far} width={f} height={2 * far} fill="url(#atlas-fade-right)" />
@@ -938,16 +933,16 @@ const Shores = memo(function Shores({ shores, outline, q }: { shores: AtlasData[
   );
 });
 
-/** Michigan: a plank-tinted fill, the Dirt hatch, and the Dirt shore line, all from one outline (its paint comes from each use). */
+/** Michigan: a wash-tinted fill, the ink-2 hatch, and the ink-2 shore line, all from one outline (its paint comes from each use). */
 const Land = memo(function Land({ outline, isleRoyale, q }: { outline: string; isleRoyale: string; q: number }) {
   return (
     <g transform={`scale(${1 / q})`}>
       <defs>
         <path id="atlas-land" d={`${outline}${isleRoyale}`} vectorEffect="non-scaling-stroke" />
       </defs>
-      <use href="#atlas-land" style={{ fill: "color-mix(in oklch, var(--plank) 45%, var(--card))" }} />
+      <use href="#atlas-land" style={{ fill: "color-mix(in oklch, var(--wash) 45%, var(--card))" }} />
       <use href="#atlas-land" fill="url(#atlas-hatch)" />
-      <use href="#atlas-land" fill="none" stroke="var(--dirt)" strokeWidth={1.25} strokeLinejoin="round" />
+      <use href="#atlas-land" fill="none" stroke="var(--ink-2)" strokeWidth={1.25} strokeLinejoin="round" />
     </g>
   );
 });
@@ -974,12 +969,12 @@ const RiverLines = memo(function RiverLines({ rivers, q, active }: { rivers: Atl
   const major = rivers.filter((r) => r.basis === "researched" && r.d && on(r));
   return (
     <g transform={`scale(${1 / q})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <g stroke="var(--trout-steel)" strokeWidth={1} opacity={0.3}>
+      <g stroke="var(--marine)" strokeWidth={1} opacity={0.3}>
         {ghost.map((r) => (
           <path key={r.id} d={r.d} vectorEffect="non-scaling-stroke" />
         ))}
       </g>
-      <g stroke="var(--trout-steel)" strokeWidth={1.3} opacity={0.8}>
+      <g stroke="var(--marine)" strokeWidth={1.3} opacity={0.8}>
         {minor.map((r) => (
           <path key={r.id} d={r.d} vectorEffect="non-scaling-stroke" />
         ))}
@@ -989,7 +984,7 @@ const RiverLines = memo(function RiverLines({ rivers, q, active }: { rivers: Atl
           <path key={r.id} d={r.d} vectorEffect="non-scaling-stroke" />
         ))}
       </g>
-      <g stroke="var(--trout-steel)" strokeWidth={2.4}>
+      <g stroke="var(--marine)" strokeWidth={2.4}>
         {major.map((r) => (
           <path key={r.id} d={r.d} vectorEffect="non-scaling-stroke" />
         ))}
@@ -1004,7 +999,7 @@ function Highlight({ river, q, kind }: { river: AtlasRiver; q: number; kind: "ho
   return (
     <g transform={`scale(${1 / q})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
       <path d={river.d} stroke="var(--card)" strokeWidth={halo} vectorEffect="non-scaling-stroke" />
-      <path d={river.d} stroke="var(--trout-band)" strokeWidth={line} vectorEffect="non-scaling-stroke" />
+      <path d={river.d} stroke="var(--ink)" strokeWidth={line} vectorEffect="non-scaling-stroke" />
     </g>
   );
 }
@@ -1013,7 +1008,7 @@ const Dots = memo(function Dots({ rivers, q, small, active }: { rivers: AtlasRiv
   const ghost = active ? rivers.filter((r) => !active.has(r.id)).map((r) => r.dot) : [];
   return (
     <g transform={`scale(${1 / q})`} fill="none" strokeLinecap="round">
-      {ghost.length ? <path d={dotPath(ghost, q)} stroke="var(--dirt)" strokeWidth={small ? 3.5 : 4.5} opacity={0.35} vectorEffect="non-scaling-stroke" /> : null}
+      {ghost.length ? <path d={dotPath(ghost, q)} stroke="var(--ink-2)" strokeWidth={small ? 3.5 : 4.5} opacity={0.35} vectorEffect="non-scaling-stroke" /> : null}
       {(["dnr-records", "researched"] as const).map((basis) => {
         const size = basis === "researched" ? (small ? 7 : 9) : small ? 4.5 : 6;
         return NORTH_TO_SOUTH.map((region) => {
@@ -1037,7 +1032,7 @@ function SelectedDot({ river, q }: { river: AtlasRiver; q: number }) {
   return (
     <g transform={`scale(${1 / q})`} fill="none" strokeLinecap="round">
       <path d={d} stroke="var(--card)" strokeWidth={19} vectorEffect="non-scaling-stroke" />
-      <path d={d} stroke="var(--trout-band)" strokeWidth={16} vectorEffect="non-scaling-stroke" />
+      <path d={d} stroke="var(--ink)" strokeWidth={16} vectorEffect="non-scaling-stroke" />
       <path d={d} stroke="var(--card)" strokeWidth={12} vectorEffect="non-scaling-stroke" />
       <path d={d} stroke={REGION_INK[river.region]} strokeWidth={9.5} vectorEffect="non-scaling-stroke" />
     </g>
@@ -1070,27 +1065,27 @@ interface Placed {
 /** Tracking of the lake and state names, in ems; their width is estimated from it to keep towns off them. */
 const LAKE_TRACK = 0.32;
 const LAND_TRACK = 0.42;
-/** The display face's capitals run about this wide, in ems. */
-const CAP_WIDTH = 0.7;
+/** Archivo's capitals at 112.5% width run 0.70 to 0.75 em a letter in the map's names (measured); the upper end keeps the boxes covering them. */
+const CAP_WIDTH = 0.75;
 
 /**
  * Names set in screen pixels over the map so they stay crisp and readable at
- * every zoom: towns in Jost at 12.5px with a card halo; lakes in tracked
- * woodtype caps in a deep lake steel, between 12 and 18px; the states and
- * provinces across the water in the same caps in Dirt, quieter.
+ * every zoom: towns in Archivo at 12.5px with a card halo; lakes in tracked
+ * caps in a deep marine, between 12 and 18px; the states and provinces
+ * across the water in the same caps in ink-2, quieter.
  */
 function Lettering({ placed, W, H }: { placed: Placed; W: number; H: number }) {
   const rotate = (n: PlacedName) => (n.rotate ? `rotate(${n.rotate} ${n.x} ${n.y})` : undefined);
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="pointer-events-none absolute inset-0 size-full" aria-hidden="true" focusable="false">
-      <g className="woodtype-caps" textAnchor="middle" style={{ letterSpacing: `${LAND_TRACK}em`, fill: "var(--dirt)", opacity: 0.62 }}>
+      <g className="label-caps" textAnchor="middle" style={{ letterSpacing: `${LAND_TRACK}em`, fill: "var(--ink-2)", opacity: 0.62 }}>
         {placed.lands.map((n) => (
           <text key={n.name} x={n.x} y={n.y} transform={rotate(n)} style={{ fontSize: n.size }}>
             {n.name}
           </text>
         ))}
       </g>
-      <g className="woodtype-caps" textAnchor="middle" style={{ letterSpacing: `${LAKE_TRACK}em`, fill: "color-mix(in oklch, var(--trout-steel) 62%, var(--ink))" }}>
+      <g className="label-caps" textAnchor="middle" style={{ letterSpacing: `${LAKE_TRACK}em`, fill: "color-mix(in oklch, var(--marine) 62%, var(--ink))" }}>
         {placed.lakes.map((n) => (
           <text key={n.name} x={n.x} y={n.y} transform={rotate(n)} style={{ fontSize: n.size }}>
             {n.name}
@@ -1221,7 +1216,7 @@ function RiverCard({
     <section ref={ref} role="dialog" aria-modal="false" aria-labelledby="atlas-card-title" className="atlas-card z-20">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
-          <h2 id="atlas-card-title" ref={titleRef} tabIndex={-1} className="woodtype text-balance text-xl outline-none">
+          <h2 id="atlas-card-title" ref={titleRef} tabIndex={-1} className="headline text-balance text-xl outline-none">
             {river.name}
           </h2>
           <p className="mt-1.5 text-pretty text-xs leading-relaxed text-muted-foreground">
@@ -1237,7 +1232,7 @@ function RiverCard({
       </div>
 
       <p className="mt-2.5">
-        <span className="inline-block rounded-[2px] border border-ink/45 bg-card px-1.5 py-0.5 text-[0.74rem] font-medium leading-tight text-ink">
+        <span className="inline-block rounded-[2px] border border-ink/45 bg-card px-1.5 py-0.5 text-[0.75rem] font-medium leading-tight text-ink">
           {fromRecords ? "Built from DNR records" : "Profiled by hand"}
         </span>
       </p>
@@ -1257,7 +1252,7 @@ function RiverCard({
       ) : null}
 
       <section aria-labelledby="atlas-fish" className="mt-4 border-t border-ink/15 pt-3">
-        <h3 id="atlas-fish" className="woodtype-caps text-[0.76rem]">
+        <h3 id="atlas-fish" className="label-caps text-[0.76rem]">
           Fish by month
         </h3>
         {list.length ? (
@@ -1266,7 +1261,7 @@ function RiverCard({
               <li key={f.species} className="grid grid-cols-[minmax(0,6.75rem)_minmax(0,1fr)] items-center gap-x-2.5">
                 <div className={`flex items-baseline gap-1.5 text-[0.8125rem] leading-tight ${f.species === fish ? "font-semibold" : "font-medium"}`}>
                   <span className="min-w-0">{data.speciesNames[f.species] ?? f.species}</span>
-                  <span title={CONFIDENCE[f.confidence]} className="shrink-0 rounded-[2px] border border-ink/40 px-1 text-[0.72rem] font-medium leading-snug text-muted-foreground">
+                  <span title={CONFIDENCE[f.confidence]} className="shrink-0 rounded-[2px] border border-ink/40 px-1 text-[0.75rem] font-medium leading-snug text-muted-foreground">
                     <span className="sr-only">Confidence </span>
                     {f.confidence}
                   </span>
@@ -1278,25 +1273,25 @@ function RiverCard({
         ) : (
           <p className="mt-2 text-sm text-muted-foreground">No fish recorded for this water yet.</p>
         )}
-        <p className="mt-2.5 text-pretty text-[0.74rem] leading-snug text-muted-foreground">
+        <p className="mt-2.5 text-pretty text-[0.75rem] leading-snug text-muted-foreground">
           Solid months are the peak; the ringed month is {ringedIsFilter && ringed ? MONTH_NAMES[ringed - 1] : "this one"}. Confidence: {CONFIDENCE.A};{" "}
           {CONFIDENCE.B.slice(3)} (B); {CONFIDENCE.C.slice(3)} (C).
         </p>
       </section>
 
       <section aria-labelledby="atlas-rules" className="mt-4 border-t border-ink/15 pt-3">
-        <h3 id="atlas-rules" className="woodtype-caps text-[0.76rem]">
+        <h3 id="atlas-rules" className="label-caps text-[0.76rem]">
           Gear rules
         </h3>
         {river.rules.length ? (
           <ul className="mt-2 space-y-2">
             {river.rules.map((rule) => (
-              <li key={rule.reach} className="text-sm">
+              <li key={`${rule.reach}|${rule.season ?? ""}`} className="text-sm">
                 <div className="font-medium leading-snug">{rule.reach}</div>
                 <div className="text-xs text-muted-foreground">
-                  {[TACKLE[rule.tackle], rule.allYear ? "Open all year" : "Trout season", rule.catchAndRelease ? "Catch and release" : null].filter(Boolean).join(" · ")}
+                  {[TACKLE[rule.tackle], rule.season ?? (rule.allYear ? "Open all year" : "Trout season"), rule.catchAndRelease ? "Catch and release" : null].filter(Boolean).join(" · ")}
                   {rule.verify ? (
-                    <span className="ml-1.5 rounded-[2px] border border-destructive/50 px-1 text-[0.72rem] font-medium text-destructive">Sources disagree</span>
+                    <span className="ml-1.5 rounded-[2px] border border-destructive/50 px-1 text-[0.75rem] font-medium text-destructive">Sources disagree</span>
                   ) : null}
                 </div>
               </li>
@@ -1305,7 +1300,7 @@ function RiverCard({
         ) : (
           <p className="mt-2 text-sm text-muted-foreground">No reach rules are recorded here yet. The statewide rules in the DNR guide apply.</p>
         )}
-        <p className="mt-2.5 text-pretty text-[0.74rem] leading-snug text-muted-foreground">
+        <p className="mt-2.5 text-pretty text-[0.75rem] leading-snug text-muted-foreground">
           {fromRecords
             ? `Read at the plant sites from the DNR's regulation-type map${data.regulationLayerEdited ? `, last edited ${data.regulationLayerEdited}` : ""}. Other reaches can differ.`
             : "From the 2026 Michigan Fishing Regulations digest."}{" "}

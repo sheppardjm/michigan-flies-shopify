@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * River plates: each river's main stem drawn large, zoomed to its own extent,
- * over Michigan engraved in the Dirt ink of the home page plate, with a
+ * over Michigan engraved in the ink-2 of the home page map, with a
  * locator inset of the whole state. Geometry is Census and USGS public-domain
  * data built by `scripts/build-river-maps.ts`.
  *
@@ -81,17 +81,17 @@ export function RiverMap({ riverId, region, className }: { riverId: string; regi
       <svg viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} preserveAspectRatio="xMidYMid slice" className="block size-full">
         <defs>
           <pattern id={hatch} width={unit * 1.4} height={unit * 1.4} patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-            <rect width={unit * 1.4} height={unit * 0.28} fill="var(--dirt)" opacity="0.2" />
+            <rect width={unit * 1.4} height={unit * 0.28} fill="var(--ink-2)" opacity="0.2" />
           </pattern>
         </defs>
-        <rect x={view.x} y={view.y} width={view.w} height={view.h} style={{ fill: "color-mix(in oklch, var(--trout-steel) 18%, var(--card))" }} />
+        <rect x={view.x} y={view.y} width={view.w} height={view.h} style={{ fill: "color-mix(in oklch, var(--marine) 18%, var(--card))" }} />
         <use href={`#${LAND_ID}`} className="fill-card" />
         <use href={`#${LAND_ID}`} fill={`url(#${hatch})`} />
-        <use href={`#${LAND_ID}`} fill="none" stroke="var(--dirt)" strokeWidth={1.25} strokeLinejoin="round" />
+        <use href={`#${LAND_ID}`} fill="none" stroke="var(--ink-2)" strokeWidth={1.25} strokeLinejoin="round" />
         {river.d ? (
           <>
             <path d={river.d} fill="none" className="stroke-card" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-            <path d={river.d} fill="none" stroke="var(--trout-steel)" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            <path d={river.d} fill="none" stroke="var(--marine)" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </>
         ) : null}
         {/* A cream halo keeps the dot apart from the line, including the U.P.'s steel dot on a steel river. */}
@@ -108,9 +108,9 @@ function Locator({ view, dot, region, corner }: { view: PlateWindow; dot: Point;
   return (
     <svg
       viewBox={`-3 -3 ${maps.width + 6} ${maps.height + 6}`}
-      className={cn("absolute w-[22%] min-w-14 rounded-md border border-ink/40 bg-card p-1", CORNERS[corner], " shadow-[0_4px_8px_-4px_oklch(0.2_0.02_60/0.5)]")}
+      className={cn("absolute w-[22%] min-w-14 rounded-md border border-ink/40 bg-card p-1", CORNERS[corner], " shadow-[0_4px_8px_-4px_oklch(0.2_0.045_206/0.5)]")}
     >
-      <use href={`#${LAND_ID}`} fill="var(--dirt)" opacity="0.35" />
+      <use href={`#${LAND_ID}`} fill="var(--ink-2)" opacity="0.35" />
       <rect x={view.x} y={view.y} width={view.w} height={view.h} fill="none" className="stroke-ink" strokeWidth={1.25} vectorEffect="non-scaling-stroke" />
       <circle cx={dot[0]} cy={dot[1]} r={3.2} className={`map-dot map-dot-${region}`} style={{ strokeWidth: 1 }} vectorEffect="non-scaling-stroke" />
     </svg>
@@ -253,18 +253,18 @@ export function RiverProfilePlate({ riverId, region, dotLabel, className }: { ri
         <svg viewBox={`0 0 ${SHEET.w} ${SHEET.h}`} className="block size-full">
           <defs>
             <pattern id={hatch} width={5.6 / scale} height={5.6 / scale} patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-              <rect width={5.6 / scale} height={1.1 / scale} fill="var(--dirt)" opacity="0.2" />
+              <rect width={5.6 / scale} height={1.1 / scale} fill="var(--ink-2)" opacity="0.2" />
             </pattern>
           </defs>
-          <rect width={SHEET.w} height={SHEET.h} style={{ fill: "color-mix(in oklch, var(--trout-steel) 18%, var(--card))" }} />
+          <rect width={SHEET.w} height={SHEET.h} style={{ fill: "color-mix(in oklch, var(--marine) 18%, var(--card))" }} />
           <g transform={`scale(${scale}) translate(${-view.x} ${-view.y})`}>
             <use href={`#${LAND_ID}`} className="fill-card" />
             <use href={`#${LAND_ID}`} fill={`url(#${hatch})`} />
-            <use href={`#${LAND_ID}`} fill="none" stroke="var(--dirt)" strokeWidth={1.25} strokeLinejoin="round" />
+            <use href={`#${LAND_ID}`} fill="none" stroke="var(--ink-2)" strokeWidth={1.25} strokeLinejoin="round" />
             {river.d ? (
               <>
                 <path d={river.d} fill="none" className="stroke-card" strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-                <path d={river.d} fill="none" stroke="var(--trout-steel)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+                <path d={river.d} fill="none" stroke="var(--marine)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
               </>
             ) : null}
           </g>

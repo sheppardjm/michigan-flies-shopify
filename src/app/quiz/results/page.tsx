@@ -10,11 +10,12 @@ import { Separator } from "@/components/ui/separator";
 import { ConditionsPanel } from "@/components/conditions-panel";
 import { EvidenceBadge } from "@/components/evidence-badge";
 import { FlyCard } from "@/components/fly-card";
+import { PlateReveal } from "@/components/wall/plate-reveal";
 import { ResultsLoading } from "@/components/results-loading";
 import { InsectThumb } from "@/components/insect-photo";
 import { StatusBadge } from "@/components/status-badge";
 import { getHatchHero } from "@/lib/photos";
-import { REGION_LABELS, SpeciesId, TECHNIQUE_LABELS, riverById, speciesById, type River } from "@/data";
+import { REGION_LABELS, REGULATION_LABELS, SpeciesId, TECHNIQUE_LABELS, riverById, speciesById, type River } from "@/data";
 import { getRiverConditions } from "@/lib/conditions";
 import { ANY_FISH, describeSetup, parseSetup, recommendMulti, resolveSpecies, serializeSetup, type Setup } from "@/lib/recommend";
 import { formatDate, formatPeak, formatWindow, parseIsoDate, toUtcDay } from "@/lib/season";
@@ -49,7 +50,13 @@ export default async function ResultsPage({ searchParams }: PageProps<"/quiz/res
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-2">
-          <p className="text-sm text-muted-foreground">Fly finder results</p>
+          <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+            <Link href="/quiz" className="hover:underline">
+              Fly finder
+            </Link>
+            {" / "}
+            <span aria-current="page">Results</span>
+          </nav>
           <h1 className="text-3xl font-semibold tracking-tight">
             {any ? "Whatever's in" : joinNames(speciesNames)} · {river.name}
           </h1>
@@ -105,26 +112,29 @@ async function Results({
           </Alert>
         ))}
 
-        <section className="space-y-4">
-          <div className="flex items-baseline justify-between">
-            <h2 className="text-xl font-semibold tracking-tight">Top flies</h2>
-            <p className="text-xs text-muted-foreground">
+        <section className="plate space-y-5 p-4 sm:p-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-1">
+            <h2 className="plate-title text-[1.5rem] sm:text-[1.75rem]">Top flies</h2>
+            <p className="text-[0.8125rem] text-cream-dim">
               Ranked by hatch, egg, and forage timing for this river and your setup{multi ? "; flies that serve more than one species rank higher" : ""}
             </p>
           </div>
           {result.recommendations.length ? (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {result.recommendations.map((r) => (
-                <FlyCard
-                  key={r.fly.id}
-                  fly={r.fly}
-                  reasons={r.reasons}
-                  score={r.score}
-                  product={products.get(r.fly.shopifyHandle ?? r.fly.id) ?? null}
-                  tags={multi ? r.forSpecies.map((id) => speciesById.get(id)?.name ?? id) : undefined}
-                />
-              ))}
-            </div>
+            <PlateReveal>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {result.recommendations.map((r, i) => (
+                  <FlyCard
+                    key={r.fly.id}
+                    fly={r.fly}
+                    reasons={r.reasons}
+                    score={r.score}
+                    rank={i + 1}
+                    product={products.get(r.fly.shopifyHandle ?? r.fly.id) ?? null}
+                    tags={multi ? r.forSpecies.map((id) => speciesById.get(id)?.name ?? id) : undefined}
+                  />
+                ))}
+              </div>
+            </PlateReveal>
           ) : (
             <Card>
               <CardContent className="py-8 text-center text-muted-foreground">No matches. Try a different setup.</CardContent>
@@ -264,12 +274,12 @@ async function Results({
             <CardContent>
               <ul className="space-y-2 text-sm">
                 {river.sections.map((s) => (
-                  <li key={s.name}>
+                  <li key={`${s.name}|${s.season ?? ""}`}>
                     <p className="font-medium">{s.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      {s.regulation.replace(/-/g, " ")}
+                      {REGULATION_LABELS[s.regulation]}
                       {s.catchAndRelease ? " · catch and release" : ""}
-                      {s.openAllYear ? " · open all year" : ""}
+                      {s.season ? ` · ${s.season}` : s.openAllYear ? " · open all year" : ""}
                       {s.needsVerification ? " · conflicting sources" : ""}
                     </p>
                   </li>

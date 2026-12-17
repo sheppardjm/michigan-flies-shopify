@@ -3,10 +3,11 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Marks the hatch board once it enters view so the chalk marks draw on.
+ * Marks a plate once it enters view so its marks draw on: the hatch plate's rows,
+ * a ranked answer's leader lines.
  * Content is visible by default; the animation is additive, never a gate.
  */
-export function BoardReveal({ children }: { children: React.ReactNode }) {
+export function PlateReveal({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -27,7 +28,7 @@ export function BoardReveal({ children }: { children: React.ReactNode }) {
     return () => io.disconnect();
   }, []);
   return (
-    <div ref={ref} className="board-reveal">
+    <div ref={ref} className="plate-reveal">
       {children}
     </div>
   );

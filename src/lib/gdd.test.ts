@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { accumulate, dailyGdd, dateThresholdReached, kelvinToF, unpackGridmetKelvin, type GddSeries } from "./gdd";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { accumulate, buildGddSeries, dailyGdd, dateThresholdReached, kelvinToF, unpackGridmetKelvin, type DailyTemp, type GddSeries } from "./gdd";
 
 describe("gdd math", () => {
   it("unpacks gridMET packed shorts (scale 0.1, offset 220 K)", () => {
@@ -42,5 +42,40 @@ describe("gdd math", () => {
     };
     expect(dateThresholdReached(series, 50, 15)).toEqual({ date: "2026-05-02", forecast: true });
     expect(dateThresholdReached(series, 50, 100)).toBeNull();
+  });
+});
+
+describe("buildGddSeries", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("requests gridMET without waiting for the forecast, then appends the forecast days", async () => {
+    // Two observed days in gridMET's packed CSV: 721 is 292.1 K (66.1 F), 650 is 285 K (53.3 F).
+    const csv = (packed: number) => `time,lat,lon,value\n2026-12-13T00:00:00Z,44.03,-86.49,${packed}\n2026-12-14T00:00:00Z,44.03,-86.49,${packed}\n`;
+    const fetchMock = vi.fn(async (url: string) => new Response(csv(url.includes("tmmx") ? 721 : 650)));
+    vi.stubGlobal("fetch", fetchMock);
+
+    let release!: (days: DailyTemp[]) => void;
+    const forecast = new Promise<DailyTemp[]>((resolve) => {
+      release = resolve;
+    });
+    const series = buildGddSeries(44.03, -86.49, new Date("2026-12-14T12:00:00Z"), forecast);
+
+    // Both gridMET requests go out while the forecast is still pending.
+    await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    release([
+      { date: "2026-12-14", tmaxF: 10, tminF: 0, forecast: true },
+      { date: "2026-12-15", tmaxF: 40, tminF: 30, forecast: true },
+    ]);
+
+    const s = await series;
+    expect(s.observedThrough).toBe("2026-12-14");
+    // The forecast day that overlaps an observed day is dropped; the next one is appended.
+    expect(s.days.map((d) => [d.date, d.forecast])).toEqual([
+      ["2026-12-13", false],
+      ["2026-12-14", false],
+      ["2026-12-15", true],
+    ]);
   });
 });

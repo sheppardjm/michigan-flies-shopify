@@ -1,396 +1,379 @@
 ---
 name: Michigan Flies
-description: The back wall of a Michigan fly shop, painted in rainbow trout and working as an instrument.
+description: The field guide to a Michigan fly box. Answers come back as deep-teal plates beside clean white account pages, in the six colors of the owner's flat rainbow trout.
 colors:
-  ink: "oklch(0.22 0.012 70)"
-  trout-back: "oklch(0.42 0.075 128)"
-  trout-back-deep: "oklch(0.33 0.06 130)"
-  trout-band: "oklch(0.63 0.13 5)"
-  trout-band-soft: "oklch(0.86 0.06 8)"
-  trout-belly: "oklch(0.965 0.018 85)"
-  trout-fin: "oklch(0.6 0.15 45)"
-  trout-gill: "oklch(0.5 0.16 25)"
-  trout-steel: "oklch(0.55 0.05 190)"
-  wall: "oklch(0.925 0.025 85)"
-  plank: "oklch(0.895 0.03 82)"
-  plank-shadow: "oklch(0.8 0.035 78)"
-  card: "oklch(0.975 0.014 85)"
-  board: "oklch(0.31 0.045 150)"
-  board-deep: "oklch(0.25 0.04 150)"
-  chalk: "oklch(0.955 0.02 85)"
-  chalk-dim: "oklch(0.955 0.02 85 / 0.8)"
-  rail: "oklch(0.36 0.05 55)"
-  rail-deep: "oklch(0.29 0.045 52)"
-  dirt: "oklch(0.47 0.05 60)"
-  muted-foreground: "oklch(0.44 0.04 62)"
-  live: "oklch(0.87 0.13 88)"
+  teal: "#104D54"
+  marine: "#105C88"
+  olive: "#9A9F51"
+  coral: "#FF806C"
+  cream: "#FCEAC8"
+  gold: "#F4B42F"
+  ink: "oklch(0.24 0.03 205)"
+  ink-2: "oklch(0.45 0.03 205)"
+  teal-deep: "oklch(0.33 0.055 206)"
+  teal-night: "oklch(0.255 0.04 206)"
+  olive-ink: "oklch(0.47 0.07 112)"
+  olive-soft: "oklch(0.945 0.035 112)"
+  coral-soft: "oklch(0.94 0.04 30)"
+  cream-dim: "oklch(0.943 0.049 83.4 / 0.78)"
+  paper: "oklch(1 0 0)"
+  wash: "oklch(0.975 0.006 205)"
+  rule: "oklch(0.89 0.015 205)"
+  field-edge: "oklch(0.68 0.025 205)"
+  danger: "oklch(0.53 0.17 27)"
 typography:
   display:
-    fontFamily: "Mr Dafoe, Mr Dafoe Fallback, Brush Script MT, cursive"
-    fontSize: "clamp(3rem, 7.5vw, 4.75rem)"
-    fontWeight: 400
+    fontFamily: "Archivo, Archivo Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(2.1rem, 5.6vw, 4.25rem)"
+    fontWeight: 800
     lineHeight: 1
+    letterSpacing: "0.03em"
+    fontVariation: "'wdth' 125"
   headline:
-    fontFamily: "Zilla Slab, Zilla Slab Fallback, Rockwell, Georgia, serif"
-    fontSize: "clamp(1.875rem, 3vw, 2.25rem)"
+    fontFamily: "Archivo, Archivo Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "clamp(1.875rem, 4vw, 3rem)"
     fontWeight: 700
-    lineHeight: 1.05
+    lineHeight: 1.08
     letterSpacing: "-0.01em"
+    fontVariation: "'wdth' 125"
   title:
-    fontFamily: "Zilla Slab, Zilla Slab Fallback, Rockwell, Georgia, serif"
-    fontSize: "0.9375rem"
-    fontWeight: 600
+    fontFamily: "Archivo, Archivo Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.4rem"
+    fontWeight: 700
     lineHeight: 1.1
-    letterSpacing: "0.16em"
+    letterSpacing: "-0.005em"
+    fontVariation: "'wdth' 125"
   body:
-    fontFamily: "Jost, Jost Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Archivo, Archivo Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  body-sm:
+    fontFamily: "Archivo, Archivo Fallback, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.9375rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Jost, Jost Fallback, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.72rem"
+    fontFamily: "Archivo, Archivo Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
     fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "0.14em"
-  live:
-    fontFamily: "Courier Prime, Courier Prime Fallback, ui-monospace, Courier New, monospace"
-    fontSize: "1rem"
+    lineHeight: 1.2
+    letterSpacing: "0.08em"
+    fontVariation: "'wdth' 112.5"
+  product:
+    fontFamily: "Archivo, Archivo Fallback, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 700
+    lineHeight: 1.25
+    letterSpacing: "0.035em"
+    fontVariation: "'wdth' 112.5"
+  numeral:
+    fontFamily: "Martian Mono, Martian Mono Fallback, ui-monospace, SF Mono, Menlo, monospace"
+    fontSize: "0.8125rem"
     fontWeight: 400
-    lineHeight: 1
+    lineHeight: 1.2
+    fontFeature: "'tnum'"
+    fontVariation: "'wdth' 87.5"
 rounded:
-  stamp: "2px"
-  chalk: "3px"
-  nav: "0.35rem"
-  sm: "0.3rem"
-  md: "0.4rem"
-  lg: "0.5rem"
-  submit: "0.6rem"
-  card: "0.75rem"
-  sign: "0.9rem"
+  keyline: "0.2rem"
+  sm: "0.25rem"
+  input: "0.3rem"
+  md: "0.375rem"
+  card: "0.525rem"
   pill: "9999px"
 spacing:
-  xs: "0.375rem"
-  sm: "0.75rem"
-  md: "1.25rem"
-  lg: "1.5rem"
-  xl: "2.5rem"
+  gutter: "1rem"
+  card-pad: "1.25rem"
+  plate-pad: "1.5rem"
+  key-pad: "2rem"
   section: "4rem"
   container: "72rem"
 components:
   button-primary:
-    backgroundColor: "{colors.trout-back}"
-    textColor: "{colors.trout-belly}"
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.cream}"
     typography: "{typography.label}"
-    rounded: "{rounded.submit}"
-    padding: "0 1.5rem"
-    height: "3.25rem"
+    rounded: "{rounded.md}"
+    padding: "0 1rem"
+    height: "2.5rem"
   button-primary-hover:
-    backgroundColor: "{colors.trout-back-deep}"
-    textColor: "{colors.trout-belly}"
-  button-primary-disabled:
-    backgroundColor: "{colors.trout-back-deep}"
-    textColor: "{colors.trout-belly}"
-  chip-fish:
-    backgroundColor: "{colors.card}"
+    backgroundColor: "{colors.teal-deep}"
+  key-submit:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.cream}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    padding: "0 1.75rem"
+    height: "3.25rem"
+  button-outline:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "0 1rem"
+    height: "2.5rem"
+  product-action:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.teal}"
+    typography: "{typography.label}"
+    rounded: "{rounded.md}"
+    height: "2rem"
+  product-action-hover:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.cream}"
+  chip:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    padding: "0 0.75rem"
+    padding: "0 0.875rem"
     height: "2.25rem"
-  chip-fish-on:
-    backgroundColor: "{colors.trout-back}"
-    textColor: "{colors.trout-belly}"
-  input-counter:
-    backgroundColor: "{colors.card}"
+  chip-selected:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.cream}"
+  input:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "0.25rem 0.625rem"
+    rounded: "{rounded.input}"
+    padding: "0 0.75rem"
     height: "2.75rem"
-  card-counter:
-    backgroundColor: "{colors.card}"
+  plate:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.cream}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.plate-pad}"
+  key-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.key-pad}"
+  river-card:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "0.65rem 0.9rem 0.65rem 0.7rem"
+    height: "4.25rem"
+  fly-card:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
     rounded: "{rounded.card}"
-    padding: "1.25rem 1.25rem 1.25rem 4rem"
-  card-plain:
-    backgroundColor: "{colors.card}"
+    padding: "1rem"
+  state-peak:
+    backgroundColor: "{colors.coral}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "1.5rem"
-  nav-rail:
-    backgroundColor: "{colors.rail}"
-    textColor: "{colors.trout-belly}"
-    height: "4rem"
-  nav-rail-link:
-    textColor: "{colors.trout-belly}"
-    rounded: "{rounded.nav}"
-    padding: "0.5rem 0.65rem"
-  nav-rail-link-current:
-    backgroundColor: "{colors.trout-band}"
-    textColor: "{colors.ink}"
-  sign-enamel:
-    backgroundColor: "{colors.trout-belly}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sign}"
-    padding: "1.25rem 2.5rem 1.5rem"
-    width: "44rem"
-  board-chalk:
-    backgroundColor: "{colors.board}"
-    textColor: "{colors.chalk}"
-    rounded: "{rounded.md}"
-    padding: "1.5rem"
-  badge-river:
-    backgroundColor: "{colors.trout-back}"
-    textColor: "{colors.trout-belly}"
-    typography: "{typography.label}"
-    padding: "15cqi 8cqi 5cqi"
-  badge-river-southeast-lp:
-    backgroundColor: "{colors.trout-belly}"
-    textColor: "{colors.trout-fin}"
-  badge-river-southwest-lp:
-    backgroundColor: "{colors.trout-fin}"
-    textColor: "{colors.trout-belly}"
-  badge-river-northeast-lp:
-    backgroundColor: "{colors.trout-back}"
-    textColor: "{colors.trout-belly}"
-  badge-river-northwest-lp:
-    backgroundColor: "{colors.trout-belly}"
-    textColor: "{colors.trout-back}"
-  badge-river-upper-peninsula:
-    backgroundColor: "{colors.trout-steel}"
-    textColor: "{colors.trout-belly}"
+    rounded: "{rounded.keyline}"
+    padding: "0.05rem 0.45rem 0.1rem"
+  status-hatching:
+    backgroundColor: "{colors.olive-soft}"
+    textColor: "{colors.olive-ink}"
+    rounded: "{rounded.pill}"
+  evidence-solid:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.cream}"
+    rounded: "3px"
+    size: "1.5rem"
+  evidence-angler:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.teal}"
+    rounded: "3px"
+    size: "1.5rem"
+  evidence-inferred:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink-2}"
+    rounded: "3px"
+    size: "1.5rem"
+  plate-key:
+    backgroundColor: "{colors.teal}"
+    textColor: "{colors.cream}"
+    typography: "{typography.numeral}"
+    rounded: "{rounded.keyline}"
+    height: "1.85rem"
+  site-footer:
+    backgroundColor: "{colors.teal-night}"
+    textColor: "{colors.cream}"
 ---
 
 # Design System: Michigan Flies
 
 ## Overview
 
-**Creative North Star: "The Shop Wall"**
+**Creative North Star: "Field Guide Plates"**
 
-The site is the back wall of a Michigan fly shop, and the wall works as an instrument rather than a backdrop. Every surface is a material that would hang there: cream painted shiplap for the page, a dark green chalkboard for anything live, an enamel sign over the counter carrying the owner's leaping rainbow trout, engraved plates in one dirt-brown ink for the river bend, the Michigan map and the pine stand, outfitter patches for the rivers, dirt-brown wood rails for the header and footer, and a pencil-ruled counter pad for the order form. The palette is the rainbow trout laid on those materials: olive back, rose lateral band, cream belly, copper fin, gill red, lake steel, ink black for type and edges.
+Michigan Flies is set like a Peterson or Sibley field guide to a Michigan fly box. Every answer comes back as a plate: a deep-teal field with cream lettering and a faint inset keyline, its contents numbered or keyed, and the account on a clean white page beside it. The hatch board is Plate 1 on the home page; a fly finder answer is a plate of numbered fly cards whose reasons hang on hairline leader lines; the shop sells from the same cards. White pages carry text, tables and forms; teal plates carry the answer and the live readings. The owner's field photographs carry one grade in the plate's teal at two strengths, by use: a print you look at keeps its color, matte and cool; a ground with lettering over it is pushed further and laid under teal.
 
-The register is a field guide, not a souvenir shop. Planks are faint, the grain is light, the engraving sits at low contrast behind the first viewport, and nothing repeats as a pattern. Four depth planes stack in a fixed order (engraved plate, shiplap, board and badges, counter card); the plate and the near plane drift on scroll and the front card holds still. Nothing is left unpainted on any viewport; the wall runs edge to edge under everything, including the rails. Depth is physical: hard Ink borders at 1.5 to 2px, real downward shadows under things that hang, inset shadows on things that recess. Type is a refined slab for the section titles and small woodtype labels, a sign-painter script standing in for a commissioned wordmark, a geometric sans for every badge, label, chip, sign line and paragraph, and a typewriter mono that appears only where a number is live.
+The palette is the owner's mark, the flat rainbow trout at `public/photos/logo.svg`, used everywhere: whole in the footer, home lockup and link-preview card, and as its head on a marine tile (`public/photos/logo-head.svg`, `src/app/icon.svg`) in the header and favicon. Its six colors are the whole palette, and each has a job: teal is the plate and the primary action, marine is water, links and focus, olive is the hatching state, coral is only what is in season now, gold is only a live reading on teal, cream is lettering on plates. Everything else is a tonal step of those six. Type is one family, Archivo, used across its width axis: wide for the name and titles, regular for text; Martian Mono, narrowed, only for numbers that were measured.
 
-Confirmed rejections from the build: no photographic river hero; no white page with badges scattered as decoration; no chalkboard styled as a menu; no repeating pattern on any surface (the screen-printed wallpaper, the woodcut header and the stitched badge edges of the first pass were removed as childish); no kicker or eyebrow above any heading (the small woodtype-caps region labels on the shelf are level-three headings in their own right, not eyebrows over a larger title).
+Density is a reference book's, not a forum's: generous white margins, one dominant plate per view, states carried by weight and scale before color. The page layouts were kept deliberately from the previous site at the owner's request (December 15, 2026); the rebrand changed surfaces, type, color and components, not page structure. The retired "shop wall" world (shiplap and plank, chalkboard, enamel sign, wood rails, script wordmark, outfitter-patch badges, the leaping trout, Jost, Zilla Slab, Mr Dafoe, Courier Prime) is gone and must not come back.
 
 **Key Characteristics:**
-- Trout palette on shop materials; the page background is faint painted shiplap, never flat white and never a pattern.
-- Four named depth planes with scroll parallax on the rear planes only.
-- One reserved live color (chalk-yellow mono) that appears only on the chalkboard's date, offsets and gauge readings.
-- A strict four-state chalk vocabulary for hatch timing, used only on the board.
-- River badges follow the Campbell Outfitters manner, one silhouette, one fill and one mark per DNR fishing-report region, under a shared Ink edge and two solid keylines.
-- Supporting illustration is engraved SVG line art in one ink, authored as slots for commissioned art; the mark itself is the owner's full-color logo file.
-- Inner pages inherit these tokens through shadcn primitives and have not been individually restyled yet.
+- White account pages, deep-teal plates with a 1px cream inset keyline.
+- Six logo colors with fixed jobs; every other color is a tonal step of one of them.
+- Archivo across its width axis: 125% wide for the name and titles, 112.5% wide capitals for labels and actions, regular width for text.
+- Martian Mono at 87.5% width only for measured numbers.
+- State reads by weight and scale first, color second; evidence grades are set in the type.
+- One authored motion per plate: rows and leader lines draw on once as the plate enters view.
 
 ## Colors
 
-The rainbow trout supplies every hue; the shop supplies the surfaces those hues are painted on.
+The six colors of the flat trout, each with one job, plus a small family of tonal steps that make them usable as text, grounds and rules.
 
 ### Primary
-- **Olive Back** (`trout-back`): the trout's dorsal olive. Primary action fill (Find my flies), selected fish chips, the script on the sign, the Northeast Lower Peninsula badge fill, the Northwest badge's lettering and edge, the default map dot, and the scrollbar thumb. shadcn `--primary` maps here.
-- **Olive Back Deep** (`trout-back-deep`): hover and disabled fill for the primary button; the darker end of the same olive.
+- **Plate Teal** (#104D54): the plate field, the primary button, the key card's submit, selected chips, the solid evidence grade, the plate key, the engraved map ink, the active nav underline. As text on white it reads 9.5:1. Cream on teal is 8.0:1.
+- **Teal Deep** (oklch(0.33 0.055 206), about #033D43): hover and pressed fill for anything teal (buttons, chips, submit).
+- **Teal Night** (oklch(0.255 0.04 206), about #04282C): the footer, the ground under photograph bands and the lightbox. Cream on it reads 13.2:1 (computed for this file).
 
 ### Secondary
-- **Rose Band** (`trout-band`): the lateral stripe. The single accent: the peak chalk fill on the board, the current-page nav tab, text selection, the active badge stroke, and the map dot's hover ring.
-- **Rose Band Soft** (`trout-band-soft`): shadcn `--accent`; hover and focus fills inside menus and selects.
+- **Marine Water** (#105C88): water, links and the focus ring (`--focus`). The 30-day gauge trend line, filled month cells on the statewide map, caret color. On white it reads 7.2:1.
 
-### Tertiary
-- **Copper Fin** (`trout-fin`): every focus ring (3px solid, 2px offset), the caret, shadcn `--ring`, the Southwest Lower Peninsula badge fill, the Southeast badge's lettering and edge, and the Southwest map dot.
-- **Gill Red** (`trout-gill`): shadcn `--destructive` and the Southeast map dot.
-- **Lake Steel** (`trout-steel`): the Upper Peninsula badge fill and map dot; blue-grey lake steel.
+### Tertiary (the state and live colors, each reserved)
+- **Coral** (#FF806C): only what is in season now, at peak. The peak state on plates and the Peak status badge, always as a fill with ink lettering (ink on coral 6.65:1). Coral on white is 2.45:1 and is never a text color.
+- **Coral Soft** (oklch(0.94 0.04 30), about #FFE2DC): the pale coral step; defined as a token, defined as a token but not used by any component yet; if used, only as a pale ground for peak on white.
+- **Olive** (#9A9F51): the hatching state, as a 2px underline on plates and a badge edge on white. Olive on white is 2.82:1; it is never text on white.
+- **Olive Ink** (oklch(0.47 0.07 112), about #5C5F2E): olive's legible step; Hatching badge lettering (5.8:1 on Olive Soft, computed) (6.7:1 on white).
+- **Olive Soft** (oklch(0.945 0.035 112), about #EDF0D5): the Hatching badge ground.
+- **Gold** (#F4B42F): only live readings, and only on teal: today's date on Plate 1, gauge water temperatures, photograph dates in the lightbox, and the focus ring inside plates, bands, the footer and the lightbox. Gold on teal is 5.16:1; gold on white is 1.84:1 and is forbidden.
 
 ### Neutral
-- **Ink** (`ink`): all body text, every hard border, the badge edge, the sign's pinstripe and screw heads.
-- **Cream Belly** (`trout-belly`): text on olive and on the rails, the enamel sign face, the Southeast and Northwest badge fills, badge lettering and keylines on dark fills, primary-foreground.
-- **Wall** (`wall`): shadcn `--background`; the painted wall behind everything.
-- **Plank** (`plank`) and **Plank Shadow** (`plank-shadow`): shiplap plank face and the groove between planks; also shadcn `--secondary`, `--muted`, `--border`, `--input`, the fly-card image well, and the scrollbar track.
-- **Card** (`card`): the counter pad, fly cards, the evidence legend, offset tags, popovers. A touch lighter than the wall so paper reads as paper.
-- **Muted Foreground** (`muted-foreground`): secondary copy on cream, the region key under the map; about 6:1 on card.
-- **Board** (`board`) and **Board Deep** (`board-deep`): chalkboard slate and its recess.
-- **Chalk** (`chalk`) and **Chalk Dim** (`chalk-dim`): chalk lettering on the board; dim is the same chalk at 0.8 alpha for approaching and finished states, region labels, rules and legend text.
-- **Rail** (`rail`) and **Rail Deep** (`rail-deep`): header and footer wood, board frame, chalk tray, shelf ledges.
-- **Dirt** (`dirt`): counter-pad field labels and the engraving ink of every plate (river bend at 42% opacity, Michigan plate at full).
+- **Cream** (#FCEAC8): all lettering on plates, bands and the footer; primary-button text.
+- **Cream Dim** (cream at 78%): secondary lettering on plates (labels, folios, legends, captions). 5.55:1 on teal.
+- **Ink** (oklch(0.24 0.03 205), about #0B2326): body text on white (16.4:1, computed) and lettering on coral.
+- **Ink 2** (oklch(0.45 0.03 205), about #425A5D): secondary text, muted foreground, the inferred evidence grade. 7.34:1 on white.
+- **Paper** (oklch(1 0 0)): the page, cards, the key card, the header.
+- **Wash** (oklch(0.975 0.006 205), about #F2F8F9): hover grounds, secondary and muted fills, photo and placeholder grounds.
+- **Rule** (oklch(0.89 0.015 205), about #D0DEDF): borders, dividers, the header's bottom rule, river-card edges.
+- **Field Edge** (oklch(0.68 0.025 205), about #879DA0): input, select and chip borders (`--input`).
+- **Danger** (oklch(0.53 0.17 27), about #BA3630): errors and the "Still needed" line. 5.75:1 on white.
+
+### Region inks
+The five DNR regions on maps and keys use the logo's five hues at full strength, so they read apart at a glance: Upper Peninsula blue (oklch(0.6 0.14 241)), Northwest Lower olive (oklch(0.72 0.13 118)), Northeast Lower teal (oklch(0.64 0.1 192)), Southwest Lower gold (the logo gold), Southeast Lower coral (the logo coral). The owner asked for these on December 15, 2026, after dark steps of the same hues ran together. Region dots carry a thin teal-night edge (`.map-dot`) so the light fills hold on white paper; the statewide map draws its dots over an ink casing. They are categorical and always sit beside a legend or a region heading. On a map, coral and gold name a region, not a state; that is the one place they leave their jobs.
 
 ### Named Rules
-**The Reserved Live Color Rule.** `live` (chalk-yellow mono) appears only on the chalkboard and only on numbers and dates that came from a live source today: the date line, water temperatures, gauge reading times, region offsets. It is never used as a text color anywhere else, and the board never sets a static word in it.
+**The Coral Is Now Rule.** Coral marks only what is in season now, at peak. Not a hover, not a badge for "new", not a decoration, not a category, except the Southeast Lower region on maps (see Region inks).
 
-**The One Accent Rule.** Rose Band is the only warm accent on a screen. It marks peak on the board, the current page on the rail, selection, the active badge and the hovered map dot. It is not used for decoration, backgrounds, or a second call to action.
+**The Gold Is Live Rule.** Gold marks only a live reading (today's date, a gauge temperature, a photograph's date) and only on teal. A static number is not gold; gold on white is never used, except as the edged Southwest Lower region dot on maps (see Region inks).
 
-**The Ink Border Rule.** Anything that hangs on the wall or sits on the counter is outlined in Ink (1.5px on the counter card, 2px on cards, buttons and the sign, 2 SVG units on badges). Ghost or tonal borders belong only to small tags and the shadcn inner-page primitives.
+**The Marine Is Water Rule.** Marine is water, links and focus. On teal grounds, where marine would vanish, focus switches to gold.
 
-**The One Ink Rule.** Engraved illustration is drawn in a single color, Dirt, at hairline stroke weights with hatched fills; it never takes a second hue, a gradient or a photograph. The only full-color image on the shell is the owner's trout logo.
+**The Weight Before Color Rule.** A state must be readable in grayscale: peak is largest and boldest, hatching semibold and underlined, approaching regular and dimmer with a dotted underline, finished struck through. Color confirms; it never carries the state alone.
 
 ## Typography
 
-**Display Font:** Mr Dafoe (with Brush Script MT, cursive) as the wordmark placeholder until lettering is commissioned
-**Headline Font:** Zilla Slab (with Rockwell, Georgia, serif)
-**Body Font:** Jost (with system-ui, sans-serif)
-**Live/Mono Font:** Courier Prime (with Courier New, monospace)
+**Display Font:** Archivo (variable, wdth axis), with "Archivo Fallback", ui-sans-serif, system-ui
+**Body Font:** Archivo at regular width
+**Label/Mono Font:** Martian Mono (variable, wdth axis, narrowed to 87.5%), with ui-monospace, SF Mono, Menlo
 
-**Character:** Sign lettering on a working wall, restrained to a field-guide register. The slab is refined rather than heavy: bold and sentence case for titles, semibold uppercase and tracked for small labels. The script is a hand-painted placeholder that leans back only on the rail. The sans does all the quiet work, including the sign line and every badge; the mono types the numbers the shop chalked up this morning.
+**Character:** One grotesque used across its width axis. Wide and heavy it is the name and the titles, a catalog's confident capitals; at regular width it is a plain, readable reference text. Martian Mono is the instrument's voice, kept to numbers someone measured. Chosen by the owner from rendered specimens on December 15, 2026, replacing Jost. Both families load through `next/font/google` with the wdth axis.
 
 ### Hierarchy
-- **Display** (Mr Dafoe 400, clamp(3rem, 7.5vw, 4.75rem), 1): the sign's "Michigan Flies" in Olive Back, upright, no shadow. The rail wordmark is the same face at 1.9rem, rotated -2deg, with a 1px Rail Deep shadow. The footer and mobile sheet reuse `.script` at 1.875rem.
-- **Headline / Woodtype** (Zilla Slab 700, 1.875rem to 2.25rem via `text-3xl sm:text-4xl`, 1.05, -0.01em): section titles on the wall ("Pick your river", "Most asked for") and the counter card's question (1.5rem to 1.875rem). Sentence case, never tracked.
-- **Title / Woodtype caps** (Zilla Slab 600, 0.76rem to 0.875rem, 1.1, 0.16em, uppercase): shelf region labels (0.875rem) and footer column labels (0.76rem). The board title is the same face in uppercase at 0.14em, 1.125rem to 1.25rem, chalk-roughened.
-- **Body** (Jost 400, 1rem on a 17px root, 1.55): all paragraphs; secondary copy uses Muted Foreground and is bounded to `max-w-prose` or `max-w-md`.
-- **Scale** (September 29, 2026): the root is 17px (`html { font-size: 106.25% }`) because Jost reads a size smaller than it measures. The Tailwind steps are retuned in `@theme`: `text-xs` 0.8125rem (13.8px, 1.45), `text-sm` 0.9375rem (15.9px, 1.5), `text-base` 1rem (17px). Nothing on the site sets below 0.7rem (11.9px); the smallest badges and photo credits sit at 0.7rem to 0.74rem, and the board's small mono at 0.74rem to 0.76rem. Headings keep their rem sizes and grow with the root.
-- **Label** (Jost 600, 0.72rem to 0.82rem, 0.1em to 0.26em, uppercase): the sign line (0.26em), counter labels (0.16em, Dirt), board region labels (0.14em, Chalk Dim), badge names (0.1em, container-scaled), and the primary button (0.95rem, 0.12em). Rail nav links are Jost 500 at 0.8rem, 0.14em. Chip and tag text is the same sans at 0.7 to 0.8rem, medium, sentence case, not tracked.
-- **Live** (Courier Prime 400, 0.74rem to 1rem, tabular numerals): dates, temperatures, offsets, and reading times on the board; the date input on the counter card.
+- **Display / the name** (800, 125% wide, capitals, clamp(2.1rem, 5.6vw, 4.25rem) in the hero lockup, 0.875 to 1.0625rem in the header, line-height 1, tracking 0.03 to 0.04em): "Michigan Flies" only. There is no separate lettered wordmark; the name is always set in type.
+- **Headline** (700, 125% wide, sentence case, 1.5 to 3rem by section, line-height 1.08, tracking -0.01em): h1 and h2 on every page, section titles. All h1 and h2 elements are set 125% wide by the base layer.
+- **Title / plate title** (700, 125% wide, sentence case, 1.25 to 1.75rem, line-height 1.1): the heading on a plate ("Hatching now", "Top flies"), in cream.
+- **Body** (400, regular width, 1rem, line-height 1.55): running text. Secondary text 0.9375rem (15px); captions 0.8125rem (13px, the `text-xs` token). Measure is held by `max-w-prose` on long text.
+- **Label** (600, 112.5% wide, capitals, 0.75rem, tracking 0.08em): field labels on the key card (teal), plate labels and folios (cream dim), region headings and footer column heads.
+- **Product name** (700, 112.5% wide, capitals, 0.9375rem on cards, tracking 0.035em): a fly's name where it is sold.
+- **Action** (600 to 700, 112.5% wide, capitals, tracking 0.06em): full-size primary buttons, the key card submit, the card's Buy or Reserve.
+- **Numeral** (Martian Mono 400 to 600, 87.5% wide, tabular, 0.75 to 0.9375rem): temperatures, degree days, regional offsets, hook sizes, match scores, dates on prints and plates, the plate key.
 
 ### Named Rules
-**The Slab Titles Only Rule.** Zilla Slab appears at two settings, bold sentence-case titles and semibold tracked caps labels; it never sets body copy, badges, buttons or the sign line, all of which belong to Jost.
+**The Twelve Pixel Floor Rule.** Root size is 16px and no text anywhere is set below 0.75rem (12px).
 
-**The Mono Means Live Rule.** Courier Prime is reserved for numbers and dates that were measured or entered, not for labels, code, or decoration. If it is set in mono, a reader may trust it is a real reading.
+**The Measured Numbers Rule.** Martian Mono is only for numbers that were measured or counted (temperatures, degree days, offsets, hook sizes, dates). Prices and running text stay in Archivo with tabular figures.
 
-**The Badge Type Scales With The Badge Rule.** Badge lettering is sized in container-query units (name `clamp(0.75rem, 5.5cqi, 0.95rem)`, script sub-line `clamp(0.95rem, 7.2cqi, 1.3rem)`, text inset `19cqi 11cqi 7cqi`) so the mark and the lower keyline are cleared at every badge width.
+**The Width Carries Rank Rule.** 125% wide is the name and titles; 112.5% wide capitals are labels, primary actions and product names; regular width is everything a person reads at length. Do not set paragraphs wide or titles at regular width.
 
 ## Layout
 
-The page is a single full-bleed `.wall` with content sections centered in a 72rem container (`max-w-6xl`) with 1rem side padding. Sections are separated by 4rem of wall (`pb-16`), the last by 5rem. The first viewport is sign, then a 12-column split at `lg`: counter card seven columns, hatch board five (`grid-cols-[7fr_5fr]`, 1.5rem gap). Below `lg` the same three elements stack in order; the wall still runs edge to edge and the rails stay full width.
+Page layouts are the previous site's, kept by owner decision; new pages should follow the existing ones rather than invent new structure. Content sits in a centered 72rem container (`max-w-6xl`) with 1rem side gutters; sections are separated by about 4rem (`pb-16`). The home page's first viewport lays the valley photograph behind the header line, in the ground grade through the name and the top of the cards and masked to white below; the hero lockup centers the flat trout (14 to 25rem wide) over the name and its line. Beneath it, from 1024px, a two-column split at 7fr to 5fr: the key card on the left, Plate 1 on the right, stretched to equal height; below that they stack, key card first.
 
-The shelf opens with a two-column head at `sm` (`1fr 380px`): the title and a short paragraph on the left, the Michigan plate on the right (16rem wide on phones, full column above) with a five-swatch region key beneath it in 0.72rem Muted Foreground. Badges lay four across at `lg`, three at `md`, two at `sm` (never narrower than about 235px, so the lettering stays off its floor), and below `sm` become a horizontal snap-scroll row of 14.5rem patches with the next one peeking in that bleeds to the viewport edge (`-mx-4`). Each region sits on its own ledge with 2.5rem between ledges. Fly cards are a two-column grid on phones and four at `lg`. The header rail is 4rem tall and sticky; the footer rail carries the pine stand across the container, then a three-column grid at `md` (220px, 1fr, 1fr) with 2.5rem vertical padding.
-
-Spacing inside components follows the Tailwind 4 scale used in the build: 0.375rem between chips, 0.75rem between badges, 1.25rem between form fields, 1.25rem to 1.75rem card padding (the counter pad adds a 4rem to 5rem left inset), 1.5rem gutters. The counter card's foot carries a compact S/A/I key below the button, separated by a 1px Ink rule at 15% alpha, three columns at `sm`.
-
-Depth planes, in stacking order: `.plane-plate` (z 0, the engraved river bend at 42% opacity in Dirt, at least 1600px wide and centered, drifting -6% over the first 120vh of scroll), the shiplap and grain (`.wall` background with a 164px plank repeat and its `::after` grain at z 3, multiplied, 10% opacity), `.plane-near` (z 2, sign and board, drifting -2.5rem), `.plane-content` (z 2, sections), `.plane-front` (z 4, the counter card, still). Parallax runs only under `animation-timeline: scroll()` support and `prefers-reduced-motion: no-preference`; without either, the planes are static and complete.
+Photograph bands ("Caught on our flies", the river band) run full bleed on teal night under a teal wash heavy enough for cream lettering. River shelves are region headings followed by river cards: a sideways snap-scrolling row on phones, then a grid two, three and four across at 640, 768 and 1024px. Breakpoints in use: 420px (header and gauge grid), 640px, 768px (desktop nav appears), 1024px (the hero split and wide grids). Pages never scroll sideways; anything wider than the viewport is clipped.
 
 ## Elevation & Depth
 
-Depth is physical, not tonal. Objects that hang on the wall (sign, board, badges, cards) cast a soft, downward, warm-grey shadow keyed to Ink's hue (`oklch(0.2 0.02 60 / a)`), plus a hairline contact shadow so they read as resting against the shiplap. Objects that recess (the chalkboard slate) take inset shadows. Flat surfaces do not carry ambient shadow; the wall and the engraved plates have none.
+Mostly flat, with one lifted layer. White pages and rules are flat. Plates and the key card sit one step up on a long, soft, teal-tinted drop shadow, as if laid over the page, never hung. Cards lift a pixel or two on hover. All shadows are tinted with dark teal (oklch(0.2 0.045 206)), never neutral black, and never hard or offset.
 
 ### Shadow Vocabulary
-- **Hung sign** (`box-shadow: inset 0 0 0 5px var(--trout-belly), inset 0 0 0 6px var(--ink), 0 14px 28px -12px oklch(0.2 0.02 60 / 0.4)`): the enamel sign; the two insets are its 1px Ink pinstripe 5px inside the edge.
-- **Counter pad** (`box-shadow: 0 18px 30px -14px oklch(0.2 0.02 60 / 0.5), 0 1px 0 0 oklch(0.2 0.02 60 / 0.25)`): the order card and, in lighter form (`0 12px 22px -14px oklch(0.2 0.02 60 / 0.55)`), fly cards and the evidence legend.
-- **Board** (`box-shadow: inset 0 0 0 2px var(--rail-deep), inset 0 0 40px oklch(0 0 0 / 0.35), 0 18px 30px -14px oklch(0.2 0.02 60 / 0.6)`): the chalkboard, recessed inside its 8px Rail frame.
-- **Patch** (`filter: drop-shadow(0 3px 0 oklch(0.2 0.02 60 / 0.35)) drop-shadow(0 8px 12px oklch(0.2 0.02 60 / 0.25))`): river badges at rest; on hover the badge lifts 3px, tilts -1deg, and the filter becomes `drop-shadow(0 10px 10px oklch(0.2 0.02 60 / 0.35))`.
-- **Button** (`box-shadow: 0 10px 18px -8px oklch(0.2 0.02 60 / 0.55)`): the primary submit; hover deepens to `0 14px 22px -10px / 0.6` with a -1px lift, active drops to `0 6px 12px -8px / 0.5` with a +1px press.
-- **Rail** (`box-shadow: 0 6px 14px -8px oklch(0 0 0 / 0.5)`): header trim casting onto the wall; the footer mirrors it upward.
-- **Ledge** (`box-shadow: 0 8px 12px -6px oklch(0 0 0 / 0.55)`): the 12px shelf under each badge region, and the chalk tray under the board (`0 6px 10px -4px oklch(0 0 0 / 0.5)`).
+- **Plate lift** (`box-shadow: 0 28px 48px -28px oklch(0.2 0.045 206 / 0.65)`): plates.
+- **Key card lift** (`box-shadow: 0 1px 2px oklch(0.2 0.045 206 / 0.08), 0 28px 48px -28px oklch(0.2 0.045 206 / 0.55)`): the fly finder's white card over the valley.
+- **Action lift** (`box-shadow: 0 10px 18px -12px oklch(0.2 0.045 206 / 0.7)`; full-size primary buttons use `0 8px 16px -12px` at 0.7): primary actions.
+- **Card hover** (`box-shadow: 0 0 0 1px color-mix(in oklch, var(--teal) 55%, var(--paper)), 0 16px 28px -18px oklch(0.2 0.045 206 / 0.5)` with `translateY(-2px)`): linked fly cards; river cards use `0 12px 22px -16px` at 0.5 with `translateY(-1px)`.
+- **Plate key** (`box-shadow: 0 4px 10px -6px oklch(0.2 0.045 206 / 0.6)`): the rank number on a fly photograph.
 
 ### Named Rules
-**The Hung Object Rule.** A shadow means the object is physically on the wall: it is offset downward, blurred, warm grey, and paired with a hard Ink border. Hard offset shadows without blur are not used; the badge's 3px contact drop is the patch's own thickness, under a blurred cast.
-
-**The Front Plane Holds Still Rule.** Only the engraved plate and the near plane move on scroll; the counter card and the rails never do.
+**The Laid, Not Hung Rule.** Depth is a soft teal-tinted fall below a surface. No hung-object shadows, no hard offsets, no paper grain or textures.
 
 ## Shapes
 
-Corners are soft-but-cut, the radius a fraction of the object's size, never fully pill except on chips. The base radius is 0.5rem (`--radius`); shadcn scales it 0.6x to 2.6x. On the wall: enamel sign 0.9rem, counter card 0.75rem, primary button 0.6rem, fly cards and badge focus 0.5rem, board slate 0.4rem, nav tabs 0.35rem, chalk marks 3px, stamps and small tags 2px, fish chips full pill.
+Small, consistent corners. Plates, the key card, buttons and river cards use a 6px radius (0.375rem, the `--radius` token); shadcn cards round to about 8px (0.525rem); inputs 0.3rem; nav links and field prints 0.25rem; the plate's inset keyline, the peak state and the plate key 0.2rem; evidence badges 3px. Chips (fish, setup, region filters) and status badges are pills. Lines are hairlines: 1px rules in Rule on white and cream at 20 to 22% on teal; leader lines are 1px ending in a 5px dot. Maps keep the engraved single-ink line style in teal.
 
-Borders are hard Ink lines: 1.5px on the counter card, 2px on cards, buttons and the sign (3px on the compact sign), 2 SVG units on badges; the board's frame is an 8px Rail border with a 2px Rail Deep inset. Small tags (the offset tags on the shelf, the "reference photo" label on fly cards) use a 1px Ink line at 40 to 50% alpha on a Card fill. Rails carry a 3px Rail Deep edge on the side facing the page.
-
-Silhouettes carry meaning. Each DNR fishing-report region owns one badge outline, drawn in a 160x80 viewBox with two solid keylines inset (outer at 94% scale, 1.6 stroke; inner at 88.5%, 0.8 stroke, 80%) in the badge's text color: Upper Peninsula a pointed shield, Northwest Lower an arch, Northeast Lower a rounded plate (14-unit corners), Southwest Lower a hexagon, Southeast Lower an oval. A small mark sits at the top of every badge, drawn in the text color: white pine (U.P.), rising-trout ring (Northwest), dry fly (Northeast), hook (Southwest), sedge (Southeast). Chalk marks are roughened by an SVG turbulence filter (`#chalk-rough`) so no chalk edge is geometrically clean. Engraved plates are hairline strokes (0.55 to 2.2 units) with fine hatched pattern fills for water and ground. Slight rotations are part of the form language: script -2deg on the rail, badges -1deg on hover, the finished strike -2deg, the stamp -4deg; the sign itself is square.
-
-### Named Rules
-**The Badge Shape Per Region Rule.** A river badge's outline, fill and lettering color are decided by its region and nothing else; its mark is the river's own place, a small Michigan plate in the lettering color with the river as a ringed dot (the region marks remain as the fallback when a badge has no coordinates): U.P. shield in Lake Steel, Northwest arch in Cream with Olive lettering and edge, Northeast plate in Olive Back, Southwest hexagon in Copper Fin, Southeast oval in Cream with Copper lettering and edge. All five share the same 2:1 ratio, the ink-colored edge, two solid keylines, a caps name and a script sub-line, so the shelf reads as one set. An active badge thickens its edge to 5 units and turns it Rose Band; it does not change shape or fill.
+**The Inset Keyline Rule.** Every plate carries a 1px cream keyline at 20% opacity, inset 0.4rem from its edge, as on a printed color plate. A teal panel without the keyline is not a plate.
 
 ## Components
 
 ### Buttons
-- **Shape:** softly cut corners (0.6rem) with a 2px Ink border.
-- **Primary (`.counter-submit`):** Olive Back fill, Cream Belly Jost 600 caps at 0.95rem with 0.12em tracking, 3.25rem tall, 1.5rem side padding, the Button shadow. Icon is a 1rem arrow inline after the label.
-- **Hover / Active / Focus:** hover deepens to Olive Back Deep and lifts 1px; active presses 1px; focus is the global 3px Copper Fin outline. Transitions run 160ms on `cubic-bezier(0.16, 1, 0.3, 1)`.
-- **Disabled:** stays Olive Back Deep on Cream at 85% opacity with `not-allowed`; it keeps its color so the form never reads as greyed out.
-- **shadcn variants (inner pages):** `default` is Olive Back on Cream at 2rem tall, 0.5rem radius, hover to 80% alpha; `outline`, `secondary`, `ghost`, `destructive`, and `link` map onto Plank, Muted, and Gill Red through the tokens. These have not been restyled to the wall.
+Confident and quiet: solid teal, cream lettering, small corners.
+- **Shape:** gently rounded (0.375rem).
+- **Primary:** teal ground, cream text. At default (2.5rem) and large (3rem) sizes it speaks in the name's voice: 112.5% wide capitals, tracking 0.06em, with the action lift. Small primaries (filters, segmented pickers) stay in sentence case at regular width.
+- **Key submit:** the one primary action on the key card: 3.25rem tall, 1.75rem side padding, 0.9375rem bold wide capitals, a trailing arrow icon (Lucide `ArrowRight`), anchored bottom right.
+- **Hover / Focus:** hover fills teal deep; press moves down 1px; focus is a 2px marine outline at 2px offset (gold on teal grounds).
+- **Outline / Ghost:** white with a Rule edge, hover to Wash; ghost icon buttons in the header are teal on Wash hover.
+- **Product action:** on fly cards, Buy or Reserve as a teal-outlined small button in wide capitals that fills teal with cream on hover.
 
 ### Chips
-- **Fish toggles (`chip-fish`):** full pill, 2.25rem tall, 0.75rem side padding, Card fill, 1px Ink border at 60% alpha, Jost 500 at 0.8rem sentence case. Selected: Olive Back fill, Cream text, full Ink border. Species not documented in the chosen river drop to 45% opacity with a title tooltip.
-- **Offset tags and photo labels:** 2px-radius rectangles, 1px Ink at 40 to 50% alpha on Card, Jost 500 at 0.7 to 0.76rem.
-- **Evidence badge (S/A/I):** shadcn outline `Badge` in mono at 0.75rem, pill. See the drift note in Do's and Don'ts.
+- **Style:** pill, 2.25rem tall, white ground, Field Edge border, 0.875rem medium ink.
+- **State:** hover takes a teal edge and Wash ground; selected is solid teal with cream text (hover teal deep). Options that do not apply (a fish not documented in the chosen river) drop to 45% opacity but stay pressable.
+
+### Status and evidence badges
+- **Status (white pages):** weight first. Peak: coral fill, ink, bold. Hatching: Olive Soft fill, olive edge, Olive Ink, semibold. Starting soon: white, Field Edge border, medium ink. Out of season: Wash, Ink 2, regular.
+- **Evidence grade:** a 1.5rem square, 3px corners, 112.5% wide letter. S (scientific or agency) is solid: teal fill, cream, extra bold. A (angler consensus) is an outline: white, teal keyline, teal letter at medium weight. I (inferred) is a dashed Ink 2 hairline with a light italic letter. A tooltip spells out the grade. The grade must stay visible wherever a claim is shown.
 
 ### Cards / Containers
-- **Counter card (`.counter-card`):** Card fill with 32px pencil rules (1px, `oklch(0.62 0.05 60 / 0.12)`, offset 14px), 1.5px Ink border, 0.75rem radius, the Counter pad shadow, 1.25rem to 1.75rem padding with a 4rem to 5rem left inset. Field labels are Jost 600 caps in Dirt at 0.72rem, 0.16em. The foot carries the S/A/I key: three evidence badges with a bold two-word name and a short source list in 0.75rem Muted Foreground, then a one-line link to the data page.
-- **Plain wall card:** Card fill, 2px Ink border, 0.5rem radius, the lighter counter shadow, 1.5rem to 2rem padding. Used for fly cards (with a 4:3 Plank image well and a "Reference photo, not our tie" tag) and the evidence legend.
-- **shadcn `Card`:** 0.75rem radius (`rounded-xl`), Card fill, a 1px Ink ring at 10% alpha, 1rem spacing. Inner pages use this; it has not been restyled to the wall.
+- **Plate:** the answer surface. Teal, cream lettering, 0.375rem corners, plate lift, inset cream keyline, 1.5 to 1.75rem padding. Holds a plate title, plate rules between parts, plate labels, and on the home page a folio ("Plate 1") in the bottom corner. Use for anything that is the answer to "what now": the hatch board, the fly finder's ranked flies, the results loading state. Fly cards inside a plate stay white.
+- **Key card:** the input surface. White, a 1px teal keyline (teal at 32% over white), 0.375rem corners, key card lift, 1.25rem padding on phones and 2rem on desktop. A headline question, teal field labels, fields, then the key submit at its foot. Use for a form that produces a plate.
+- **River card:** a river in a shelf. White, Rule edge, 0.375rem corners, at least 4.25rem tall; a small engraved Michigan outline in teal with the river's dot in its region ink inside a paper ring, the river name (600, 0.9375rem) and a short line in Ink 2. Hover darkens the edge toward teal, lifts 1px and underlines the name; the current river gets a full teal edge.
+- **Fly card:** a pattern or a product. A shadcn card (about 8px corners, a 10% ink ring) with a 4:3 photograph or the engraved hook placeholder, the product name in wide capitals, the evidence grade, badges for category, hook sizes (mono) and up to three colors with a "+n" count, then reasons, techniques and a footer above a Rule line with price and the product action. The whole card is one link (a stretched link); hover lifts 2px, rings teal and underlines the name. In a ranked answer the card gains a plate key (its rank in mono on a teal tab over the photograph) and its reasons hang on leader lines.
+
+### Leader lines
+Each reason on a ranked fly card starts at a 5px teal dot with a 1px teal line to the text, centered on the first line. On hover or focus of the card the dot scales 1.5x. When the answer plate enters view, the leaders draw from left to right, card by card in rank order (110ms per rank, 90ms per line, 640ms each).
 
 ### Inputs / Fields
-- **Counter fields:** shadcn `Input` and `SelectTrigger` raised to 2.75rem tall with an explicit Card fill; 1px Plank Shadow border, 0.5rem radius, 0.625rem side padding, Jost at 1rem (0.875rem at `md`). The date field sets in Courier Prime. The river select groups its options under the five DNR region labels.
-- **Focus:** border shifts to Copper Fin with a 3px Copper Fin ring at 50% alpha (shadcn), under the global 3px Copper Fin outline.
-- **Invalid / Disabled:** Gill Red border and 20% ring; disabled at 50% opacity on a half-alpha Plank fill.
+- **Style:** 2.75rem tall in the key card (2.5rem elsewhere), white, 1px Field Edge border, 0.3rem corners, 1rem text (0.9375rem from 768px). Date inputs are set in Martian Mono and stripped of iOS chrome so they fill their column.
+- **Focus:** border turns marine with a 3px marine ring at 50%.
+- **Error / Disabled:** danger border and a 3px danger ring at 20%; disabled at 50% opacity. Missing answers on the key card are named in a Danger "Still needed" line and focus moves to the first gap.
 
 ### Navigation
-- **Rail (`.rail`):** Rail fill with a vertical highlight-to-shade gradient and a 142px board-seam repeat, 3px Rail Deep bottom edge, the Rail shadow, 4rem tall, sticky at z 40. Wordmark left in script at 1.9rem rotated -2deg; links right in Jost 500 caps at 0.8rem with 0.14em tracking, 0.5rem by 0.65rem padding, 0.35rem radius.
-- **States:** hover is a 10% white wash (140ms); current page is a Rose Band tab with Ink text; focus is the global Copper Fin outline.
-- **Mobile:** below `md` the links collapse into a right-side `Sheet` painted Rail with a script title and the same `.rail-nav` links stacked. The cart icon stays on the rail.
-- **Footer:** the same rail, edge on top, opened by the engraved pine stand in Cream at 50% opacity across the container, then the trout logo at 140px, the script name, the woodtype-caps tagline, and two columns of small Cream body copy at 90% opacity.
+- **Header:** slim (4rem), white, sticky, a Rule line beneath. Left: the trout's head on a marine tile (2rem square, 1.75rem on phones; a cream keyline holds its teal back against the tile) and the name in wide capitals (the name hides between 768 and 1023px). Right: eight text links (Archivo 500, 0.9375rem, ink), then search and cart icon buttons in teal.
+- **States:** hover turns a link teal and draws a 2px teal underline from the left (220ms); the current section stays teal, semibold, underlined (`aria-current="page"`).
+- **Mobile:** a menu icon opens a right-hand sheet with the trout and name and the same links at 1.0625rem, ruled between.
+- **Footer:** teal night, cream text, the trout (up to 180px) and the name, then two columns under label headings on how the timing works and on regulations and credits. Footer labels are cream dim; focus is gold.
 
-### Enamel Sign (signature)
-Cream Belly enamel face, 2px Ink border, 0.9rem radius, a 1px Ink pinstripe drawn with two inset box-shadows (5px cream, 6px Ink), four 11px Ink screw heads at the corners at 80% opacity, the Hung sign shadow, and a 44rem maximum width. Inside: the owner's leaping trout logo (`public/photos/illustration/trout-logo.svg`, full color, transparent) at 260px max, the script name in Olive Back pulled up 0.3em into the logo, and the sign line in Jost 600 caps at 0.26em tracking. The compact variant (3px border, logo at 140px, no sign line) is available for inner pages.
+### The hatch board (Plate 1)
+The home page's plate: "Hatching now" with today's date in gold numerals, then each DNR region as a row (label and offset in days in mono) with up to four hatches in the state vocabulary plus the latest finished one struck through; then "Water today" with six gauge temperatures in gold mono and their reading times in cream dim; then a legend of the four states and the folio. Every hatch links to its page and announces its state to screen readers.
 
-### Engraved Plates (signature)
-Three SVG plates drawn in Dirt with `currentColor` strokes and hatched pattern fills, each a slot sized for commissioned art. `RiverBend` (1600x420, `preserveAspectRatio="xMidYMax slice"`) is the rear plane behind the first viewport: white pine and cedar on a far ridge, a river bend with riffle lines and a rising ring, at 42% opacity. `MichiganMap` (a 0 to 100 box, both peninsulas hatched, 0.55 outline, a faint 0.25 graticule) plots every river as a 1.5-unit linked dot with a 0.3 Ink stroke, colored by region; hover grows the dot to 2.6 with a 0.6 Rose Band ring. `PineStand` (800x130) runs over the footer in Cream at 50%. Plates carry an `aria-label` when they are content (the river bend, the map) and are hidden when decorative (the pine stand).
+### Photograph bands and field prints
+Owner photographs carry the photograph grade by use. A print (galleries, the spawn page, the lightbox) keeps its color under a light matte grade: blacks lifted into teal, a cool foot, saturation at 74%. A ground (the home hero, the two home bands, river and collection banners) takes the same grade pushed: color at half, the frame laid under teal, so May reads as May and sand as sand, never as snow. Prints sit with a caption beneath (date in mono); fish lead a gallery and scenes follow. On the home page grounds sit in teal-night bands under a teal wash so cream headlines and captions hold, and the hero's scrim centers on the name and its line (the line holds 5.6:1 or better at its brightest pixel, measured December 17, 2026). Prints open in a native-dialog lightbox on deep teal with the caption, a gold date, and round cream-edged controls.
 
-### Hatch Board (signature)
-Board fill under a fine noise SVG and two faint radial highlights, an 8px Rail frame with a 2px Rail Deep inset and a 40px inner vignette, 0.4rem radius, a chalk tray 18px below (Rail Deep, 10px tall, inset 8% each side). Title in Zilla Slab caps at 0.14em, chalk-roughened, with the live date in mono at the right. Rules are dashed chalk (6px on, 3px off, 2px tall, 80%). Region rows are a 6.5rem label column (Jost 600 caps at 0.72rem in Chalk Dim, the DNR region abbreviated, with the offset in `live` beneath) beside a wrapping row of hatch names. Water readings sit in a two-column list (one column below 420px) with river names as board links and readings in `live` at 1rem with the time at 0.74rem. A legend row repeats the four states at 0.76rem.
-
-Rows draw on once as the board enters view: `clip-path` wipes left to right over 620ms on the same spring curve, staggered 70ms per row via `--i`, only inside `.board-reveal[data-reveal="in"]` and only without reduced motion. Rows are visible by default, so timing never hides content.
-
-**The State Vocabulary Rule.** Hatch timing on the board is spoken in exactly four chalk states, each one treatment, all in Jost 500 at 0.95rem on the roughened filter: approaching is Chalk Dim inside a hand-dashed 1.6px box; hatching is Chalk with a 3px chalk underline; peak is Ink on a rough Rose Band fill at 600 weight with 0.45rem side padding; finished is Chalk Dim at 85% struck through by one 2.5px stroke rotated -2deg. No other color, icon, or weight signals state, and the vocabulary is used only on the board.
-
-### River Badge (signature)
-An SVG patch, 2:1, in a `badge-link` that is a block with a 0.5rem focus radius, the badge itself a container (`container-type: inline-size`). Fill, edge, lettering color, silhouette and mark per region (see Shapes): the shape path filled with `--badge` and stroked 2 units in the edge color with round joins, the same path repeated twice as solid keylines in the text color, the region mark translated to (80, 18), the Patch shadow. Text is centered: the river name in Jost 600 caps with 0.1em tracking and `text-wrap: balance`, and a script sub-line (region name or a river note) at 95%. Hover and focus lift 3px, tilt -1deg, and deepen the shadow over 180ms. Badges sit on a `.shelf` whose 12px Rail-to-Rail Deep ledge extends 0.5rem past each side.
-
-### Photographic Grounds (signature)
-
-Three of the owner's photographs carry the home page's ground (September 29, 2026). Behind the first viewport the rear plane is the river valley itself (`.plane-photo`): the valley frame at 34% opacity, desaturated and warmed toward the wall, masked to nothing by the bottom of the viewport, drifting on scroll as the engraved plate did. Between the finder and the shelf, "Caught on our flies" (`.catch-band`) is a dark band on the run we swing, the casting frame at 50% brightness under a warm ink gradient, with two hero prints of a steelhead and a Chinook cropped to 4:4.6 and set larger than the prints elsewhere. The shelf sits on the hummock frame at 16% (`.shelf-ground`), full-bleed and masked top and bottom, so the badges hang on a wall that is faintly the river's edge. The engraved river-bend plate is no longer used on the home page; `RiverBend` remains for the shell.
-
-### Field Prints (signature)
-
-The owner's own photographs hang on the wall as prints (`.field-print`): a Cream matte with 0.55rem sides and 0.7rem foot, a 1px Ink edge, a 3px radius, the Counter pad shadow, and a caption in Jost 0.8rem with the date beneath in Courier Prime 0.72rem in Dirt. Prints in a row hang a degree off square (`--tilt`, alternating) and settle square on hover. The home page carries five of them across the river band (`.river-band`): the river's own tannin water as a full-bleed photograph at 55% brightness under a warm ink gradient and grain, between two Rail-deep rules. River and collection pages open with a banner (`.field-banner`, 21:8, 4:3 on phones, 1.5px Ink edge, 0.75rem radius) captioned bottom-left over a gradient. Species pages show up to two prints of that fish above the iNaturalist photographs. Records live in `src/data/field-photos.ts`; files are stripped JPEGs under `public/photos/field/` with a credit comment. Rails and shelf ledges carry a real plank grain from one of these photographs (`/textures/plank-grain.jpg`, 800x377, soft-light).
-
-### River Map (signature)
-
-The statewide river map (`/rivers/map`, `RiverAtlas`, December 14, 2026) is the Michigan plate worked as an instrument: every river on the site at its true place, a fish and a month to narrow it, and the shop's card for the river you pick. It is an engraved plate on card paper, not a web map, so it has no tiles, pins or popup bubble. Every line and dot is a non-scaling stroke and every name is set in screen pixels, so the line work keeps its weight and the lettering its size at every zoom.
-
-- **Plate (`.atlas-plate`):** Card paper, a 2px Ink edge, 0.75rem radius and the Counter pad shadow; it hangs on the wall like the counter card. From 1024px its height is `clamp(32rem, calc(100svh - 18.75rem), 58rem)`; below that it is `max(24rem, calc(100svh - 19rem))`, which leaves a strip of page under it on a phone so the page still scrolls past a map that pans. The title, river list, filter rows, line key and sources line sit on the wall outside the plate.
-- **Water:** the lakes are a pale Lake Steel wash (15% Lake Steel in Card). Three engraved water lines follow every shore at 5, 9.5 and 15 screen pixels out, each under a pixel wide and fainter as they go (42%, 34% and 28% Lake Steel in Card), the same distance from the shore at every zoom. The land across the water (the neighboring states and the provinces) is plain Card paper with a faint Dirt edge (0.8px at 50%) and no hatch. The boundary rivers (St. Marys, St. Clair, Detroit) are filled with the lake wash and left unstroked, so no line is drawn across a mouth. The far shores fade into the plate's paper over a margin just inside the edge they were cut at, and the view is clamped to stay inside the water drawn in full; the fade is reached only on a plate wider than all of it.
-- **Michigan:** a plank tint (45% Plank in Card), the Dirt hatch (1.2px bars every 6 screen pixels at -32deg, 26% opacity, the same spacing at every zoom), and a 1.25px Dirt shore line. Isle Royale is drawn as Michigan.
-- **Rivers:** all in Lake Steel. The hand-profiled reaches are 2.4px over a 5px Card halo; the DNR-planted streams are 1.3px hairlines at 80%. Under a fish or month filter, every river outside it falls to a 1px Lake Steel ghost at 30% and its dot to a small Dirt dot at 35%; a ghosted river can't be picked on the map, except the one whose card is already open.
-- **Region dots:** one dot per river, at the reach its page covers, in the plate's region colors (the `.map-dot` table) inside a 1.1px Ink ring: 9px for profiled reaches and 6px for DNR streams (7px and 4.5px on plates under 640px wide).
-- **Rose Band:** reserved for the river under the pointer and the river picked. Hover draws the river in Rose Band at 2.8px over a 6.5px Card halo; the picked river is 4.4px over 9px, and its dot gains a Rose Band ring between two Card rings. No filter match, region, town or control on the plate is Rose.
-- **Lettering:** towns in Jost 500 at 12.5px in Ink with a 3.2px Card halo, beside a 2.4px Card dot ringed in Ink, set right of the dot or else left of it; the smallest town admitted shrinks as the view zooms in (cities only on a phone's whole state, villages of 800 at county scale), at most 48 at once. Lake names in woodtype caps tracked 0.32em, 12px to 18px with zoom, in a deep Lake Steel (62% Lake Steel in Ink), shown once the lakes are wide enough on screen to hold them, the bays later still. Neighbor names in the same caps tracked 0.42em, 12px to 15px, in Dirt at 62%, quieter than the lakes. No name sets under the site's 0.7rem floor.
-- **Fish chips (`.atlas-chip`):** the fly finder's fish chips (see Chips): full pill, 2.25rem tall, 0.75rem side padding, Card with a 60% Ink edge, Jost 500 at 0.8rem; hover takes a Plank fill and the full Ink edge. Pressed (`aria-pressed="true"`) is Olive Back with Cream lettering and the full Ink edge, Olive Back Deep on hover. The row is a roving-focus toolbar led by "Any fish", labeled "Fish" in a Dirt counter label from 640px; below 640px it scrolls sideways to the viewport edge.
-- **Month strip (`.atlas-month`):** the card's month cells as twelve buttons: 2.25rem tall, 2.6rem wide from 640px (a twelve-column grid of initials below), 0.4rem radius, the chip's edge and type in tabular numerals. Each fills from its foot in Lake Steel (30% in Card) to the share of the chosen fish's rivers that have it in season that month, so the strip reads as the run before a month is pressed; the fill eases to a new share over 320ms. This month carries a short dash over its label (0.7rem by 2px in the lettering color: Ink, Cream when pressed), never a ring, so it is not mistaken for focus. Pressed is Olive Back with Cream lettering, its fill drawn in Olive Back Deep. Beside the strip, under it below 1024px, one line of `text-xs` Muted Foreground gives the count ("47 of 140 rivers have steelhead in season in March."), says in words what the shading and the dash mean, and offers "Show every river".
-- **Region key (`.atlas-regions`, `.atlas-region`):** from 1024px the region buttons hang on the plate under the zoom buttons as one panel: Card, a 1.5px Ink edge, 0.4rem radius, the zoom buttons' cast, "Whole state" then one region a row, 2rem tall in Jost 500 at 0.8rem, each with its 10px region dot; hover is Plank. The dots are the map's key to the region colors. Below 1024px the same buttons are fish chips in a row above the map, scrolling sideways below 640px.
-- **Zoom buttons (`.atlas-zoom`):** 2.5rem squares at the plate's top left, Card, a 1.5px Ink edge, 0.4rem radius, a small cast (`0 6px 12px -8px oklch(0.2 0.02 60 / 0.55)`), plus and minus icons; hover Plank, press 1px, 45% and `not-allowed` at either end of the zoom. The card's close button is the same button. The scale bar sits bottom left (Jost 500 at 0.75rem in Ink over a 1.5px Ink bracket, a round number of miles 48px to 120px long), and the hover name is a 2px-radius Card tag with a 50% Ink edge, set on the side of the pointer away from the card.
-- **Card (`.atlas-card`):** a plain wall card pinned 0.75rem inside the plate's top right: 22rem wide, 2px Ink edge, 0.5rem radius, the lighter counter shadow, 1.25rem padding, never taller than the plate or the window, scrolling inside. Below 640px it is a sheet from the plate's bottom edge: full width, a 2px Ink top edge only, 0.75rem top corners, an upward cast, at most 66% of the plate. In order: the river name in woodtype at 1.25rem; its region dot, region and nearest town in Muted Foreground; a 2px-radius tag saying how the record was made; "Also here" links to rivers under the same tap; then "Fish by month" and "Gear rules" under 15% Ink rules with woodtype-caps labels at 0.76rem (each fish with its A/B/C letter in a small tag and a compact month grid; each reach with its tackle and season), and a source line that ends "Confirm with the DNR before you fish."
-- **Card foot (`.atlas-card-foot`, `.atlas-action`):** the actions ride the card's bottom edge (`position: sticky`) on Card over a 15% Ink rule and a short upward cast, so the fish and rules scroll under them and the way on to the fly finder is never below the fold. Two actions share the row: "Find flies" in Olive Back with Cream lettering (Olive Back Deep on hover) and "River page" in outline (Card, Plank on hover). Both are 2.5rem tall (2.25rem on the sheet), with a 2px Ink edge, 0.6rem radius, Jost 600 caps at 0.8rem tracked 0.1em and a small cast; they lift 1px on hover and press 1px.
-- **Motion:** every framed jump (a tapped or listed river, a region, the zoom buttons, a double click, the arrow keys, a filter that leaves nothing in view) is one 560ms glide on a quartic ease-out, the zoom interpolated geometrically; a framed river pulls the view in no further than eight times the whole-state fit. Drag, pinch and wheel follow the hand directly. The card rises 10px and fades in over 260ms on `cubic-bezier(0.16, 1, 0.3, 1)`. When a card opens, the page scrolls the least it takes to bring the whole plate on screen, keeping the plate's top clear of the sticky rail. Under reduced motion the glide is a cut, the card appears in place, the page scroll is instant, and the month fills do not animate.
-
-**The Constant Line Rule.** Map line work is specified in screen pixels, not map units: shore lines, water lines, river weights, halos, dots and the hatch spacing are the same on screen at every zoom.
-
-**The Names Clear Rule.** Names are placed fresh for every view, in a fixed order: the plate's furniture first (zoom buttons, region key, scale bar, card), then lakes, bays, the land across the water, and towns largest first. A name that would sit over the furniture, over another name, or off the plate is not set; it waits for a zoom with room for it.
-
-### Browser Surfaces
-Selection is Rose Band with Cream text; focus-visible is a 3px Copper Fin outline offset 2px; the caret is Copper Fin; scrollbars are Olive Back thumbs (12px, 3px Plank inset, 8px radius) on a Plank track. Links underline at 1.5px with a 0.18em offset. Headings balance, paragraphs use `text-wrap: pretty`, tables and `.tabular` use tabular numerals.
-
-### Night variant
-A `.dark` scope exists that moves the wall to a deep board green (`oklch(0.27 0.03 140)`), Chalk for foreground, and a pale olive primary. It is defined and token-complete but is not the shipped scene; the site is daylight by default and no toggle is exposed.
+### Motion
+One authored moment per plate. `PlateReveal` arms a plate just before it enters view and, at 20% visibility, plays it once: hatch rows wipe in left to right (620ms, 70ms stagger), ranked leaders draw on (above). Content is visible by default, nothing is hidden by timing alone, and under reduced motion nothing animates. The only other authored motion is the results loading plate, a loading state rather than a reveal: a fly drawing and four status lines write on while the answer is computed. Easing throughout is `cubic-bezier(0.16, 1, 0.3, 1)`; state transitions run 140 to 220ms.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** paint every viewport with the wall (`.wall` with its faint plank repeat and 10% grain); a new page that shows flat `--background` alone has left the world.
-- **Do** outline hung and counter objects in Ink (1.5 to 2px cards and buttons, 2px sign) and give them a downward warm-grey shadow keyed to `oklch(0.2 0.02 60)`.
-- **Do** set section titles in Zilla Slab 700 sentence case, and small woodtype labels in Zilla Slab 600 uppercase with 0.16em tracking; set every other word, including the sign line and badges, in Jost.
-- **Do** reserve Courier Prime and the `live` color for measured numbers and dates on the board, and keep the four chalk states as the only hatch-timing language.
-- **Do** give each DNR region's river badge its own silhouette, fill and mark from the fixed table, all on the shared Ink edge with two solid keylines, and size badge type in container units.
-- **Do** draw supporting illustration as engraved line art in Dirt (hairline strokes, hatched fills, one ink) sized as a slot for commissioned art; use the owner's trout logo file for the mark.
-- **Do** put focus in Copper Fin (3px outline, 2px offset) and the current nav item in a Rose Band tab.
-- **Do** keep parallax on the rear planes only and respect `prefers-reduced-motion`; content must be complete with motion off.
-- **Do** draw a map as an engraved plate on Card paper (Michigan in plank tint and Dirt hatch, the lakes in a Lake Steel wash with three water lines, rivers in Lake Steel), with its line work at constant screen weights and its names set in screen pixels, clear of the plate's furniture and of each other.
+- **Do** use the flat trout at `public/photos/logo.svg` wherever the brand appears, and set the name in Archivo 125% wide capitals beside it.
+- **Do** put answers on a plate (teal, cream lettering, inset keyline) and inputs on a key card (white, 1px teal keyline), as the home page and the fly finder do.
+- **Do** carry a state with weight and scale first: peak boldest and largest, hatching semibold, approaching regular and dimmer, finished struck.
+- **Do** show the evidence grade on every claim, set in the type: S solid, A outline, I dashed light italic.
+- **Do** set measured numbers (temperatures, degree days, offsets, hook sizes, dates) in Martian Mono at 87.5% width; set prices in Archivo with tabular figures.
+- **Do** switch the focus ring to gold on teal grounds (plates, bands, footer, lightbox) and keep it marine on white.
+- **Do** keep region inks beside a legend or a region heading.
+- **Do** keep page layouts as they are; restyle surfaces, not structure.
+- **Do** respect the 12px text floor and reduced motion.
 
 ### Don't:
-- **Don't** use a photograph as a page hero or a full-bleed background; imagery is reference photos inside cards, insect thumbnails, the engraved plates, and the logo.
-- **Don't** lay a repeating pattern on any surface; the shiplap seam and the ruled card are material, a tiled motif is not.
-- **Don't** put a kicker or eyebrow line above a heading. The shelf's region labels are level-three headings with their own offset tag; do not add a smaller line over a title anywhere else.
-- **Don't** use `live` chalk-yellow, Courier Prime, or any chalk state off the board.
-- **Don't** introduce a second accent; Rose Band is the only warm highlight, and Copper Fin belongs to focus, hover, and the Southwest and Southeast badges.
-- **Don't** set body copy, buttons or the sign line in Zilla Slab, and don't set the slab lighter than 500 (only 500, 600 and 700 are loaded).
-- **Don't** flatten badges into rectangles, recolor them by river, or bring back a dashed stitch edge; shape, fill and mark are decided by region and the edge is solid.
-- **Don't** treat the Night variant as a theme option; it is a token mapping held in reserve, not a shipped scene.
-- **Don't** color anything on a map Rose Band except the river picked and the river under the pointer; a fish or month filter speaks by fading the rest to a ghost, not by highlighting what matches.
-- **Don't** let a map's view reach the margin where the far shores fade into the paper; the view is held inside the water drawn in full.
-
-Inner pages currently inherit these tokens through the shadcn primitives (`Button`, `Card`, `Input`, `Select`, `Badge`, `Tabs`, and the rest under `src/components/ui/`) and have not been individually restyled to the wall. Their radii, ring borders, and heights are shadcn defaults mapped onto the palette; when an inner page is brought into the world it should adopt the wall, the Ink border rule, and the shadow vocabulary above.
-
-Not canonized, carried by the build: the S/A/I `EvidenceBadge` colors S and A with Tailwind `emerald` and `amber` rather than trout tokens (pre-existing, shared with inner pages); the Northwest map dot and its key swatch use a literal moss green (`oklch(0.56 0.08 118)`) that has no token and does not match the Northwest badge's cream fill, and the Southeast dot uses Gill Red where the Southeast badge uses Copper; the wordmark is a Google Fonts script standing in for a commissioned mark and the plates are placeholders for commissioned art. Future headroom named by the finish review and not yet built: a chalk hand for the board title, thread texture on badges, wood grain on shiplap and rails, enamel wear or sheen on the sign.
+- **Don't** put a kicker or eyebrow label above a heading; a label sits over a field, a region or a key, never over a title.
+- **Don't** use Unicode glyphs (arrows, stars, checks, bullets) as icons; use Lucide icons or inline SVG.
+- **Don't** use coral or gold as decoration: coral only for in season now, gold only for live readings on teal.
+- **Don't** set olive, coral or gold as text on white (2.82, 2.45 and 1.84:1).
+- **Don't** reintroduce the retired costume: shiplap or plank, chalkboard, enamel sign, wood rails, script wordmark, outfitter-patch badges, the leaping trout, Jost, Zilla Slab, Mr Dafoe or Courier Prime.
+- **Don't** invent a lettered wordmark; the name is type.
+- **Don't** add paper grain, wood, chalk or hung-object shadows, or neutral black or hard offset shadows.
+- **Don't** tone a photograph to a single hue, or grade one outside the print and ground grades; a teal scrim goes only behind lettering.
+- **Don't** add a second motion to a plate, or animate anything that hides content until a timer fires.
+- **Don't** set paragraphs in wide Archivo or headings at regular width.

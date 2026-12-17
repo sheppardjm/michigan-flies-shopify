@@ -16,6 +16,15 @@ import stockedStreams from "./stocked-streams.json";
 type Src = { title: string; url: string; year?: number };
 
 const S = {
+  wiSteelheadStrains: {
+    title: "Wisconsin DNR: Wisconsin's Lake Michigan steelhead strains (Skamania, Chambers Creek, Ganaraska)",
+    url: "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/Species_steelhead.pdf",
+  },
+  miller1974: {
+    title: "Michigan DNR Fisheries Technical Report 74-10: The spawning migration and age and growth studies of steelhead in the Huron River, Baraga County, 1966-1970 (Barry Miller)",
+    url: "https://www.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/TechnicalReports/TR74-10.pdf",
+    year: 1974,
+  },
   digest2026: {
     title: "2026 Michigan Fishing Regulations digest (DNR)",
     url: "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
@@ -644,9 +653,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Tippy Dam to Railroad Bridge below M-55",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 3 with a year-round limit that shall not include more than one rainbow trout (verify wording); Manistee County special artificial-lure (single-hook) regulations apply; listed salmon river with single-hook terminal-gear rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        notes: "Bait allowed all year (2026 Guide, p. 59). Type 3 with a year-round limit that shall not include more than one rainbow trout (verify wording); Manistee County special artificial-lure (single-hook) regulations apply; listed salmon river with single-hook terminal-gear rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
         needsVerification: true,
       },
     ],
@@ -690,9 +699,9 @@ const raw: z.input<typeof RiverList> = [
       },
       {
         name: "Johnson Rd. to Manistee Lake",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4; weir closures 300 ft each side all year; above weir to Spencer's closed Jan. 1 - Mar. 31; below weir to mouth closed Sep. 1 - Nov. 14 and Jan. 1 - Mar. 31; river-wide special artificial-lure definition (body bait, plug, spinner or spoon) and single-hook rules; listed salmon river.",
+        notes: "Bait allowed where open (2026 Guide, p. 30). Type 4; weir closures 300 ft each side all year; above weir to Spencer's closed Jan. 1 - Mar. 31; below weir to mouth closed Sep. 1 - Nov. 14 and Jan. 1 - Mar. 31; river-wide special artificial-lure definition (body bait, plug, spinner or spoon) and single-hook rules; listed salmon river.",
         needsVerification: true,
       },
     ],
@@ -818,11 +827,11 @@ const raw: z.input<typeof RiverList> = [
       },
       {
         speciesId: "steelhead",
-        months: [3, 4, 5, 10, 11],
+        months: [10, 11, 12, 1, 2, 3, 4, 5],
         peakMonths: [4],
         origin: "mixed",
         confidence: "B",
-        notes: "Stocked and wild. The DNR plants about 8,500 Michigan-strain steelhead yearlings in the Jordan each April (adipose clip plus coded wire tag), on top of natural reproduction; adults return from Lake Charlevoix and Lake Michigan in spring and fall.",
+        notes: "Stocked and wild. The DNR plants about 8,500 Michigan-strain steelhead yearlings in the Jordan each April (adipose clip plus coded wire tag), on top of natural reproduction; adults return from Lake Charlevoix and Lake Michigan in spring and fall, and the fall fish hold over the winter (Wisconsin DNR on Lake Michigan runs).",
       },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "B", notes: "King salmon peak September." },
       { speciesId: "coho", months: [9, 10, 11], peakMonths: [10], origin: "unknown", confidence: "B", notes: "Coho through November." },
@@ -831,7 +840,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.boyne, SHOP.trueNorth, SHOP.mca],
-    sources: [S.digest2026, S.diyJordan, S.hexHub, S.tntCharts, S.fffMI],
+    sources: [S.digest2026, S.diyJordan, S.hexHub, S.tntCharts, S.fffMI, S.wiSteelheadStrains],
   },
   {
     id: "pigeon",
@@ -902,13 +911,13 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [9, 10, 11], origin: "unknown", confidence: "B", notes: "Resident browns plus migratory browns from Burt Lake arriving mid-September." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Rainbows shared with the Pigeon and Black systems." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Headwaters; inferred from the Pigeon River Country pattern." },
-      { speciesId: "steelhead", months: [4, 9, 10, 11], peakMonths: [4, 10], origin: "unknown", confidence: "B", notes: "Burt Lake steelhead in April and from mid-September." },
+      { speciesId: "steelhead", months: [9, 10, 11, 12, 1, 2, 3, 4], peakMonths: [4, 10], origin: "unknown", confidence: "B", notes: "Burt Lake steelhead in April and from mid-September; the fall fish hold over the winter and spawn in spring, as fall-run fish do elsewhere in Michigan (Michigan DNR Huron River study, 1974)." },
     ],
     signatureHatches: ["early-black-stonefly", "golden-stone", "hendrickson", "gray-drake", "brown-drake", "hex", "tan-caddis"],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.croff, SHOP.boyne, SHOP.trueNorth, SHOP.mca],
-    sources: [S.digest2026, S.diySturgeon, S.diyPigeon, S.trails],
+    sources: [S.digest2026, S.diySturgeon, S.diyPigeon, S.trails, S.miller1974],
   },
   {
     id: "black-lp",
@@ -961,9 +970,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "US-31 bridge at Veteran's Park to Lake Michigan",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4; single-pointed unweighted hook no larger than 1/2 in; weir closures; US-31 to Platte Lake closed Jan. 1 - Mar. 31.",
+        notes: "Bait allowed on the single hook (2026 Guide, p. 51). Type 4; single-pointed unweighted hook no larger than 1/2 in; weir closures; US-31 to Platte Lake closed Jan. 1 - Mar. 31.",
       },
     ],
     gauges: [],
@@ -994,9 +1003,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Kurick Rd. to M-22",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4; Homestead Dam closures (Nov. 16 - July 31 within 100 ft; Aug. 1 - Nov. 15 within 300 ft); Betsie-wide special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
+        notes: "Bait allowed (2026 Guide, pp. 28, 50). Type 4; Homestead Dam closures (Nov. 16 - July 31 within 100 ft; Aug. 1 - Nov. 15 within 300 ft); Betsie-wide special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
       },
     ],
     gauges: [],
@@ -1076,14 +1085,21 @@ const raw: z.input<typeof RiverList> = [
         name: "Gleason's Landing to Rainbow Rapids boat ramp (10.5 mi)",
         regulation: "artificial-lures-only",
         openAllYear: true,
-        notes: "2026 digest text: last Sat. April - Aug. 31 gear restricted, artificial lures only, 2 trout or salmon (no more than 1 brown at or over 18 in and no more than 1 rainbow); Sep. 1 - Fri. before last Sat. April managed under Type 4 with exceptions (1 rainbow, 0 brook, 0 brown). eRegulations 2025 summarized this reach as flies only; conflict to resolve with DNR.",
-        needsVerification: true,
+        season: "Last Sat. in April to Aug. 31",
+        notes: "Gear restricted: artificial lures only, and no bait in your possession on the water or on shore (2026 Guide, p. 46). 2 trout or salmon, no more than 1 brown at or over 18 in and no more than 1 rainbow.",
       },
       {
-        name: "All waters of the Pere Marquette (county exception)",
-        regulation: "gear-restricted",
+        name: "Gleason's Landing to Rainbow Rapids boat ramp (10.5 mi)",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "An artificial lure is defined as a body bait, plug, spinner or spoon; special artificial-lure single-hook rules apply river-wide; listed salmon river with single-hook rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        season: "Sep. 1 to the Fri. before the last Sat. in April",
+        notes: "Type 4 rules with exceptions, so bait is allowed (2026 Guide, p. 46). Possession: 1 rainbow, and no brook or brown trout. The Pere Marquette single-hook rules apply Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+      },
+      {
+        name: "Rainbow Rapids to Old US-31",
+        regulation: "hook-rules",
+        openAllYear: true,
+        notes: "Type 4 from Rainbow Rapids to Reek Rd. (Indian Bridge), Type 3 from there to Old US-31; bait allowed (2026 Guide, pp. 57, 60). On all Pere Marquette waters an artificial lure is defined as a body bait, plug, spinner or spoon, and the special single-hook rules apply Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
       },
     ],
     gauges: [G.pmBaldwin, G.pmScottville],
@@ -1128,9 +1144,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Croton Dam downstream (Newaygo County)",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 3 with up to five rainbow trout allowed (boundary likely Croton Dam downstream; verify); special artificial-lure rules Croton Dam downstream; listed salmon river with single-hook rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        notes: "Bait allowed all year (2026 Guide, p. 62). Type 3 with up to five rainbow trout allowed (boundary likely Croton Dam downstream; verify); special artificial-lure rules Croton Dam downstream; listed salmon river with single-hook rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
         needsVerification: true,
       },
       {
@@ -1229,14 +1245,14 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.03, lon: -86.49 },
     locale: "Ludington State Park, Mason County",
     character:
-      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water with sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October, and steelhead follow in fall and spring. Warm summer outflow from Hamlin Lake makes this a run-timing fishery rather than trout water. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15. Field note: float fishing with centerpin gear is the only method we have seen take fish below the dam.",
+      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water with sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October, and steelhead follow in fall, hold through the winter and run again in spring. Warm summer outflow from Hamlin Lake makes this a run-timing fishery rather than trout water. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15. Field note: float fishing with centerpin gear is the only method we have seen take fish below the dam.",
     sections: [
       {
         name: "Mouth upstream to Hamlin Lake Dam",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
         notes:
-          "2026 digest salmon-river rules Aug 1 to Nov 15: single hooks or jigs no larger than 1/2 inch gap; treble hooks no larger than 3/8 inch only on body baits, plugs, spinners and spoons; lead-bodied devices are not lures. Statewide Aug 1 to May 31 hook-gap limits also apply.",
+          "Type 3, bait allowed all year (2026 Guide, p. 60). 2026 digest salmon-river rules Aug 1 to Nov 15: single hooks or jigs no larger than 1/2 inch gap; treble hooks no larger than 3/8 inch only on body baits, plugs, spinners and spoons; lead-bodied devices are not lures. Statewide Aug 1 to May 31 hook-gap limits also apply.",
       },
     ],
     gauges: [],
@@ -1259,18 +1275,18 @@ const raw: z.input<typeof RiverList> = [
       },
       {
         speciesId: "steelhead",
-        months: [3, 4, 10, 11],
+        months: [10, 11, 12, 1, 2, 3, 4],
         peakMonths: [4],
         origin: "unknown",
         confidence: "C",
-        notes: "Steelhead use the short outlet in fall and spring; no DNR steelhead plants are on record for the Big Sable, so these are strays and wild fish.",
+        notes: "Steelhead use the short outlet from October through April: Lake Michigan fish run in November and December and hold over the winter, and the Skamania strain spawns from mid-December (Wisconsin DNR). No DNR steelhead plants are on record for the Big Sable, so these are strays and wild fish.",
       },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.dnrStocking, S.digest2026, S.ownerBigSable],
+    sources: [S.dnrStocking, S.digest2026, S.ownerBigSable, S.wiSteelheadStrains],
   },
   {
     id: "white",
@@ -1287,9 +1303,9 @@ const raw: z.input<typeof RiverList> = [
     sections: [
       {
         name: "Hesperia Dam to White Lake",
-        regulation: "gear-restricted",
+        regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4 with special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
+        notes: "Bait allowed (2026 Guide, pp. 62-63). Type 4 with special artificial-lure rules; listed salmon river with single-hook rules Aug. 1 - Nov. 15.",
       },
     ],
     gauges: [],
@@ -1590,7 +1606,7 @@ const raw: z.input<typeof RiverList> = [
     gauges: [],
     species: [
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "wild", confidence: "A", notes: "Dominant species; coaster presence possible but low." },
-      { speciesId: "steelhead", months: [4, 5, 10, 11], peakMonths: [5, 11], origin: "mixed", confidence: "B", notes: "Spring peak early to mid-May, tail into late May; fall November; annual yearling stocking plus natural reproduction." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [5, 11], origin: "mixed", confidence: "B", notes: "Spring peak early to mid-May, tail into late May; fall November; annual yearling stocking plus natural reproduction. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "stocked", confidence: "C", notes: "Stocked rainbows per DIY Fly Fishing." },
       {
         speciesId: "chinook",
@@ -1633,7 +1649,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.riversNorth],
-    sources: [S.diyTwoHearted, S.flyShackTwoHearted, S.hexHub, S.tsSuperior, S.riverReportsSteel, S.superiorFlies, S.blueRibbon, S.blindSucker, S.ownerTwoHearted],
+    sources: [S.diyTwoHearted, S.flyShackTwoHearted, S.hexHub, S.tsSuperior, S.riverReportsSteel, S.superiorFlies, S.blueRibbon, S.blindSucker, S.ownerTwoHearted, S.miller1974],
   },
   {
     id: "blind-sucker",
@@ -1657,7 +1673,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [],
     species: [
-      { speciesId: "steelhead", months: [4, 5, 10, 11], peakMonths: [5, 10, 11], origin: "unknown", confidence: "B", notes: "DNR 1976: good in May and again in October and November." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [5, 10, 11], origin: "unknown", confidence: "B", notes: "DNR 1976: good in May and again in October and November. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "chinook", months: [9, 10, 11], peakMonths: [10], origin: "unknown", confidence: "B", notes: "DNR 1976 lists Chinook among the fall anadromous species; salmon fishing rated good October and November." },
       { speciesId: "coho", months: [9, 10, 11], peakMonths: [10], origin: "unknown", confidence: "B", notes: "DNR 1976 lists coho among the fall anadromous species." },
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "B", notes: "The river sustained a fall pink salmon run in 1975 per the DNR survey; odd years strongest." },
@@ -1667,7 +1683,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.blindSucker],
+    sources: [S.blindSucker, S.miller1974],
   },
   {
     id: "fox",
@@ -1733,7 +1749,7 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 9, 10], origin: "unknown", confidence: "B", notes: "Big browns in the wider water; fall best." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Rainbows named with browns in the wider water." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "stocked", confidence: "A", notes: "48,000 stocked in 2023." },
-      { speciesId: "steelhead", months: [4, 5, 10, 11], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Inferred from basin statements. Lake Michigan steelhead run in November and December (Wisconsin DNR)." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
     ],
     signatureHatches: ["grannom", "hendrickson", "gray-drake", "brown-drake", "sulphur-invaria", "hex", "trico", "white-fly", "blue-winged-olive"],
@@ -1746,7 +1762,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.riversNorth, SHOP.caddisShack, SHOP.intoTheWild, SHOP.superiorFlies],
-    sources: [S.digest2026, S.diyEscanaba, S.flyShackEscanaba, S.glaCoho, S.hexHub, S.superiorFlies],
+    sources: [S.digest2026, S.diyEscanaba, S.flyShackEscanaba, S.glaCoho, S.hexHub, S.superiorFlies, S.wiSteelheadStrains],
   },
   {
     id: "ontonagon",
@@ -1783,7 +1799,7 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "All branches." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "B", notes: "Middle Branch Blue Ribbon water." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Named with brook and brown." },
-      { speciesId: "steelhead", months: [4, 5, 11], peakMonths: [4], origin: "wild", confidence: "B", notes: "First few weeks of April; November fall fish; predominantly wild." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4], origin: "wild", confidence: "B", notes: "First few weeks of April; November fall fish; predominantly wild. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Lake-run salmon after mid-August." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Lake-run salmon after mid-August." },
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "C", notes: "Inferred from Lake Superior tributary surveys; odd years strongest." },
@@ -1798,7 +1814,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.riversNorth],
-    sources: [S.digest2026, S.diyOntonagon, S.tsSuperior, S.trails, S.superiorFlies, S.blueRibbon],
+    sources: [S.digest2026, S.diyOntonagon, S.tsSuperior, S.trails, S.superiorFlies, S.blueRibbon, S.miller1974],
   },
   {
     id: "carp-mackinac",
@@ -1858,7 +1874,7 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 10], origin: "unknown", confidence: "B", notes: "Resident browns plus fall lake-run browns." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "B", notes: "Named with browns and brook trout." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "Named with browns and rainbows." },
-      { speciesId: "steelhead", months: [4, 5, 10, 11], peakMonths: [5, 10, 11], origin: "wild", confidence: "B", notes: "April to early May, best early May; October-November." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [5, 10, 11], origin: "wild", confidence: "B", notes: "April to early May, best early May; October-November. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "B", notes: "Most reliable salmon run, late August-September." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Diminishing." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Diminishing." },
@@ -1867,7 +1883,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: ["hex", "brown-drake"],
     localShops: [SHOP.superiorOutfitters, SHOP.gwinnBait, SHOP.phils550, SHOP.superiorFlies],
-    sources: [S.digest2026, S.diyChocolay, S.tsSuperior, S.superiorFlies],
+    sources: [S.digest2026, S.diyChocolay, S.tsSuperior, S.superiorFlies, S.miller1974],
   },
   {
     id: "big-huron-up",
@@ -1891,14 +1907,14 @@ const raw: z.input<typeof RiverList> = [
     gauges: [],
     species: [
       { speciesId: "brook-trout", months: [5, 6, 7, 8, 9, 10, 11], peakMonths: [7, 8, 9], origin: "wild", confidence: "A", notes: "Resident brook trout plus coasters entering from mid-July through fall spawning; restoration regulations." },
-      { speciesId: "steelhead", months: [4, 5, 11], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "April to early May and November." },
+      { speciesId: "steelhead", months: [4, 5, 9, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "April to early May and November. Michigan DNR trapped this run from 1966 to 1970: the fall run begins in September, peaks in October and continues until ice cover forms, about 15 percent of the year's fish, and those fish hold over the winter in the lower river; the larger spring run enters from early April." },
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "C", notes: "Inferred from Lake Superior tributary surveys." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.riversNorth],
-    sources: [S.digest2026, S.miningJournal, S.tsSuperior, S.mdnrBrook],
+    sources: [S.digest2026, S.miningJournal, S.tsSuperior, S.mdnrBrook, S.miller1974],
   },
   {
     id: "yellow-dog",
@@ -1955,7 +1971,7 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Per Bluffs Inn fishing page." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Per Bluffs Inn fishing page." },
       { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Inferred from the western U.P. brook/brown pattern." },
-      { speciesId: "steelhead", months: [4, 5, 11], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "April to early May and November." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "April to early May and November. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Lake-run fish after mid-August." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Lake-run fish after mid-August." },
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "C", notes: "Lake-run fish after mid-August; odd years strongest." },
@@ -1964,7 +1980,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan],
+    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan, S.miller1974],
   },
   {
     id: "sturgeon-up",
@@ -1993,7 +2009,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [G.sturgeonAlston],
     species: [
-      { speciesId: "steelhead", months: [4, 5, 10, 11], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "One of the finest steelhead rivers in the U.P.; Lake Superior timing (April-early May, November)." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "One of the finest steelhead rivers in the U.P.; Lake Superior timing (April-early May, November). As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Blue Ribbon trout water; species mix not itemized in sources." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Blue Ribbon trout water; species mix not itemized in sources." },
     ],
@@ -2001,7 +2017,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.mfgUP, S.tsSuperior, S.usgsMichigan],
+    sources: [S.digest2026, S.mfgUP, S.tsSuperior, S.usgsMichigan, S.miller1974],
   },
   {
     id: "st-marys-rapids",
@@ -2028,7 +2044,7 @@ const raw: z.input<typeof RiverList> = [
     species: [
       { speciesId: "atlantic-salmon", months: [6, 7, 8, 9, 10, 11], peakMonths: [7, 8, 10], origin: "stocked", confidence: "A", notes: "Late June-August tailrace fishery; spawning late October-November in the rapids; LSSU-reared." },
       { speciesId: "pink-salmon", months: [8, 9, 10], peakMonths: [9], origin: "wild", confidence: "A", notes: "Late August to early October; odd years strongest, even-year runs present since 1976." },
-      { speciesId: "steelhead", months: [3, 4, 5, 6, 10, 11], peakMonths: [5, 6, 10, 11], origin: "mixed", confidence: "C", notes: "Rapids steelhead mid-May to mid-June per Perfect Fly; March-May and fall per Ontario sources; origin inferred." },
+      { speciesId: "steelhead", months: [3, 4, 5, 6, 10, 11, 12], peakMonths: [5, 6, 10, 11], origin: "mixed", confidence: "C", notes: "Rapids steelhead mid-May to mid-June per Perfect Fly; March-May and fall per Ontario sources; origin inferred. December added with the state's other fall runs; no St. Marys source gives it." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Last week of August through October (Soo North Fly Shop)." },
       { speciesId: "coho", months: [10, 11, 12], peakMonths: [11], origin: "unknown", confidence: "C", notes: "Mid-October to December (Soo North Fly Shop)." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [7, 8], origin: "unknown", confidence: "C", notes: "Resident rapids rainbows and whitefish taken nymphing; inferred." },
@@ -2099,13 +2115,13 @@ const raw: z.input<typeof RiverList> = [
     species: [
       { speciesId: "coho", months: [9, 10], peakMonths: [9, 10], origin: "stocked", confidence: "A", notes: "MDNR: the best U.P. coho fishing is in the Anna River watershed; coho smolts are stocked here." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "unknown", confidence: "A", notes: "DNR RR1759 diet study: small browns caddis-dominant, large browns piscivorous on coho smolts and sculpins." },
-      { speciesId: "steelhead", months: [4, 5], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Inferred from Lake Superior basin timing." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Inferred from Lake Superior basin timing. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
     ],
     signatureHatches: ["tan-caddis", "little-sister-caddis"],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrCoho, S.rr1759, S.digest2026],
+    sources: [S.mdnrCoho, S.rr1759, S.digest2026, S.miller1974],
   },
   {
     id: "salmon-trout",
@@ -2129,13 +2145,13 @@ const raw: z.input<typeof RiverList> = [
     gauges: [G.salmonTroutBigBay, G.salmonTroutEB],
     species: [
       { speciesId: "brook-trout", months: [5, 6, 7, 8], peakMonths: [7, 8], origin: "wild", confidence: "A", notes: "Resident brook trout plus coasters entering from mid-July; season closes Aug. 14." },
-      { speciesId: "steelhead", months: [4, 5], peakMonths: [4, 5], origin: "wild", confidence: "C", notes: "Inferred from Lake Superior basin timing." },
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "C", notes: "Inferred from Lake Superior basin timing. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.miningJournal, S.swpCoaster, S.usgsMichigan],
+    sources: [S.digest2026, S.miningJournal, S.swpCoaster, S.usgsMichigan, S.miller1974],
   },
 ];
 

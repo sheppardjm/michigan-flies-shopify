@@ -30,6 +30,15 @@ const SRC = {
     title: "Michigan DNR: Steelhead",
     url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/steelhead",
   },
+  wiSteelheadStrains: {
+    title: "Wisconsin DNR: Wisconsin's Lake Michigan steelhead strains (Skamania, Chambers Creek, Ganaraska)",
+    url: "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/Species_steelhead.pdf",
+  },
+  miller1974: {
+    title: "Michigan DNR Fisheries Technical Report 74-10: The spawning migration and age and growth studies of steelhead in the Huron River, Baraga County, 1966-1970 (Barry Miller)",
+    url: "https://www.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/TechnicalReports/TR74-10.pdf",
+    year: 1974,
+  },
   mdnrChinook: {
     title: "Michigan DNR: Chinook salmon",
     url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/chinook-salmon",
@@ -560,7 +569,7 @@ const raw: z.input<typeof SpeciesList> = [
       },
     ],
     regulationsNote:
-      "General inland trout season and stream type rules apply; extended-season reaches (for example the Manistee and Boardman gear-restricted water) stay open all year. Rainbows in the Great Lakes tributaries are counted with steelhead for bag limits, so the one-fish spring limit (March 15 to May 15) applies on the listed rivers regardless of a fish's life history.",
+      "General inland trout season and stream type rules apply; extended-season reaches (for example the Manistee below Tippy Dam and the lower Boardman) stay open all year. Rainbows in the Great Lakes tributaries are counted with steelhead for bag limits, so the one-fish spring limit (March 15 to May 15) applies on the listed rivers regardless of a fish's life history.",
     description:
       "Resident stream rainbows are the non-migratory form of the same species as steelhead, a Pacific fish first planted in Michigan in the 1870s and 1880s, holding year-round in tailwaters such as the Muskegon below Croton and in cold tributaries like the Rogue, Pine and Paint Creek. They are the most surface-oriented of Michigan's river trout once water passes 50 F, feeding on Sulphurs, Gray Drakes, Isonychia and caddis in May and June. In spring they gorge on Chinook fry and on sucker, walleye and steelhead eggs behind active redds, which makes fry patterns and pale-yellow sucker spawn as productive as dries. No Michigan diet study exists for resident rainbows, so the seasonal picture here rests on guide observation. Spawning is in spring, on the same March-to-May gravel schedule as steelhead.",
     sources: [SRC.feenstraGamefish, SRC.bettsSuckerSpawn, SRC.bettsSpring, SRC.mdnrSteelhead, SRC.kingSteelheadHistory, SRC.fishSite, SRC.cwEggPatterns],
@@ -613,13 +622,13 @@ const raw: z.input<typeof SpeciesList> = [
       },
     ],
     spawn: {
-      months: [3, 4, 5],
+      months: [12, 1, 2, 3, 4, 5],
       waterTempF: [40, 43],
       eggDiameterMm: [4, 5],
       eggColors: ["Apricot", "Peach", "Pale Yellow", "Oregon Cheese", "Light Pink"],
       evidence: "S",
       notes:
-        "DNR: fall-run fish spawn first, often in March, followed by spring-run fish in April; the Little Manistee weir is boarded in mid-March with egg takes scheduled April 14 to 22, 2026. Upper Peninsula fish spawn into early and mid May; Skamania spawn February to mid-March on the St. Joseph. The 40 to 43 F spawning temperature is from angler press, not an agency source. Eggs are translucent yellow to yellow-orange; the 4 to 5 mm size is a vendor figure.",
+        "Wisconsin DNR: Lake Michigan's Skamania summer-run fish spawn from mid-December through mid-March, peaking in January and February. Michigan DNR: fall-run fish spawn first, often in March, followed by spring-run fish in April; the Little Manistee weir is boarded in mid-March with egg takes scheduled April 14 to 22, 2026. On Lake Superior the fall fish stay sexually green until spring (Michigan DNR, Huron River in Baraga County, 1966 to 1970), and Upper Peninsula fish spawn into early and mid May. The 40 to 43 F spawning temperature is from angler press, not an agency source. Eggs are translucent yellow to yellow-orange; the 4 to 5 mm size is a vendor figure.",
     },
     runs: [
       {
@@ -661,6 +670,8 @@ const raw: z.input<typeof SpeciesList> = [
       "Steelhead are lake-run rainbow trout, native to the Pacific coastal streams of North America and not to Michigan. Rainbows first came here in 1876 as Au Sable plantings and U.S. Fish Commission fry in 1880, meant to replace the vanishing grayling; the state learned they ran to the Great Lakes in the 1890s, documented steelhead plants followed in 1905 and 1908, and summer-run strains arrived in the early 1980s. Today's fish enter Michigan rivers from late October to early May, overwinter, and spawn in spring, with fall-run fish spawning first in March and spring-run fish in April. The Little Manistee weir, an unstocked and mostly wild run, is the state's only steelhead egg source and its mid-March-to-mid-April schedule is the best public anchor for the spring peak. Unlike Pacific salmon, steelhead feed in the river: on Chinook eggs and shiners in fall, sculpins and nymphs in winter, and fry, stoneflies, Hex nymphs and sucker eggs in spring, which is why one fly in a Michigan tandem rig is almost always an egg. The population is fragile, with Little Manistee counts falling from about 6,000 in 2002 to under 2,000 in 2020 and an April 2026 weir power failure killing more than 1,700 adults. Even so, 30 to 45 percent of Lake Michigan steelhead are wild, about 1.0 to 1.6 million fish a year from 2017 to 2019. Summer-run Skamania fish extend the season on the St. Joseph and Big Manistee from June to September.",
     sources: [
       SRC.mdnrSteelhead,
+      SRC.wiSteelheadStrains,
+      SRC.miller1974,
       SRC.mdnrIdTroutSalmon,
       SRC.seaGrant2023Videos,
       SRC.kingSteelheadHistory,

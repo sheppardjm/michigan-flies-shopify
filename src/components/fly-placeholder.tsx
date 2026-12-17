@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Stands in for a pattern photograph we do not have yet: an engraved hook
- * with a mark for the fly's category, on plank, in the site's dirt ink.
+ * with a mark for the fly's category, in teal ink on the page wash.
  * Honest about what it is, and better than an empty box or someone else's
  * photograph. Replaced the moment a bench photo lands.
  */

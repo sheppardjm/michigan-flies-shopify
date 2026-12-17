@@ -65,7 +65,7 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
                     {r.image ? (
                       <Image src={r.image} alt="" width={40} height={40} className="size-10 shrink-0 rounded object-cover" />
                     ) : (
-                      <Icon className="size-4 shrink-0 text-trout-back" aria-hidden />
+                      <Icon className="size-4 shrink-0 text-teal" aria-hidden />
                     )}
                     <span className="min-w-0">
                       <span className="block font-medium">{r.title}</span>

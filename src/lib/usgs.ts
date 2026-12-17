@@ -11,6 +11,7 @@
  */
 
 import { celsiusToF } from "./gdd";
+import { withUpstreamTimeout } from "./upstream";
 
 export interface GaugeConditions {
   siteId: string;
@@ -55,11 +56,14 @@ export async function fetchLatestConditions(siteIds: string[]): Promise<Map<stri
     parameterCd: "00010,00060",
     siteStatus: "all",
   });
-  const res = await fetch(`https://waterservices.usgs.gov/nwis/iv/?${params}`, {
-    next: { revalidate: REVALIDATE_IV },
-  } as RequestInit);
-  if (!res.ok) throw new Error(`USGS IV request failed: ${res.status}`);
-  const json = (await res.json()) as IvResponse;
+  const json = await withUpstreamTimeout(async (signal) => {
+    const res = await fetch(`https://waterservices.usgs.gov/nwis/iv/?${params}`, {
+      next: { revalidate: REVALIDATE_IV },
+      signal,
+    } as RequestInit);
+    if (!res.ok) throw new Error(`USGS IV request failed: ${res.status}`);
+    return (await res.json()) as IvResponse;
+  });
   for (const ts of json.value.timeSeries) {
     const siteId = ts.sourceInfo.siteCode[0]?.value;
     if (!siteId) continue;
