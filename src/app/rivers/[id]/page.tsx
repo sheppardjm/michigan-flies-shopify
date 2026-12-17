@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
-import { ConditionsPanel } from "@/components/conditions-panel";
+import { LiveConditionsPlate, LiveConditionsPlateSkeleton } from "@/components/live-conditions-plate";
 import { RiverTrendsPanel } from "@/components/river-trends-panel";
 import { MonthGrid } from "@/components/month-grid";
 import { MonthPicker } from "@/components/month-picker";
@@ -15,7 +15,7 @@ import { InsectThumb } from "@/components/insect-photo";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { StatusBadge } from "@/components/status-badge";
-import { REGION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River } from "@/data";
+import { REGION_LABELS, REGULATION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River } from "@/data";
 import { StockingSection } from "@/components/stocking-section";
 import { FieldBanner } from "@/components/field-print";
 import { FieldGallery } from "@/components/field-gallery";
@@ -54,19 +54,24 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
   const eggRows = eggRowsFor(river, eggStatusesForRiver(river, tripDate), month);
   const siblings = rivers.filter((r) => r.system === river.system && r.id !== river.id);
   const hero = fieldPhotosFor({ riverId: river.id, role: "river-hero" })[0];
-  const prints = fieldPhotosFor({ riverId: river.id, role: "river" }).filter((p) => p.id !== hero?.id);
+  // Fish lead the gallery (they are the proof); the water and camp follow.
+  const prints = fieldPhotosFor({ riverId: river.id, role: "river" })
+    .filter((p) => p.id !== hero?.id)
+    .sort((a, b) => Number(b.subject === "fish") - Number(a.subject === "fish"));
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
       <RiverMapDefs />
       {hero ? <FieldBanner photo={hero} /> : null}
       {/*
-        One grid, two columns from lg up: the header and the page body on the left, and on the right the river's
-        plate over the live conditions, like the portrait column of a field-guide entry. The right column is
-        `contents` below lg, so on a phone its two parts take their own places in the order: header, plate, body, sidebar.
+        One grid. The DOM runs in a phone's reading order: the lead, the live conditions plate on its own, the river's
+        map plate, the page body, then the sidebar. From lg the named areas make two columns: the lead over the body on
+        the left; on the right the live plate beside the lead, like a dashboard, then the map plate and the sidebar.
+        The body spans down into the last row, the only flexible one, so it starts right under the lead however tall
+        the plate runs.
       */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="order-1 space-y-3 lg:order-none lg:col-start-1 lg:row-start-1">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_auto_auto_1fr] lg:[grid-template-areas:'lead_live'_'body_live'_'body_map'_'body_side']">
+        <div className="space-y-3 lg:[grid-area:lead]">
           <p className="text-sm text-muted-foreground">
             <Link href="/rivers" className="hover:underline">
               Rivers
@@ -105,7 +110,18 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             ))}
           </div>
         </div>
-        <div className="order-3 space-y-8 lg:order-none lg:col-start-1 lg:row-start-2">
+        <div className="lg:self-start lg:[grid-area:live]">
+          <Suspense fallback={<LiveConditionsPlateSkeleton />}>
+            <LiveConditions river={river} />
+          </Suspense>
+        </div>
+        <RiverProfilePlate
+          riverId={river.id}
+          region={river.region}
+          dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
+          className="lg:[grid-area:map]"
+        />
+        <div className="space-y-8 lg:[grid-area:body]">
           <MonthPicker basePath={`/rivers/${river.id}`} selected={month} current={currentMonth} />
 
           <section className="space-y-3">
@@ -270,9 +286,10 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 From our trips
               </h2>
               <p className="text-sm text-muted-foreground">
-                Our own photographs on this water, {formatYearSpan(prints.map((p) => p.takenOn))}. Every fish shown took a fly we tied. Photographs: Jamison Sheppard.
+                Our own photographs on this water, {formatYearSpan(prints.map((p) => p.takenOn))}.{prints.every((p) => p.tookOurFly) ? " Every fish shown took a fly we tied." : ""} Photographs:
+                Jamison Sheppard.
               </p>
-              <FieldGallery photos={prints} tilts={[-0.8, 0.6, -0.4, 0.9, -0.7, 0.5]} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw" />
+              <FieldGallery photos={prints} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw" />
             </section>
           ) : null}
 
@@ -292,20 +309,20 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 titleLabel="Reach"
                 factLabels={["Tackle", "Season", "Notes"]}
                 rows={river.sections.map((s) => ({
-                  key: s.name,
+                  key: `${s.name}|${s.season ?? ""}`,
                   title: <span className="font-medium">{s.name}</span>,
                   facts: [
                     {
                       label: "Tackle",
                       value: (
                         <>
-                          {s.regulation.replace(/-/g, " ")}
+                          {REGULATION_LABELS[s.regulation]}
                           {s.catchAndRelease ? " · C&R" : ""}
                         </>
                       ),
                       cellClassName: "text-xs",
                     },
-                    { label: "Season", value: s.openAllYear ? "All year" : "Trout season", cellClassName: "text-xs" },
+                    { label: "Season", value: s.season ?? (s.openAllYear ? "All year" : "Trout season"), cellClassName: "text-xs" },
                     {
                       label: "Notes",
                       value: (
@@ -323,47 +340,36 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           ) : null}
         </div>
 
-        <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block lg:space-y-4">
-          <RiverProfilePlate
-            riverId={river.id}
-            region={river.region}
-            dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
-            className="order-2 lg:order-none"
-          />
-          <aside className="order-4 space-y-4 lg:order-none">
-            <Suspense fallback={<Skeleton className="h-72" />}>
-              <LiveConditions river={river} />
+        <aside className="space-y-4 lg:[grid-area:side]">
+          {river.gauges.length || river.proxyTempSiteId ? (
+            <Suspense fallback={<Skeleton className="h-80" />}>
+              <RiverHistory river={river} />
             </Suspense>
-            {river.gauges.length || river.proxyTempSiteId ? (
-              <Suspense fallback={<Skeleton className="h-80" />}>
-                <RiverHistory river={river} />
-              </Suspense>
-            ) : null}
-            {river.localShops.length ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-base">Local shops and guides</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-1 text-sm">
-                    {river.localShops.map((s) => (
-                      <li key={s.name}>
-                        {s.url ? (
-                          <a href={s.url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
-                            {s.name}
-                          </a>
-                        ) : (
-                          s.name
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ) : null}
-            <SourceList sources={river.sources} />
-          </aside>
-        </div>
+          ) : null}
+          {river.localShops.length ? (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Local shops and guides</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-1 text-sm">
+                  {river.localShops.map((s) => (
+                    <li key={s.name}>
+                      {s.url ? (
+                        <a href={s.url} target="_blank" rel="noreferrer" className="underline-offset-4 hover:underline">
+                          {s.name}
+                        </a>
+                      ) : (
+                        s.name
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ) : null}
+          <SourceList sources={river.sources} />
+        </aside>
       </div>
     </div>
   );
@@ -426,7 +432,7 @@ function EggStatusLabel({ status }: { status?: EggStatus }) {
 
 async function LiveConditions({ river }: { river: River }) {
   const conditions = await getRiverConditions(river);
-  return <ConditionsPanel conditions={conditions} />;
+  return <LiveConditionsPlate conditions={conditions} river={river} />;
 }
 
 async function RiverHistory({ river }: { river: River }) {

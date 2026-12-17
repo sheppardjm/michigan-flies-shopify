@@ -6,6 +6,7 @@
  */
 
 import type { DailyTemp } from "./gdd";
+import { withUpstreamTimeout } from "./upstream";
 
 const USER_AGENT = "michiganflies.com (hatch calendar; contact via site)";
 const REVALIDATE = 3 * 60 * 60;
@@ -22,10 +23,11 @@ type ForecastResponse = {
   };
 };
 
-async function nwsFetch<T>(url: string): Promise<T> {
+async function nwsFetch<T>(url: string, signal: AbortSignal): Promise<T> {
   const res = await fetch(url, {
     headers: { "User-Agent": USER_AGENT, Accept: "application/geo+json" },
     next: { revalidate: REVALIDATE },
+    signal,
   } as RequestInit);
   if (!res.ok) throw new Error(`NWS request failed ${res.status} for ${url}`);
   return (await res.json()) as T;
@@ -34,11 +36,14 @@ async function nwsFetch<T>(url: string): Promise<T> {
 /**
  * Daily max/min forecast for a point. NWS periods alternate day/night, so
  * the daytime high and the following night's low are paired by calendar date.
- * Days without both a high and a low are dropped.
+ * Days without both a high and a low are dropped. Both requests share one
+ * time limit.
  */
 export async function fetchNwsForecastDaily(lat: number, lon: number): Promise<DailyTemp[]> {
-  const points = await nwsFetch<PointsResponse>(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`);
-  const forecast = await nwsFetch<ForecastResponse>(points.properties.forecast);
+  const forecast = await withUpstreamTimeout(async (signal) => {
+    const points = await nwsFetch<PointsResponse>(`https://api.weather.gov/points/${lat.toFixed(4)},${lon.toFixed(4)}`, signal);
+    return nwsFetch<ForecastResponse>(points.properties.forecast, signal);
+  });
   const byDate = new Map<string, { tmaxF?: number; tminF?: number }>();
   for (const p of forecast.properties.periods) {
     const date = p.startTime.slice(0, 10);

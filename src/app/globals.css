@@ -5,30 +5,34 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Michigan Flies visual world: the back wall of a Michigan fly shop.
-  Palette is the rainbow trout: olive back, rose lateral band, cream belly,
-  copper fins, black spots, gill red. Materials: painted shiplap, dark green
-  chalkboard, enamel sign, Campbell-style river patches, engraved plates.
-  Type: a refined slab (Zilla Slab) for signs and section titles, a sign-painter
-  script (Mr Dafoe) as the wordmark placeholder until lettering is commissioned,
-  a geometric sans (Jost) for badges, labels and body, and a typewriter mono
-  (Courier Prime) reserved for live numbers and dates. Illustration is engraved
-  line art in one ink: the trout, the river bend, the Michigan plate.
+  Michigan Flies visual world: Field Guide Plates.
+  The site is the field guide to a Michigan fly box. Answers come back as
+  plates: deep-teal fields with cream lettering, a fine inset keyline, and
+  hairline leader lines that end in a dot on the field mark. Accounts sit on
+  clean white pages beside them. The palette is the flat rainbow trout logo
+  (public/photos/logo.svg): deep teal, marine blue, olive, coral, cream and
+  golden yellow.
+  Color jobs, binding: coral marks only what is in season now (peak); olive
+  marks the hatching state; gold marks only live readings (today's date,
+  gauge temperatures); marine is water and links. A state always reads by
+  weight and scale before color.
+  Type: Archivo throughout, in wide capitals (wdth 125) for the name and
+  primary buttons, wide sentence case for page and section titles, regular
+  width for text and labels; Martian Mono, narrowed, only for measured
+  numbers. Range maps keep the engraved line style in one ink.
 */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Jost", "Jost Fallback", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Courier Prime", "Courier Prime Fallback", ui-monospace, "Courier New", monospace;
-  --font-heading: "Zilla Slab", "Zilla Slab Fallback", "Rockwell", Georgia, serif;
-  --font-display: "Zilla Slab", "Zilla Slab Fallback", "Rockwell", Georgia, serif;
-  --font-script: "Mr Dafoe", "Mr Dafoe Fallback", "Brush Script MT", cursive;
+  --font-sans: "Archivo", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Martian Mono", "Martian Mono Fallback", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-heading: "Archivo", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo", "Archivo Fallback", ui-sans-serif, system-ui, sans-serif;
   /*
-    Type scale. The root is 17px because Jost has a small x-height and reads a
-    size smaller than it measures. Roles: body 1rem (17px), secondary text
-    text-sm (16px), captions and labels text-xs (13.8px), and nothing below
-    0.7rem (11.9px) anywhere. Headings keep their rem sizes and scale with the root.
+    Type scale on a 16px root. Roles: body 1rem, secondary text text-sm
+    (15px), captions and labels text-xs (13px), and nothing below 0.75rem
+    (12px) anywhere.
   */
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.45;
@@ -64,15 +68,22 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-ink: var(--ink);
-  --color-trout-back: var(--trout-back);
-  --color-trout-band: var(--trout-band);
-  --color-trout-belly: var(--trout-belly);
-  --color-trout-fin: var(--trout-fin);
-  --color-trout-gill: var(--trout-gill);
-  --color-board: var(--board);
-  --color-chalk: var(--chalk);
-  --color-rail: var(--rail);
-  --color-plank: var(--plank);
+  --color-ink-2: var(--ink-2);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-night: var(--teal-night);
+  --color-marine: var(--marine);
+  --color-olive: var(--olive);
+  --color-olive-ink: var(--olive-ink);
+  --color-olive-soft: var(--olive-soft);
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-cream: var(--cream);
+  --color-cream-dim: var(--cream-dim);
+  --color-gold: var(--gold);
+  --color-paper: var(--paper);
+  --color-wash: var(--wash);
+  --color-rule: var(--rule);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -83,96 +94,114 @@
 }
 
 :root {
-  /* Trout */
-  --ink: oklch(0.22 0.012 70);
-  --trout-back: oklch(0.42 0.075 128);
-  --trout-back-deep: oklch(0.33 0.06 130);
-  --trout-band: oklch(0.63 0.13 5);
-  --trout-band-soft: oklch(0.86 0.06 8);
-  --trout-belly: oklch(0.965 0.018 85);
-  --trout-fin: oklch(0.6 0.15 45);
-  --trout-gill: oklch(0.5 0.16 25);
-  --trout-steel: oklch(0.55 0.05 190);
-  /* Shop materials */
-  --wall: oklch(0.925 0.025 85);
-  --plank: oklch(0.895 0.03 82);
-  --plank-shadow: oklch(0.8 0.035 78);
-  --board: oklch(0.31 0.045 150);
-  --board-deep: oklch(0.25 0.04 150);
-  --chalk: oklch(0.955 0.02 85);
-  --chalk-dim: oklch(0.955 0.02 85 / 0.8);
-  --rail: oklch(0.36 0.05 55);
-  --rail-deep: oklch(0.29 0.045 52);
-  --dirt: oklch(0.47 0.05 60);
-  /* The one reserved live color: chalk-yellow for the date, offsets and gauge readings, nowhere else. */
-  --live: oklch(0.87 0.13 88);
+  /* The logo's six colors (hex in the SVG, kept here as OKLCH) */
+  --teal: oklch(0.387 0.06 206.5); /* #104D54 */
+  --marine: oklch(0.454 0.099 241.1); /* #105C88 */
+  --olive: oklch(0.681 0.102 112.1); /* #9A9F51 */
+  --coral: oklch(0.741 0.159 30.5); /* #FF806C */
+  --cream: oklch(0.943 0.049 83.4); /* #FCEAC8 */
+  --gold: oklch(0.809 0.155 80.3); /* #F4B42F */
+  /* Derived. Contrast on white: ink 16:1, ink-2 7.3:1, olive-ink 6.7:1, marine 7.2:1. */
+  --ink: oklch(0.24 0.03 205);
+  --ink-2: oklch(0.45 0.03 205);
+  --teal-deep: oklch(0.33 0.055 206);
+  --teal-night: oklch(0.255 0.04 206);
+  --olive-ink: oklch(0.47 0.07 112);
+  --olive-soft: oklch(0.945 0.035 112);
+  --coral-soft: oklch(0.94 0.04 30);
+  /* Secondary lettering on a teal plate: 5.5:1 on --teal. */
+  --cream-dim: oklch(0.943 0.049 83.4 / 0.78);
+  --danger: oklch(0.53 0.17 27);
+  --focus: var(--marine);
+  --paper: oklch(1 0 0);
+  --wash: oklch(0.975 0.006 205);
+  --rule: oklch(0.89 0.015 205);
+  /* The one live color: gold, for today's date and gauge readings, on teal only (5.2:1). */
+  --live: var(--gold);
+  /* Region families on maps and keys: categorical, always beside a legend or region heading. The logo's five hues at full strength so the regions read apart at a glance; on a map coral and gold name a region, not a state. */
+  --region-up: oklch(0.6 0.14 241);
+  --region-nw: oklch(0.72 0.13 118);
+  --region-ne: oklch(0.64 0.1 192);
+  --region-sw: var(--gold);
+  --region-se: var(--coral);
+  /*
+    The photograph grade, after Filson's catalog photography: neutral, matte and
+    cool, in the plate's own teal (hue 206). One family at two strengths, by use:
+    a print (a photograph you look at) keeps its color with its blacks lifted into
+    teal; a ground (a photograph with lettering over it) is the same grade pushed
+    further, most of its color drawn out and laid under teal, so it reads as the
+    setting. Sand stays sand and May stays May: no tone maps a scene to one hue.
+  */
+  --grade-lift-print: oklch(0.25 0.04 206);
+  --grade-lift-ground: oklch(0.28 0.05 206);
 
   /* shadcn tokens mapped onto the world */
-  --background: var(--wall);
+  --background: var(--paper);
   --foreground: var(--ink);
-  --card: oklch(0.975 0.014 85);
+  --card: var(--paper);
   --card-foreground: var(--ink);
-  --popover: oklch(0.975 0.014 85);
+  --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: var(--trout-back);
-  --primary-foreground: var(--trout-belly);
-  --secondary: var(--plank);
+  --primary: var(--teal);
+  --primary-foreground: var(--cream);
+  --secondary: var(--wash);
   --secondary-foreground: var(--ink);
-  --muted: var(--plank);
-  --muted-foreground: oklch(0.44 0.04 62);
-  --accent: var(--trout-band-soft);
+  --muted: var(--wash);
+  --muted-foreground: var(--ink-2);
+  --accent: oklch(0.95 0.018 205);
   --accent-foreground: var(--ink);
-  --destructive: var(--trout-gill);
-  --border: oklch(0.8 0.035 78);
-  --input: oklch(0.8 0.035 78);
-  --ring: var(--trout-fin);
-  --chart-1: var(--trout-back);
-  --chart-2: var(--trout-band);
-  --chart-3: var(--trout-fin);
-  --chart-4: var(--trout-steel);
-  --chart-5: var(--dirt);
-  --radius: 0.5rem;
-  --sidebar: var(--plank);
+  --destructive: var(--danger);
+  --border: var(--rule);
+  /* Field edges hold 3:1 against white (3.2:1). */
+  --input: oklch(0.65 0.025 205);
+  --ring: var(--focus);
+  --chart-1: var(--teal);
+  --chart-2: var(--marine);
+  --chart-3: var(--olive);
+  --chart-4: var(--gold);
+  --chart-5: var(--ink-2);
+  --radius: 0.375rem;
+  --sidebar: var(--wash);
   --sidebar-foreground: var(--ink);
-  --sidebar-primary: var(--trout-back);
-  --sidebar-primary-foreground: var(--trout-belly);
-  --sidebar-accent: var(--trout-band-soft);
+  --sidebar-primary: var(--teal);
+  --sidebar-primary-foreground: var(--cream);
+  --sidebar-accent: oklch(0.95 0.018 205);
   --sidebar-accent-foreground: var(--ink);
-  --sidebar-border: oklch(0.8 0.035 78);
-  --sidebar-ring: var(--trout-fin);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--focus);
 }
 
-/* Night variant: the shop after close, board colors carry the page. Not the default; the scene is daylight. */
+/* Night variant: the plate colors carry the page. Not the default; the scene is daylight. */
 .dark {
-  --wall: oklch(0.27 0.03 140);
-  --plank: oklch(0.31 0.035 140);
-  --plank-shadow: oklch(0.22 0.03 140);
-  --background: var(--wall);
-  --foreground: var(--chalk);
-  --card: oklch(0.33 0.035 145);
-  --card-foreground: var(--chalk);
-  --popover: oklch(0.33 0.035 145);
-  --popover-foreground: var(--chalk);
-  --primary: oklch(0.8 0.06 120);
-  --primary-foreground: var(--ink);
-  --secondary: var(--plank);
-  --secondary-foreground: var(--chalk);
-  --muted: var(--plank);
-  --muted-foreground: oklch(0.78 0.03 90);
-  --accent: oklch(0.45 0.09 8);
-  --accent-foreground: var(--chalk);
+  --paper: oklch(0.21 0.03 206);
+  --wash: oklch(0.255 0.04 206);
+  --rule: oklch(1 0 0 / 14%);
+  --background: var(--paper);
+  --foreground: var(--cream);
+  --card: oklch(0.255 0.04 206);
+  --card-foreground: var(--cream);
+  --popover: oklch(0.255 0.04 206);
+  --popover-foreground: var(--cream);
+  --primary: var(--cream);
+  --primary-foreground: var(--teal-night);
+  --secondary: var(--wash);
+  --secondary-foreground: var(--cream);
+  --muted: var(--wash);
+  --muted-foreground: oklch(0.85 0.03 83);
+  --accent: oklch(0.33 0.055 206);
+  --accent-foreground: var(--cream);
   --destructive: oklch(0.7 0.16 25);
   --border: oklch(1 0 0 / 14%);
-  --input: oklch(1 0 0 / 18%);
-  --ring: var(--trout-fin);
-  --sidebar: var(--plank);
-  --sidebar-foreground: var(--chalk);
-  --sidebar-primary: oklch(0.8 0.06 120);
-  --sidebar-primary-foreground: var(--ink);
-  --sidebar-accent: oklch(0.45 0.09 8);
-  --sidebar-accent-foreground: var(--chalk);
+  --input: oklch(1 0 0 / 22%);
+  --ring: var(--gold);
+  --sidebar: var(--wash);
+  --sidebar-foreground: var(--cream);
+  --sidebar-primary: var(--cream);
+  --sidebar-primary-foreground: var(--teal-night);
+  --sidebar-accent: oklch(0.33 0.055 206);
+  --sidebar-accent-foreground: var(--cream);
   --sidebar-border: oklch(1 0 0 / 14%);
-  --sidebar-ring: var(--trout-fin);
+  --sidebar-ring: var(--gold);
 }
 
 @layer base {
@@ -181,26 +210,32 @@
   }
   html {
     @apply font-sans;
-    font-size: 106.25%;
-    scrollbar-color: var(--trout-back) var(--plank);
+    scrollbar-color: color-mix(in oklch, var(--teal) 45%, var(--paper)) var(--wash);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
   body {
     @apply bg-background text-foreground;
     line-height: 1.55;
-    caret-color: var(--trout-fin);
-    font-feature-settings: "tnum" 0;
+    caret-color: var(--marine);
   }
   ::selection {
-    background: var(--trout-band);
-    color: var(--trout-belly);
+    background: var(--teal);
+    color: var(--cream);
   }
   :focus-visible {
-    outline: 3px solid var(--trout-fin);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   a {
-    text-underline-offset: 0.18em;
-    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 1px;
+  }
+  /* Page and section titles are set wide; text and labels stay at regular width. */
+  h1,
+  h2 {
+    font-family: var(--font-heading);
+    font-stretch: 125%;
   }
   h1,
   h2,
@@ -214,40 +249,57 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  /* Martian Mono is wide at its default width; the narrowed cut keeps numbers compact beside Archivo. */
+  .font-mono,
+  code,
+  kbd,
+  samp,
+  .live {
+    font-stretch: 87.5%;
+  }
   ::-webkit-scrollbar {
     width: 12px;
     height: 12px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--plank);
+    background: var(--wash);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--trout-back);
-    border: 3px solid var(--plank);
+    background: color-mix(in oklch, var(--teal) 45%, var(--paper));
+    border: 3px solid var(--wash);
     border-radius: 8px;
   }
 }
 
 /* ------------------------------------------------------------------ */
-/* Section titles set in woodtype                                       */
+/* Type roles                                                           */
 /* ------------------------------------------------------------------ */
 
-.woodtype {
+/* Section titles: wide, sentence case. */
+.headline {
   font-family: var(--font-display);
+  font-stretch: 125%;
   font-weight: 700;
   letter-spacing: -0.01em;
-  line-height: 1.05;
+  line-height: 1.08;
 }
-.woodtype-caps {
-  font-family: var(--font-display);
+/* Small labels over fields, regions and keys. */
+.label-caps {
+  font-family: var(--font-sans);
+  font-stretch: 112.5%;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  line-height: 1.1;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
 }
-.script {
-  font-family: var(--font-script);
-  font-weight: 400;
+/* The name, set in the title face: wide capitals. */
+.wordmark {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
 }
 .live {
   font-family: var(--font-mono);
@@ -256,7 +308,7 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* The wall: shiplap planks with grain, four depth planes               */
+/* The page ground                                                      */
 /* ------------------------------------------------------------------ */
 
 /* A page never scrolls sideways; decoration wider than the viewport is clipped, never scrolled to. */
@@ -264,37 +316,14 @@ html,
 body {
   overflow-x: clip;
 }
+/* White account page; the home page lays its photograph behind the first viewport. */
 .wall {
   position: relative;
   isolation: isolate;
-  background-color: var(--plank);
-  background-image:
-    repeating-linear-gradient(
-      to bottom,
-      var(--plank) 0,
-      var(--plank) 158px,
-      oklch(0.84 0.03 78 / 0.55) 158px,
-      oklch(0.84 0.03 78 / 0.55) 159.5px,
-      oklch(1 0 0 / 0.28) 159.5px,
-      oklch(1 0 0 / 0.28) 161px,
-      var(--plank) 161px,
-      var(--plank) 164px
-    );
+  background-color: var(--paper);
   overflow: clip;
 }
-.wall::after {
-  /* dirt grain over everything, multiplied; the only texture layer */
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0.1;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  background-size: 240px 240px;
-}
-/* Engraved plates sit on the rear plane in the dirt ink, low contrast */
+/* The rear plane sits behind the content. */
 .plane-plate {
   position: absolute;
   left: 50%;
@@ -302,16 +331,11 @@ body {
   z-index: 0;
   width: max(100%, 1600px);
   transform: translateX(-50%);
-  color: var(--dirt);
-  opacity: 0.42;
   pointer-events: none;
 }
-.plane-plate-bottom {
-  top: auto;
-  bottom: 0;
-}
+/* Engraved plates (the Michigan map) print in one teal ink. */
 .plate-ink {
-  color: var(--dirt);
+  color: var(--teal);
 }
 .plane-content {
   position: relative;
@@ -326,125 +350,75 @@ body {
   z-index: 4;
 }
 
-/* Scroll-linked parallax on the rear planes only; the front card holds still. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .plane-plate {
-      animation: drift-plate linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 120vh;
-    }
-    .plane-near {
-      animation: drift-near linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 120vh;
-    }
-  }
-}
-@keyframes drift-plate {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, -6%, 0);
-  }
-}
-@keyframes drift-near {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(0, -2.5rem, 0);
-  }
-}
-
 /* ------------------------------------------------------------------ */
-/* Enamel sign                                                          */
+/* The name over the valley                                             */
 /* ------------------------------------------------------------------ */
 
-.wall-sign {
+.hero-lockup {
   position: relative;
   margin-inline: auto;
-  max-width: 44rem;
-  padding: clamp(0.75rem, 2vw, 1.25rem) clamp(1.25rem, 4vw, 2.5rem) clamp(1rem, 2vw, 1.5rem);
-  background: var(--trout-belly);
-  border: 2px solid var(--ink);
-  border-radius: 0.9rem;
-  box-shadow:
-    inset 0 0 0 5px var(--trout-belly),
-    inset 0 0 0 6px var(--ink),
-    0 14px 28px -12px oklch(0.2 0.02 60 / 0.4);
-  color: var(--ink);
+  max-width: 60rem;
+  padding: clamp(0.5rem, 2vw, 1.25rem) 1rem clamp(0.75rem, 2vw, 1.25rem);
   text-align: center;
+  color: var(--paper);
 }
-.wall-sign-compact {
-  padding: 0.75rem 1.25rem 1rem;
-  border-width: 3px;
-  border-radius: 0.9rem;
+/*
+  A teal scrim behind the lettering only; the graded valley shows everywhere
+  else. It centers low, on the name and its line, so the trout keeps the lighter
+  sky above it and the line holds 4.5:1 against the brightest cloud behind it.
+*/
+.hero-lockup::before {
+  content: "";
+  position: absolute;
+  inset: -14% -20%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side at 50% 64%,
+    oklch(0.22 0.045 206 / 0.74),
+    oklch(0.22 0.045 206 / 0.56) 58%,
+    oklch(0.22 0.045 206 / 0.2) 84%,
+    transparent
+  );
+  pointer-events: none;
 }
-.wall-sign-inner {
-  position: relative;
-  z-index: 1;
+.hero-lockup-mark {
+  display: block;
+  width: clamp(14rem, 34vw, 25rem);
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 10px 18px oklch(0.2 0.045 206 / 0.45));
 }
-.wall-sign-script {
-  font-family: var(--font-script);
-  font-size: clamp(3rem, 7.5vw, 4.75rem);
-  line-height: 1;
-  color: var(--trout-back);
-  margin-top: -0.3em;
-  padding-right: 0.15em;
+.hero-lockup-name {
+  margin-top: 0.35rem;
+  font-size: clamp(2.1rem, 5.6vw, 4.25rem);
+  color: var(--paper);
+  text-shadow: 0 2px 20px oklch(0.2 0.045 206 / 0.45);
 }
-.wall-sign-line {
-  margin-top: 0.5rem;
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: clamp(0.72rem, 1.1vw, 0.82rem);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--ink);
+.hero-lockup-line {
+  margin-top: 0.7rem;
+  font-weight: 500;
+  font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
+  letter-spacing: 0.01em;
+  color: var(--cream);
+  text-shadow: 0 1px 12px oklch(0.2 0.045 206 / 0.6);
   text-wrap: balance;
 }
-.wall-sign-screw {
-  position: absolute;
-  width: 11px;
-  height: 11px;
-  color: var(--ink);
-  opacity: 0.8;
-}
-.wall-sign-screw-tl {
-  top: 10px;
-  left: 10px;
-}
-.wall-sign-screw-tr {
-  top: 10px;
-  right: 10px;
-}
-.wall-sign-screw-bl {
-  bottom: 10px;
-  left: 10px;
-}
-.wall-sign-screw-br {
-  bottom: 10px;
-  right: 10px;
-}
 
 /* ------------------------------------------------------------------ */
-/* Counter card: the order form, pencil-ruled                           */
+/* The key card: the fly finder, a white card over the valley           */
 /* ------------------------------------------------------------------ */
 
-.counter-card {
+.key-card {
   position: relative;
-  background-color: var(--card);
-  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, oklch(0.62 0.05 60 / 0.12) 31px, oklch(0.62 0.05 60 / 0.12) 32px);
-  background-position: 0 14px;
-  border: 1.5px solid var(--ink);
-  border-radius: 0.75rem;
+  background-color: var(--paper);
+  border: 1px solid color-mix(in oklch, var(--teal) 32%, var(--paper));
+  border-radius: 0.375rem;
   box-shadow:
-    0 18px 30px -14px oklch(0.2 0.02 60 / 0.5),
-    0 1px 0 0 oklch(0.2 0.02 60 / 0.25);
+    0 1px 2px oklch(0.2 0.045 206 / 0.08),
+    0 28px 48px -28px oklch(0.2 0.045 206 / 0.55);
 }
 /* iOS Safari gives date inputs an intrinsic width and height that ignore the layout; take the native chrome off so they fill their column like any other field. */
-.counter-card input[type="date"] {
+.key-card input[type="date"] {
   -webkit-appearance: none;
   appearance: none;
   display: block;
@@ -454,213 +428,176 @@ body {
   box-sizing: border-box;
   text-align: left;
 }
-.counter-card input[type="date"]::-webkit-date-and-time-value {
+.key-card input[type="date"]::-webkit-date-and-time-value {
   text-align: left;
   height: 1.5em;
   line-height: 1.5em;
 }
-.counter-card input[type="date"]::-webkit-calendar-picker-indicator {
+.key-card input[type="date"]::-webkit-calendar-picker-indicator {
   margin-left: auto;
   opacity: 0.7;
 }
-.counter-label {
+.field-label {
   font-family: var(--font-sans);
+  font-stretch: 112.5%;
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dirt);
+  color: var(--teal);
 }
-.counter-submit {
+/* The one primary action on a surface: teal, wide capitals. */
+.key-submit {
   font-family: var(--font-sans);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-stretch: 112.5%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   height: 3.25rem;
-  padding-inline: 1.5rem;
-  background: var(--trout-back);
-  color: var(--trout-belly);
-  border: 2px solid var(--ink);
-  border-radius: 0.6rem;
-  box-shadow: 0 10px 18px -8px oklch(0.2 0.02 60 / 0.55);
+  padding-inline: 1.75rem;
+  background: var(--teal);
+  color: var(--cream);
+  border-radius: 0.375rem;
+  box-shadow: 0 10px 18px -12px oklch(0.2 0.045 206 / 0.7);
   transition:
+    background-color 160ms,
     transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 160ms;
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.counter-submit:hover {
-  background: var(--trout-back-deep);
-  transform: translateY(-1px);
-  box-shadow: 0 14px 22px -10px oklch(0.2 0.02 60 / 0.6);
+.key-submit:hover {
+  background: var(--teal-deep);
+  box-shadow: 0 14px 22px -14px oklch(0.2 0.045 206 / 0.75);
 }
-.counter-submit:active {
+.key-submit:active {
   transform: translateY(1px);
-  box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.5);
-}
-.counter-submit:disabled {
-  background: var(--trout-back-deep);
-  color: var(--trout-belly);
-  opacity: 0.85;
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.4);
+  box-shadow: 0 6px 12px -10px oklch(0.2 0.045 206 / 0.6);
 }
 
 /* ------------------------------------------------------------------ */
-/* The hatch board: dark green chalkboard in a wood frame               */
+/* Plates: deep teal fields with a fine cream keyline                   */
 /* ------------------------------------------------------------------ */
 
-.board {
+.plate {
   position: relative;
-  color: var(--chalk);
-  background-color: var(--board);
-  background-image:
-    radial-gradient(ellipse at 20% 10%, oklch(1 0 0 / 0.06), transparent 55%),
-    radial-gradient(ellipse at 80% 90%, oklch(1 0 0 / 0.05), transparent 50%),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.08 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
-  border: 8px solid var(--rail);
-  border-radius: 0.4rem;
-  box-shadow:
-    inset 0 0 0 2px var(--rail-deep),
-    inset 0 0 40px oklch(0 0 0 / 0.35),
-    0 18px 30px -14px oklch(0.2 0.02 60 / 0.6);
+  color: var(--cream);
+  background-color: var(--teal);
+  border-radius: 0.375rem;
+  box-shadow: 0 28px 48px -28px oklch(0.2 0.045 206 / 0.65);
 }
-.board::before {
-  /* chalk tray */
+/* The plate's inset keyline, as on a printed color plate. */
+.plate::after {
   content: "";
   position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: -18px;
-  height: 10px;
-  background: var(--rail-deep);
-  border-radius: 0 0 4px 4px;
-  box-shadow: 0 6px 10px -4px oklch(0 0 0 / 0.5);
+  inset: 0.4rem;
+  border: 1px solid oklch(0.943 0.049 83.4 / 0.2);
+  border-radius: 0.2rem;
+  pointer-events: none;
 }
-.board-title {
+.plate :focus-visible {
+  outline-color: var(--gold);
+}
+.plate-title {
   font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--chalk);
-  text-shadow: 0 0 1px var(--chalk);
+  font-stretch: 125%;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+  color: var(--cream);
 }
-.board-rule {
+.plate-rule {
   border: 0;
-  height: 2px;
-  background: repeating-linear-gradient(to right, var(--chalk-dim) 0 6px, transparent 6px 9px);
-  opacity: 0.8;
+  height: 1px;
+  background: oklch(0.943 0.049 83.4 / 0.22);
 }
-.board-region {
+.plate-label {
   font-family: var(--font-sans);
+  font-stretch: 112.5%;
   font-weight: 600;
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--chalk-dim);
+  color: var(--cream-dim);
 }
-.board-link {
-  color: var(--chalk);
+.plate-link {
+  color: var(--cream);
   text-decoration: none;
 }
-.board-link:hover {
+.plate-link:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
-
-/* The state vocabulary: one treatment per state, used only on the board. */
-.chalk {
-  display: inline-block;
+/* The plate's folio, set small in the corner as on a printed plate. */
+.plate-folio {
   font-family: var(--font-sans);
-  font-weight: 500;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  padding: 0.1rem 0.15rem;
-  color: var(--chalk);
-}
-.chalk {
-  position: relative;
-}
-.chalk-approaching {
-  color: var(--chalk-dim);
-}
-.chalk-approaching::after {
-  /* hand-dashed chalk box: uneven dashes, roughened edge */
-  content: "";
-  position: absolute;
-  inset: -3px -4px;
-  border: 1.6px dashed var(--chalk-dim);
-  border-radius: 3px;
-  filter: url(#chalk-rough);
-  pointer-events: none;
-}
-.chalk-hatching::after {
-  /* chalk underline drawn by hand */
-  content: "";
-  position: absolute;
-  left: -1px;
-  right: -2px;
-  bottom: -1px;
-  height: 3px;
-  background: var(--chalk);
-  border-radius: 2px;
-  filter: url(#chalk-rough);
-  opacity: 0.95;
-  pointer-events: none;
-}
-.chalk-peak {
-  color: var(--ink);
-  padding-inline: 0.45rem;
+  font-stretch: 112.5%;
   font-weight: 600;
-  isolation: isolate;
-}
-.chalk-peak::before {
-  /* rose chalk fill, rough edged */
-  content: "";
-  position: absolute;
-  inset: -1px -2px;
-  background: var(--trout-band);
-  border-radius: 3px;
-  filter: url(#chalk-rough);
-  z-index: -1;
-}
-.chalk-finished {
-  color: var(--chalk-dim);
-  opacity: 0.85;
-}
-.chalk-finished::after {
-  /* struck through with one chalk stroke */
-  content: "";
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: 52%;
-  height: 2.5px;
-  background: var(--chalk-dim);
-  transform: rotate(-2deg);
-  filter: url(#chalk-rough);
-  pointer-events: none;
-}
-.board-title {
-  filter: url(#chalk-rough);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
 }
 
 /*
-  Chalk marks draw on once as the board enters view. Rows are visible by
-  default; the client wrapper arms them just before the board scrolls in and
+  The state vocabulary, used on plates. Weight and scale carry the state
+  before color does: peak is largest and boldest on a coral field (coral is
+  reserved for in season now); hatching is semibold with an olive rule;
+  approaching is regular and dimmer with a dotted rule; finished is struck.
+*/
+.state {
+  display: inline-block;
+  position: relative;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  color: var(--cream);
+}
+.state-peak {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: var(--coral);
+  padding: 0.05rem 0.45rem 0.1rem;
+  border-radius: 0.2rem;
+}
+.state-hatching {
+  font-weight: 600;
+  text-decoration: underline 2px var(--olive);
+  text-underline-offset: 0.3em;
+}
+.state-approaching {
+  color: var(--cream-dim);
+  text-decoration: underline 1px dotted oklch(0.943 0.049 83.4 / 0.6);
+  text-underline-offset: 0.3em;
+}
+.state-finished {
+  color: oklch(0.943 0.049 83.4 / 0.7);
+  text-decoration: line-through 1px;
+}
+.plate-link:hover .state {
+  text-decoration-thickness: 2px;
+}
+.plate-link:hover .state-peak {
+  box-shadow: 0 0 0 2px var(--cream);
+}
+
+/*
+  Plate rows draw on once as the plate enters view. Rows are visible by
+  default; the client wrapper arms them just before the plate scrolls in and
   releases them on intersection, so nothing is ever hidden by timing alone.
 */
-.board-row {
+.plate-row {
   --i: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Rows stay visible until the board intersects; the animation starts from its own hidden keyframe at that moment. */
-  .board-reveal[data-reveal="in"] .board-row {
-    animation: chalk-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  .plate-reveal[data-reveal="in"] .plate-row {
+    animation: plate-row-in 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(var(--i) * 70ms);
   }
 }
-@keyframes chalk-in {
+@keyframes plate-row-in {
   from {
     opacity: 0;
     clip-path: inset(0 100% 0 0);
@@ -672,213 +609,220 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* River badges: Campbell-style patches, one shape and voice per region */
+/* River cards: a name, a region, and the river's place on a small plate */
 /* ------------------------------------------------------------------ */
 
-.badge-link {
-  display: block;
+.river-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
   width: 100%;
+  min-height: 4.25rem;
+  padding: 0.65rem 0.9rem 0.65rem 0.7rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  color: var(--ink);
   text-decoration: none;
-  border-radius: 0.5rem;
-}
-.badge {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 100%;
-  aspect-ratio: 2 / 1;
-  container-type: inline-size;
-  --badge: var(--trout-back);
-  --badge-text: var(--trout-belly);
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 180ms;
+    border-color 160ms,
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-.badge-link:hover .badge,
-.badge-link:focus-visible .badge {
-  transform: translateY(-3px) rotate(-1deg);
-  filter: drop-shadow(0 10px 10px oklch(0.2 0.02 60 / 0.35));
+a.river-card:hover {
+  border-color: color-mix(in oklch, var(--teal) 55%, var(--paper));
+  box-shadow: 0 12px 22px -16px oklch(0.2 0.045 206 / 0.5);
+  transform: translateY(-1px);
 }
-.badge-shape {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 3px 0 oklch(0.2 0.02 60 / 0.35)) drop-shadow(0 8px 12px oklch(0.2 0.02 60 / 0.25));
+a.river-card:hover .river-card-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
-.badge-fill {
-  fill: var(--badge);
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-linejoin: round;
+.river-card-active {
+  border-color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
 }
-.badge-keyline {
-  fill: none;
-  stroke: var(--badge-text);
-  transform-origin: center;
+.river-card-mark {
+  flex: none;
+  width: 2.9rem;
+  height: auto;
+  color: var(--teal);
 }
-.badge-keyline-outer {
-  stroke-width: 1.6;
-  transform: scale(0.94);
-}
-.badge-keyline-inner {
-  stroke-width: 0.8;
-  transform: scale(0.885);
-  opacity: 0.8;
-}
-.badge-mark {
-  color: var(--badge-text);
-}
-.badge-text {
-  position: relative;
-  z-index: 1;
+.river-card-text {
   display: grid;
-  gap: 0.15rem;
-  text-align: center;
-  /* Clears the mark (top 26/80 of the shape) and the lower keyline at every badge width. */
-  padding: 19cqi 11cqi 7cqi;
-  color: var(--badge-text);
-  max-width: 100%;
+  gap: 0.1rem;
+  min-width: 0;
 }
-.badge-name {
-  font-family: var(--font-sans);
+.river-card-name {
   font-weight: 600;
-  font-size: clamp(0.75rem, 5.5cqi, 0.95rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.1;
+  font-size: 0.9375rem;
+  line-height: 1.2;
   text-wrap: balance;
 }
-.badge-sub {
-  font-family: var(--font-script);
-  font-size: clamp(0.95rem, 7.2cqi, 1.3rem);
-  letter-spacing: 0.01em;
-  text-transform: none;
-  line-height: 1;
-  opacity: 0.95;
+.river-card-sub {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--ink-2);
 }
-.badge-upper-peninsula {
-  --badge: var(--trout-steel);
-}
-.badge-northwest-lp {
-  --badge: var(--trout-belly);
-  --badge-text: var(--trout-back);
-}
-.badge-northwest-lp .badge-fill {
-  stroke: var(--trout-back);
-}
-.badge-northeast-lp {
-  --badge: var(--trout-back);
-}
-.badge-southwest-lp {
-  --badge: var(--trout-fin);
-}
-.badge-southeast-lp {
-  --badge: var(--trout-belly);
-  --badge-text: var(--trout-fin);
-}
-.badge-southeast-lp .badge-fill {
-  stroke: var(--trout-fin);
-}
-.badge-active .badge-fill {
-  stroke: var(--trout-band);
-  stroke-width: 5;
+@media (prefers-reduced-motion: reduce) {
+  .river-card {
+    transition: none;
+  }
+  a.river-card:hover {
+    transform: none;
+  }
 }
 
 /* ------------------------------------------------------------------ */
-/* Rails: header and footer as the shop's wood trim                     */
+/* Header and footer                                                    */
 /* ------------------------------------------------------------------ */
 
-.rail {
-  background-color: var(--rail);
-  background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.08), transparent 30%, transparent 70%, oklch(0 0 0 / 0.18)),
-    repeating-linear-gradient(to right, transparent 0 140px, oklch(0 0 0 / 0.07) 140px 142px);
-  color: var(--trout-belly);
-  border-bottom: 3px solid var(--rail-deep);
-  box-shadow: 0 6px 14px -8px oklch(0 0 0 / 0.5);
+.site-header {
+  background-color: var(--paper);
+  color: var(--ink);
+  border-bottom: 1px solid var(--rule);
 }
-.rail-bottom {
-  border-bottom: 0;
-  border-top: 3px solid var(--rail-deep);
-  box-shadow: 0 -6px 14px -8px oklch(0 0 0 / 0.5);
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--teal);
+  text-decoration: none;
+  border-radius: 0.25rem;
 }
-.rail-wordmark {
-  font-family: var(--font-script);
-  font-size: 1.9rem;
-  line-height: 1;
-  color: var(--trout-belly);
-  text-shadow: 1px 1px 0 var(--rail-deep);
-  transform: rotate(-2deg);
+.site-brand-mark {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.375rem;
 }
-.rail-nav a {
+.site-brand .wordmark {
+  font-size: clamp(0.875rem, 3.7vw, 1.0625rem);
+  letter-spacing: 0.04em;
+}
+@media (max-width: 420px) {
+  .site-brand {
+    gap: 0.5rem;
+  }
+  .site-brand-mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+.site-nav a {
+  position: relative;
   font-family: var(--font-sans);
   font-weight: 500;
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--trout-belly);
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.35rem;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  padding: 0.5rem 0.6rem;
+  border-radius: 0.25rem;
   text-decoration: none;
-  transition: background-color 140ms;
+  transition: color 140ms;
 }
-.rail-nav a:hover {
-  background: oklch(1 0 0 / 0.1);
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.2rem;
+  height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.site-nav a:hover {
+  color: var(--teal);
+}
+.site-nav a:hover::after,
+.site-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+.site-nav a[aria-current="page"] {
+  color: var(--teal);
+  font-weight: 600;
 }
 /* Tablet widths: eight links plus search and cart only just fit. */
 @media (min-width: 768px) and (max-width: 1023.98px) {
-  .rail-nav a {
-    padding-inline: 0.45rem;
-    letter-spacing: 0.1em;
+  .site-nav a {
+    font-size: 0.875rem;
+    padding-inline: 0.42rem;
+  }
+  .site-nav a::after {
+    left: 0.42rem;
+    right: 0.42rem;
   }
 }
-.rail-nav a[aria-current="page"] {
-  background: var(--trout-band);
+/* The mobile menu lists the same links, larger. */
+.site-nav-mobile a {
+  display: block;
+  padding: 0.7rem 0.25rem;
+  font-weight: 500;
+  font-size: 1.0625rem;
   color: var(--ink);
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.site-nav-mobile a[aria-current="page"] {
+  color: var(--teal);
+  font-weight: 700;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-nav a::after {
+    transition: none;
+  }
 }
 
-/* Shelf: a wooden ledge under a row of patches */
+.site-footer {
+  background-color: var(--teal-night);
+  color: var(--cream);
+}
+.site-footer a {
+  color: var(--cream);
+}
+.site-footer a:hover {
+  text-decoration-thickness: 2px;
+}
+.site-footer :focus-visible {
+  outline-color: var(--gold);
+}
+.site-footer .label-caps {
+  font-size: 0.75rem;
+  color: var(--cream-dim);
+}
+
+/* A row of river cards under a region heading. */
 .shelf {
   position: relative;
-  padding-bottom: 1.25rem;
-}
-.shelf::after {
-  content: "";
-  position: absolute;
-  left: -0.5rem;
-  right: -0.5rem;
-  bottom: 0;
-  height: 12px;
-  background: linear-gradient(to bottom, var(--rail), var(--rail-deep));
-  border-radius: 3px;
-  box-shadow: 0 8px 12px -6px oklch(0 0 0 / 0.55);
 }
 
-
-/* Michigan plate river dots, colored by region */
+/* Michigan plate river dots, colored by region family */
+/* Bright region fills need a dark edge to hold on white paper. */
 .map-dot {
-  fill: var(--trout-back);
-  stroke: var(--ink);
+  fill: var(--region-ne);
+  stroke: var(--teal-night);
+  stroke-opacity: 0.75;
   stroke-width: 0.3;
   transition: r 120ms;
 }
 .map-dot-upper-peninsula {
-  fill: var(--trout-steel);
+  fill: var(--region-up);
 }
 .map-dot-southwest-lp {
-  fill: var(--trout-fin);
+  fill: var(--region-sw);
 }
 .map-dot-southeast-lp {
-  fill: var(--trout-gill);
+  fill: var(--region-se);
 }
 .map-dot-northwest-lp {
-  fill: oklch(0.56 0.08 118);
+  fill: var(--region-nw);
 }
 a:hover > .map-dot,
 a:focus-visible > .map-dot {
   r: 2.6;
-  stroke: var(--trout-band);
+  stroke: var(--ink);
   stroke-width: 0.6;
 }
 
@@ -887,16 +831,16 @@ a:focus-visible > .map-dot {
 /* ------------------------------------------------------------------ */
 /* In the components layer, so a utility on one instance (a smaller chip) can refine it. */
 @layer components {
-  /* The plate hangs on the wall like the counter card: card paper, an Ink edge, a downward cast.
+  /* The map sits on white paper like the key card: a thin teal edge and a soft cast below.
      On phones it leaves a strip of page below it, so the page still scrolls past a map that pans. */
   .atlas-plate {
     height: max(24rem, calc(100svh - 19rem));
-    border: 2px solid var(--ink);
-    border-radius: 0.75rem;
+    border: 1px solid color-mix(in oklch, var(--teal) 35%, var(--paper));
+    border-radius: var(--radius);
     background: var(--card);
     box-shadow:
-      0 18px 30px -14px oklch(0.2 0.02 60 / 0.5),
-      0 1px 0 0 oklch(0.2 0.02 60 / 0.25);
+      0 18px 30px -14px oklch(0.2 0.045 206 / 0.5),
+      0 1px 0 0 oklch(0.2 0.045 206 / 0.25);
   }
   @media (min-width: 1024px) {
     .atlas-plate {
@@ -914,7 +858,7 @@ a:focus-visible > .map-dot {
     gap: 0.4rem;
     height: 2.25rem;
     padding: 0 0.75rem;
-    border: 1px solid color-mix(in oklch, var(--ink) 60%, transparent);
+    border: 1px solid var(--input);
     border-radius: 9999px;
     background: var(--card);
     color: var(--ink);
@@ -926,17 +870,17 @@ a:focus-visible > .map-dot {
       background-color 140ms;
   }
   .atlas-chip:hover {
-    border-color: var(--ink);
-    background: var(--plank);
+    border-color: var(--teal);
+    background: var(--wash);
   }
-  /* A pressed filter chip is the fly finder's selected fish chip: olive, cream lettering, full Ink edge. */
+  /* A pressed filter chip matches the fly finder's selected fish chip: teal with cream lettering. */
   .atlas-chip[aria-pressed="true"] {
-    border-color: var(--ink);
-    background: var(--trout-back);
-    color: var(--trout-belly);
+    border-color: var(--teal);
+    background: var(--teal);
+    color: var(--cream);
   }
   .atlas-chip[aria-pressed="true"]:hover {
-    background: var(--trout-back-deep);
+    background: var(--teal-deep);
   }
   .atlas-filter {
     display: grid;
@@ -959,8 +903,8 @@ a:focus-visible > .map-dot {
     place-items: center;
     height: 2.25rem;
     overflow: hidden;
-    border: 1px solid color-mix(in oklch, var(--ink) 60%, transparent);
-    border-radius: 0.4rem;
+    border: 1px solid var(--input);
+    border-radius: var(--radius);
     background: var(--card);
     color: var(--ink);
     font-size: 0.8rem;
@@ -975,7 +919,7 @@ a:focus-visible > .map-dot {
     position: absolute;
     inset: auto 0 0;
     height: calc(var(--share, 0) * 100%);
-    background: color-mix(in oklch, var(--trout-steel) 30%, var(--card));
+    background: color-mix(in oklch, var(--marine) 30%, var(--card));
   }
   .atlas-month > span {
     position: relative;
@@ -997,11 +941,11 @@ a:focus-visible > .map-dot {
   }
   .atlas-month[aria-pressed="true"] {
     border-color: var(--ink);
-    background: var(--trout-back);
-    color: var(--trout-belly);
+    background: var(--teal);
+    color: var(--cream);
   }
   .atlas-month[aria-pressed="true"]::before {
-    background: var(--trout-back-deep);
+    background: var(--teal-deep);
   }
   @media (min-width: 640px) {
     .atlas-month {
@@ -1020,10 +964,10 @@ a:focus-visible > .map-dot {
   .atlas-regions {
     flex-direction: column;
     padding: 0.25rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 0.4rem;
+    border: 1px solid color-mix(in oklch, var(--teal) 35%, var(--paper));
+    border-radius: var(--radius);
     background: var(--card);
-    box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.55);
+    box-shadow: 0 6px 12px -8px oklch(0.2 0.045 206 / 0.55);
   }
   .atlas-region {
     display: flex;
@@ -1040,7 +984,7 @@ a:focus-visible > .map-dot {
     transition: background-color 140ms;
   }
   .atlas-region:hover {
-    background: var(--plank);
+    background: var(--wash);
   }
   .atlas-region:focus-visible {
     outline-offset: -2px;
@@ -1050,17 +994,17 @@ a:focus-visible > .map-dot {
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    border: 1.5px solid var(--ink);
-    border-radius: 0.4rem;
+    border: 1px solid color-mix(in oklch, var(--teal) 35%, var(--paper));
+    border-radius: var(--radius);
     background: var(--card);
     color: var(--ink);
-    box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.55);
+    box-shadow: 0 6px 12px -8px oklch(0.2 0.045 206 / 0.55);
     transition:
       background-color 140ms,
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .atlas-zoom:hover:not(:disabled) {
-    background: var(--plank);
+    background: var(--wash);
   }
   .atlas-zoom:active:not(:disabled) {
     transform: translateY(1px);
@@ -1069,7 +1013,7 @@ a:focus-visible > .map-dot {
     opacity: 0.45;
     cursor: not-allowed;
   }
-  /* The river card: a plain wall card pinned over the open water at the right; on phones a sheet from the bottom edge. */
+  /* The river card: a white card over the open water at the right; on phones a sheet from the bottom edge. */
   .atlas-card {
     position: absolute;
     top: 0.75rem;
@@ -1080,13 +1024,13 @@ a:focus-visible > .map-dot {
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 1.25rem;
-    border: 2px solid var(--ink);
+    border: 1px solid color-mix(in oklch, var(--teal) 35%, var(--paper));
     border-radius: 0.5rem;
     background: var(--card);
     color: var(--ink);
     box-shadow:
-      0 12px 22px -14px oklch(0.2 0.02 60 / 0.55),
-      0 1px 0 0 oklch(0.2 0.02 60 / 0.2);
+      0 12px 22px -14px oklch(0.2 0.045 206 / 0.55),
+      0 1px 0 0 oklch(0.2 0.045 206 / 0.2);
   }
   @media (max-width: 639.98px) {
     .atlas-card {
@@ -1098,8 +1042,8 @@ a:focus-visible > .map-dot {
       max-height: 66%;
       padding: 1rem 1rem 1.25rem;
       border-width: 2px 0 0;
-      border-radius: 0.75rem 0.75rem 0 0;
-      box-shadow: 0 -10px 22px -14px oklch(0.2 0.02 60 / 0.55);
+      border-radius: var(--radius) var(--radius) 0 0;
+      box-shadow: 0 -10px 22px -14px oklch(0.2 0.045 206 / 0.55);
     }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -1126,7 +1070,7 @@ a:focus-visible > .map-dot {
     padding: 0.875rem 1.25rem 1.25rem;
     border-top: 1px solid color-mix(in oklch, var(--ink) 15%, transparent);
     background: var(--card);
-    box-shadow: 0 -10px 14px -12px oklch(0.2 0.02 60 / 0.45);
+    box-shadow: 0 -10px 14px -12px oklch(0.2 0.045 206 / 0.45);
   }
   @media (max-width: 639.98px) {
     .atlas-card-foot {
@@ -1143,32 +1087,33 @@ a:focus-visible > .map-dot {
     align-items: center;
     height: 2.5rem;
     padding: 0 1rem;
-    border: 2px solid var(--ink);
-    border-radius: 0.6rem;
+    border: 1px solid color-mix(in oklch, var(--teal) 35%, var(--paper));
+    border-radius: var(--radius);
     background: var(--card);
-    color: var(--ink);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
+    color: var(--teal);
+    font-size: 0.8125rem;
+    font-stretch: 112.5%;
+    font-weight: 700;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    box-shadow: 0 8px 14px -9px oklch(0.2 0.02 60 / 0.5);
+    box-shadow: 0 8px 14px -9px oklch(0.2 0.045 206 / 0.5);
     transition:
       background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
       transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .atlas-action:hover {
-    background: var(--plank);
+    background: var(--wash);
     transform: translateY(-1px);
   }
   .atlas-action:active {
     transform: translateY(1px);
   }
   .atlas-action-primary {
-    background: var(--trout-back);
-    color: var(--trout-belly);
+    background: var(--teal);
+    color: var(--cream);
   }
   .atlas-action-primary:hover {
-    background: var(--trout-back-deep);
+    background: var(--teal-deep);
   }
 }
 
@@ -1207,7 +1152,7 @@ a:focus-visible > .map-dot {
   }
   .trend-line {
     fill: none;
-    stroke: var(--trout-steel);
+    stroke: var(--marine);
     stroke-width: 2px;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -1222,7 +1167,7 @@ a:focus-visible > .map-dot {
     stroke-width: 12px;
   }
   .trend-dot {
-    stroke: var(--trout-steel);
+    stroke: var(--marine);
     stroke-width: 8px;
   }
   .trend-ring-small {
@@ -1238,7 +1183,7 @@ a:focus-visible > .map-dot {
     translate: 0 -50%;
     white-space: nowrap;
     color: var(--muted-foreground);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1;
     text-align: right;
     font-variant-numeric: tabular-nums;
@@ -1248,7 +1193,7 @@ a:focus-visible > .map-dot {
     justify-content: space-between;
     margin: 0.35rem 0 0 2.25rem;
     color: var(--muted-foreground);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     line-height: 1;
   }
   /* The readout: value first and strong, the day after it, like the map's hover label.
@@ -1261,7 +1206,7 @@ a:focus-visible > .map-dot {
     align-items: baseline;
     gap: 0.4rem;
     padding: 0.2rem 0.45rem;
-    border: 1px solid color-mix(in oklch, var(--ink) 50%, transparent);
+    border: 1px solid var(--input);
     border-radius: 2px;
     background: var(--card);
     color: var(--muted-foreground);
@@ -1269,7 +1214,7 @@ a:focus-visible > .map-dot {
     line-height: 1.2;
     white-space: nowrap;
     pointer-events: none;
-    box-shadow: 0 6px 12px -8px oklch(0.2 0.02 60 / 0.6);
+    box-shadow: 0 6px 12px -8px oklch(0.2 0.045 206 / 0.6);
   }
   .trend-tip strong {
     color: var(--ink);
@@ -1285,54 +1230,88 @@ a:focus-visible > .map-dot {
 }
 
 /* ------------------------------------------------------------------ */
-/* Field photographs: prints hung on the wall, a banner, the river band */
+/* Field photographs: graded, captioned beneath                         */
 /* ------------------------------------------------------------------ */
 .field-print {
-  --tilt: 0deg;
-  transform: rotate(var(--tilt));
-  transform-origin: 50% 8%;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.field-print:hover {
-  transform: rotate(0deg) translateY(-2px);
-}
-.field-print-matte {
-  background: var(--trout-belly);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  padding: 0.55rem 0.55rem 0.7rem;
-  box-shadow:
-    0 1px 0 0 oklch(0.2 0.02 60 / 0.25),
-    0 14px 24px -14px oklch(0.2 0.02 60 / 0.55);
+  margin: 0;
 }
 .field-print-image {
   position: relative;
   overflow: hidden;
-  border-radius: 2px;
-  background: var(--plank);
-  box-shadow: inset 0 0 0 1px oklch(0.2 0.02 60 / 0.25);
+  border-radius: 0.25rem;
+  background: var(--wash);
 }
 .field-print-caption {
-  margin-top: 0.55rem;
+  margin-top: 0.6rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: inherit;
 }
 .field-print-caption .live {
-  font-size: 0.72rem;
-  color: var(--dirt);
-  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-top: 0.15rem;
+}
+
+/*
+  The photograph grade. Two layers over each photograph, inside its own frame
+  (which isolates the blend): a lift that raises the blacks into teal, then a
+  teal layer that cools the frame. Prints take it lightly and keep their color;
+  grounds take it heavily. The frame must already be positioned.
+*/
+.grade {
+  isolation: isolate;
+}
+.grade::before,
+.grade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+/* Print: every photograph shown for itself (galleries, prints, the lightbox). Matte and cool; the fish, the tannin and the sand keep their color. */
+.grade-print img {
+  filter: saturate(0.74) contrast(0.93) brightness(1.02);
+}
+.grade-print::before {
+  background: var(--grade-lift-print);
+  mix-blend-mode: screen;
+}
+.grade-print::after {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--teal) 30%, transparent),
+    color-mix(in oklch, var(--teal) 15%, transparent) 50%,
+    color-mix(in oklch, var(--teal-night) 60%, transparent)
+  );
+  mix-blend-mode: soft-light;
+}
+/* Ground: a photograph with lettering over it (the home hero and bands, river and collection banners). The same grade, pushed: color drawn mostly out and the frame laid under teal. */
+.grade-ground img {
+  filter: saturate(0.5) contrast(0.9) brightness(0.9);
+}
+.grade-ground::before {
+  background: var(--grade-lift-ground);
+  mix-blend-mode: screen;
+}
+.grade-ground::after {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--teal) 40%, transparent),
+    color-mix(in oklch, var(--teal) 22%, transparent) 50%,
+    color-mix(in oklch, var(--teal) 45%, transparent)
+  );
+  mix-blend-mode: multiply;
 }
 
 .field-banner {
   position: relative;
   overflow: hidden;
   aspect-ratio: 21 / 8;
-  border: 1.5px solid var(--ink);
-  border-radius: 0.75rem;
-  background: var(--plank);
-  box-shadow: 0 18px 30px -18px oklch(0.2 0.02 60 / 0.6);
+  border-radius: 0.375rem;
+  background: var(--wash);
 }
 @media (max-width: 640px) {
   .field-banner {
@@ -1341,81 +1320,89 @@ a:focus-visible > .map-dot {
 }
 .field-banner-caption {
   position: absolute;
+  z-index: 2;
   left: 0;
   right: 0;
   bottom: 0;
-  padding: 1.4rem 1rem 0.7rem;
+  padding: 1.6rem 1rem 0.75rem;
   font-family: var(--font-sans);
-  font-size: 0.8rem;
-  color: var(--trout-belly);
-  background: linear-gradient(to top, oklch(0.2 0.02 60 / 0.72), oklch(0.2 0.02 60 / 0));
+  font-size: 0.8125rem;
+  color: var(--cream);
+  background: linear-gradient(to top, oklch(0.2 0.045 206 / 0.75), oklch(0.2 0.045 206 / 0));
 }
 
-/* The river band on the home page: our tannin water as the ground, prints hung across it. */
-.river-band {
+/*
+  Photograph bands on the home page: the river in the ground grade under a
+  deep-teal wash heavy enough to hold cream lettering, so the band reads as
+  a color plate with the water showing through.
+*/
+.river-band,
+.catch-band {
   position: relative;
   isolation: isolate;
-  color: var(--trout-belly);
-  background-color: var(--board);
-  border-top: 3px solid var(--rail-deep);
-  border-bottom: 3px solid var(--rail-deep);
+  color: var(--cream);
+  background-color: var(--teal-night);
 }
-.river-band-photo {
+.band-ground {
   position: absolute;
   inset: 0;
   z-index: 0;
-  object-fit: cover;
-  object-position: 50% 100%;
-  filter: saturate(0.85) brightness(0.55) contrast(1.05);
 }
-.river-band::after {
+.river-band-photo,
+.catch-band-photo {
+  object-fit: cover;
+}
+.river-band-photo {
+  object-position: 50% 100%;
+}
+.catch-band-photo {
+  object-position: 50% 40%;
+}
+.river-band::after,
+.catch-band::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background:
-    linear-gradient(to bottom, oklch(0.2 0.03 60 / 0.78), oklch(0.2 0.03 60 / 0.4) 34%, oklch(0.2 0.03 60 / 0.3) 70%, oklch(0.2 0.03 60 / 0.65)),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.08 0 0 0 0 0.05 0 0 0 0.35 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background: linear-gradient(to bottom, oklch(0.24 0.045 206 / 0.88), oklch(0.24 0.045 206 / 0.6) 38%, oklch(0.24 0.045 206 / 0.6) 72%, oklch(0.24 0.045 206 / 0.86));
 }
-.river-band > * {
+.river-band > :not(.band-ground),
+.catch-band > :not(.band-ground) {
   position: relative;
   z-index: 2;
 }
-.river-band .field-print-matte {
-  box-shadow:
-    0 1px 0 0 oklch(0 0 0 / 0.4),
-    0 18px 28px -14px oklch(0 0 0 / 0.7);
+.river-band .field-print-caption .live,
+.catch-band .field-print-caption .live {
+  color: var(--cream-dim);
+}
+.river-band :focus-visible,
+.catch-band :focus-visible {
+  outline-color: var(--gold);
+}
+.catch-band .field-print-caption {
+  font-size: 0.9375rem;
+}
+.catch-band .field-print-caption .live {
+  font-size: 0.8125rem;
+}
+/* Hero photographs crop the tall frames to a wide-ish portrait so two sit side by side without towering. */
+.catch-hero .field-print-image {
+  aspect-ratio: 4 / 4.6 !important;
 }
 
-/* Real weathered plank grain (from a photograph of our cleaning board) laid over the rails. */
-.rail {
-  background-image:
-    linear-gradient(to bottom, oklch(1 0 0 / 0.08), transparent 30%, transparent 70%, oklch(0 0 0 / 0.18)),
-    repeating-linear-gradient(to right, transparent 0 140px, oklch(0 0 0 / 0.07) 140px 142px),
-    url("/textures/plank-grain.jpg");
-  background-blend-mode: normal, normal, soft-light;
-  background-size: auto, auto, 800px 377px;
-}
-.shelf::after {
-  background-image: linear-gradient(to bottom, oklch(1 0 0 / 0.06), oklch(0 0 0 / 0.22)), url("/textures/plank-grain.jpg");
-  background-blend-mode: normal, soft-light;
-  background-color: var(--rail);
-  background-size: auto, 800px 377px;
-}
-
-/* Lightbox for field prints: a native dialog, the photograph on a dark matte with its caption. */
+/* Lightbox for field photographs: a native dialog, the photograph on deep teal with its caption. */
 .zoom-trigger {
   cursor: zoom-in;
 }
 .zoom-trigger img {
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .zoom-trigger:hover img {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 .zoom-trigger:focus-visible {
-  outline: 3px solid var(--trout-fin);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1424,13 +1411,10 @@ a:focus-visible > .map-dot {
   }
 }
 .field-print-button {
-  border-radius: 4px;
-}
-.field-print-button:hover img {
-  transform: none;
-}
-.field-print-button:focus-visible {
-  outline-offset: 4px;
+  display: block;
+  width: 100%;
+  text-align: left;
+  border-radius: 0.25rem;
 }
 .lightbox {
   position: fixed;
@@ -1443,12 +1427,11 @@ a:focus-visible > .map-dot {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--trout-belly);
+  color: var(--cream);
   overscroll-behavior: contain;
 }
 .lightbox::backdrop {
-  background: oklch(0.16 0.02 60 / 0.92);
-  backdrop-filter: blur(6px);
+  background: oklch(0.2 0.04 206 / 0.95);
 }
 .lightbox[open] {
   display: grid;
@@ -1495,12 +1478,9 @@ a:focus-visible > .map-dot {
   position: relative;
   /* As tall as the stage allows, or as tall as the stage's width allows at the photograph's ratio, whichever is smaller. */
   height: min(100cqh, calc(100cqw * var(--ph) / var(--pw)));
-  border: 6px solid var(--trout-belly);
-  border-radius: 3px;
+  border-radius: 0.25rem;
   box-shadow: 0 30px 60px -30px oklch(0 0 0 / 0.9);
-  background:
-    linear-gradient(135deg, oklch(0.36 0.04 60), oklch(0.28 0.035 58)),
-    var(--plank);
+  background: var(--teal-night);
   overflow: hidden;
 }
 .lightbox-image {
@@ -1519,23 +1499,22 @@ a:focus-visible > .map-dot {
   gap: 0.5rem 1.5rem;
   padding-top: 0.9rem;
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   line-height: 1.45;
 }
 .lightbox-caption {
   max-width: 60ch;
 }
 .lightbox-date {
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   color: var(--live);
 }
 .lightbox-credit {
-  opacity: 0.7;
+  color: var(--cream-dim);
 }
 .lightbox-count {
-  font-size: 0.85rem;
+  font-size: 0.8125rem;
   color: var(--live);
-  opacity: 0.9;
 }
 .lightbox-nav,
 .lightbox-close {
@@ -1545,23 +1524,22 @@ a:focus-visible > .map-dot {
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 999px;
-  border: 1.5px solid oklch(0.965 0.018 85 / 0.55);
-  background: oklch(0.2 0.02 60 / 0.55);
-  color: var(--trout-belly);
+  border: 1px solid oklch(0.943 0.049 83.4 / 0.5);
+  background: oklch(0.2 0.04 206 / 0.6);
+  color: var(--cream);
   cursor: pointer;
   transition:
     background 140ms,
-    border-color 140ms,
-    transform 140ms;
+    border-color 140ms;
 }
 .lightbox-nav:hover,
 .lightbox-close:hover {
-  background: oklch(0.2 0.02 60 / 0.85);
-  border-color: var(--trout-belly);
+  background: oklch(0.2 0.04 206 / 0.9);
+  border-color: var(--cream);
 }
 .lightbox-nav:focus-visible,
 .lightbox-close:focus-visible {
-  outline: 3px solid var(--trout-fin);
+  outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
 .lightbox-nav {
@@ -1589,104 +1567,33 @@ a:focus-visible > .map-dot {
   }
 }
 
-
 /* ------------------------------------------------------------------ */
-/* Photographic grounds on the home page                                */
+/* The valley behind the home page's first viewport                     */
 /* ------------------------------------------------------------------ */
-/* The rear plane behind the first viewport is the river valley, faded to the wall's tone. */
+/* In the ground grade through the name and the top of the cards, then fading to the white page. */
 .plane-photo {
   height: 100vh;
   min-height: 680px;
-  max-height: 1100px;
-  opacity: 1;
-  color: inherit;
+  max-height: 1040px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, oklch(0 0 0 / 0.9) 0%, oklch(0 0 0 / 0.75) 45%, oklch(0 0 0 / 0) 100%);
-  mask-image: linear-gradient(to bottom, oklch(0 0 0 / 0.9) 0%, oklch(0 0 0 / 0.75) 45%, oklch(0 0 0 / 0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
 }
 .plane-photo-image {
   object-fit: cover;
   object-position: 50% 58%;
-  filter: saturate(0.7) contrast(0.92) brightness(1.04) sepia(0.18);
-  opacity: 0.34;
 }
 @media (max-width: 1023px) {
   .plane-photo {
-    height: 70vh;
-    min-height: 520px;
+    height: 78vh;
+    min-height: 560px;
   }
 }
 
-/* Caught on our flies: a dark band on the run we swing, two hero prints across it. */
-.catch-band {
-  position: relative;
-  isolation: isolate;
-  color: var(--trout-belly);
-  background-color: var(--board);
-  border-top: 3px solid var(--rail-deep);
-  border-bottom: 3px solid var(--rail-deep);
-}
-.catch-band-photo {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  object-fit: cover;
-  object-position: 50% 40%;
-  filter: saturate(0.7) brightness(0.5) contrast(1.05);
-}
-.catch-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, oklch(0.2 0.03 60 / 0.72), oklch(0.2 0.03 60 / 0.3) 40%, oklch(0.2 0.03 60 / 0.35) 75%, oklch(0.2 0.03 60 / 0.7));
-}
-.catch-band > * {
-  position: relative;
-  z-index: 2;
-}
-.catch-band .field-print-matte {
-  padding: 0.75rem 0.75rem 0.9rem;
-  box-shadow:
-    0 1px 0 0 oklch(0 0 0 / 0.4),
-    0 28px 44px -20px oklch(0 0 0 / 0.75);
-}
-.catch-band .field-print-caption {
-  font-size: 0.95rem;
-}
-.catch-band .field-print-caption .live {
-  font-size: 0.8rem;
-}
-/* Hero prints crop the tall frames to a wide-ish portrait so two sit side by side without towering. */
-.catch-hero .field-print-image {
-  aspect-ratio: 4 / 4.6 !important;
-}
-
-/* The shelf sits on a faint photograph of the river's edge, washed to the wall. */
+/* The shelf's ground: white. The engraved Michigan plate carries the section. */
 .shelf-section {
   position: relative;
 }
-.shelf-ground {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, oklch(0 0 0 / 0.8) 18%, oklch(0 0 0 / 0.8) 82%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, oklch(0 0 0 / 0.8) 18%, oklch(0 0 0 / 0.8) 82%, transparent);
-}
-.shelf-ground img {
-  object-fit: cover;
-  object-position: 50% 50%;
-  filter: saturate(0.55) contrast(0.85) brightness(1.08) sepia(0.25);
-  opacity: 0.16;
-}
-
 
 /* ------------------------------------------------------------------ */
 /* Linked cards: the whole card is the target, and it says so           */
@@ -1694,34 +1601,34 @@ a:focus-visible > .map-dot {
 /* A card that is itself a link (wrapped in an anchor) or carries a stretched link. */
 .card-link-wrap {
   display: block;
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   outline: none;
 }
 .card-link-wrap > [data-slot="card"],
 .card-link {
   cursor: pointer;
   transition:
-    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 180ms,
-    --tw-ring-color 180ms;
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .card-link-wrap:hover > [data-slot="card"],
 .card-link:hover {
   transform: translateY(-2px);
   box-shadow:
-    0 0 0 1.5px var(--ink),
-    0 14px 24px -14px oklch(0.2 0.02 60 / 0.5);
+    0 0 0 1px color-mix(in oklch, var(--teal) 55%, var(--paper)),
+    0 16px 28px -18px oklch(0.2 0.045 206 / 0.5);
 }
 .card-link-wrap:hover [data-slot="card-title"],
 .card-link:hover [data-slot="card-title"] {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 .card-link-wrap:focus-visible > [data-slot="card"],
 .card-link:has(.card-link-stretch:focus-visible) {
   box-shadow:
-    0 0 0 3px var(--trout-fin),
-    0 14px 24px -14px oklch(0.2 0.02 60 / 0.5);
+    0 0 0 2px var(--focus),
+    0 16px 28px -18px oklch(0.2 0.045 206 / 0.5);
 }
 /* The stretched link: its box covers the whole card, so a click anywhere goes to the primary page. */
 .card-link-stretch::after {
@@ -1739,15 +1646,16 @@ a:focus-visible > .map-dot {
   transition: background-color 140ms;
 }
 .row-link:hover {
-  background-color: oklch(0.62 0.05 60 / 0.1);
+  background-color: var(--wash);
 }
 .row-link:hover .font-medium {
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 .row-link:focus-visible {
-  outline: 3px solid var(--trout-fin);
-  outline-offset: -3px;
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
 }
 @media (prefers-reduced-motion: reduce) {
   .card-link-wrap > [data-slot="card"],
@@ -1760,7 +1668,7 @@ a:focus-visible > .map-dot {
   }
 }
 
-/* Placeholder for patterns without a photograph: engraved hook on plank. */
+/* Placeholder for patterns without a photograph: an engraved hook on the wash, in teal ink. */
 .fly-placeholder {
   position: relative;
   display: grid;
@@ -1768,19 +1676,13 @@ a:focus-visible > .map-dot {
   width: 100%;
   height: 100%;
   min-height: 6rem;
-  color: var(--dirt);
-  background-color: var(--plank);
-  background-image:
-    repeating-linear-gradient(to bottom, transparent 0 63px, oklch(0 0 0 / 0.06) 63px 64px),
-    url("/textures/plank-grain.jpg");
-  background-blend-mode: normal, soft-light;
-  background-size: auto, 800px 377px;
+  color: color-mix(in oklch, var(--teal) 70%, var(--paper));
+  background-color: var(--wash);
 }
 .fly-placeholder-art {
   width: 58%;
   max-width: 220px;
   height: auto;
-  opacity: 0.85;
 }
 .fly-placeholder-compact .fly-placeholder-art {
   width: 70%;
@@ -1790,57 +1692,51 @@ a:focus-visible > .map-dot {
   left: 0.6rem;
   bottom: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--dirt);
-  opacity: 0.9;
+  font-stretch: 87.5%;
+  font-size: 0.75rem;
+  color: var(--ink-2);
 }
 
 /* ------------------------------------------------------------------ */
-/* Fly finder loading: the board being written                          */
+/* Fly finder loading: the plate being drawn                            */
 /* ------------------------------------------------------------------ */
-.results-board {
+.results-plate {
   min-height: 22rem;
-  border-radius: 0.4rem;
-  box-shadow:
-    inset 0 0 0 1px oklch(1 0 0 / 0.08),
-    0 18px 30px -18px oklch(0 0 0 / 0.6);
 }
-.results-board-inner {
+.results-plate-inner {
   display: grid;
   justify-items: start;
   gap: 0.5rem;
   max-width: 34rem;
 }
-.results-board-fly {
+.results-plate-fly {
   width: 11rem;
   height: auto;
   margin-bottom: 0.5rem;
-  color: var(--chalk);
-  filter: url(#chalk-rough);
+  color: var(--cream);
 }
-.results-board-fly .stroke {
+.results-plate-fly .stroke {
   stroke-dasharray: 400;
   stroke-dashoffset: 400;
-  animation: chalk-draw 900ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: plate-draw 900ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
-.results-board-fly .s1 { animation-delay: 0ms; }
-.results-board-fly .s2 { animation-delay: 500ms; }
-.results-board-fly .s3 { animation-delay: 700ms; }
-.results-board-fly .s4 { animation-delay: 1000ms; }
-.results-board-fly .s5 { animation-delay: 1250ms; }
-.results-board-fly .s6 { animation-delay: 1600ms; }
-@keyframes chalk-draw {
+.results-plate-fly .s1 { animation-delay: 0ms; }
+.results-plate-fly .s2 { animation-delay: 500ms; }
+.results-plate-fly .s3 { animation-delay: 700ms; }
+.results-plate-fly .s4 { animation-delay: 1000ms; }
+.results-plate-fly .s5 { animation-delay: 1250ms; }
+.results-plate-fly .s6 { animation-delay: 1600ms; }
+@keyframes plate-draw {
   to {
     stroke-dashoffset: 0;
   }
 }
-.results-board-river {
-  color: var(--live);
-  font-size: 0.95rem;
+.results-plate-river {
+  color: var(--cream-dim);
+  font-size: 0.875rem;
   margin-top: -0.25rem;
 }
-.results-board-steps {
+.results-plate-steps {
   display: grid;
   gap: 0.55rem;
   margin-top: 1rem;
@@ -1848,75 +1744,79 @@ a:focus-visible > .map-dot {
   font-size: 1rem;
   line-height: 1.4;
 }
-.results-board-steps li {
+.results-plate-steps li {
   --i: 0;
   --n: 4;
   display: grid;
   grid-template-columns: 1.4rem minmax(0, 1fr);
   gap: 0.5rem;
   align-items: baseline;
-  color: var(--chalk-dim);
+  color: var(--cream-dim);
   opacity: 0;
   transform: translateX(-4px);
-  /* Each line writes on 650ms after the last; the current line is chalk-bright until the next one starts. */
+  /* Each line writes on 650ms after the last; the current line is full cream until the next one starts. */
   animation:
-    chalk-line-in 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
-    chalk-line-settle 1ms linear forwards;
+    plate-line-in 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    plate-line-settle 1ms linear forwards;
   animation-delay: calc(var(--i) * 650ms), calc((var(--i) + 1) * 650ms);
 }
-.results-board-steps li:last-child {
-  animation: chalk-line-in 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.results-plate-steps li:last-child {
+  animation: plate-line-in 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   animation-delay: calc(var(--i) * 650ms);
 }
-@keyframes chalk-line-in {
+@keyframes plate-line-in {
   to {
     opacity: 1;
     transform: none;
-    color: var(--chalk);
+    color: var(--cream);
   }
 }
-@keyframes chalk-line-settle {
+@keyframes plate-line-settle {
   to {
-    color: var(--chalk);
-    opacity: 0.8;
+    color: var(--cream-dim);
+    opacity: 1;
   }
 }
-/* The tick appears once the next line has started; the last line keeps a blinking chalk cursor instead. */
-.results-board-steps .results-board-tick {
+/* The tick appears once the next line has started; the last line keeps a blinking cursor instead. */
+.results-plate-steps .results-plate-tick {
   opacity: 0;
-  animation: chalk-tick 1ms linear forwards;
+  animation: plate-tick 1ms linear forwards;
   animation-delay: calc((var(--i) + 1) * 650ms);
 }
-.results-board-steps li:last-child .results-board-tick {
+.results-plate-steps li:last-child .results-plate-tick {
   animation: none;
 }
-@keyframes chalk-tick {
+@keyframes plate-tick {
   to {
     opacity: 1;
   }
 }
-.results-board-steps li:last-child .results-board-text::after {
+.results-plate-steps li:last-child .results-plate-text::after {
   content: "";
   display: inline-block;
   width: 0.5em;
   height: 1em;
   margin-left: 0.2em;
   vertical-align: -0.15em;
-  background: var(--chalk);
+  background: var(--cream);
   border-radius: 1px;
-  animation: chalk-blink 900ms steps(2, start) infinite;
+  animation: plate-blink 900ms steps(2, start) infinite;
 }
-@keyframes chalk-blink {
+@keyframes plate-blink {
   to {
     visibility: hidden;
   }
 }
-.results-board-tick {
-  font-family: var(--font-mono);
+.results-plate-tick {
+  display: inline-grid;
+  place-items: center;
   color: var(--live);
-  text-align: center;
 }
-/* The sidebar's ghost: two plain chalk-outlined cards, no shimmer. */
+.results-plate-tick svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+/* The sidebar's ghost: two plain outlined cards, no shimmer. */
 .results-loading-aside {
   display: grid;
   gap: 1rem;
@@ -1924,25 +1824,144 @@ a:focus-visible > .map-dot {
 }
 .results-loading-card {
   height: 11rem;
-  border: 1.5px dashed oklch(0.2 0.02 60 / 0.25);
-  border-radius: 0.75rem;
+  border: 1px dashed var(--input);
+  border-radius: 0.5rem;
 }
 .results-loading-card.short {
   height: 7rem;
 }
 @media (prefers-reduced-motion: reduce) {
-  .results-board-fly .stroke {
+  .results-plate-fly .stroke {
     animation: none;
     stroke-dashoffset: 0;
   }
-  .results-board-steps li,
-  .results-board-steps .results-board-tick {
+  .results-plate-steps li,
+  .results-plate-steps .results-plate-tick {
     animation: none;
     opacity: 1;
     transform: none;
-    color: var(--chalk);
+    color: var(--cream);
   }
-  .results-board-steps li:last-child .results-board-text::after {
+  .results-plate-steps li:last-child .results-plate-text::after {
     animation: none;
   }
+}
+
+/* A strip of photographs that scrolls sideways: a thin cream thumb on the band. */
+.field-strip {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.943 0.049 83.4 / 0.55) transparent;
+  scroll-padding-inline: 1rem;
+}
+.field-strip::-webkit-scrollbar {
+  height: 6px;
+}
+.field-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+.field-strip::-webkit-scrollbar-thumb {
+  background: oklch(0.943 0.049 83.4 / 0.55);
+  border: 0;
+  border-radius: 999px;
+}
+
+/* ------------------------------------------------------------------ */
+/* A ranked answer as a plate: numbered flies, reasons on leader lines   */
+/* ------------------------------------------------------------------ */
+/* The fly's number on its photograph, as on a field guide plate. */
+.plate-key {
+  position: absolute;
+  right: 0.6rem;
+  top: 0.6rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  padding-inline: 0.3rem;
+  border-radius: 0.2rem;
+  background: var(--teal);
+  color: var(--cream);
+  font-family: var(--font-mono);
+  font-stretch: 87.5%;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 4px 10px -6px oklch(0.2 0.045 206 / 0.6);
+}
+/* Each reason hangs on a hairline leader that starts at a dot, the way a plate points to a field mark. */
+.leaders {
+  display: grid;
+  gap: 0.45rem;
+}
+.leaders li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  align-items: start;
+}
+.leader {
+  position: relative;
+  height: 1px;
+  /* Centered on the first line of the reason. */
+  margin-top: calc(0.5lh - 0.5px);
+  margin-right: 0.45rem;
+  background: var(--teal);
+  transform-origin: left center;
+}
+.leader::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--teal);
+  transform: translateY(-50%);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-link:hover .leader::before,
+.card-link:focus-within .leader::before {
+  transform: translateY(-50%) scale(1.5);
+}
+/* The leaders draw on once, card by card in rank order, when the answer scrolls into view. Drawn already with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .plate-reveal[data-reveal="in"] .leader {
+    animation: leader-draw 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--rank, 0) * 110ms + var(--j, 0) * 90ms + 150ms);
+  }
+}
+@keyframes leader-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* A fly's name where it is sold: wide capitals, the name's voice at card size. */
+.product-name {
+  font-family: var(--font-sans);
+  font-stretch: 112.5%;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+/* The card's buy action: teal outline in wide capitals, filling on hover. */
+.product-action {
+  border-color: var(--teal);
+  color: var(--teal);
+  font-stretch: 112.5%;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.product-action:hover {
+  background: var(--teal);
+  color: var(--cream);
+}
+/* Inside a plate the cards stay white, so focus returns to marine there. */
+.plate .card-link :focus-visible {
+  outline-color: var(--focus);
 }

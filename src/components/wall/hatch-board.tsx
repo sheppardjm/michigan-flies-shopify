@@ -4,14 +4,14 @@ import { evaluateWindow, formatDate, type WindowStatus } from "@/lib/season";
 import { fetchLatestConditions } from "@/lib/usgs";
 
 /**
- * The hatch board pinned beside the register: what is hatching now by region
- * in the four-state chalk vocabulary (approaching, hatching, peak, finished),
- * and today's live water temperatures chalked beneath. Server component;
- * gauge reads are cached for 30 minutes.
+ * Plate 1, the hatch board: what is hatching now by region in the four-state
+ * vocabulary (peak, hatching, approaching, finished), set by weight and scale
+ * before color, and today's live water temperatures beneath. Server
+ * component; gauge reads are cached for 30 minutes.
  */
 
 const REGIONS: Region[] = ["southeast-lp", "southwest-lp", "northeast-lp", "northwest-lp", "upper-peninsula"];
-/** Chalk shorthand for the DNR fishing-report regions; the full names sit on the shelf below. */
+/** Shorthand for the DNR fishing-report regions; the full names sit on the shelf below. */
 const BOARD_LABELS: Record<Region, string> = {
   "southeast-lp": "SE Lower",
   "southwest-lp": "SW Lower",
@@ -32,10 +32,10 @@ const BOARD_GAUGES: { siteId: string; label: string; riverId: string }[] = [
 
 const STATE_ORDER: WindowStatus[] = ["peak", "active", "approaching", "off"];
 const STATE_CLASS: Record<WindowStatus, string> = {
-  peak: "chalk chalk-peak",
-  active: "chalk chalk-hatching",
-  approaching: "chalk chalk-approaching",
-  off: "chalk chalk-finished",
+  peak: "state state-peak",
+  active: "state state-hatching",
+  approaching: "state state-approaching",
+  off: "state state-finished",
 };
 const STATE_WORD: Record<WindowStatus, string> = {
   peak: "peak",
@@ -43,7 +43,7 @@ const STATE_WORD: Record<WindowStatus, string> = {
   approaching: "approaching",
   off: "finished",
 };
-/** A hatch that ended within this many days is still chalked up, struck through. */
+/** A hatch that ended within this many days is still listed, struck through. */
 const FINISHED_GRACE_DAYS = 14;
 const PER_REGION = 4;
 
@@ -73,37 +73,29 @@ export async function HatchBoard({ today }: { today: Date }) {
   }
 
   return (
-    <section className="board p-5 sm:p-6" aria-labelledby="board-title">
-      {/* Chalk edge filter shared by every mark on the board. */}
-      <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
-        <filter id="chalk-rough" x="-10%" y="-40%" width="120%" height="180%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9 1.6" numOctaves="2" seed="7" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-
+    <section className="plate p-6 sm:p-7" aria-labelledby="board-title">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="board-title" className="board-title text-lg sm:text-xl">
+        <h2 id="board-title" className="plate-title text-xl sm:text-[1.4rem]">
           Hatching now
         </h2>
-        <time dateTime={today.toISOString().slice(0, 10)} className="live text-sm">
+        <time dateTime={today.toISOString().slice(0, 10)} className="live text-[0.8125rem]">
           {formatDate(today)}
         </time>
       </div>
-      <hr className="board-rule my-3" />
+      <hr className="plate-rule mt-4 mb-4" />
 
       <ul className="space-y-3">
         {rows.map(({ region, offset, items }, i) => (
-          <li key={region} className="board-row grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3" style={{ "--i": i } as React.CSSProperties}>
+          <li key={region} className="plate-row grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3" style={{ "--i": i } as React.CSSProperties}>
             <div className="pt-0.5">
-              <span className="board-region block leading-tight">{BOARD_LABELS[region]}</span>
-              <span className="live block text-[0.74rem] opacity-80">{offset === 0 ? "baseline" : `${offset > 0 ? "+" : ""}${offset} d`}</span>
+              <span className="plate-label block leading-tight">{BOARD_LABELS[region]}</span>
+              <span className="mt-0.5 block font-mono text-[0.75rem] text-cream-dim">{offset === 0 ? "baseline" : `${offset > 0 ? "+" : ""}${offset} d`}</span>
             </div>
             {items.length ? (
               <ul className="flex flex-wrap gap-x-3 gap-y-2">
                 {items.map(({ hatch, status }) => (
                   <li key={hatch.id}>
-                    <Link href={`/hatches/${hatch.id}`} className="board-link">
+                    <Link href={`/hatches/${hatch.id}`} className="plate-link">
                       <span className={STATE_CLASS[status]}>{hatch.commonName}</span>
                       <span className="sr-only"> ({STATE_WORD[status]})</span>
                     </Link>
@@ -111,16 +103,16 @@ export async function HatchBoard({ today }: { today: Date }) {
                 ))}
               </ul>
             ) : (
-              <p className="chalk text-sm text-[color:var(--chalk-dim)]">Quiet. Eggs, streamers, midges.</p>
+              <p className="state text-cream-dim">Quiet. Eggs, streamers, midges.</p>
             )}
           </li>
         ))}
       </ul>
 
-      <hr className="board-rule my-3" />
+      <hr className="plate-rule my-4" />
       <div className="flex items-baseline justify-between">
-        <p className="board-region">Water today</p>
-        <p className="board-region normal-case tracking-normal">USGS, provisional</p>
+        <p className="plate-label">Water today</p>
+        <p className="text-[0.8125rem] text-cream-dim">USGS, provisional</p>
       </div>
       <ul className="mt-2 grid grid-cols-1 gap-x-5 gap-y-1.5 min-[420px]:grid-cols-2">
         {BOARD_GAUGES.map((g, i) => {
@@ -128,14 +120,14 @@ export async function HatchBoard({ today }: { today: Date }) {
           const tempF = c?.waterTempF ?? null;
           const at = c?.observedAt ? new Date(c.observedAt) : null;
           return (
-            <li key={g.siteId} className="board-row flex items-baseline justify-between gap-2 text-sm" style={{ "--i": i + 5 } as React.CSSProperties}>
-              <Link href={`/rivers/${g.riverId}`} className="board-link whitespace-nowrap text-[0.9rem]">
+            <li key={g.siteId} className="plate-row flex items-baseline justify-between gap-2 text-sm" style={{ "--i": i + 5 } as React.CSSProperties}>
+              <Link href={`/rivers/${g.riverId}`} className="plate-link whitespace-nowrap text-[0.9375rem]">
                 {g.label}
               </Link>
-              <span className="live whitespace-nowrap text-base leading-none">
+              <span className="live whitespace-nowrap text-[0.9375rem] leading-none">
                 {tempF !== null ? `${tempF.toFixed(0)}°` : "—"}
                 {at ? (
-                  <span className="ml-1 text-[0.74rem] opacity-75">{at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Detroit" }).replace(" ", "")}</span>
+                  <span className="ml-1.5 text-[0.75rem] text-cream-dim">{at.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/Detroit" }).replace(" ", "")}</span>
                 ) : null}
               </span>
             </li>
@@ -143,25 +135,30 @@ export async function HatchBoard({ today }: { today: Date }) {
         })}
       </ul>
 
-      <hr className="board-rule my-3" />
-      <dl className="flex flex-wrap gap-x-4 gap-y-2 text-[0.76rem]">
-        <div className="flex items-center gap-1.5">
-          <dt className="chalk chalk-peak text-[0.76rem]">peak</dt>
-          <dd className="text-[color:var(--chalk-dim)]">best days</dd>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <dt className="chalk chalk-hatching text-[0.76rem]">hatching</dt>
-          <dd className="text-[color:var(--chalk-dim)]">in the window</dd>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <dt className="chalk chalk-approaching text-[0.76rem]">approaching</dt>
-          <dd className="text-[color:var(--chalk-dim)]">within two weeks</dd>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <dt className="chalk chalk-finished text-[0.76rem]">finished</dt>
-          <dd className="text-[color:var(--chalk-dim)]">ended this fortnight</dd>
-        </div>
-      </dl>
+      <hr className="plate-rule my-4" />
+      <div className="flex items-end justify-between gap-4">
+        <dl className="flex flex-wrap items-center gap-x-4 gap-y-2.5 text-[0.8125rem]">
+          <div className="flex items-center gap-1.5">
+            <dt className="state state-peak text-[0.8125rem]">peak</dt>
+            <dd className="text-cream-dim">best days</dd>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <dt className="state state-hatching text-[0.8125rem]">hatching</dt>
+            <dd className="text-cream-dim">in the window</dd>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <dt className="state state-approaching text-[0.8125rem]">approaching</dt>
+            <dd className="text-cream-dim">within two weeks</dd>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <dt className="state state-finished text-[0.8125rem]">finished</dt>
+            <dd className="text-cream-dim">ended in the last two weeks</dd>
+          </div>
+        </dl>
+        <p className="plate-folio shrink-0" aria-hidden="true">
+          Plate 1
+        </p>
+      </div>
     </section>
   );
 }

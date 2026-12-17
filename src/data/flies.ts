@@ -2582,7 +2582,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Feenstra's winter sculpin: purple grizzly hen, dark olive marabou, merlot and avocado Flashabou, a possum and moss-blue dubbing head. His reasoning is that sculpins take on the colour of the river bottom, and in late winter the Muskegon's bottom moss runs brown-olive to blue-green, so the fish key on olive with a purple cast. Swing it, or slow-strip and swing it for winter browns; tie it on a hook rather than a shank if you mean to strip it.",
+      "Feenstra's winter sculpin: purple grizzly hen, dark olive marabou, merlot and avocado Flashabou, a possum and moss-blue dubbing head. His reasoning is that sculpins take on the color of the river bottom, and in late winter the Muskegon's bottom moss runs brown-olive to blue-green, so the fish key on olive with a purple cast. Swing it, or slow-strip and swing it for winter browns; tie it on a hook rather than a shank if you mean to strip it.",
     sources: [S.feenstraGrapeGreen],
   },
 ];

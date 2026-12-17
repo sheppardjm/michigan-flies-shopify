@@ -1,7 +1,7 @@
 import maps from "@/data/river-maps.json";
 import shores from "@/data/atlas-shores.json";
 import { REGION_LABELS, rivers, speciesById, type RegulationType, type Region, type SpeciesId } from "@/data";
-import { REGION_SHORT } from "@/components/wall/river-badge";
+import { REGION_SHORT } from "@/components/wall/river-card";
 import { encodeRelative, parsePath, unionBox, type Box, type Pt } from "./atlas-geometry";
 
 /** Path data is written on a grid of 1/50 map unit (about 125 m), finer than the 0.03-unit simplification the lines were built with. */
@@ -31,6 +31,7 @@ export interface AtlasRule {
   reach: string;
   tackle: RegulationType;
   allYear: boolean;
+  season?: string;
   catchAndRelease: boolean;
   verify: boolean;
 }
@@ -123,6 +124,7 @@ export function buildAtlasData(regulationLayerEdited: string | null): AtlasData 
         reach: s.name,
         tackle: s.regulation,
         allYear: s.openAllYear,
+        ...(s.season ? { season: s.season } : {}),
         catchAndRelease: s.catchAndRelease,
         verify: s.needsVerification,
       })),

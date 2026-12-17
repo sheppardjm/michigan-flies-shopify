@@ -4,8 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { EvidenceBadge } from "@/components/evidence-badge";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
+import { FieldPrint } from "@/components/field-print";
 import { TyingSheet } from "@/components/tying-sheet";
 import { riverById, spawnSacSheet, spawnSources, spawnWaters, type SpawnWater } from "@/data";
+import { fieldPhotosFor } from "@/data/field-photos";
 import { SPAWN_SRC as SRC } from "@/data/spawn";
 
 export const metadata: Metadata = {
@@ -129,6 +131,21 @@ export default function SpawnPage() {
             ],
           }))}
         />
+
+        {fieldPhotosFor({ role: "spawn" }).map((p) => (
+          <FieldPrint
+            key={p.id}
+            photo={p}
+            className="max-w-[16rem]"
+            sizes="256px"
+            detail={
+              <>
+                {p.tackle ? `${p.tackle}, ` : ""}
+                {(riverById.get(p.riverId)?.name ?? p.riverId).replace(/\s*\(.*\)$/, "")}.
+              </>
+            }
+          />
+        ))}
 
         <h3 className="text-base font-semibold">On the bottom</h3>
         <p className="max-w-3xl leading-relaxed">

@@ -55,7 +55,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
-      <div className="grid gap-8 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <div className="space-y-2">
           {hero ? (
             <Image src={hero.url} alt={hero.altText ?? product!.title} width={hero.width} height={hero.height} className="w-full rounded-xl border border-border object-cover" sizes="(min-width: 768px) 50vw, 100vw" priority />
@@ -102,16 +102,23 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
             ) : null}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-3xl font-semibold tracking-tight">{product?.title ?? fly!.name}</h1>
+            <h1 className="wordmark text-[1.9rem] leading-[1.05] sm:text-[2.4rem]">{product?.title ?? fly!.name}</h1>
             {fly ? <EvidenceBadge evidence={fly.evidence} /> : null}
           </div>
           {fly ? (
             <div className="flex flex-wrap gap-1.5">
               <Badge variant="secondary">{CATEGORY_LABELS[fly.category]}</Badge>
-              {fly.origin ? <Badge variant="outline">{fly.origin}</Badge> : null}
+              {fly.origin ? (
+                <Badge variant="outline" className="whitespace-normal text-left">
+                  {fly.origin}
+                </Badge>
+              ) : null}
             </div>
           ) : null}
-          <p className="font-mono text-lg">{product ? formatMoney(product.priceRange.minVariantPrice) : `${formatUsd(priceFor(fly!))} each`}</p>
+          <p className="text-[1.75rem] leading-none font-bold text-ink tabular-nums">
+            {product ? formatMoney(product.priceRange.minVariantPrice) : formatUsd(priceFor(fly!))}
+            {product ? null : <span className="ml-1.5 text-base font-medium text-muted-foreground">each</span>}
+          </p>
           <p className="whitespace-pre-line text-muted-foreground">{product?.description ?? fly!.description}</p>
 
           {product ? <AddToCartButton variants={product.variants.nodes} /> : <PreorderPanel fly={serializeFly(fly!)} price={priceFor(fly!)} />}

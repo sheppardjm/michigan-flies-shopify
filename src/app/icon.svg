@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1450 92 560 560" width="512" height="512">
+<title>Michigan Flies: the flat trout's head</title>
+<defs><clipPath id="tile"><rect x="1450" y="92" width="560" height="560" rx="112"/></clipPath></defs>
+<rect x="1450" y="92" width="560" height="560" rx="112" fill="#105C88"/>
+<g clip-path="url(#tile)">
+<path fill="#104D54" stroke="#FCEAC8" stroke-width="70" stroke-linejoin="round" paint-order="stroke" d="M385 258 Q465 294 563 265 Q760 213 947 182 Q1262 119 1517 180 Q1768 227 1956 326 Q2004 355 1968 372 L1872 391 L1848 423 Q1925 401 1961 397 Q1984 400 1969 417 Q1825 533 1551 568 Q1227 598 946 551 Q692 530 499 474 Q440 457 390 487Z"/>
+<path fill="#9A9F51" d="M390 344 Q680 250 952 215 Q1240 173 1494 215 Q1570 230 1628 251 L1661 278 Q1690 275 1712 273 Q1791 292 1876 337 Q1891 348 1870 357 L1770 382 L1550 375 L390 400Z"/>
+<path fill="#FF806C" d="M390 378 Q684 335 948 323 Q1258 310 1578 365 Q1650 339 1709 341 Q1760 346 1800 368 Q1761 416 1739 471 Q1719 510 1681 497 Q1634 479 1576 464 Q1437 429 1290 430 L390 439Z"/>
+<path fill="#FCEAC8" d="M390 439 Q684 427 956 430 L1289 430 Q1450 430 1576 464 Q1539 420 1572 366 Q1609 300 1680 279 Q1622 329 1610 381 Q1598 433 1638 472 Q1698 526 1738 470 Q1788 409 1872 391 L1848 423 Q1925 401 1961 397 Q1984 400 1969 417 Q1825 533 1551 568 Q1227 598 946 551 Q692 530 499 474 Q440 457 390 487Z"/>
+<g fill="#104D54"><circle cx="1565" cy="302" r="13"/><circle cx="1493" cy="266" r="16"/><circle cx="1442" cy="294" r="14"/></g>
+<g transform="translate(1815 343) scale(1.3) translate(-1815 -343)"><circle cx="1815" cy="343" r="39" fill="#FCEAC8"/><circle cx="1822" cy="344" r="21" fill="#104D54"/></g>
+</g>
+</svg>

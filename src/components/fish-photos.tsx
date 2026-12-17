@@ -29,7 +29,7 @@ function StageColumn({ label, alt, photos, offset }: { label: string; alt: strin
         <LightboxTrigger index={offset} label={`Open larger: ${alt}`} className="rounded-xl">
           <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-border bg-muted">
             <Image src={photoUrl(hero, "large")} alt={alt} fill sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
-            <span className="absolute left-2 top-2 rounded-md bg-background/85 px-1.5 py-0.5 text-[0.7rem] font-medium uppercase tracking-wide backdrop-blur">{label}</span>
+            <span className="absolute left-2 top-2 rounded-md bg-background/85 px-1.5 py-0.5 text-[0.75rem] font-medium uppercase tracking-wide backdrop-blur">{label}</span>
           </div>
         </LightboxTrigger>
         <figcaption>
@@ -45,7 +45,7 @@ function StageColumn({ label, alt, photos, offset }: { label: string; alt: strin
                   <Image src={photoUrl(p, "medium")} alt={alt} fill sizes="(min-width: 640px) 160px, 50vw" className="object-cover" />
                 </div>
               </LightboxTrigger>
-              <PhotoCredit photo={p} className="line-clamp-2 text-[0.7rem]" />
+              <PhotoCredit photo={p} className="line-clamp-2 text-[0.75rem]" />
             </li>
           ))}
         </ul>

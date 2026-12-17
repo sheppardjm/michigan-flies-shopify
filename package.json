@@ -9,7 +9,6 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "render-plates": "tsx scripts/render-plates.ts",
     "validate-data": "tsx scripts/validate-data.ts",
     "build-stocked-streams": "tsx scripts/build-stocked-streams.ts",
     "fetch-stocking": "tsx scripts/fetch-stocking.ts",

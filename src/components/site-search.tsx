@@ -123,7 +123,7 @@ export function SiteSearch({ className }: { className?: string }) {
           size="icon-sm"
           aria-label="Search the site"
           title="Search (⌘K)"
-          className={cn("text-trout-belly hover:bg-white/10 hover:text-trout-belly", className)}
+          className={cn("text-teal hover:bg-wash hover:text-teal", className)}
         >
           <Search />
         </Button>
@@ -159,7 +159,7 @@ export function SiteSearch({ className }: { className?: string }) {
             aria-autocomplete="list"
             className="h-13 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted-foreground"
           />
-          <kbd className="hidden rounded border px-1.5 py-0.5 font-mono text-[0.7rem] text-muted-foreground sm:inline">esc</kbd>
+          <kbd className="hidden rounded border px-1.5 py-0.5 font-mono text-[0.75rem] text-muted-foreground sm:inline">esc</kbd>
         </form>
 
         <div id={listId} role="listbox" aria-label="Search results" className={cn("max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain p-2", stale && "opacity-70")}>
@@ -174,7 +174,7 @@ export function SiteSearch({ className }: { className?: string }) {
           ) : (
             groups.map((g, gi) => (
               <div key={g.label} role="group" aria-label={g.label} className="pb-1">
-                <div className="px-3 pt-2 pb-1 text-[0.7rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{g.label}</div>
+                <div className="px-3 pt-2 pb-1 text-[0.75rem] font-semibold tracking-[0.14em] text-muted-foreground uppercase">{g.label}</div>
                 {g.items.map((r, ri) => {
                   const i = starts[gi] + ri;
                   const Icon = KIND_ICONS[r.kind];
@@ -193,7 +193,7 @@ export function SiteSearch({ className }: { className?: string }) {
                       {r.image ? (
                         <Image src={r.image} alt="" width={32} height={32} className="size-8 shrink-0 rounded object-cover" />
                       ) : (
-                        <Icon className="size-4 shrink-0 text-trout-back" aria-hidden />
+                        <Icon className="size-4 shrink-0 text-teal" aria-hidden />
                       )}
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{r.title}</span>

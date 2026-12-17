@@ -149,7 +149,7 @@ export const BillItem = z.object({
   kind: z.enum(["hook", "shank", "line", "thread", "eyes", "feather", "fur", "synthetic", "flash", "legs", "adhesive", "other"]),
   /** Quantity for one fly, in the tier's terms: "1", "2 feathers", "5 or 6 strands", "a pinch", "about 6 in". */
   quantity: z.string(),
-  /** Size, weight, or colour choices. */
+  /** Size, weight, or color choices. */
   variant: z.string().optional(),
   /** Maker or brand, only when the sheet names one. */
   maker: z.string().optional(),
@@ -174,7 +174,7 @@ export const TyingSheet = z.object({
   summary: z.string().optional(),
   materials: z.array(TyingMaterial).min(1),
   steps: z.array(z.string()).min(1),
-  /** The tier's comments: how to fish it, colour by season, variations. */
+  /** The tier's comments: how to fish it, color by season, variations. */
   comments: z.array(z.string()).default([]),
   /** The shopping list: each material once, with quantity for one fly. Seed for the component pages in the product-breakdown plan. */
   bill: z.array(BillItem).default([]),
@@ -397,10 +397,21 @@ export type Fly = z.infer<typeof Fly>;
 export const RegulationType = z.enum([
   "flies-only",
   "artificial-lures-only",
+  /** On the DNR's gear restricted list: no bait, not even in your possession. */
   "gear-restricted",
+  /** Type 3 or 4 water where bait is legal but hook rules apply (the Aug. 1 - Nov. 15 salmon-river rules, or the Platte's single unweighted hook). */
+  "hook-rules",
   "general",
 ]);
 export type RegulationType = z.infer<typeof RegulationType>;
+
+export const REGULATION_LABELS: Record<RegulationType, string> = {
+  "flies-only": "Flies only",
+  "artificial-lures-only": "Artificial lures only",
+  "gear-restricted": "Gear restricted",
+  "hook-rules": "Bait allowed, hook rules",
+  general: "General rules",
+};
 
 export const RiverSection = z.object({
   name: z.string(),
@@ -409,6 +420,8 @@ export const RiverSection = z.object({
   catchAndRelease: z.boolean().default(false),
   /** Open all year vs. traditional trout season (last Sat in April to Sep 30). */
   openAllYear: z.boolean().default(false),
+  /** When this rule applies, for a reach whose rules change through the year; shown in place of the open-all-year flag. */
+  season: z.string().optional(),
   notes: z.string().optional(),
   /** Flag when the 2026 digest and another source disagree; must be verified with DNR. */
   needsVerification: z.boolean().default(false),

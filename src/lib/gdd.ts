@@ -13,6 +13,8 @@
  * accumulation has begun in northern Michigan.
  */
 
+import { withUpstreamTimeout } from "./upstream";
+
 export const GDD_BASES_F = [32, 42, 50] as const;
 export type GddBase = (typeof GDD_BASES_F)[number];
 
@@ -127,25 +129,31 @@ function parseGridmetCsv(csv: string): Map<string, number> {
 export interface FetchOptions {
   /** Next.js fetch revalidation in seconds. gridMET updates once a day. */
   revalidateSeconds?: number;
+  /** Time limit for both gridMET requests together; defaults to UPSTREAM_TIMEOUT_MS. */
+  timeoutMs?: number;
 }
 
 /**
  * Fetch daily max/min air temperature for a point from gridMET.
  * Returns days in ascending date order; days missing from either series are dropped.
+ * The highs and lows are requested together under one time limit.
  */
 export async function fetchGridmetDaily(lat: number, lon: number, start: string, end: string, options: FetchOptions = {}): Promise<DailyTemp[]> {
-  const init: RequestInit & { next?: { revalidate: number } } = {
-    headers: { Accept: "text/csv" },
-    next: { revalidate: options.revalidateSeconds ?? 6 * 60 * 60 },
-  };
-  const [maxRes, minRes] = await Promise.all([
-    fetch(gridmetUrl("tmmx", lat, lon, start, end), init),
-    fetch(gridmetUrl("tmmn", lat, lon, start, end), init),
-  ]);
-  if (!maxRes.ok || !minRes.ok) {
-    throw new Error(`gridMET request failed: tmmx ${maxRes.status}, tmmn ${minRes.status}`);
-  }
-  const [maxCsv, minCsv] = await Promise.all([maxRes.text(), minRes.text()]);
+  const [maxCsv, minCsv] = await withUpstreamTimeout(async (signal) => {
+    const init: RequestInit & { next?: { revalidate: number } } = {
+      headers: { Accept: "text/csv" },
+      next: { revalidate: options.revalidateSeconds ?? 6 * 60 * 60 },
+      signal,
+    };
+    const [maxRes, minRes] = await Promise.all([
+      fetch(gridmetUrl("tmmx", lat, lon, start, end), init),
+      fetch(gridmetUrl("tmmn", lat, lon, start, end), init),
+    ]);
+    if (!maxRes.ok || !minRes.ok) {
+      throw new Error(`gridMET request failed: tmmx ${maxRes.status}, tmmn ${minRes.status}`);
+    }
+    return Promise.all([maxRes.text(), minRes.text()]);
+  }, options.timeoutMs);
   const maxes = parseGridmetCsv(maxCsv);
   const mins = parseGridmetCsv(minCsv);
   const days: DailyTemp[] = [];
@@ -160,21 +168,23 @@ export async function fetchGridmetDaily(lat: number, lon: number, start: string,
 
 /**
  * Build a full season series: observed gridMET from Jan 1 through yesterday,
- * optionally extended with forecast days supplied by the caller (NWS).
+ * optionally extended with forecast days supplied by the caller (NWS). The
+ * forecast may be a promise still in flight: gridMET is requested first, so
+ * the two run at the same time instead of one after the other.
  */
 export async function buildGddSeries(
   lat: number,
   lon: number,
   asOf: Date,
-  forecastDays: DailyTemp[] = [],
+  forecastDays: DailyTemp[] | Promise<DailyTemp[]> = [],
   options: FetchOptions = {},
 ): Promise<GddSeries> {
   const year = asOf.getUTCFullYear();
   const start = `${year}-01-01`;
   const end = asOf.toISOString().slice(0, 10);
-  const observed = await fetchGridmetDaily(lat, lon, start, end, options);
+  const [observed, forecastIn] = await Promise.all([fetchGridmetDaily(lat, lon, start, end, options), forecastDays]);
   const lastObserved = observed.at(-1)?.date ?? null;
-  const forecast = forecastDays.filter((d) => !lastObserved || d.date > lastObserved).map((d) => ({ ...d, forecast: true }));
+  const forecast = forecastIn.filter((d) => !lastObserved || d.date > lastObserved).map((d) => ({ ...d, forecast: true }));
   const days = accumulate([...observed, ...forecast]);
   const lastObs = days.filter((d) => !d.forecast).at(-1);
   const last = days.at(-1);

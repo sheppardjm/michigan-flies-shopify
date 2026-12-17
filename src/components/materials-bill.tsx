@@ -40,7 +40,7 @@ export function MaterialsBill({ bill, flyName }: { bill: BillItem[]; flyName: st
                         <span>
                           {b.item}
                         {b.optional ? (
-                          <Badge variant="outline" className="ml-1.5 align-middle text-[0.7rem]">
+                          <Badge variant="outline" className="ml-1.5 align-middle text-[0.75rem]">
                             optional
                           </Badge>
                         ) : null}
@@ -55,7 +55,7 @@ export function MaterialsBill({ bill, flyName }: { bill: BillItem[]; flyName: st
                       {b.usedFor.length ? (
                         <p className="mt-1 flex flex-wrap gap-1">
                           {b.usedFor.map((part) => (
-                            <Badge key={part} variant="secondary" className="text-[0.7rem]">
+                            <Badge key={part} variant="secondary" className="text-[0.75rem]">
                               {part}
                             </Badge>
                           ))}
