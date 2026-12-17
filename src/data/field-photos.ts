@@ -8,10 +8,10 @@ import { SpeciesId } from "./schema";
  * carries it. Files live in public/photos/field/<river>/ as stripped JPEGs with a
  * credit comment; originals stay in the untracked design/photos folder.
  *
- * `subject` picks the grade: "fish" for a clear portrait of a fish, which keeps
- * its color under a light print grade; "scene" for everything else (water,
- * camp, valley, an angler casting), which is toned down to a blue haze and
- * used as ground.
+ * `subject` is "fish" for a clear portrait of a fish and "scene" for everything
+ * else (water, camp, valley, an angler casting). Fish lead a gallery: they are
+ * the proof, the water is the setting. Scenes are what pages lay lettering over
+ * (hero, bands, banners). The grade follows the use, not the subject.
  *
  * `peopleVisible` marks photographs in which a person other than the owner
  * may be recognizable; publish those only with that person's say-so.
@@ -25,7 +25,7 @@ export const FieldPhoto = z.object({
   takenOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   riverId: z.string(),
   speciesIds: z.array(SpeciesId).default([]),
-  /** "fish" for a clear fish portrait (light print grade), "scene" for everything else (heavy haze grade). Required, so every new photograph is decided. */
+  /** "fish" for a clear fish portrait, "scene" for everything else. Fish lead galleries. Required, so every new photograph is decided. */
   subject: z.enum(["fish", "scene"]),
   /** Short caption in the field-guide voice; no claims the photo does not show. */
   caption: z.string(),
@@ -96,7 +96,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
     riverId: "two-hearted",
     caption: "Swinging a run below camp, May 17, 2025.",
     alt: "An angler in waders, seen from behind, casting across a wide dark run lined with spruce",
-    roles: ["home", "river"],
+    // The ground of the home page's catch band, so not also a print in its strip.
+    roles: ["river"],
     peopleVisible: true,
   },
   {

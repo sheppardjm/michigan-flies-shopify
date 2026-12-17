@@ -54,7 +54,10 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
   const eggRows = eggRowsFor(river, eggStatusesForRiver(river, tripDate), month);
   const siblings = rivers.filter((r) => r.system === river.system && r.id !== river.id);
   const hero = fieldPhotosFor({ riverId: river.id, role: "river-hero" })[0];
-  const prints = fieldPhotosFor({ riverId: river.id, role: "river" }).filter((p) => p.id !== hero?.id);
+  // Fish lead the gallery (they are the proof); the water and camp follow.
+  const prints = fieldPhotosFor({ riverId: river.id, role: "river" })
+    .filter((p) => p.id !== hero?.id)
+    .sort((a, b) => Number(b.subject === "fish") - Number(a.subject === "fish"));
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">

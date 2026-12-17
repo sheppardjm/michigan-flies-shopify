@@ -126,14 +126,14 @@
   --region-se: var(--coral);
   /*
     The photograph grade, after Filson's catalog photography: neutral, matte and
-    cool. A fish portrait keeps its color with its blacks lifted into slate; every
-    other photograph is a blue monotone from fog at the top to deep water below.
+    cool, in the plate's own teal (hue 206). One family at two strengths, by use:
+    a print (a photograph you look at) keeps its color with its blacks lifted into
+    teal; a ground (a photograph with lettering over it) is the same grade pushed
+    further, most of its color drawn out and laid under teal, so it reads as the
+    setting. Sand stays sand and May stays May: no tone maps a scene to one hue.
   */
-  --grade-lift: oklch(0.3 0.05 236);
-  --grade-fog: oklch(0.88 0.025 222);
-  --grade-sky: oklch(0.62 0.07 222);
-  --grade-water: oklch(0.42 0.08 240);
-  --grade-deep: oklch(0.24 0.05 238);
+  --grade-lift-print: oklch(0.25 0.04 206);
+  --grade-lift-ground: oklch(0.28 0.05 206);
 
   /* shadcn tokens mapped onto the world */
   --background: var(--paper);
@@ -362,13 +362,23 @@ body {
   text-align: center;
   color: var(--paper);
 }
-/* A teal scrim behind the lettering only; the hazed valley shows everywhere else. */
+/*
+  A teal scrim behind the lettering only; the graded valley shows everywhere
+  else. It centers low, on the name and its line, so the trout keeps the lighter
+  sky above it and the line holds 4.5:1 against the brightest cloud behind it.
+*/
 .hero-lockup::before {
   content: "";
   position: absolute;
-  inset: -12% -18%;
+  inset: -14% -20%;
   z-index: -1;
-  background: radial-gradient(closest-side, oklch(0.22 0.045 206 / 0.62), oklch(0.22 0.045 206 / 0.32) 62%, transparent);
+  background: radial-gradient(
+    closest-side at 50% 64%,
+    oklch(0.22 0.045 206 / 0.74),
+    oklch(0.22 0.045 206 / 0.56) 58%,
+    oklch(0.22 0.045 206 / 0.2) 84%,
+    transparent
+  );
   pointer-events: none;
 }
 .hero-lockup-mark {
@@ -1245,9 +1255,10 @@ a:focus-visible > .map-dot {
 }
 
 /*
-  The photograph grade. Two layers over each photograph, inside its own
-  frame (which isolates the blend): fish portraits take the print grade,
-  everything else the haze grade. The frame must already be positioned.
+  The photograph grade. Two layers over each photograph, inside its own frame
+  (which isolates the blend): a lift that raises the blacks into teal, then a
+  teal layer that cools the frame. Prints take it lightly and keep their color;
+  grounds take it heavily. The frame must already be positioned.
 */
 .grade {
   isolation: isolate;
@@ -1260,38 +1271,39 @@ a:focus-visible > .map-dot {
   z-index: 1;
   pointer-events: none;
 }
-/* Print: matte and cool. Blacks lift into slate, the top cools, the foot deepens; the fish keeps its color. */
-.grade-portrait img {
-  filter: saturate(0.7) contrast(0.93) brightness(1.03);
+/* Print: every photograph shown for itself (galleries, prints, the lightbox). Matte and cool; the fish, the tannin and the sand keep their color. */
+.grade-print img {
+  filter: saturate(0.74) contrast(0.93) brightness(1.02);
 }
-.grade-portrait::before {
-  background: var(--grade-lift);
+.grade-print::before {
+  background: var(--grade-lift-print);
   mix-blend-mode: screen;
 }
-.grade-portrait::after {
+.grade-print::after {
   background: linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--grade-fog) 70%, transparent),
-    color-mix(in oklch, var(--grade-water) 50%, transparent) 50%,
-    color-mix(in oklch, var(--grade-deep) 80%, transparent)
+    color-mix(in oklch, var(--teal) 30%, transparent),
+    color-mix(in oklch, var(--teal) 15%, transparent) 50%,
+    color-mix(in oklch, var(--teal-night) 60%, transparent)
   );
   mix-blend-mode: soft-light;
 }
-/* Haze: a blue monotone from fog to deep water. Flat enough to read as ground, never as subject. */
+/* Ground: a photograph with lettering over it (the home hero and bands, river and collection banners). The same grade, pushed: color drawn mostly out and the frame laid under teal. */
 .grade-ground img {
-  filter: grayscale(1) contrast(0.62) brightness(1.04);
+  filter: saturate(0.5) contrast(0.9) brightness(0.9);
 }
 .grade-ground::before {
-  background: linear-gradient(to bottom, var(--grade-sky), var(--grade-water));
-  mix-blend-mode: color;
+  background: var(--grade-lift-ground);
+  mix-blend-mode: screen;
 }
 .grade-ground::after {
   background: linear-gradient(
     to bottom,
-    color-mix(in oklch, var(--grade-fog) 62%, transparent),
-    color-mix(in oklch, var(--grade-fog) 12%, transparent) 50%,
-    color-mix(in oklch, var(--grade-deep) 70%, transparent)
+    color-mix(in oklch, var(--teal) 40%, transparent),
+    color-mix(in oklch, var(--teal) 22%, transparent) 50%,
+    color-mix(in oklch, var(--teal) 45%, transparent)
   );
+  mix-blend-mode: multiply;
 }
 
 .field-banner {
@@ -1320,7 +1332,7 @@ a:focus-visible > .map-dot {
 }
 
 /*
-  Photograph bands on the home page: the river in the haze grade under a
+  Photograph bands on the home page: the river in the ground grade under a
   deep-teal wash heavy enough to hold cream lettering, so the band reads as
   a color plate with the water showing through.
 */
@@ -1558,7 +1570,7 @@ a:focus-visible > .map-dot {
 /* ------------------------------------------------------------------ */
 /* The valley behind the home page's first viewport                     */
 /* ------------------------------------------------------------------ */
-/* In the haze grade through the name and the top of the cards, then fading to the white page. */
+/* In the ground grade through the name and the top of the cards, then fading to the white page. */
 .plane-photo {
   height: 100vh;
   min-height: 680px;

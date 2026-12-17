@@ -34,7 +34,7 @@ export default function HomePage() {
 
   return (
     <div className="wall">
-      {/* Rear plane: the river valley in the haze grade behind the first viewport, fading to the white page */}
+      {/* Rear plane: the river valley in the ground grade behind the first viewport, fading to the white page */}
       {(() => {
         const ground = fieldPhotoById.get("river-valley-2025-05-14");
         return ground ? (
@@ -294,8 +294,8 @@ export default function HomePage() {
                   From the river
                 </h2>
                 <p className="max-w-md text-sm text-cream/85">
-                  Our own photographs from the Two Hearted, 2022 to 2026. Every fish in them took a fly we tied. The water behind them is the river&apos;s
-                  own tannin over sand.
+                  Our own photographs from the Two Hearted, 2022 to 2026. Every fish in them took a fly we tied. The water behind them is the same
+                  river.
                 </p>
               </div>
               <FieldGallery
