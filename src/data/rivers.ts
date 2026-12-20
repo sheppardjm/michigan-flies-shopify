@@ -25,6 +25,16 @@ const S = {
     url: "https://www.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/TechnicalReports/TR74-10.pdf",
     year: 1974,
   },
+  wiCohoProfile: {
+    title: "Wisconsin DNR: Coho salmon species profile, PUBL-FM-107 08 (Terrance Dehring and Charles C. Krueger)",
+    url: "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/Species_cohosalmon.pdf",
+    year: 2008,
+  },
+  hannuksela1975: {
+    title: "Michigan DNR Fisheries Technical Report 75-7: Coho salmon in Michigan tributaries of Lake Superior, 1966-1974 (Paul R. Hannuksela and Thomas M. Stauffer)",
+    url: "https://www2.dnr.state.mi.us/Publications/PDFS/DNRFishLibrary/TechnicalReports/TR75-7.pdf",
+    year: 1975,
+  },
   digest2026: {
     title: "2026 Michigan Fishing Regulations digest (DNR)",
     url: "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
@@ -1267,11 +1277,11 @@ const raw: z.input<typeof RiverList> = [
       },
       {
         speciesId: "coho",
-        months: [9, 10, 11],
+        months: [9, 10, 11, 12],
         peakMonths: [10],
         origin: "stocked",
         confidence: "A",
-        notes: "DNR State Park plants of about 31,000 Michigan-strain coho in spring 2026.",
+        notes: "DNR State Park plants of about 31,000 Michigan-strain coho in spring 2026. The run peaks in October and late fish hang on into December: Wisconsin DNR has coho entering Lake Michigan tributaries from September through December, and Michigan DNR Technical Report 75-7 found stragglers spawning in December in Lake Superior streams. No study was found for December coho on the Big Sable itself; our December 19, 2026 photograph on this page shows one.",
       },
       {
         speciesId: "steelhead",
@@ -1286,7 +1296,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.dnrStocking, S.digest2026, S.ownerBigSable, S.wiSteelheadStrains],
+    sources: [S.dnrStocking, S.digest2026, S.ownerBigSable, S.wiSteelheadStrains, S.wiCohoProfile, S.hannuksela1975],
   },
   {
     id: "white",

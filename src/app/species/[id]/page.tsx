@@ -68,7 +68,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
               return (
                 <div className="mb-6 space-y-2">
                   <p className="text-sm text-muted-foreground">
-                    Ours, from the {from}.{ours.every((p) => p.tookOurFly) ? " Each took a fly we tied." : ""}
+                    Ours, from the {from}.{ours.every((p) => p.tookOurFly) ? (ours.length === 1 ? " It took a fly we tied." : " Each took a fly we tied.") : ""}
                   </p>
                   <FieldGallery photos={ours} listClassName="grid grid-cols-2 gap-4 sm:max-w-md" sizes="(min-width: 640px) 220px, 45vw" />
                 </div>

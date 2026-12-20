@@ -39,6 +39,16 @@ const SRC = {
     url: "https://www.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/TechnicalReports/TR74-10.pdf",
     year: 1974,
   },
+  wiCohoProfile: {
+    title: "Wisconsin DNR: Coho salmon species profile, PUBL-FM-107 08 (Terrance Dehring and Charles C. Krueger)",
+    url: "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/Species_cohosalmon.pdf",
+    year: 2008,
+  },
+  hannuksela1975: {
+    title: "Michigan DNR Fisheries Technical Report 75-7: Coho salmon in Michigan tributaries of Lake Superior, 1966-1974 (Paul R. Hannuksela and Thomas M. Stauffer)",
+    url: "https://www2.dnr.state.mi.us/Publications/PDFS/DNRFishLibrary/TechnicalReports/TR75-7.pdf",
+    year: 1975,
+  },
   mdnrChinook: {
     title: "Michigan DNR: Chinook salmon",
     url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/chinook-salmon",
@@ -765,12 +775,12 @@ const raw: z.input<typeof SpeciesList> = [
       },
     ],
     spawn: {
-      months: [9, 10, 11],
+      months: [9, 10, 11, 12],
       eggDiameterMm: [6, 8],
       eggColors: ["Steelhead Orange", "Sockeye", "Salmon Egg", "Oregon Cheese"],
       evidence: "S",
       notes:
-        "DNR: coho spawning runs occur from early September to November depending on the tributary; the Platte weir egg take typically falls in the third week of October (October 16 to 28 in 2025, nearly 6 million eggs). No spawning temperature was found in an agency source. The 6 to 8 mm egg size is a bead-vendor figure, not a Great Lakes measurement.",
+        "DNR: coho spawning runs occur from early September to November depending on the tributary; the Platte weir egg take typically falls in the third week of October (October 16 to 28 in 2025, nearly 6 million eggs). Most coho finish spawning by late November, but Michigan DNR Technical Report 75-7 found stragglers spawning in December in Lake Superior streams, with a few overwintering. No study was found that dates December spawning in a Lake Michigan tributary. No spawning temperature was found in an agency source. The 6 to 8 mm egg size is a bead-vendor figure, not a Great Lakes measurement.",
     },
     runs: [
       {
@@ -778,15 +788,15 @@ const raw: z.input<typeof SpeciesList> = [
         months: [9, 10, 11, 12],
         peakMonths: [10],
         notes:
-          "Platte and Betsie September to October (Platte peak mid to late October), Manistee late October to November, Grand, Muskegon, Kalamazoo, Boardman and Big Sable October to November, St. Joseph into late December. Largely stocking-sustained (about 1.5 million per year, half in the Platte); the Anna River is the best Upper Peninsula coho water in September and October.",
+          "Platte and Betsie September to October (Platte peak mid to late October), Manistee late October to November, Grand, Muskegon, Kalamazoo and Boardman October to November, Big Sable September to November with late fish into December, St. Joseph into late December. Wisconsin DNR has coho entering Lake Michigan tributaries from September through December. Largely stocking-sustained (about 1.5 million per year, half in the Platte); the Anna River is the best Upper Peninsula coho water in September and October.",
         evidence: "S",
       },
     ],
     regulationsNote:
       "Same August 1 to November 15 single-hook terminal-gear rules as Chinook on the listed salmon rivers; the DNR passes 20,000 coho above the Platte weir under a consent decree and harvests the remainder.",
     description:
-      "Native to the Pacific coast, coho have been stocked by Michigan since 1966, a year before the state introduced Chinook. They migrate later than Chinook and travel farther, with tributary runs from early September to November and St. Joseph fish caught as late as Christmas. The Platte River, home of the state coho hatchery and about half of Michigan's plants, peaks at its mid-to-late October egg take, and the Manistee has a notable late-October fishery. Like kings they stop feeding in the river, but coho are famously responsive to flash and bright color, so swung flash flies, pink or chartreuse Clousers and Egg-Sucking Leeches on 7- and 8-weights are the standard approach. Their eggs are a secondary drift source behind Chinook through October and November. The fishery is largely stocking-sustained at roughly 1.5 million fish per year.",
-    sources: [SRC.mdnrCoho, SRC.mdnrIdTroutSalmon, SRC.mdnr2021Salmon, SRC.outdoorNews2025, SRC.mdnrAtlantic, SRC.flylordsSalmon, SRC.michiganFishingGuideCoho, SRC.stoneColdBeads],
+      "Native to the Pacific coast, coho have been stocked by Michigan since 1966, a year before the state introduced Chinook. They migrate later than Chinook and travel farther, with tributary runs from early September to November, late fish still coming in through December, and St. Joseph fish caught as late as Christmas. The Platte River, home of the state coho hatchery and about half of Michigan's plants, peaks at its mid-to-late October egg take, and the Manistee has a notable late-October fishery. Like kings they stop feeding in the river, but coho are famously responsive to flash and bright color, so swung flash flies, pink or chartreuse Clousers and Egg-Sucking Leeches on 7- and 8-weights are the standard approach. Their eggs are a secondary drift source behind Chinook through October and November. The fishery is largely stocking-sustained at roughly 1.5 million fish per year.",
+    sources: [SRC.mdnrCoho, SRC.mdnrIdTroutSalmon, SRC.mdnr2021Salmon, SRC.wiCohoProfile, SRC.hannuksela1975, SRC.outdoorNews2025, SRC.mdnrAtlantic, SRC.flylordsSalmon, SRC.michiganFishingGuideCoho, SRC.stoneColdBeads],
   },
 
   /* ------------------------------------------------------------------ */

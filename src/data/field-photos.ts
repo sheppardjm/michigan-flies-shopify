@@ -282,6 +282,23 @@ const raw: z.input<typeof FieldPhoto>[] = [
     roles: ["species", "river"],
     // Took a marabou jig we tied (the owner, December 17, 2026). Shot from above; the print is turned to portrait.
   },
+  {
+    id: "coho-2026-12-19",
+
+    subject: "fish",
+    file: "/photos/field/big-sable/coho-2026-12-19.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-12-19",
+    riverId: "big-sable-below-hamlin",
+    speciesIds: ["coho"],
+    caption: "A late coho, red along the flank, on a marabou jig we tied, December 19, 2026.",
+    alt: "A coho salmon lying on wet concrete on a yellow stringer, its back olive with small dark spots, its gill cover pink and its flank red, the tail dark and unspotted",
+    roles: ["species", "river"],
+    // Took a marabou jig we tied (the owner, December 19, 2026). Sent in as a steelhead; the owner confirmed coho
+    // after the print showed a dark mouth with a light gum line and an unspotted tail, the coho marks in New York
+    // Sea Grant's "Salmon and Trout of the Great Lakes" guide (steelhead: white mouth and gums, fully spotted tail).
+  },
 ];
 
 export const fieldPhotos: FieldPhoto[] = z.array(FieldPhoto).parse(raw);
