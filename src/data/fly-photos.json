@@ -2703,6 +2703,40 @@
           "sourceUrl": "https://feenstraoutdoors.com/wordpress/fly-patterns-grape-and-green/"
         }
       ]
+    },
+    "articulated-hares-ear-nymph": {
+      "flyId": "articulated-hares-ear-nymph",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/articulated-hares-ear-nymph--cahill.jpg",
+          "thumbUrl": null,
+          "width": 651,
+          "height": 525,
+          "title": "Articulated Hare's Ear Nymph",
+          "author": "Louis Cahill, Gink & Gasoline",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.ginkandgasoline.com/uncategorized/articulated-nymphs-all-hype-or-the-real-deal-2/"
+        }
+      ]
+    },
+    "swimming-iso-nymph": {
+      "flyId": "swimming-iso-nymph",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/swimming-iso-nymph--flymen.jpg",
+          "thumbUrl": null,
+          "width": 616,
+          "height": 617,
+          "title": "Swimming ISO Nymph",
+          "author": "Flymen Fishing Company",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://flymenfishingcompany.com/pages/fly-tying-fishing-tutorials-swimming-iso-nymph"
+        }
+      ]
     }
   }
 }
