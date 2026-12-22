@@ -242,12 +242,11 @@ const raw: z.input<typeof FieldPhoto>[] = [
     takenOn: "2026-12-13",
     riverId: "big-sable-below-hamlin",
     speciesIds: ["steelhead"],
-    caption: "A dark winter hen, December 13, 2026.",
+    caption: "A dark winter hen on a marabou jig we tied, December 13, 2026.",
     alt: "A dark hen steelhead hanging by the jaw from a yellow rope beside wooden pilings and rock riprap at the water's edge",
     roles: ["species", "river"],
     focus: "50% 45%",
-    // Found, not caught by us.
-    tookOurFly: false,
+    // Took a marabou jig we tied (the owner, December 20, 2026). Carried as found, not caught, until then.
   },
   {
     id: "steelhead-2026-12-14",
