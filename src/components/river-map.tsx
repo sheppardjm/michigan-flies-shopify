@@ -1,6 +1,8 @@
+import { ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import maps from "@/data/river-maps.json";
 import type { Region } from "@/data";
-import { CARD_FRAME, PROFILE_FRAME, describePlace, plateWindow, type PlaceRef, type PlateWindow } from "@/lib/river-plate";
+import { CARD_FRAME, PROFILE_FRAME, describePlace, googleMapsUrl, plateToLatLon, plateWindow, type PlaceRef, type PlateWindow } from "@/lib/river-plate";
 import { cn } from "@/lib/utils";
 
 /**
@@ -313,6 +315,14 @@ export function RiverProfilePlate({ riverId, region, dotLabel, className }: { ri
             </div>
           ))}
         </dl>
+        {/* The pin lands on the plate's own dot, not the river's looser centroid. */}
+        <Button asChild variant="outline" className="mt-3 w-full">
+          <a href={googleMapsUrl(plateToLatLon(river.dot, maps))} target="_blank" rel="noreferrer">
+            Open in Google Maps
+            <ExternalLink aria-hidden data-icon="inline-end" />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
+        </Button>
       </figcaption>
     </figure>
   );

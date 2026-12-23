@@ -472,7 +472,7 @@ async function main() {
 
   const outline = toPath(rings.map((r) => simplify(r.map(fit), 0.03)), true);
 
-  const out: { source: string; builtAt: string; width: number; height: number; kmPerUnit: number; outline: string; rivers: Record<string, RiverPlate> } = {
+  const out: { source: string; builtAt: string; width: number; height: number; kmPerUnit: number; origin: { lat: number; lon: number }; outline: string; rivers: Record<string, RiverPlate> } = {
     source:
       "US Census Bureau cartographic boundary (1:500k), TIGERweb places and 2020 census populations; USGS NHDPlus medium-resolution flowlines and 3DEP elevation; Michigan DNR Reference Hydro and trout regulation lines for the streams built from DNR records. Public domain and unrestricted public records.",
     builtAt: new Date().toISOString(),
@@ -480,6 +480,8 @@ async function main() {
     height: HEIGHT,
     // A unit is 1/k degrees of latitude.
     kmPerUnit: Number((111.2 / k).toFixed(4)),
+    // Where map point 0, 0 lies, so a page can turn a point back into coordinates.
+    origin: { lat: Number((-minY).toFixed(5)), lon: Number((minX / COS).toFixed(5)) },
     outline,
     rivers: {},
   };
