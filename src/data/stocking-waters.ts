@@ -38,6 +38,10 @@ export const HAND_STOCKING_WATERS: Record<string, DnrWater[]> = {
     { watersId: 9521, name: "Boardman River" },
     { watersId: 8321, name: "North Branch Boardman River" },
   ],
+  "elk-river": [
+    { watersId: 6456, name: "Elk River" },
+    { watersId: 6001, name: "Elk River Bypass" },
+  ],
   "rapid-river-kalkaska": [{ watersId: 9803, name: "Rapid River", counties: ["Kalkaska"] }],
   "cedar-river-antrim": [{ watersId: 6459, name: "Cedar River" }],
   jordan: [{ watersId: 6457, name: "Jordan River" }],

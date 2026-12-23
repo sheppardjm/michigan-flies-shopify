@@ -203,6 +203,7 @@ const LAKE_RUN_SPECIES: SpeciesId[] = ["steelhead", "chinook", "coho", "pink-sal
 export function eggSourcesForRiver(river: River): EggSource[] {
   const openToLake = !river.inlandLakeRun && river.species.some((s) => LAKE_RUN_SPECIES.includes(s.speciesId));
   return eggSources.filter((egg) => {
+    if (river.absentEggs.includes(egg.id)) return false;
     if (egg.regions.length && !egg.regions.includes(river.region)) return false;
     if (egg.speciesId) return river.species.some((s) => s.speciesId === egg.speciesId);
     return !egg.lakeRun || openToLake;

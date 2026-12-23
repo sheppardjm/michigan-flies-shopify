@@ -500,6 +500,8 @@ export const River = z.object({
     .default([]),
   /** Hatches that do not occur or do not matter on this river. */
   absentHatches: z.array(z.string()).default([]),
+  /** Egg source ids to leave off: the fish turns up here, but not at spawning time as far as any source shows. */
+  absentEggs: z.array(z.string()).default([]),
   localShops: z.array(z.object({ name: z.string(), url: z.string().url().optional() })).default([]),
   sources: z.array(Source),
   /**
