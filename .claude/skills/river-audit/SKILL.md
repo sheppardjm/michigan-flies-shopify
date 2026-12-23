@@ -75,6 +75,7 @@ Build what they approve. When they rule something out, add it to `references/dec
 Read `AGENTS.md`, run `git status` first (other sessions edit this repo), and commit or push only when asked.
 
 - **Hand-written pages** are in `src/data/rivers.ts`. Sources go in `S` at the top; check that the key is new.
+- **Wild-trout rivers the state no longer plants** are hand-written in `src/data/wild-trout-rivers.ts`; add new ones there.
 - **Generated pages** (`basis: "dnr-records"`) come from `scripts/build-stocked-streams.ts`. Do not edit `stocked-streams.json` to add a fish: the next build erases it. Add the fish to `src/data/dnr-additions.ts`, which is merged in when the site loads. When there is a story to tell, move the river to a hand-written record with the same id instead: map its waters in `HAND_STOCKING_WATERS`, take it out of `stocked-streams.json` and `dnr-additions.ts`, and add it to `FROM_DNR` in `scripts/build-river-maps.ts`.
 - **New pages** also need `pnpm exec tsx scripts/fetch-stocking.ts ID` and `pnpm exec tsx scripts/build-river-maps.ts ID`.
 - **Eggs follow the fish list.** Adding a species adds its eggs, so look at the egg table every time. Use `absentEggs` for a fish that strays in but is not known to spawn, `inlandLakeRun` where the run comes from an inland lake behind a dam, and check the egg source's `regions`, which once hid Atlantic eggs outside the Upper Peninsula.

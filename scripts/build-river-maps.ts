@@ -75,11 +75,30 @@ const GENERATED = new Map((stockedStreams.streams as GeneratedStream[]).map((s) 
 /**
  * Hand-written rivers drawn from the DNR's lines, as the generated streams are:
  * added while the USGS server was timing out. The site is a point on the river.
+ * `regs` reads the regulation layer first, for rivers the hydrography layer
+ * leaves stretches out of.
  */
-const FROM_DNR: Record<string, GeneratedStream> = {
+const FROM_DNR: Record<string, GeneratedStream & { regs?: boolean }> = {
   "elk-river": { river: { id: "elk-river" }, mapNames: ["Elk River"], sites: [{ lat: 44.89734, lon: -85.40705 }] },
   "rapid-river-kalkaska": { river: { id: "rapid-river-kalkaska" }, mapNames: ["Rapid River"], sites: [{ lat: 44.8222, lon: -85.2413 }] },
   "cedar-river-antrim": { river: { id: "cedar-river-antrim" }, mapNames: ["Cedar River"], sites: [{ lat: 44.96945, lon: -85.13895 }] },
+  "paint-river": { regs: true, river: { id: "paint-river" }, mapNames: ["Paint River", "South Branch Paint River", "North Branch Paint River"], sites: [{ lat: 46.2071, lon: -88.7573 }] },
+  "brule-river": { river: { id: "brule-river" }, mapNames: ["Brule River"], sites: [{ lat: 46.0046, lon: -88.6126 }] },
+  "iron-river": { river: { id: "iron-river" }, mapNames: ["Iron River", "North Branch Iron River"], sites: [{ lat: 46.0766, lon: -88.6415 }] },
+  "fence-river": { river: { id: "fence-river" }, mapNames: ["Fence River", "East Branch Fence River", "West Branch Fence River"], sites: [{ lat: 46.2917, lon: -88.167 }] },
+  "maple-river": { river: { id: "maple-river" }, mapNames: ["Maple River", "West Branch Maple River", "East Branch Maple River"], sites: [{ lat: 45.502, lon: -84.7484 }] },
+  "canada-creek": { river: { id: "canada-creek" }, mapNames: ["Canada Creek"], sites: [{ lat: 45.1577, lon: -84.2124 }] },
+  "bear-creek-manistee": { regs: true, river: { id: "bear-creek-manistee" }, mapNames: ["Bear Creek"], sites: [{ lat: 44.3386, lon: -86.0391 }] },
+  "big-creek-crawford": { river: { id: "big-creek-crawford" }, mapNames: ["Big Creek", "East Branch Big Creek", "Middle Branch Big Creek", "West Branch Big Creek"], sites: [{ lat: 44.7108, lon: -84.4138 }] },
+  "big-creek-oscoda": { river: { id: "big-creek-oscoda" }, mapNames: ["Big Creek", "East Branch Big Creek", "West Branch Big Creek"], sites: [{ lat: 44.6386, lon: -84.2628 }] },
+  "gilchrist-creek": { river: { id: "gilchrist-creek" }, mapNames: ["Gilchrist Creek"], sites: [{ lat: 44.9106, lon: -84.0455 }] },
+  "hunt-creek": { river: { id: "hunt-creek" }, mapNames: ["Hunt Creek"], sites: [{ lat: 44.915, lon: -84.0837 }] },
+  "baldwin-river": { river: { id: "baldwin-river" }, mapNames: ["Baldwin River"], sites: [{ lat: 43.9308, lon: -85.7987 }] },
+  "rock-river": { river: { id: "rock-river" }, mapNames: ["Rock River"], sites: [{ lat: 46.3992, lon: -86.8957 }] },
+  "sucker-river": { river: { id: "sucker-river" }, mapNames: ["Sucker River", "West Branch Sucker River"], sites: [{ lat: 46.5802, lon: -85.9929 }] },
+  "otter-river": { river: { id: "otter-river" }, mapNames: ["Otter River", "North Branch Otter River", "West Branch Otter River"], sites: [{ lat: 46.861, lon: -88.6197 }] },
+  "cedar-river-gladwin": { regs: true, river: { id: "cedar-river-gladwin" }, mapNames: ["Cedar River", "West Branch Cedar River", "Middle Branch Cedar River"], sites: [{ lat: 44.0419, lon: -84.6209 }] },
+  "pine-river-chippewa": { river: { id: "pine-river-chippewa" }, mapNames: ["Pine River", "North Pine River"], sites: [{ lat: 46.1543, lon: -84.6059 }] },
 };
 
 /** GNIS names of the flowlines to draw for each river; several names draw several main stems. */
@@ -287,12 +306,12 @@ async function dnrLines(layer: { url: string; field: string }, names: string[], 
  * river, whose impoundments run longer. The box doubles until the stream no
  * longer reaches its edge.
  */
-async function dnrStem(stream: GeneratedStream): Promise<Pt[][]> {
+async function dnrStem(stream: GeneratedStream & { regs?: boolean }): Promise<Pt[][]> {
   const sites = stream.sites.filter((s) => s.lat !== null && s.lon !== null).map((s): Pt => [s.lon!, s.lat!]);
   if (!sites.length) return [];
   const bridge = stream.mapNames.some((n) => /river$/i.test(n)) ? 8 : 2;
   const near = (line: Pt[], targets: Pt[], reach: number) => line.some((p) => targets.some((t) => kmBetween(p, t) <= reach));
-  for (const layer of [DNR_HYDRO, DNR_REGS]) {
+  for (const layer of stream.regs ? [DNR_REGS, DNR_HYDRO] : [DNR_HYDRO, DNR_REGS]) {
     let kept: Pt[][] = [];
     for (let pad = 0.45; ; pad *= 2) {
       const box = [Math.min(...sites.map((p) => p[0])) - pad / COS, Math.min(...sites.map((p) => p[1])) - pad, Math.max(...sites.map((p) => p[0])) + pad / COS, Math.max(...sites.map((p) => p[1])) + pad];

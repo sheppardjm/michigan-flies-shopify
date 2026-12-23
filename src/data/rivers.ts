@@ -2,6 +2,7 @@ import { z } from "zod";
 import { River, RiverList } from "./schema";
 import { DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
 import stockedStreams from "./stocked-streams.json";
+import { wildTroutRivers } from "./wild-trout-rivers";
 
 /**
  * River seed data. Every URL below appears in
@@ -1759,12 +1760,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [11, 3, 4, 7, 8], origin: "stocked", confidence: "A", notes: "Winter-run October-May (peaks November and March-April) plus Skamania June-September holding to a February-March spawn; 5,876-10,083 annual fishway passages recorded 1993-1999." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "mixed", confidence: "A", notes: "MDNR lists the St. Joseph among the best inland Chinook streams." },
       { speciesId: "coho", months: [10, 11, 12], peakMonths: [11], origin: "stocked", confidence: "A", notes: "90,000 stocked in 2023; fish caught as late as Christmas." },
+      { speciesId: "brown-trout", months: [9, 10, 11], origin: "unknown", confidence: "C", notes: "Rare. The DNR says a few run up from Lake Michigan in fall. The months are our estimate from that." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
+    absentEggs: ["brown-trout-eggs"],
     localShops: [SHOP.rippleStJoe],
-    sources: [S.digest2026, S.diyStJoe, S.indianaDNR, S.glaSummer, S.mdnrChinook, S.mdnrCoho, S.glaCoho, S.riverReportsSteel],
+    sources: [S.digest2026, S.diyStJoe, S.indianaDNR, S.glaSummer, S.mdnrChinook, S.mdnrCoho, S.glaCoho, S.riverReportsSteel, DNR_SOURCES.trails],
   },
   {
     id: "kalamazoo",
@@ -1791,12 +1794,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [3, 4], origin: "stocked", confidence: "C", notes: "Fall-winter fishery; timing inferred from basin pattern." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "stocked", confidence: "C", notes: "From September." },
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "stocked", confidence: "A", notes: "37,000 stocked at Saugatuck in 2023." },
+      { speciesId: "brown-trout", months: [4, 5, 9, 10, 11], origin: "unknown", confidence: "C", notes: "Occasional catches in fall or spring, and rarely below Allegan Dam, per the DNR. The months are our estimate from that." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
+    absentEggs: ["brown-trout-eggs"],
     localShops: [SHOP.nomad],
-    sources: [S.digest2026, S.diyKalamazoo, S.glaCoho],
+    sources: [S.digest2026, S.diyKalamazoo, S.glaCoho, DNR_SOURCES.trails],
   },
   {
     id: "dowagiac",
@@ -2268,24 +2273,24 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.75, lon: -87.85 },
     locale: "Big Bay, Marquette County",
     character:
-      "A north Marquette County brook trout stream flowing to Lake Independence and Lake Superior near Big Bay. The research found no hatch chart, run calendar or regulation Type for it; brook trout presence rests on MDNR's statement that any U.P. stream that runs clear and cold is likely to hold them.",
+      "A north Marquette County brook trout stream flowing to Lake Independence and Lake Superior near Big Bay. The state still plants brook trout in it, most recently in May 2026. It also planted browns and rainbows at Bushy Creek Truck Trail for about 30 years, then stopped in 2019. No hatch chart covers this river, so the dates here are regional estimates.",
     sections: [
       {
         name: "Yellow Dog River (Marquette County)",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; fill from the DNR ArcGIS regulation-type layer.",
-        needsVerification: true,
+        notes: "Type 1. All tackle allowed, bait included.",
       },
     ],
+    rulesFrom: "dnr-map",
     gauges: [],
     species: [
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Brook trout destination per search summary; no river-specific source retrieved." },
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "stocked", confidence: "B", notes: "Planted by the state through May 2026. We found no survey showing whether wild fish live here too. Months are the open season." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.superiorOutfitters],
-    sources: [S.mdnrBrook, S.digest2026],
+    sources: [S.dnrStocking, S.dnrRegsLayer],
   },
   {
     id: "presque-isle",
@@ -2498,7 +2503,7 @@ const raw: z.input<typeof RiverList> = [
 ];
 
 /** The rivers above, researched by hand. */
-export const researchedRivers: River[] = RiverList.parse(raw);
+export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRivers]);
 
 /**
  * Streams the Michigan DNR plants with trout that have no hand-written record,
@@ -2508,7 +2513,7 @@ export const researchedRivers: River[] = RiverList.parse(raw);
 export const stockedStreamRivers: River[] = RiverList.parse(
   (stockedStreams.streams as { river: z.input<typeof River> }[]).map(({ river }) => {
     const more = DNR_ADDITIONS[river.id];
-    return more ? { ...river, species: [...river.species, ...more.species], sources: [...river.sources, ...more.sources] } : river;
+    return more ? { ...river, species: [...river.species, ...more.species], sources: [...river.sources, ...more.sources], absentEggs: more.absentEggs ?? river.absentEggs } : river;
   }),
 );
 

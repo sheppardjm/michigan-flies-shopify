@@ -24,10 +24,16 @@ export const DNR_SOURCES = {
   sep23: W("September 23, 2026", "42c1dbe", 2026),
   sep16: W("September 16, 2026", "42aff44", 2026),
   sep17: W("September 17, 2025", "3f30d9c", 2025),
+  sep24y25: W("September 24, 2025", "3f41b68", 2025),
+  oct1y25: W("October 1, 2025", "3f5314a", 2025),
+  oct8y25: W("October 8, 2025", "3f6328e", 2025),
+  may20: W("May 20, 2026", "41827ed", 2026),
+  mann: { title: "Michigan DNR Status of the Fishery Resource Report 0074: Mann Creek", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0074_2001_MannCreek.pdf", year: 2001 },
+  tamarack: { title: "Michigan DNR Status of the Fishery Resource Report 0344: Tamarack Creek", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0344_2020_TamarackCreek.pdf", year: 2020 },
 } satisfies Record<string, z.input<typeof Source>>;
 const D = DNR_SOURCES;
 
-export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecies>[]; sources: z.input<typeof Source>[] }> = {
+export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecies>[]; sources: z.input<typeof Source>[]; absentEggs?: string[] }> = {
   "au-train-river": {
     species: [
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "wild", confidence: "B", notes: "A wild population of 7 to 10 inch fish, per the DNR." },
@@ -40,15 +46,22 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
   "bear-river": {
     species: [
       { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "B", notes: "A few in the river in September 2026, and dark salmon in October, below the dam in Petoskey. The DNR reports catches on flies." },
-      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Below the dam in Petoskey. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "B", notes: "Limited numbers in fall 2025, per the DNR, below the dam in Petoskey. Run months are estimated from nearby rivers." },
+      { speciesId: "pink-salmon", months: [9, 10], origin: "unknown", confidence: "C", notes: "Some in the river in the DNR's October 1, 2025 report, below the dam in Petoskey. The months are our estimate from that date." },
     ],
-    sources: [D.sep16, D.sep30, D.oct21, D.recommended],
+    sources: [D.sep16, D.sep30, D.oct21, D.oct1y25, D.recommended],
   },
   "black-river-gogebic": {
     species: [
       { speciesId: "brown-trout", months: [4, 5, 6, 7, 8, 9], origin: "mixed", confidence: "B", notes: "The DNR says the river holds both wild and stocked browns. Its last plant was in 2019. Months are the open season." },
     ],
     sources: [D.trails],
+  },
+  "black-river-south-haven": {
+    species: [
+      { speciesId: "coho", months: [9, 10], origin: "unknown", confidence: "B", notes: "Reported in the river in September 2026 and October 2025, per the DNR." },
+    ],
+    sources: [D.sep23, D.oct8y25],
   },
   "boyne-river": {
     species: [
@@ -76,6 +89,13 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
       { speciesId: "coho", months: [10], origin: "unknown", confidence: "B", notes: "Caught here in October 2026, with a surge of fish after rain at mid-month. October is the only month we have a report for." },
     ],
     sources: [D.oct14, D.oct7, D.recommended],
+  },
+  "cheboygan-river": {
+    species: [
+      { speciesId: "atlantic-salmon", months: [5], origin: "unknown", confidence: "C", notes: "Caught occasionally in May 2026, per the DNR. May is the only month we have a report for." },
+    ],
+    sources: [D.may20],
+    absentEggs: ["atlantic-salmon-eggs"],
   },
   "chippewa-river": {
     species: [
@@ -132,7 +152,7 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
   },
   "haymeadow-creek": {
     species: [
-      { speciesId: "rainbow-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Months are the open season." },
+      { speciesId: "rainbow-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. These may be young steelhead: the list says \"rainbow trout\" for nearly every stream in Delta County. Months are the open season." },
     ],
     sources: [D.recommended],
   },
@@ -154,6 +174,12 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
       { speciesId: "brown-trout", months: [10], origin: "stocked", confidence: "C", notes: "A few caught with the steelhead in late October 2026. The DNR planted browns here from 2005 to 2018. October is the only month we have a report for." },
     ],
     sources: [D.oct7, D.sep30, D.oct28],
+  },
+  "mann-creek": {
+    species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "wild", confidence: "B", notes: "A 2001 DNR report called them self-sustaining. The state stopped planting them in 1993. Months are the open season." },
+    ],
+    sources: [D.mann],
   },
   "mccoy-creek": {
     species: [
@@ -231,6 +257,19 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
     ],
     sources: [D.recommended],
+  },
+  "tamarack-creek": {
+    species: [
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "wild", confidence: "C", notes: "A few in a 2019 DNR survey, all wild. The state last planted them in 1961." },
+    ],
+    sources: [D.tamarack],
+  },
+  "tawas-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "B", notes: "Reported in the river in fall 2025 and fall 2026, per the DNR." },
+      { speciesId: "coho", months: [9, 10], origin: "unknown", confidence: "B", notes: "Reported in the river in fall 2025 and fall 2026, per the DNR." },
+    ],
+    sources: [D.oct21, D.oct7, D.sep30, D.sep24y25],
   },
   "thunder-bay-river": {
     species: [
