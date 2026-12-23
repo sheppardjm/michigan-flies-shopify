@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { Check, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchSelect } from "@/components/ui/search-select";
 import { addToCart } from "@/lib/shopify/cart-actions";
 import { formatMoney, type ProductVariant } from "@/lib/shopify/types";
 
@@ -29,18 +29,14 @@ export function AddToCartButton({ variants }: { variants: ProductVariant[] }) {
       {available.length > 1 ? (
         <div className="grid gap-1.5">
           <Label htmlFor="variant">Size / color</Label>
-          <Select value={variantId} onValueChange={setVariantId}>
-            <SelectTrigger id="variant" className="w-full">
-              <SelectValue placeholder="Choose" />
-            </SelectTrigger>
-            <SelectContent>
-              {available.map((v) => (
-                <SelectItem key={v.id} value={v.id}>
-                  {v.title} · {formatMoney(v.price)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SearchSelect
+            id="variant"
+            value={variantId}
+            onValueChange={setVariantId}
+            placeholder="Choose"
+            searchLabel="Type a size or color"
+            options={available.map((v) => ({ value: v.id, label: `${v.title} · ${formatMoney(v.price)}` }))}
+          />
         </div>
       ) : null}
       <Button

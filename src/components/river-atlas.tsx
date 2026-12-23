@@ -16,7 +16,7 @@ import {
 } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { MonthGrid } from "@/components/month-grid";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchSelect } from "@/components/ui/search-select";
 import { filterParams, isFiltered, matches, monthCounts, NO_FILTER, readFilter, type AtlasFilter } from "@/lib/atlas-filter";
 import { buildHitShape, centerIn, fitBox, hitTest, NO_INSETS, toMap, toScreen, unionBox, zoomAround, type Box, type Insets, type Pt, type View } from "@/lib/atlas-geometry";
 import { MONTH_NAMES } from "@/lib/season";
@@ -650,32 +650,19 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
     data.rivers.filter((r) => r.region === region && (!active || active.has(r.id) || r.id === selectedId)).sort((a, b) => a.name.localeCompare(b.name));
 
   const picker = (
-    <Select
+    <SearchSelect
+      aria-label="Find a river on the map"
       value={selectedId ?? ""}
       onValueChange={(id) => {
         focusCard.current = true;
         select(id);
       }}
-    >
-      <SelectTrigger aria-label="Find a river on the map" className="h-11 w-full shrink-0 border-ink/60 bg-card lg:w-80 lg:shrink-0">
-        <SelectValue placeholder={active ? (active.size ? `Find one of ${active.size} rivers` : "No river matches") : "Find a river"} />
-      </SelectTrigger>
-      <SelectContent className="max-h-80">
-        {NORTH_TO_SOUTH.map((region) => {
-          const list = listed(region);
-          return list.length ? (
-            <SelectGroup key={region}>
-              <SelectLabel>{data.regionLabels[region]}</SelectLabel>
-              {list.map((r) => (
-                <SelectItem key={r.id} value={r.id}>
-                  {r.name}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          ) : null;
-        })}
-      </SelectContent>
-    </Select>
+      placeholder={active ? (active.size ? `Find one of ${active.size} rivers` : "No river matches") : "Find a river"}
+      searchLabel="Type a river"
+      emptyText={active ? "No river by that name with the fish and month you picked." : "No river by that name."}
+      className="h-11 shrink-0 border-ink/60 bg-card lg:w-80"
+      options={NORTH_TO_SOUTH.flatMap((region) => listed(region).map((r) => ({ value: r.id, label: r.name, group: data.regionLabels[region] })))}
+    />
   );
 
   return (
