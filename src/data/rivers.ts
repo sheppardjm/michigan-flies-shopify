@@ -257,6 +257,22 @@ const S = {
     url: "https://www.michigan.gov/documents/deq/deq-rrd-WICKES-WickesManufacturingTCE_PlumeFact_Sheets1-12_525506_7.pdf",
     year: 2026,
   },
+  kalkaskaRugg: {
+    title: "Kalkaska County: Rugg Pond Dam removal project sheet",
+    url: "https://cms6.revize.com/revize/kalkaskacountymi/Rapid%20River_Rugg%20Pond%20Dam%20Info_Feb2026.pdf",
+    year: 2026,
+  },
+  craRapid: {
+    title: "Conservation Resource Alliance: Restoring the Wild Flow of the Rapid River",
+    url: "https://www.rivercare.org/project/rapid-river/restoring-the-wild-flow-of-the-rapid-river/",
+    year: 2026,
+  },
+  dnrElkLake: {
+    title: "Michigan DNR Fisheries Report 19: Elk and Skegemog lakes",
+    url: "https://www2.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/FisheriesReports/FR019.pdf",
+  },
+  tipRapid: { title: "Tip of the Mitt Watershed Council: Rapid River", url: "https://watershedcouncil.org/waterbody/rapid-river/" },
+  usgsRapid: { title: "USGS 04127590: Rapid River at Rapid City Road", url: "https://waterdata.usgs.gov/monitoring-location/USGS-04127590/" },
   dnrBetterWaters: { title: "MDNR: Better Fishing Waters", url: "https://www.michigan.gov/dnr/things-to-do/fishing/where/better-fishing-waters" },
   dnrRegsLayer: {
     title: "MDNR: trout stream regulation map layer",
@@ -900,6 +916,104 @@ const raw: z.input<typeof RiverList> = [
     absentHatches: [],
     localShops: [SHOP.boyne, SHOP.trueNorth, SHOP.mca],
     sources: [S.digest2026, S.diyJordan, S.hexHub, S.tntCharts, S.fffMI, S.wiSteelheadStrains],
+  },
+  {
+    id: "rapid-river-kalkaska",
+    name: "Rapid River (Kalkaska County)",
+    system: "Rapid (Kalkaska County)",
+    region: "northwest-lp",
+    basin: "lake-michigan",
+    thermalClass: "groundwater",
+    offsetDays: 0,
+    centroid: { lat: 44.8222, lon: -85.2413 },
+    locale: "Kalkaska and Rapid City, Kalkaska County",
+    character:
+      "A cold, fast river fed mostly by groundwater, running about 18 miles through cedar swamp to the Torch River. Wild brook trout hold the upper water, with brook, brown and rainbow trout below. Atlantic salmon come up from Torch Lake in fall, and lake-run rainbows in spring. A 1904 dam at Rugg Pond splits the river in two, and it is slated for removal. No hatch chart covers this river, so the dates here are regional estimates.",
+    story: {
+      title: "The dam that's coming out",
+      paragraphs: [
+        "Rugg Pond Dam went up in 1904 to make electricity for Kalkaska, and it has been out of use since the early 1950s. It sits where the Little Rapid meets the Rapid, and it is the only barrier to fish on the river.",
+        "Taking it out would open 21.6 miles of water upstream to trout and to the lake-run fish that now stop at the dam. The pond behind it is 84% full of sediment, and it warms the river below.",
+        "Design and permitting were under way in fall 2026. We found no date for the removal itself. Check with Kalkaska County before planning a trip around the pond.",
+      ],
+      sources: [S.kalkaskaRugg, S.craRapid],
+    },
+    notes: [
+      {
+        title: "Where the lake-run fish come from",
+        paragraphs: [
+          "Nothing swims up from Lake Michigan. The dam at Elk Rapids has no fish passage, so the Rapid's runs come from the inland lakes above it.",
+          "The Atlantics trace to the DNR's stocking of Torch Lake, which continued in 2026, and to 8,994 planted in the Rapid itself in May 2020. The steelhead are lake-run rainbows. The DNR stopped stocking them in Elk Lake after 2008, but 95% of the rainbows it sampled there from 2005 to 2008 were wild, and it believes many of them spawn in the Rapid and Torch rivers.",
+        ],
+        sources: [S.dnrElkLake, S.dnrStocking, S.kalkaskaRugg],
+      },
+      {
+        title: "Flow and temperature",
+        paragraphs: [
+          "The Rapid's flow is unusually steady. USGS spot measurements near Rapid City between 1990 and 2016 all fall between about 97 and 117 cubic feet per second.",
+          "A 2013 state survey found 56 to 57 F water at three sites and rated the habitat and insect life excellent at each. At two of them the air was above 80 F.",
+        ],
+        sources: [S.usgsRapid, S.deq2013NW],
+      },
+    ],
+    rulesFrom: "dnr-map",
+    sections: [
+      {
+        name: "Headwaters to Rugg Pond Dam",
+        regulation: "general",
+        notes: "Type 1, as is the Little Rapid River. All tackle allowed, bait included.",
+      },
+      {
+        name: "Rugg Pond Dam to the Torch River",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Type 4. All tackle allowed. Brook trout, brown trout and Atlantic salmon may be kept only from the last Saturday in April through September 30.",
+      },
+    ],
+    gauges: [],
+    inlandLakeRun: true,
+    species: [
+      {
+        speciesId: "brook-trout",
+        months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        origin: "wild",
+        confidence: "B",
+        notes: "DNR electrofishing found a high population of wild brook trout in the upper river, and some lower down. Above the dam the season is closed from October to late April.",
+      },
+      {
+        speciesId: "brown-trout",
+        months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        origin: "wild",
+        confidence: "B",
+        notes: "Middle and lower river. The DNR has no record of planting browns here since 1979; two small private plants went in during 2018 and 2019.",
+      },
+      {
+        speciesId: "rainbow-trout",
+        months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        origin: "unknown",
+        confidence: "C",
+        notes: "Middle and lower river. We found nothing that separates resident rainbows from young steelhead here.",
+      },
+      {
+        speciesId: "steelhead",
+        months: [3, 4, 5],
+        origin: "wild",
+        confidence: "C",
+        notes: "Lake-run rainbows from Torch and Elk lakes, not Lake Michigan fish. They come up to spawn in spring, as far as Rugg Pond Dam. The months are our estimate from the source's \"spring.\" The DNR last planted steelhead here in 1992.",
+      },
+      {
+        speciesId: "atlantic-salmon",
+        months: [10, 11, 12],
+        origin: "stocked",
+        confidence: "C",
+        notes: "Up from Torch Lake, as far as Rugg Pond Dam. The DNR also planted 8,994 in the river in 2020. The months are the DNR's for fall returns at its Atlantic waters, Torch Lake among them; we found no count for the Rapid. Atlantics must be released after September 30.",
+      },
+    ],
+    signatureHatches: [],
+    hatchOverrides: [],
+    absentHatches: [],
+    localShops: [],
+    sources: [S.tipRapid, S.dnrElkLake, S.mdnrAtlantic, S.kalkaskaRugg, S.craRapid, S.deq2013NW, S.usgsRapid, S.dnrBetterWaters, S.dnrRegsLayer, S.dnrStocking],
   },
   {
     id: "cedar-river-antrim",

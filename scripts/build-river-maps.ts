@@ -77,6 +77,7 @@ const GENERATED = new Map((stockedStreams.streams as GeneratedStream[]).map((s) 
  * added while the USGS server was timing out. The site is a point on the river.
  */
 const FROM_DNR: Record<string, GeneratedStream> = {
+  "rapid-river-kalkaska": { river: { id: "rapid-river-kalkaska" }, mapNames: ["Rapid River"], sites: [{ lat: 44.8222, lon: -85.2413 }] },
   "cedar-river-antrim": { river: { id: "cedar-river-antrim" }, mapNames: ["Cedar River"], sites: [{ lat: 44.96945, lon: -85.13895 }] },
 };
 

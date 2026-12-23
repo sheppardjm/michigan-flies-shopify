@@ -349,10 +349,10 @@ const raw: z.input<typeof EggSourceList> = [
     deadColors: ["Cream/Dead Egg", "Apricot Supreme"],
     hookSizes: [8, 10, 12],
     eatenBy: ["rainbow-trout", "steelhead"],
-    regions: ["upper-peninsula"],
+    regions: ["northeast-lp", "northwest-lp", "upper-peninsula"],
     evidence: "I",
     notes:
-      "DNR: the St. Marys Atlantic run continues until November when spawning commences; guides put spawning in the rapids in late October, with LSSU collecting eggs and milt there. Experimental fall returns also spawn (October to December) in the lower Au Sable and Thunder Bay River in small numbers. The spawn timing is agency-sourced, but the consumer list (rapids rainbows and fall steelhead, plus whitefish which are outside this dataset) is inferred, so the record is marked I. The 5.6 mm figure is a mean from Miramichi one-sea-winter fish with no range reported, and the color names are inferred.",
+      "DNR: the St. Marys Atlantic run continues until November when spawning commences; guides put spawning in the rapids in late October, with LSSU collecting eggs and milt there. Experimental fall returns also spawn (October to December) in the lower Au Sable and Thunder Bay River in small numbers. Eggs on the Boardman and on the Rapid in Kalkaska County are inferred from adults being there in fall; no source found documents spawning in either. The spawn timing is agency-sourced, but the consumer list (rapids rainbows and fall steelhead, plus whitefish which are outside this dataset) is inferred, so the record is marked I. The 5.6 mm figure is a mean from Miramichi one-sea-winter fish with no range reported, and the color names are inferred.",
     sources: [SRC.mdnrAtlantic, SRC.riversNorthAtlantic, SRC.perfectFlyStMarys, SRC.icesAtlanticEggs],
   },
 

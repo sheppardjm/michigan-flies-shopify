@@ -52874,6 +52874,132 @@
    ],
    "recentEvents": [],
    "totalEvents": 4
+  },
+  "rapid-river-kalkaska": {
+   "riverId": "rapid-river-kalkaska",
+   "waters": [
+    {
+     "watersId": 9803,
+     "name": "Rapid River",
+     "counties": [
+      "Kalkaska"
+     ]
+    }
+   ],
+   "species": [
+    {
+     "species": "Atlantic salmon",
+     "firstYear": 2020,
+     "lastYear": 2020,
+     "totalAllYears": 8994,
+     "eventsAllYears": 1,
+     "byYear": {
+      "2020": 8994
+     },
+     "latest": {
+      "date": "2020-05-07",
+      "species": "Atlantic salmon",
+      "strain": "Landlocked",
+      "count": 8994,
+      "avgLengthCm": 16.8,
+      "site": "Dundas Road",
+      "county": "Kalkaska",
+      "water": "Rapid River",
+      "marking": null,
+      "operation": "State Plant"
+     },
+     "strains": [
+      "Landlocked"
+     ]
+    },
+    {
+     "species": "Rainbow trout",
+     "firstYear": 1981,
+     "lastYear": 2019,
+     "totalAllYears": 84200,
+     "eventsAllYears": 14,
+     "byYear": {
+      "1981": 10000,
+      "1983": 10000,
+      "1984": 5000,
+      "1985": 10000,
+      "1986": 10000,
+      "1987": 6600,
+      "1988": 6500,
+      "1989": 6000,
+      "1990": 6500,
+      "1991": 6500,
+      "1992": 6500,
+      "2017": 300,
+      "2018": 150,
+      "2019": 150
+     },
+     "latest": {
+      "date": "2019-05-03",
+      "species": "Rainbow trout",
+      "strain": null,
+      "count": 150,
+      "avgLengthCm": 38.1,
+      "site": "Stevens Property",
+      "county": "Kalkaska",
+      "water": "Rapid River",
+      "marking": null,
+      "operation": "Private Plant (under permit)"
+     },
+     "strains": [
+      "Michigan"
+     ]
+    },
+    {
+     "species": "Brown trout",
+     "firstYear": 2018,
+     "lastYear": 2019,
+     "totalAllYears": 250,
+     "eventsAllYears": 2,
+     "byYear": {
+      "2018": 150,
+      "2019": 100
+     },
+     "latest": {
+      "date": "2019-05-03",
+      "species": "Brown trout",
+      "strain": null,
+      "count": 100,
+      "avgLengthCm": 25.4,
+      "site": "Stevens Property",
+      "county": "Kalkaska",
+      "water": "Rapid River",
+      "marking": null,
+      "operation": "Private Plant (under permit)"
+     },
+     "strains": []
+    },
+    {
+     "species": "Brook trout",
+     "firstYear": 2018,
+     "lastYear": 2018,
+     "totalAllYears": 150,
+     "eventsAllYears": 1,
+     "byYear": {
+      "2018": 150
+     },
+     "latest": {
+      "date": "2018-05-25",
+      "species": "Brook trout",
+      "strain": null,
+      "count": 150,
+      "avgLengthCm": 25.4,
+      "site": "Stevens Property",
+      "county": "Kalkaska",
+      "water": "Rapid River",
+      "marking": null,
+      "operation": "Private Plant (under permit)"
+     },
+     "strains": []
+    }
+   ],
+   "recentEvents": [],
+   "totalEvents": 18
   }
  }
 }

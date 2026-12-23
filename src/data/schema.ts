@@ -484,6 +484,8 @@ export const River = z.object({
   /** That gauge's name as the page shows it (USGS abbreviates its own station names). */
   proxyTempSiteName: z.string().optional(),
   species: z.array(RiverSpecies),
+  /** Its lake-run fish come up from inland lakes behind a dam, so eggs that only Great Lakes runs bring do not drift here, and a run's own eggs drift only in its months. */
+  inlandLakeRun: z.boolean().default(false),
   /** Hatch ids this river is known for. */
   signatureHatches: z.array(z.string()).default([]),
   /** Per-river override of a hatch window when a source gives one (already adjusted, not baseline). */
