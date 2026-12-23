@@ -104,6 +104,11 @@ export default function AboutDataPage() {
         follows the river&apos;s main stem or, on the DNR stream pages, the stream as far as its name carries. Distances in the key are
         straight lines to the center of the nearest city, village or census place.
       </p>
+      <p>
+        The ground behind the small maps on the rivers page is a photograph, taken from the air and from space, by way of the USGS National Map.
+        We lightened it, shaded the hills from USGS elevation, and painted the lakes one blue from Census Bureau water maps. Michigan is flat.
+        The hills are drawn steeper than they are, or you would not see them at all.
+      </p>
 
       <h2>Insect photos</h2>
       <p>

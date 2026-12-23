@@ -52,7 +52,7 @@ export default function RiversPage() {
         return (
           <section key={region} id={region} className="scroll-mt-20 space-y-3">
             <h2 className="text-xl font-semibold tracking-tight">{REGION_LABELS[region]}</h2>
-            <RiverGrid rivers={byHand} />
+            <RiverGrid rivers={byHand} first={region === ORDER[0]} />
             {fromRecords.length ? (
               <>
                 <h3 className="pt-3 text-sm font-medium text-muted-foreground">
@@ -68,14 +68,14 @@ export default function RiversPage() {
   );
 }
 
-function RiverGrid({ rivers: list }: { rivers: River[] }) {
+function RiverGrid({ rivers: list, first = false }: { rivers: River[]; first?: boolean }) {
   if (!list.length) return null;
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {list.map((r) => (
+      {list.map((r, i) => (
         <Link key={r.id} href={`/rivers/${r.id}`} className="group card-link-wrap">
           <Card className="h-full pt-0 transition-colors group-hover:bg-muted/40">
-            <RiverMap riverId={r.id} region={r.region} className="border-b border-ink/15" />
+            <RiverMap riverId={r.id} region={r.region} first={first && i === 0} className="border-b border-ink/15" />
             <CardHeader>
               <CardTitle className="text-base">{r.name}</CardTitle>
               <CardDescription>

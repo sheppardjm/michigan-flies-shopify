@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import maps from "@/data/river-maps.json";
@@ -14,7 +15,9 @@ import { cn } from "@/lib/utils";
  * The state outline is heavy, so it is defined once per page by
  * <RiverMapDefs /> and every plate references it with <use>.
  *
- * <RiverMap /> is the small plate on a river card. <RiverProfilePlate /> is
+ * <RiverMap /> is the small plate on a river card, drawn over a terrain
+ * photograph of the same ground (`scripts/build-river-terrain.ts`).
+ * <RiverProfilePlate /> is
  * the one on a river's own page: the same engraving closer in, with the ends
  * of the river marked, the nearest towns named and a scale bar, over a key
  * that says in words where the river begins and ends.
@@ -71,29 +74,23 @@ function quietCorner({ d, dot }: RiverShape, view: PlateWindow): Corner {
   return best;
 }
 
-export function RiverMap({ riverId, region, className }: { riverId: string; region: Region; className?: string }) {
+/** `first`: the page's first card, whose photograph a phone shows at once; the rest wait until they are scrolled near. */
+export function RiverMap({ riverId, region, className, first = false }: { riverId: string; region: Region; className?: string; first?: boolean }) {
   const river = RIVERS[riverId];
   if (!river) return null;
   const view = plateWindow(river.box, CARD_FRAME);
-  const hatch = `hatch-${riverId}`;
-  // Keep hatch spacing and the dot a constant size on screen whatever the zoom.
+  // Keep the dot a constant size on screen whatever the zoom.
   const unit = view.w / 100;
   return (
-    <div aria-hidden className={cn("relative aspect-[16/10] overflow-hidden", className)}>
-      <svg viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} preserveAspectRatio="xMidYMid slice" className="block size-full">
-        <defs>
-          <pattern id={hatch} width={unit * 1.4} height={unit * 1.4} patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
-            <rect width={unit * 1.4} height={unit * 0.28} fill="var(--ink-2)" opacity="0.2" />
-          </pattern>
-        </defs>
-        <rect x={view.x} y={view.y} width={view.w} height={view.h} style={{ fill: "color-mix(in oklch, var(--marine) 18%, var(--card))" }} />
-        <use href={`#${LAND_ID}`} className="fill-card" />
-        <use href={`#${LAND_ID}`} fill={`url(#${hatch})`} />
-        <use href={`#${LAND_ID}`} fill="none" stroke="var(--ink-2)" strokeWidth={1.25} strokeLinejoin="round" />
+    // The ground's own green until the photograph is in.
+    <div aria-hidden className={cn("relative aspect-[16/10] overflow-hidden bg-[oklch(0.72_0.035_140)]", className)}>
+      {/* Built at the card's size already, so it skips the image optimizer. */}
+      <Image src={`/photos/terrain/${riverId}.webp`} alt="" fill unoptimized loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} className="object-cover" />
+      <svg viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 block size-full">
         {river.d ? (
           <>
-            <path d={river.d} fill="none" className="stroke-card" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-            <path d={river.d} fill="none" stroke="var(--marine)" strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            <path d={river.d} fill="none" className="stroke-card" strokeWidth={7.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+            <path d={river.d} fill="none" stroke="var(--marine)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           </>
         ) : null}
         {/* A cream halo keeps the dot apart from the line, including the U.P.'s steel dot on a steel river. */}
