@@ -62,3 +62,25 @@ const DIRECTION_WORDS: Record<PlaceRef["dir"], string> = {
 export function describePlace(ref: PlaceRef): string {
   return ref.mi < 2.5 ? `near ${ref.name}` : `${Math.round(ref.mi)} mi ${DIRECTION_WORDS[ref.dir]} of ${ref.name}`;
 }
+
+/** The parts of `river-maps.json` that tie map units to the ground. */
+export interface PlateGround {
+  kmPerUnit: number;
+  /** Where map point 0, 0 lies. */
+  origin: { lat: number; lon: number };
+}
+
+/** The build script's own figures: 111.2 km to a degree of latitude, longitude narrowed as at 45° N. */
+const KM_PER_DEGREE = 111.2;
+const LON_SCALE = Math.cos((45 * Math.PI) / 180);
+
+/** A map point back as coordinates, good to about 100 m (points are stored to a hundredth of a unit). */
+export function plateToLatLon([x, y]: readonly [number, number], { kmPerUnit, origin }: PlateGround): { lat: number; lon: number } {
+  const degrees = kmPerUnit / KM_PER_DEGREE;
+  return { lat: origin.lat - y * degrees, lon: origin.lon + (x * degrees) / LON_SCALE };
+}
+
+/** Google Maps with a pin on the point; phones open it in the app. By coordinates, since Michigan has several rivers to a name. */
+export function googleMapsUrl({ lat, lon }: { lat: number; lon: number }): string {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat.toFixed(5)},${lon.toFixed(5)}`)}`;
+}

@@ -364,11 +364,11 @@ function formatOffset(offsets: number[]): string {
   return `${word(min)} to ${word(max)} d vs Au Sable`;
 }
 
-/** Patch text: the river's short name; the parenthetical detail lives on the river page unless it is short enough to stitch. */
+/** Patch text: the river's short name; the parenthetical detail lives on the river page unless it is short enough to stitch, or names the county that tells two rivers apart. */
 function badgeName(name: string): string {
   return name.replace(/\s*\(.*\)$/, "").replace(/ River$/, " River");
 }
 function badgeSub(name: string, region: Region): string {
   const detail = name.match(/\((.*)\)$/)?.[1];
-  return detail && detail.length <= 12 ? detail : REGION_SHORT[region];
+  return detail && (detail.length <= 12 || /^\w+ County$/.test(detail)) ? detail : REGION_SHORT[region];
 }

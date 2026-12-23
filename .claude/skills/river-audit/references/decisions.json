@@ -1,0 +1,31 @@
+{
+  "ruledOut": [
+    { "name": "Torch River", "counties": ["Antrim", "Kalkaska"], "date": "2026-12-23", "reason": "The owner: \"not really a fly river.\"" },
+    { "name": "Green River", "counties": ["Antrim"], "date": "2026-12-23", "reason": "Too little data for a page. It has a note on the Jordan River page, which the owner agreed to." }
+  ],
+  "keptOff": [
+    { "riverId": "elk-river", "species": ["coho", "pink-salmon", "brook-trout"], "date": "2026-12-23", "reason": "No source names coho or pinks in the river, and the DNR's brook trout listing does not say which side of the dam. The page says so in a note." },
+    { "riverId": "cedar-river-antrim", "species": ["arctic-grayling"], "date": "2026-12-23", "reason": "Planted 1987 and 1988 and gone within months. Told in the page's story." },
+    { "riverId": "big-sable-above-hamlin", "species": ["coho", "chinook"], "date": "2026-12-23", "reason": "The owner: coho do not get above the dam on the Big Sable. The DNR's list puts Chinook below Hamlin Lake." },
+    { "riverId": "big-sable-below-hamlin", "species": ["brown-trout"], "date": "2026-12-23", "reason": "The DNR's list puts browns above Hamlin Lake, where the other page has them." },
+    { "riverId": "st-marys-rapids", "species": ["brown-trout"], "date": "2026-12-23", "reason": "Recent plants were mostly for a kids' fishing pond, not the rapids." },
+    { "riverId": "au-sable-south-branch", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "The DNR lists rainbows for the Au Sable in Crawford County, but its South Branch access-point write-ups name only brook and brown trout." },
+    { "riverId": "rifle", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "The DNR means the steelhead already on the page." },
+    { "riverId": "fish-creek", "species": ["brook-trout"], "date": "2026-12-23", "reason": "Only historical brook trout. The 2023 DNR survey, as far as it was read, found browns." },
+    { "riverId": "rice-creek", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "One survey record, from 1952." },
+    { "riverId": "manistee-below-tippy", "species": ["brook-trout", "atlantic-salmon"], "date": "2026-12-23", "reason": "No record that puts them in this water now." },
+    { "riverId": "betsie", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "Young steelhead, already on the page." },
+    { "riverId": "white", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "Young steelhead, already on the page." },
+    { "riverId": "boyne-river", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "Young steelhead, already on the page." },
+    { "riverId": "sturgeon-river-delta", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "Steelhead are already listed, and the Delta County list says rainbow trout for nearly every stream." },
+    { "riverId": "manistique-river", "species": ["coho"], "date": "2026-12-23", "reason": "No recent record in the river." },
+    { "riverId": "black-river-gogebic", "species": ["chinook"], "date": "2026-12-23", "reason": "One plant, in 2014." },
+    { "riverId": "firesteel-river", "species": ["brown-trout"], "date": "2026-12-23", "reason": "Plants ended in 2015 and nothing since." },
+    { "riverId": "black-river-south-haven", "species": ["brown-trout"], "date": "2026-12-23", "reason": "Harbor plants, ended 2017." },
+    { "riverId": "two-hearted", "species": ["brown-trout"], "date": "2026-12-23", "reason": "Survey records from the 1950s only." },
+    { "riverId": "yellow-dog", "species": ["brown-trout", "rainbow-trout"], "date": "2026-12-23", "reason": "State plants ended in 2019 and no survey shows survivors. The page says so." },
+    { "riverId": "iron-river", "species": ["brown-trout"], "date": "2026-12-23", "reason": "One or two in 1960s collections, nothing since." },
+    { "riverId": "canada-creek", "species": ["brown-trout", "rainbow-trout"], "date": "2026-12-23", "reason": "Private plants to 2013 only. The DNR calls it brook trout only." },
+    { "riverId": "baldwin-river", "species": ["chinook"], "date": "2026-12-23", "reason": "The DNR thinks they probably spawn in Sanborn Creek, above the Baldwin, but its 2015 survey caught none. None of the 415 Baldwin Bait and Tackle reports from 2018 to 2026 names a salmon in the Baldwin itself; they cover the Pere Marquette. The page says so." }
+  ]
+}

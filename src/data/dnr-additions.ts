@@ -1,0 +1,286 @@
+import type { z } from "zod";
+import type { RiverSpecies, Source } from "./schema";
+
+/**
+ * Fish that DNR records put in a generated river page's water, beyond what the
+ * state has planted there lately. `scripts/build-stocked-streams.ts` lists only
+ * recent state plants, so it misses wild fish, fish that run up from the lakes
+ * and tribal plants. Kept apart from `stocked-streams.json` so that a rebuild
+ * does not lose them. Found with the river-audit skill, December 2026.
+ *
+ * "Run months are estimated from nearby rivers" is the build script's own rule:
+ * the months two thirds of the hand-written rivers in the same region and Great
+ * Lake list for that fish.
+ */
+const W = (title: string, id: string, year: number) => ({ title: `MDNR weekly fishing report, ${title}`, url: `https://content.govdelivery.com/accounts/MIDNR/bulletins/${id}`, year });
+export const DNR_SOURCES = {
+  trails: { title: "MDNR: Trout Trails access points", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/TroutTrailPointsOpenData/FeatureServer" },
+  recommended: { title: "MDNR: Better Fishing Waters", url: "https://www.michigan.gov/dnr/things-to-do/fishing/where/better-fishing-waters", year: 2026 },
+  oct28: W("October 28, 2026", "430c1d6", 2026),
+  oct21: W("October 21, 2026", "42fea04", 2026),
+  oct14: W("October 14, 2026", "42f1ac7", 2026),
+  oct7: W("October 7, 2026", "42e51ee", 2026),
+  sep30: W("September 30, 2026", "42d38b0", 2026),
+  sep23: W("September 23, 2026", "42c1dbe", 2026),
+  sep16: W("September 16, 2026", "42aff44", 2026),
+  sep17: W("September 17, 2025", "3f30d9c", 2025),
+  sep24y25: W("September 24, 2025", "3f41b68", 2025),
+  oct1y25: W("October 1, 2025", "3f5314a", 2025),
+  oct8y25: W("October 8, 2025", "3f6328e", 2025),
+  may20: W("May 20, 2026", "41827ed", 2026),
+  mann: { title: "Michigan DNR Status of the Fishery Resource Report 0074: Mann Creek", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0074_2001_MannCreek.pdf", year: 2001 },
+  tamarack: { title: "Michigan DNR Status of the Fishery Resource Report 0344: Tamarack Creek", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0344_2020_TamarackCreek.pdf", year: 2020 },
+} satisfies Record<string, z.input<typeof Source>>;
+const D = DNR_SOURCES;
+
+export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecies>[]; sources: z.input<typeof Source>[]; absentEggs?: string[] }> = {
+  "au-train-river": {
+    species: [
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "wild", confidence: "B", notes: "A wild population of 7 to 10 inch fish, per the DNR." },
+      { speciesId: "steelhead", months: [4, 5], origin: "unknown", confidence: "C", notes: "The DNR describes spawning steelhead in spring. The months are our estimate from that." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.trails, D.recommended],
+  },
+  "bear-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "B", notes: "A few in the river in September 2026, and dark salmon in October, below the dam in Petoskey. The DNR reports catches on flies." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "B", notes: "Limited numbers in fall 2025, per the DNR, below the dam in Petoskey. Run months are estimated from nearby rivers." },
+      { speciesId: "pink-salmon", months: [9, 10], origin: "unknown", confidence: "C", notes: "Some in the river in the DNR's October 1, 2025 report, below the dam in Petoskey. The months are our estimate from that date." },
+    ],
+    sources: [D.sep16, D.sep30, D.oct21, D.oct1y25, D.recommended],
+  },
+  "black-river-gogebic": {
+    species: [
+      { speciesId: "brown-trout", months: [4, 5, 6, 7, 8, 9], origin: "mixed", confidence: "B", notes: "The DNR says the river holds both wild and stocked browns. Its last plant was in 2019. Months are the open season." },
+    ],
+    sources: [D.trails],
+  },
+  "black-river-south-haven": {
+    species: [
+      { speciesId: "coho", months: [9, 10], origin: "unknown", confidence: "B", notes: "Reported in the river in September 2026 and October 2025, per the DNR." },
+    ],
+    sources: [D.sep23, D.oct8y25],
+  },
+  "boyne-river": {
+    species: [
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "B", notes: "The DNR lists them at 5 to 6 inches, and recommends the river for them above the Boyne City power dam." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Adults below the power dam, per the DNR. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Adults, per the DNR's access-point guide. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.trails, D.recommended],
+  },
+  "brandywine-creek": {
+    species: [
+      { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 10, 11, 12], peakMonths: [3, 4], origin: "wild", confidence: "C", notes: "Wild fish that leave young and return at 7 to 10 pounds. The DNR calls them rare in the open season, with late summer the best chance. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.trails],
+  },
+  "brevoort-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "carp-river-marquette": {
+    species: [
+      { speciesId: "brown-trout", months: [10], origin: "unknown", confidence: "B", notes: "Among the most consistent catches in October 2026, per the DNR. We found no report for other months." },
+      { speciesId: "coho", months: [10], origin: "unknown", confidence: "B", notes: "Caught here in October 2026, with a surge of fish after rain at mid-month. October is the only month we have a report for." },
+    ],
+    sources: [D.oct14, D.oct7, D.recommended],
+  },
+  "cheboygan-river": {
+    species: [
+      { speciesId: "atlantic-salmon", months: [5], origin: "unknown", confidence: "C", notes: "Caught occasionally in May 2026, per the DNR. May is the only month we have a report for." },
+    ],
+    sources: [D.may20],
+    absentEggs: ["atlantic-salmon-eggs"],
+  },
+  "chippewa-river": {
+    species: [
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given." },
+      { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "C", notes: "The DNR's list names rainbow trout apart from steelhead." },
+    ],
+    sources: [D.recommended],
+  },
+  "clam-river": {
+    species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Months are the open season." },
+    ],
+    sources: [D.recommended],
+  },
+  "crockery-creek": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "falls-river": {
+    species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "stocked", confidence: "B", notes: "On the DNR's recommended list for this river, with no months given. Planted in tribal stocking nearly every year from 2003 to 2025, about 114,000 fish. Months are the open season." },
+      { speciesId: "rainbow-trout", months: [4, 5, 6, 7, 8, 9], origin: "stocked", confidence: "C", notes: "The DNR's list names rainbow trout apart from steelhead. It last planted a resident strain here in 2015. Months are the open season." },
+      { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "firesteel-river": {
+    species: [
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "stocked", confidence: "C", notes: "Planted in tribal stocking from 2015 to 2024, 17,000 fish. We found no survey showing how they have done." },
+    ],
+    sources: [],
+  },
+  "flat-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Below King Mill Dam in Lowell. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Below King Mill Dam in Lowell. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "ford-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. The DNR last planted them here in 2014. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "grand-lansing-lyons": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Listed for Ionia County. The DNR last planted them at Lyons in 1998. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "haymeadow-creek": {
+    species: [
+      { speciesId: "rainbow-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. These may be young steelhead: the list says \"rainbow trout\" for nearly every stream in Delta County. Months are the open season." },
+    ],
+    sources: [D.recommended],
+  },
+  "indian-river": {
+    species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "B", notes: "The DNR describes them at five access points, up to 11 inches. Months are the open season." },
+    ],
+    sources: [D.trails, D.recommended],
+  },
+  "kearsley-creek": {
+    species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Months are the open season." },
+    ],
+    sources: [D.recommended],
+  },
+  "manistique-river": {
+    species: [
+      { speciesId: "pink-salmon", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "B", notes: "The DNR called them plentiful in the river on September 30, 2026, and still had them there on October 7." },
+      { speciesId: "brown-trout", months: [10], origin: "stocked", confidence: "C", notes: "A few caught with the steelhead in late October 2026. The DNR planted browns here from 2005 to 2018. October is the only month we have a report for." },
+    ],
+    sources: [D.oct7, D.sep30, D.oct28],
+  },
+  "mann-creek": {
+    species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "wild", confidence: "B", notes: "A 2001 DNR report called them self-sustaining. The state stopped planting them in 1993. Months are the open season." },
+    ],
+    sources: [D.mann],
+  },
+  "mccoy-creek": {
+    species: [
+      { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 10, 11, 12], peakMonths: [3, 4], origin: "wild", confidence: "C", notes: "Wild fish that leave young and return at 7 to 10 pounds. The DNR calls them rare in the open season, with late summer the best chance. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.trails],
+  },
+  "mill-creek-berrien": {
+    species: [
+      { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 10, 11, 12], peakMonths: [3, 4], origin: "wild", confidence: "C", notes: "Wild fish that leave young and return at 7 to 10 pounds. The DNR calls them rare in the open season, with late summer the best chance. Run months are estimated from nearby rivers." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "The DNR notes that salmon are hard to land in a stream this small. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "The DNR notes that salmon are hard to land in a stream this small. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.trails],
+  },
+  "north-branch-pentwater-river": {
+    species: [
+      { speciesId: "brown-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. The DNR planted browns here from 1979 to 2000. Months are the open season." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "ocqueoc-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "paw-paw-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. The DNR last planted them here in 2018. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "pentwater-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "B", notes: "In the river in October 2026, a mix of dark and fresh fish. In 2025 salmon began to enter in mid-September." },
+      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "stocked", confidence: "C", notes: "On the DNR's recommended list for both branches. It planted browns in the Pentwater channel from 1996 to 2018." },
+    ],
+    sources: [D.oct14, D.sep17, D.recommended],
+  },
+  "prairie-creek": {
+    species: [
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "rabbit-river": {
+    species: [
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "south-branch-galien-river": {
+    species: [
+      { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 10, 11, 12], peakMonths: [3, 4], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "sturgeon-river-delta": {
+    species: [
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Adults at two access points, per the DNR. Run months are estimated from nearby rivers." },
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "C", notes: "Some near Eighteen Mile Creek, per the DNR." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.trails, D.recommended],
+  },
+  "swan-creek": {
+    species: [
+      { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 10, 11, 12], peakMonths: [3, 4], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.recommended],
+  },
+  "tamarack-creek": {
+    species: [
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "wild", confidence: "C", notes: "A few in a 2019 DNR survey, all wild. The state last planted them in 1961." },
+    ],
+    sources: [D.tamarack],
+  },
+  "tawas-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "B", notes: "Reported in the river in fall 2025 and fall 2026, per the DNR." },
+      { speciesId: "coho", months: [9, 10], origin: "unknown", confidence: "B", notes: "Reported in the river in fall 2025 and fall 2026, per the DNR." },
+    ],
+    sources: [D.oct21, D.oct7, D.sep30, D.sep24y25],
+  },
+  "thunder-bay-river": {
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "B", notes: "Reported near the 9th Street Dam in Alpena through September and October 2026. By late October they were dark and past spawning." },
+    ],
+    sources: [D.sep23, D.oct14, D.oct28, D.recommended],
+  },
+  "west-branch-whitefish-river": {
+    species: [
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Adults, and young fish up to about 10 inches, per the DNR. Run months are estimated from nearby rivers." },
+    ],
+    sources: [D.trails],
+  },
+};

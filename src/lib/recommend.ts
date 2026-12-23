@@ -201,8 +201,9 @@ const LAKE_RUN_SPECIES: SpeciesId[] = ["steelhead", "chinook", "coho", "pink-sal
 
 /** Egg sources that can drift on this river at some point in the year. */
 export function eggSourcesForRiver(river: River): EggSource[] {
-  const openToLake = river.species.some((s) => LAKE_RUN_SPECIES.includes(s.speciesId));
+  const openToLake = !river.inlandLakeRun && river.species.some((s) => LAKE_RUN_SPECIES.includes(s.speciesId));
   return eggSources.filter((egg) => {
+    if (river.absentEggs.includes(egg.id)) return false;
     if (egg.regions.length && !egg.regions.includes(river.region)) return false;
     if (egg.speciesId) return river.species.some((s) => s.speciesId === egg.speciesId);
     return !egg.lakeRun || openToLake;
@@ -211,7 +212,11 @@ export function eggSourcesForRiver(river: River): EggSource[] {
 
 /** The months an egg drifts on this river: its Great Lake's own calendar when the source gives one, else the statewide one. */
 export function eggMonthsOn(egg: EggSource, river: River): number[] {
-  return egg.basinMonths[river.basin] ?? egg.months;
+  const months = egg.basinMonths[river.basin] ?? egg.months;
+  if (!river.inlandLakeRun || !egg.speciesId || !LAKE_RUN_SPECIES.includes(egg.speciesId)) return months;
+  // The calendars describe Great Lakes runs, which hold over the winter; an inland-lake run brings eggs only while it is in the river.
+  const present = river.species.find((s) => s.speciesId === egg.speciesId)?.months ?? [];
+  return months.filter((m) => present.includes(m));
 }
 
 export function eggStatusesForRiver(river: River, date: Date, speciesId?: SpeciesId): EggStatus[] {

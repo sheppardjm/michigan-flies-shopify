@@ -18,6 +18,7 @@ for (const river of rivers) {
   for (const id of river.signatureHatches) if (!hatchById.has(id)) problems.push(`river ${river.id}: unknown signature hatch ${id}`);
   for (const o of river.hatchOverrides) if (!hatchById.has(o.hatchId)) problems.push(`river ${river.id}: unknown override hatch ${o.hatchId}`);
   for (const id of river.absentHatches) if (!hatchById.has(id)) problems.push(`river ${river.id}: unknown absent hatch ${id}`);
+  for (const id of river.absentEggs) if (!eggSourceById.has(id)) problems.push(`river ${river.id}: unknown absent egg source ${id}`);
   for (const s of river.species) if (!speciesById.has(s.speciesId)) problems.push(`river ${river.id}: unknown species ${s.speciesId}`);
 }
 const dupes = (ids: string[]) => ids.filter((id, i) => ids.indexOf(id) !== i);

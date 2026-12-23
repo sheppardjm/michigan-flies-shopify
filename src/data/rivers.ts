@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { River, RiverList } from "./schema";
+import { DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
 import stockedStreams from "./stocked-streams.json";
+import { FISH_BALDWIN_COHO, SANBORN_CREEK, wildTroutRivers } from "./wild-trout-rivers";
 
 /**
  * River seed data. Every URL below appears in
@@ -53,6 +55,7 @@ const S = {
     title: "Superior Flies U.P. Hatch Chart",
     url: "https://www.superior-flies.com/hatch-chart/",
   },
+  dnrMioReport: { title: "Michigan DNR Status of the Fishery Resource Report 0107: Au Sable River, Mio Dam to Alcona Pond", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0107_2007_AuSableRiver.pdf", year: 2007 },
   dnrStocking: {
     title: "Michigan DNR Fish Stocking Database (plants 1979 to present)",
     url: "https://www.michigandnr.com/fishstock/",
@@ -224,6 +227,67 @@ const S = {
   mdnrPink: { title: "MDNR: Pink salmon", url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/pink-salmon" },
   mdnrAtlantic: { title: "MDNR: Atlantic salmon", url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/atlantic-salmon" },
   mdnrBrown: { title: "MDNR: Brown trout", url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/brown-trout" },
+  nuhfer1992: {
+    title: "Michigan DNR Fisheries Research Report 1985: Evaluation of the Reintroduction of the Arctic Grayling (Nuhfer)",
+    url: "https://www2.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/ResearchReports/RR1901-RR2000/RR1985.pdf",
+    year: 1992,
+  },
+  dnrTR7315: {
+    title: "Michigan DNR Technical Report 73-15: the Jordan River",
+    url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/TechnicalReports/TR73-15.pdf",
+    year: 1973,
+  },
+  dnrGaylord55: {
+    title: "Michigan DNR: Gaylord forest compartment 55 review",
+    url: "https://www2.dnr.state.mi.us/publications/pdfs/forestslandwater/Cmpt_Reviews/Gaylord/2024/gay055_comp_info.pdf",
+    year: 2024,
+  },
+  deq2008NW: {
+    title: "Michigan DEQ: 2008 Northwest Michigan watershed monitoring report",
+    url: "https://www.michigan.gov/documents/deq/wrd-monitoring-report-2008-northwest-michigan-watershed_606876_7.pdf",
+  },
+  jordanPlan: {
+    title: "Michigan DNR: Jordan River Natural River Plan",
+    url: "https://www.michigan.gov/-/media/Project/Websites/dnr/Documents/Fisheries/NaturalRivers/Archive/Jordan_River_Plan.pdf",
+    year: 2002,
+  },
+  deq2013NW: {
+    title: "Michigan DEQ: 2013 Northwest Michigan watershed monitoring report",
+    url: "https://www.michigan.gov/documents/deq/wrd-monitoring-report-2013-northwest-michigan-watershed_606878_7.pdf",
+  },
+  egleWickes: {
+    title: "Michigan EGLE: Wickes Manufacturing TCE plume fact sheet",
+    url: "https://www.michigan.gov/documents/deq/deq-rrd-WICKES-WickesManufacturingTCE_PlumeFact_Sheets1-12_525506_7.pdf",
+    year: 2026,
+  },
+  kalkaskaRugg: {
+    title: "Kalkaska County: Rugg Pond Dam removal project sheet",
+    url: "https://cms6.revize.com/revize/kalkaskacountymi/Rapid%20River_Rugg%20Pond%20Dam%20Info_Feb2026.pdf",
+    year: 2026,
+  },
+  craRapid: {
+    title: "Conservation Resource Alliance: Restoring the Wild Flow of the Rapid River",
+    url: "https://www.rivercare.org/project/rapid-river/restoring-the-wild-flow-of-the-rapid-river/",
+    year: 2026,
+  },
+  dnrElkLake: {
+    title: "Michigan DNR Fisheries Report 19: Elk and Skegemog lakes",
+    url: "https://www2.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/FisheriesReports/FR019.pdf",
+  },
+  dnrWkApr25: { title: "MDNR weekly fishing report, April 30, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3de4822", year: 2025 },
+  dnrWkJun25: { title: "MDNR weekly fishing report, June 4, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3e35aa4", year: 2025 },
+  dnrWkSep25: { title: "MDNR weekly fishing report, September 17, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3f30d9c", year: 2025 },
+  dnrWkOct25: { title: "MDNR weekly fishing report, October 15, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3f7335a", year: 2025 },
+  dnrWkOct26: { title: "MDNR weekly fishing report, October 28, 2026", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/430c1d6", year: 2026 },
+  dnrWkSep14: { title: "MDNR weekly fishing report, September 18, 2014", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/cfeb34", year: 2014 },
+  dnrOldAuSable: { title: "MDNR statewide fishing report, undated spring issue, republished by Old Au Sable Fly Shop", url: "https://www.oldausable.com/dnr-statewide-fishing-reports" },
+  tipRapid: { title: "Tip of the Mitt Watershed Council: Rapid River", url: "https://watershedcouncil.org/waterbody/rapid-river/" },
+  usgsRapid: { title: "USGS 04127590: Rapid River at Rapid City Road", url: "https://waterdata.usgs.gov/monitoring-location/USGS-04127590/" },
+  dnrBetterWaters: { title: "MDNR: Better Fishing Waters", url: "https://www.michigan.gov/dnr/things-to-do/fishing/where/better-fishing-waters" },
+  dnrRegsLayer: {
+    title: "MDNR: trout stream regulation map layer",
+    url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/0",
+  },
   mdnrBrook: { title: "MDNR: Brook trout", url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/brook-trout" },
   mdnrLMWeir: { title: "MDNR: Little Manistee River Weir", url: "https://www.michigan.gov/dnr/managing-resources/fisheries/hatcheries/little-manistee-river-weir" },
   mdnrBoardmanWeir: { title: "MDNR: Boardman River Weir", url: "https://www.michigan.gov/dnr/managing-resources/fisheries/hatcheries/boardman-river-weir" },
@@ -549,6 +613,7 @@ const raw: z.input<typeof RiverList> = [
     species: [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "mixed", confidence: "B", notes: "20-inch-plus browns; DNR stocks browns at Mio, Comins Flats and McKinley." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "stocked", confidence: "B", notes: "5-8 inch rainbows stocked in late April/early May; open to rainbow possession all year in the Trophy Water." },
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "A few. DNR creel clerks recorded them here in 1999 and 2000, and the DNR recommends the river in Oscoda County for them. Months are the season for keeping them." },
     ],
     signatureHatches: ["hex", "brown-drake", "isonychia", "sulphur-invaria", "white-fly"],
     hatchOverrides: [
@@ -560,7 +625,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.gates, SHOP.oldAuSable, SHOP.streamside, SHOP.bettsAuSable],
-    sources: [S.digest2026, S.oldAuSableRivers, S.mfgAuSable, S.streamsideHex, S.anglersAuSable, S.usgsMio],
+    sources: [S.digest2026, S.oldAuSableRivers, S.mfgAuSable, S.streamsideHex, S.anglersAuSable, S.usgsMio, S.dnrMioReport, DNR_SOURCES.recommended],
   },
   {
     id: "au-sable-below-foote-dam",
@@ -815,6 +880,17 @@ const raw: z.input<typeof RiverList> = [
     locale: "East Jordan, Antrim and Charlevoix Counties",
     character:
       "Fed by numerous springs and rarely above 60 F, with brook trout upstream and wild and lake-run browns, stocked rainbows, coho, Chinook and steelhead below. The Hex comes in July, two to three weeks behind the Au Sable and Manistee; Yellow Sallies and caddis patterns carry the summer. King salmon peak in September and coho run through November.",
+    notes: [
+      {
+        title: "The Green River",
+        paragraphs: [
+          "The Green is the upper Jordan's main tributary, a brook trout stream about 6 miles long that comes in about a mile above Graves Crossing. The DNR doesn't stock it; its trout reproduce on their own.",
+          "A 1973 DNR report describes fast, shallow water with the occasional hole and mostly small, slow-growing brookies. A 2008 state survey rated the habitat good at Green River Road and excellent at M-66 and Pinney Bridge Road. We found no fish counts, water temperatures or hatch records for it.",
+          "Much of the land along the Green is private, and the 1973 report says access was limited to the bridges. The DNR's map layer shows it as Type 1, open from the last Saturday in April through September 30.",
+        ],
+        sources: [S.dnrTR7315, S.dnrGaylord55, S.deq2008NW, S.jordanPlan, S.dnrRegsLayer],
+      },
+    ],
     sections: [
       {
         name: "Graves Crossing to Lake Charlevoix",
@@ -853,6 +929,257 @@ const raw: z.input<typeof RiverList> = [
     sources: [S.digest2026, S.diyJordan, S.hexHub, S.tntCharts, S.fffMI, S.wiSteelheadStrains],
   },
   {
+    id: "elk-river",
+    name: "Elk River",
+    system: "Elk",
+    region: "northwest-lp",
+    basin: "lake-michigan",
+    thermalClass: "mixed",
+    offsetDays: 0,
+    centroid: { lat: 44.8973, lon: -85.407 },
+    locale: "Elk Rapids, Antrim County",
+    character:
+      "A short, big piece of water in the town of Elk Rapids, between Elk Lake and Grand Traverse Bay. A power dam stops every fish that comes up from Lake Michigan, so they gather below it. Steelhead and lake trout turn up most often in the DNR's fishing reports, with salmon in fall. Smallmouth bass take over in summer. No hatch chart covers this river, so the dates here are regional estimates.",
+    notes: [
+      {
+        title: "Why the fish stop here",
+        paragraphs: [
+          "The first dam on the Elk River went in around 1891, and the one standing now was built in 1915. The DNR says it has no fish passage. Steelhead and salmon from Lake Michigan get no farther, and the trout and salmon in Elk Lake, Torch Lake and the Rapid River are separate inland fish.",
+        ],
+        sources: [S.dnrElkLake],
+      },
+      {
+        title: "Lake trout, and the fish we left out",
+        paragraphs: [
+          "Lake trout may be the surest fish here after steelhead. DNR reports have them below the dam in April and June 2025, and in the river in September 2025 and October 2026. We don't have a lake trout page, so they are not in the fish table.",
+          "Coho are likely, since the DNR has reported them in the nearby Boardman, but we found no report that names them in the Elk. We found nothing on pink salmon. The DNR lists brook trout for the river without saying whether that means below the dam.",
+        ],
+        sources: [S.dnrWkApr25, S.dnrWkJun25, S.dnrWkSep25, S.dnrWkOct26, S.dnrWkSep14, S.dnrBetterWaters],
+      },
+      {
+        title: "Mostly a bait fishery",
+        paragraphs: [
+          "The trout and salmon catches in these DNR reports came on spawn, beads, minnows or jigs. None mentions a fly. Egg patterns drifted deep are the closest match, and that is our suggestion rather than something a source reports.",
+        ],
+        sources: [S.dnrWkJun25, S.dnrWkOct25, S.dnrWkOct26, S.dnrOldAuSable],
+      },
+    ],
+    rulesFrom: "dnr-map",
+    sections: [
+      {
+        name: "Elk Rapids dam to Grand Traverse Bay",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Not a designated trout stream, so the general inland stream rules apply. Open all year. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 8 in. Daily limit: 5 fish, with no more than 3 trout 15 in or longer.",
+      },
+    ],
+    gauges: [],
+    species: [
+      {
+        speciesId: "steelhead",
+        months: [1, 2, 3, 4, 5, 6, 10, 11, 12],
+        peakMonths: [3, 4],
+        origin: "stocked",
+        confidence: "B",
+        notes: "The DNR plants them here, most recently 7,300 in April 2026. Its reports have them below the dam in April and June 2025. The other months are inferred from nearby Lake Michigan rivers.",
+      },
+      {
+        speciesId: "chinook",
+        months: [9, 10],
+        origin: "unknown",
+        confidence: "C",
+        notes: "The DNR reported a few below the power dam in September 2014. Its September and October 2025 reports say \"salmon\" without naming the kind.",
+      },
+      {
+        speciesId: "brown-trout",
+        months: [4, 5],
+        origin: "stocked",
+        confidence: "C",
+        notes: "Occasional. The DNR planted about 458,000 from 1980 to 2018 and none since. One undated spring report, probably from 2015, has a few caught here. The months are our estimate from that report.",
+      },
+      {
+        speciesId: "atlantic-salmon",
+        months: [4, 5],
+        origin: "unknown",
+        confidence: "C",
+        notes: "Occasional, from the same undated spring report as the browns. We found no other record of them here, and none in fall.",
+      },
+    ],
+    signatureHatches: [],
+    hatchOverrides: [],
+    absentHatches: [],
+    absentEggs: ["brown-trout-eggs", "atlantic-salmon-eggs"],
+    localShops: [],
+    sources: [S.dnrStocking, S.dnrElkLake, S.dnrBetterWaters, S.dnrRegsLayer, S.dnrWkOct26, S.dnrWkOct25, S.dnrWkSep25, S.dnrWkJun25, S.dnrWkApr25, S.dnrOldAuSable, S.dnrWkSep14],
+  },
+  {
+    id: "rapid-river-kalkaska",
+    name: "Rapid River (Kalkaska County)",
+    system: "Rapid (Kalkaska County)",
+    region: "northwest-lp",
+    basin: "lake-michigan",
+    thermalClass: "groundwater",
+    offsetDays: 0,
+    centroid: { lat: 44.8222, lon: -85.2413 },
+    locale: "Kalkaska and Rapid City, Kalkaska County",
+    character:
+      "A cold, fast river fed mostly by groundwater, running about 18 miles through cedar swamp to the Torch River. Wild brook trout hold the upper water, with brook, brown and rainbow trout below. Atlantic salmon come up from Torch Lake in fall, and lake-run rainbows in spring. A 1904 dam at Rugg Pond splits the river in two, and it is slated for removal. No hatch chart covers this river, so the dates here are regional estimates.",
+    story: {
+      title: "The dam that's coming out",
+      paragraphs: [
+        "Rugg Pond Dam went up in 1904 to make electricity for Kalkaska, and it has been out of use since the early 1950s. It sits where the Little Rapid meets the Rapid, and it is the only barrier to fish on the river.",
+        "Taking it out would open 21.6 miles of water upstream to trout and to the lake-run fish that now stop at the dam. The pond behind it is 84% full of sediment, and it warms the river below.",
+        "Design and permitting were under way in fall 2026. We found no date for the removal itself. Check with Kalkaska County before planning a trip around the pond.",
+      ],
+      sources: [S.kalkaskaRugg, S.craRapid],
+    },
+    notes: [
+      {
+        title: "Where the lake-run fish come from",
+        paragraphs: [
+          "Nothing swims up from Lake Michigan. The dam at Elk Rapids has no fish passage, so the Rapid's runs come from the inland lakes above it.",
+          "The Atlantics trace to the DNR's stocking of Torch Lake, which continued in 2026, and to 8,994 planted in the Rapid itself in May 2020. The steelhead are lake-run rainbows. The DNR stopped stocking them in Elk Lake after 2008, but 95% of the rainbows it sampled there from 2005 to 2008 were wild, and it believes many of them spawn in the Rapid and Torch rivers.",
+        ],
+        sources: [S.dnrElkLake, S.dnrStocking, S.kalkaskaRugg],
+      },
+      {
+        title: "Flow and temperature",
+        paragraphs: [
+          "The Rapid's flow is unusually steady. USGS spot measurements near Rapid City between 1990 and 2016 all fall between about 97 and 117 cubic feet per second.",
+          "A 2013 state survey found 56 to 57 F water at three sites and rated the habitat and insect life excellent at each. At two of them the air was above 80 F.",
+        ],
+        sources: [S.usgsRapid, S.deq2013NW],
+      },
+    ],
+    rulesFrom: "dnr-map",
+    sections: [
+      {
+        name: "Headwaters to Rugg Pond Dam",
+        regulation: "general",
+        notes: "Type 1, as is the Little Rapid River. All tackle allowed, bait included.",
+      },
+      {
+        name: "Rugg Pond Dam to the Torch River",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Type 4. All tackle allowed. Brook trout, brown trout and Atlantic salmon may be kept only from the last Saturday in April through September 30.",
+      },
+    ],
+    gauges: [],
+    inlandLakeRun: true,
+    species: [
+      {
+        speciesId: "brook-trout",
+        months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        origin: "wild",
+        confidence: "B",
+        notes: "DNR electrofishing found a high population of wild brook trout in the upper river, and some lower down. Above the dam the season is closed from October to late April.",
+      },
+      {
+        speciesId: "brown-trout",
+        months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        origin: "wild",
+        confidence: "B",
+        notes: "Middle and lower river. The DNR has no record of planting browns here since 1979; two small private plants went in during 2018 and 2019.",
+      },
+      {
+        speciesId: "rainbow-trout",
+        months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        origin: "unknown",
+        confidence: "C",
+        notes: "Middle and lower river. We found nothing that separates resident rainbows from young steelhead here.",
+      },
+      {
+        speciesId: "steelhead",
+        months: [3, 4, 5],
+        origin: "wild",
+        confidence: "C",
+        notes: "Lake-run rainbows from Torch and Elk lakes, not Lake Michigan fish. They come up to spawn in spring, as far as Rugg Pond Dam. The months are our estimate from the source's \"spring.\" The DNR last planted steelhead here in 1992.",
+      },
+      {
+        speciesId: "atlantic-salmon",
+        months: [10, 11, 12],
+        origin: "stocked",
+        confidence: "C",
+        notes: "Up from Torch Lake, as far as Rugg Pond Dam. The DNR also planted 8,994 in the river in 2020. The months are the DNR's for fall returns at its Atlantic waters, Torch Lake among them; we found no count for the Rapid. Atlantics must be released after September 30.",
+      },
+    ],
+    signatureHatches: [],
+    hatchOverrides: [],
+    absentHatches: [],
+    localShops: [],
+    sources: [S.tipRapid, S.dnrElkLake, S.mdnrAtlantic, S.kalkaskaRugg, S.craRapid, S.deq2013NW, S.usgsRapid, S.dnrBetterWaters, S.dnrRegsLayer, S.dnrStocking],
+  },
+  {
+    id: "cedar-river-antrim",
+    name: "Cedar River (Antrim County)",
+    system: "Cedar (Antrim County)",
+    region: "northwest-lp",
+    basin: "lake-michigan",
+    thermalClass: "groundwater",
+    offsetDays: 10,
+    centroid: { lat: 44.958, lon: -85.133 },
+    locale: "Bellaire, Antrim County",
+    character:
+      "A small, cold brown trout river that runs about 12 miles to Bellaire, with brook trout mixed in. The DNR stocked Arctic grayling here in 1987 and 1988, and nearly all were gone within months. It is mostly less than 30 feet wide and rarely tops 64 F. The bottom is largely sand, often coated in marl, with plenty of downed wood. No hatch chart covers this river, so the dates here are regional estimates.",
+    story: {
+      title: "The grayling that didn't stay",
+      paragraphs: [
+        "In April 1987 the DNR put 3,000 yearling Arctic grayling in the Cedar, and it added 2,938 more a year later. The river was one of seven streams in a statewide attempt to bring the fish back to Michigan.",
+        "Crews electrofishing the river in the summer of 1987 found no grayling. In 1988 they found one. Most of the fish anglers caught came in the first two months after stocking. Some had dropped down into Bellaire Pond, and one turned up in the Intermediate River in 1989.",
+        "Heat was not the likely reason, because the Cedar seldom gets warm enough to push grayling out. The DNR's biologist pointed instead to the fish's liking for bigger rivers. The same crews found plenty of brown trout: 128 to 147 for every hour of electrofishing.",
+      ],
+      sources: [S.nuhfer1992],
+    },
+    notes: [
+      {
+        title: "Groundwater contamination",
+        paragraphs: [
+          "A plume of trichloroethylene (TCE), an industrial solvent, is moving through the groundwater from an old factory site in Mancelona, and some of it enters the Cedar. The state's August 2026 fact sheet says TCE has been detected in the river, that it evaporates quickly, and that it has not been detected downstream of where it comes in.",
+          "A 2013 state survey near Schuss Mountain Road rated the river's insect life excellent. We found no later survey.",
+        ],
+        sources: [S.egleWickes, S.deq2013NW],
+      },
+    ],
+    rulesFrom: "dnr-map",
+    sections: [
+      {
+        name: "Headwaters to the east edge of Bellaire",
+        regulation: "general",
+        notes: "Type 1, from the DNR's regulation map layer. All tackle allowed, bait included.",
+      },
+      {
+        name: "Last quarter mile or so, to the Intermediate River",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Shown as non-designated on the DNR's map layer. The break falls near Division Street; check the DNR map for the exact spot.",
+        needsVerification: true,
+      },
+    ],
+    gauges: [],
+    species: [
+      {
+        speciesId: "brown-trout",
+        months: [4, 5, 6, 7, 8, 9],
+        origin: "wild",
+        confidence: "A",
+        notes: "The main fish here in the DNR's 1987 and 1988 surveys, the latest we found. The DNR has no record of planting trout in the river since 1979, though it put browns in Bellaire Pond, just downstream, through 2006. Months are the Type 1 season.",
+      },
+      {
+        speciesId: "brook-trout",
+        months: [4, 5, 6, 7, 8, 9],
+        origin: "wild",
+        confidence: "A",
+        notes: "Fewer than the browns: 6 an hour in the 1987 survey and 33 in 1988. The DNR still lists the river for both. Months are the Type 1 season.",
+      },
+    ],
+    signatureHatches: [],
+    hatchOverrides: [],
+    absentHatches: [],
+    localShops: [],
+    sources: [S.nuhfer1992, S.dnrRegsLayer, S.dnrBetterWaters, S.deq2013NW, S.egleWickes],
+  },
+  {
     id: "pigeon",
     name: "Pigeon River (Pigeon River Country)",
     system: "Pigeon",
@@ -889,12 +1216,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "unknown", confidence: "B", notes: "Browns and rainbows in the main river." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "unknown", confidence: "B", notes: "Rainbow possession open all year in the gear-restricted reach." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "Headwaters." },
+      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [4], origin: "wild", confidence: "B", notes: "Fish of 15 to 25 inches that run up from Mullett Lake in fall, winter and spring, spawn, and are back in the lake by May or June. The DNR calls April the best month. October as the start is our estimate." },
     ],
+    inlandLakeRun: true,
     signatureHatches: ["trico", "tan-caddis", "blue-winged-olive", "sulphur-invaria"],
     hatchOverrides: [],
     absentHatches: ["hex", "brown-drake", "gray-drake"],
     localShops: [SHOP.boyne, SHOP.trueNorth, SHOP.mca],
-    sources: [S.digest2026, S.diyPigeon, S.trails, S.fffMI],
+    sources: [S.digest2026, S.diyPigeon, S.trails, S.fffMI, DNR_SOURCES.trails],
   },
   {
     id: "sturgeon-lp",
@@ -1060,12 +1389,13 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "unknown", confidence: "B", notes: "Resident browns year-round; lake-run browns in fall." },
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [3, 4], origin: "stocked", confidence: "C", notes: "A few steelhead; timing inferred from Lake Huron basin pattern." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "Sparse runs." },
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "C", notes: "An occasional fish that drops down from the tributaries, per the DNR." },
     ],
     signatureHatches: ["blue-winged-olive", "hendrickson", "light-cahill", "sulphur-invaria", "white-miller", "hex"],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan],
+    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan, DNR_SOURCES.trails, DNR_SOURCES.recommended],
   },
 
   /* ------------------------------------------------------------------ */
@@ -1119,7 +1449,7 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "wild", confidence: "A", notes: "MDNR names the PM among the premier brown trout rivers; lake-run browns follow salmon late October-November but are uncommon." },
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Wild and stocked; 1-fish limit Mar. 15 - May 15; summer fish June-September are angler-reported only." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9, 10], origin: "wild", confidence: "A", notes: "MDNR lists the PM among the best inland Chinook streams; significant natural reproduction." },
-      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "October-November inferred from basin timing." },
+      { speciesId: "coho", months: [9, 10, 11], peakMonths: [10], origin: "wild", confidence: "B", notes: "A Baldwin fly shop reports a few by mid-September, more in October, and fresh fish into November. It called the 2025 run bigger than normal. The DNR found young wild coho in Sanborn Creek, part of this system, in 2015." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6], origin: "unknown", confidence: "C", notes: "Resident rainbows inferred; the Gleason's-Rainbow Rapids rules allow one rainbow." },
     ],
     signatureHatches: ["blue-winged-olive", "early-black-stonefly", "hendrickson", "sulphur-invaria", "little-black-caddis", "brown-drake", "gray-drake", "hex", "trico", "isonychia", "mahogany-dun"],
@@ -1137,7 +1467,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.pmLodge, SHOP.baldwinBait, SHOP.henrysLanding, SHOP.onTheFlyPM, SHOP.schmidt],
-    sources: [S.digest2026, S.eRegs2025, S.mfgPM, S.fffPM, S.onTheFlyPM, S.hexHub, S.mdnrBrown, S.mdnrChinook, S.seaGrantWild, S.bridgeBag, S.usgsPMBaldwin, S.usgsPMScottville],
+    sources: [S.digest2026, S.eRegs2025, S.mfgPM, S.fffPM, S.onTheFlyPM, S.hexHub, S.mdnrBrown, S.mdnrChinook, S.seaGrantWild, S.bridgeBag, S.usgsPMBaldwin, S.usgsPMScottville, ...FISH_BALDWIN_COHO, SANBORN_CREEK],
   },
   {
     id: "muskegon-below-croton",
@@ -1430,12 +1760,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [11, 3, 4, 7, 8], origin: "stocked", confidence: "A", notes: "Winter-run October-May (peaks November and March-April) plus Skamania June-September holding to a February-March spawn; 5,876-10,083 annual fishway passages recorded 1993-1999." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "mixed", confidence: "A", notes: "MDNR lists the St. Joseph among the best inland Chinook streams." },
       { speciesId: "coho", months: [10, 11, 12], peakMonths: [11], origin: "stocked", confidence: "A", notes: "90,000 stocked in 2023; fish caught as late as Christmas." },
+      { speciesId: "brown-trout", months: [9, 10, 11], origin: "unknown", confidence: "C", notes: "Rare. The DNR says a few run up from Lake Michigan in fall. The months are our estimate from that." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
+    absentEggs: ["brown-trout-eggs"],
     localShops: [SHOP.rippleStJoe],
-    sources: [S.digest2026, S.diyStJoe, S.indianaDNR, S.glaSummer, S.mdnrChinook, S.mdnrCoho, S.glaCoho, S.riverReportsSteel],
+    sources: [S.digest2026, S.diyStJoe, S.indianaDNR, S.glaSummer, S.mdnrChinook, S.mdnrCoho, S.glaCoho, S.riverReportsSteel, DNR_SOURCES.trails],
   },
   {
     id: "kalamazoo",
@@ -1462,12 +1794,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [3, 4], origin: "stocked", confidence: "C", notes: "Fall-winter fishery; timing inferred from basin pattern." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "stocked", confidence: "C", notes: "From September." },
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "stocked", confidence: "A", notes: "37,000 stocked at Saugatuck in 2023." },
+      { speciesId: "brown-trout", months: [4, 5, 9, 10, 11], origin: "unknown", confidence: "C", notes: "Occasional catches in fall or spring, and rarely below Allegan Dam, per the DNR. The months are our estimate from that." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
+    absentEggs: ["brown-trout-eggs"],
     localShops: [SHOP.nomad],
-    sources: [S.digest2026, S.diyKalamazoo, S.glaCoho],
+    sources: [S.digest2026, S.diyKalamazoo, S.glaCoho, DNR_SOURCES.trails],
   },
   {
     id: "dowagiac",
@@ -1852,12 +2186,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "B", notes: "Late August-September; odd years strongest." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
+      { speciesId: "brown-trout", months: [5, 6, 7, 8, 9], origin: "mixed", confidence: "B", notes: "Stocked by the DNR, which also reports natural reproduction. It has caught them to 15 inches at Forest Road 3458 and says numbers are not high. The DNR calls it a summer fishery; May and September are our estimate." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], origin: "wild", confidence: "B", notes: "Wild fish, to 11 inches at Forest Road 3458 and 12 inches in the North Branch, per the DNR. It calls them a summer fishery; May and September are our estimate." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.bridgeBag, S.mdnrPink, S.michiganOrgSalmon, S.rr1893, S.trails],
+    sources: [S.bridgeBag, S.mdnrPink, S.michiganOrgSalmon, S.rr1893, S.trails, DNR_SOURCES.trails, S.dnrStocking],
   },
   {
     id: "chocolay",
@@ -1937,24 +2273,24 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.75, lon: -87.85 },
     locale: "Big Bay, Marquette County",
     character:
-      "A north Marquette County brook trout stream flowing to Lake Independence and Lake Superior near Big Bay. The research found no hatch chart, run calendar or regulation Type for it; brook trout presence rests on MDNR's statement that any U.P. stream that runs clear and cold is likely to hold them.",
+      "A north Marquette County brook trout stream flowing to Lake Independence and Lake Superior near Big Bay. The state still plants brook trout in it, most recently in May 2026. It also planted browns and rainbows at Bushy Creek Truck Trail for about 30 years, then stopped in 2019. No hatch chart covers this river, so the dates here are regional estimates.",
     sections: [
       {
         name: "Yellow Dog River (Marquette County)",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; fill from the DNR ArcGIS regulation-type layer.",
-        needsVerification: true,
+        notes: "Type 1. All tackle allowed, bait included.",
       },
     ],
+    rulesFrom: "dnr-map",
     gauges: [],
     species: [
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Brook trout destination per search summary; no river-specific source retrieved." },
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "stocked", confidence: "B", notes: "Planted by the state through May 2026. We found no survey showing whether wild fish live here too. Months are the open season." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.superiorOutfitters],
-    sources: [S.mdnrBrook, S.digest2026],
+    sources: [S.dnrStocking, S.dnrRegsLayer],
   },
   {
     id: "presque-isle",
@@ -2082,7 +2418,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.55, lon: -85.25 },
     locale: "Paradise and Newberry, Luce and Chippewa Counties",
     character:
-      "A large, tannin-stained eastern U.P. river flowing to Whitefish Bay over the Tahquamenon Falls. The research located no hatch chart, run calendar or regulation Type for it; the only species claim available is MDNR's basin-level statement that clear, cold U.P. streams are likely to hold brook trout, which applies to its tributaries more than the main stem.",
+      "A large, tannin-stained eastern U.P. river flowing to Whitefish Bay over the Tahquamenon Falls. The DNR stocks yearling brown trout at the Upper Falls every year, and they drop down to the stair-step rapids just above the Lower Falls, where groundwater comes in and the current quickens. The DNR says few anglers fish that stretch. Wild brook trout hold in the East Branch. We found no hatch chart for the river.",
     sections: [
       {
         name: "Tahquamenon River (Luce and Chippewa Counties)",
@@ -2093,13 +2429,14 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [],
     species: [
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Inferred from MDNR's basin-level statement; no river-specific source retrieved." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "The DNR describes a self-sustaining population in the East Branch, with fish past 14 inches, and recommends the main river for them in Chippewa County. The months are our estimate." },
+      { speciesId: "brown-trout", months: [5, 6, 7, 8, 9], origin: "stocked", confidence: "B", notes: "Between the Upper and Lower Falls, where anglers report 12 to 15 inch fish, per the DNR. The months are our estimate." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrBrook, S.digest2026],
+    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking],
   },
   {
     id: "anna",
@@ -2166,13 +2503,19 @@ const raw: z.input<typeof RiverList> = [
 ];
 
 /** The rivers above, researched by hand. */
-export const researchedRivers: River[] = RiverList.parse(raw);
+export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRivers]);
 
 /**
  * Streams the Michigan DNR plants with trout that have no hand-written record,
- * generated from DNR and USGS data by `scripts/build-stocked-streams.ts`.
+ * generated from DNR and USGS data by `scripts/build-stocked-streams.ts`, with
+ * the fish that script cannot see added from `dnr-additions.ts`.
  */
-export const stockedStreamRivers: River[] = RiverList.parse((stockedStreams.streams as { river: z.input<typeof River> }[]).map((s) => s.river));
+export const stockedStreamRivers: River[] = RiverList.parse(
+  (stockedStreams.streams as { river: z.input<typeof River> }[]).map(({ river }) => {
+    const more = DNR_ADDITIONS[river.id];
+    return more ? { ...river, species: [...river.species, ...more.species], sources: [...river.sources, ...more.sources], absentEggs: more.absentEggs ?? river.absentEggs } : river;
+  }),
+);
 
 /** When the generated streams were built, the plant window that qualified them, and how fresh the DNR regulation layer was. */
 export const STOCKED_STREAMS_META = {

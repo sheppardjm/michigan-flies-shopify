@@ -448,6 +448,14 @@ export const RiverSpecies = z.object({
 });
 export type RiverSpecies = z.infer<typeof RiverSpecies>;
 
+/** A titled passage on a river's page, with the sources it rests on. */
+export const RiverNote = z.object({
+  title: z.string(),
+  paragraphs: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
+});
+export type RiverNote = z.infer<typeof RiverNote>;
+
 export const River = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
@@ -463,13 +471,21 @@ export const River = z.object({
   /** Nearest county or town for display. */
   locale: z.string(),
   character: z.string(),
+  /** A piece of the river's history worth leading the page with. */
+  story: RiverNote.optional(),
+  /** Shorter passages for the foot of the page: a tributary without its own page, a contamination notice. */
+  notes: z.array(RiverNote).default([]),
   sections: z.array(RiverSection).default([]),
+  /** Where a hand-written record's gear rules were read: the printed digest, or the DNR's regulation map layer. */
+  rulesFrom: z.enum(["digest", "dnr-map"]).default("digest"),
   gauges: z.array(UsgsGauge).default([]),
   /** USGS site id on a thermally similar river to use when this river has no temperature gauge. */
   proxyTempSiteId: z.string().optional(),
   /** That gauge's name as the page shows it (USGS abbreviates its own station names). */
   proxyTempSiteName: z.string().optional(),
   species: z.array(RiverSpecies),
+  /** Its lake-run fish come up from inland lakes behind a dam, so eggs that only Great Lakes runs bring do not drift here, and a run's own eggs drift only in its months. */
+  inlandLakeRun: z.boolean().default(false),
   /** Hatch ids this river is known for. */
   signatureHatches: z.array(z.string()).default([]),
   /** Per-river override of a hatch window when a source gives one (already adjusted, not baseline). */
@@ -484,6 +500,8 @@ export const River = z.object({
     .default([]),
   /** Hatches that do not occur or do not matter on this river. */
   absentHatches: z.array(z.string()).default([]),
+  /** Egg source ids to leave off: the fish turns up here, but not at spawning time as far as any source shows. */
+  absentEggs: z.array(z.string()).default([]),
   localShops: z.array(z.object({ name: z.string(), url: z.string().url().optional() })).default([]),
   sources: z.array(Source),
   /**

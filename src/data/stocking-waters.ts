@@ -38,6 +38,12 @@ export const HAND_STOCKING_WATERS: Record<string, DnrWater[]> = {
     { watersId: 9521, name: "Boardman River" },
     { watersId: 8321, name: "North Branch Boardman River" },
   ],
+  "elk-river": [
+    { watersId: 6456, name: "Elk River" },
+    { watersId: 6001, name: "Elk River Bypass" },
+  ],
+  "rapid-river-kalkaska": [{ watersId: 9803, name: "Rapid River", counties: ["Kalkaska"] }],
+  "cedar-river-antrim": [{ watersId: 6459, name: "Cedar River" }],
   jordan: [{ watersId: 6457, name: "Jordan River" }],
   pigeon: [{ watersId: 8476, name: "Pigeon River", counties: ["Otsego"] }],
   "sturgeon-lp": [
@@ -127,6 +133,31 @@ export const HAND_STOCKING_WATERS: Record<string, DnrWater[]> = {
   anna: [{ watersId: 6136, name: "Anna River" }],
   // The Marquette County Salmon Trout (Big Bay) has no DNR stocking record; the Houghton County river of the same name is a different stream.
   "salmon-trout": [],
+  "paint-river": [
+    { watersId: 9743, name: "Paint River" },
+    { watersId: 9745, name: "South Branch Paint River" },
+  ],
+  "brule-river": [{ watersId: 9737, name: "Brule River" }],
+  "fence-river": [{ watersId: 9750, name: "Fence River" }],
+  "maple-river": [{ watersId: 8008, name: "Maple River", counties: ["Emmet"] }],
+  "canada-creek": [{ watersId: 7092, name: "Canada Creek" }],
+  "gilchrist-creek": [{ watersId: 9611, name: "Gilchrist Creek" }],
+  "baldwin-river": [{ watersId: 9181, name: "Baldwin River" }],
+  "sucker-river": [{ watersId: 8802, name: "Sucker River", counties: ["Alger"] }],
+  "otter-river": [
+    { watersId: 11076, name: "Otter River" },
+    { watersId: 9619, name: "North Branch Otter River" },
+    { watersId: 9621, name: "West Branch Otter River" },
+  ],
+  "cedar-river-gladwin": [{ watersId: 9435, name: "Cedar River" }],
+  "pine-river-chippewa": [{ watersId: 8510, name: "Pine River", counties: ["Chippewa"] }],
+  // No DNR stocking record was found for these. The DNR's "Rock River" is the one in Baraga County.
+  "iron-river": [],
+  "bear-creek-manistee": [],
+  "big-creek-crawford": [],
+  "big-creek-oscoda": [],
+  "hunt-creek": [],
+  "rock-river": [],
 };
 
 /**

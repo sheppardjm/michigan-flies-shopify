@@ -15,7 +15,7 @@ import { InsectThumb } from "@/components/insect-photo";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { StatusBadge } from "@/components/status-badge";
-import { REGION_LABELS, REGULATION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River } from "@/data";
+import { REGION_LABELS, REGULATION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River, type RiverNote } from "@/data";
 import { StockingSection } from "@/components/stocking-section";
 import { FieldBanner } from "@/components/field-print";
 import { FieldGallery } from "@/components/field-gallery";
@@ -122,6 +122,8 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           className="lg:[grid-area:map]"
         />
         <div className="space-y-8 lg:[grid-area:body]">
+          {river.story ? <RiverNoteSection note={river.story} /> : null}
+
           <MonthPicker basePath={`/rivers/${river.id}`} selected={month} current={currentMonth} />
 
           <section className="space-y-3">
@@ -153,9 +155,9 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
               const year = new Date().getUTCFullYear();
               return (
                 <p className="text-xs text-muted-foreground">
-                  The DNR also plants fish here that this site does not model yet:{" "}
+                  {extra.some((e) => e.lastYear >= year - 5) ? "The DNR also plants fish here that this site does not model yet:" : "The DNR once planted fish here that this site does not model:"}{" "}
                   {extra
-                    .map((e) => `${e.species.toLowerCase()} (${e.lastYear >= year - 5 ? `through ${e.lastYear}` : e.firstYear === e.lastYear ? String(e.lastYear) : `${e.firstYear}–${e.lastYear}`})`)
+                    .map((e) => `${e.species.toLowerCase().replace(/^(arctic|atlantic|chinook)/, (w) => w[0].toUpperCase() + w.slice(1))} (${e.lastYear >= year - 5 ? `through ${e.lastYear}` : e.firstYear === e.lastYear ? String(e.lastYear) : `${e.firstYear}–${e.lastYear}`})`)
                     .join(", ")}
                   . See the stocking record below.
                 </p>
@@ -303,7 +305,9 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                   ? `Read at the plant sites from the DNR's regulation-type map layer${
                       STOCKED_STREAMS_META.regulationLayerEdited ? `, last edited ${formatIsoDate(STOCKED_STREAMS_META.regulationLayerEdited)}` : ""
                     }. Other reaches of the stream can carry different rules. Confirm with the DNR before fishing.`
-                  : "Transcribed from the 2026 Michigan Fishing Regulations digest. Confirm with the DNR before fishing."}
+                  : river.rulesFrom === "dnr-map"
+                    ? "Read in December 2026 from the DNR's regulation-type map layer. Confirm with the DNR before fishing."
+                    : "Transcribed from the 2026 Michigan Fishing Regulations digest. Confirm with the DNR before fishing."}
               </p>
               <RowTable
                 titleLabel="Reach"
@@ -338,6 +342,10 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
               />
             </section>
           ) : null}
+
+          {river.notes.map((n) => (
+            <RiverNoteSection key={n.title} note={n} />
+          ))}
         </div>
 
         <aside className="space-y-4 lg:[grid-area:side]">
@@ -372,6 +380,21 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
         </aside>
       </div>
     </div>
+  );
+}
+
+/** A titled passage about the river, with its own sources under it. */
+function RiverNoteSection({ note }: { note: RiverNote }) {
+  return (
+    <section className="space-y-3">
+      <h2 className="text-xl font-semibold tracking-tight">{note.title}</h2>
+      {note.paragraphs.map((p) => (
+        <p key={p} className="max-w-prose">
+          {p}
+        </p>
+      ))}
+      <SourceList sources={note.sources} />
+    </section>
   );
 }
 
