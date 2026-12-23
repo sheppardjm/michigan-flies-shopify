@@ -2,7 +2,7 @@ import { z } from "zod";
 import { River, RiverList } from "./schema";
 import { DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
 import stockedStreams from "./stocked-streams.json";
-import { wildTroutRivers } from "./wild-trout-rivers";
+import { FISH_BALDWIN_COHO, SANBORN_CREEK, wildTroutRivers } from "./wild-trout-rivers";
 
 /**
  * River seed data. Every URL below appears in
@@ -1449,7 +1449,7 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "wild", confidence: "A", notes: "MDNR names the PM among the premier brown trout rivers; lake-run browns follow salmon late October-November but are uncommon." },
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Wild and stocked; 1-fish limit Mar. 15 - May 15; summer fish June-September are angler-reported only." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9, 10], origin: "wild", confidence: "A", notes: "MDNR lists the PM among the best inland Chinook streams; significant natural reproduction." },
-      { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "October-November inferred from basin timing." },
+      { speciesId: "coho", months: [9, 10, 11], peakMonths: [10], origin: "wild", confidence: "B", notes: "A Baldwin fly shop reports a few by mid-September, more in October, and fresh fish into November. It called the 2025 run bigger than normal. The DNR found young wild coho in Sanborn Creek, part of this system, in 2015." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6], origin: "unknown", confidence: "C", notes: "Resident rainbows inferred; the Gleason's-Rainbow Rapids rules allow one rainbow." },
     ],
     signatureHatches: ["blue-winged-olive", "early-black-stonefly", "hendrickson", "sulphur-invaria", "little-black-caddis", "brown-drake", "gray-drake", "hex", "trico", "isonychia", "mahogany-dun"],
@@ -1467,7 +1467,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.pmLodge, SHOP.baldwinBait, SHOP.henrysLanding, SHOP.onTheFlyPM, SHOP.schmidt],
-    sources: [S.digest2026, S.eRegs2025, S.mfgPM, S.fffPM, S.onTheFlyPM, S.hexHub, S.mdnrBrown, S.mdnrChinook, S.seaGrantWild, S.bridgeBag, S.usgsPMBaldwin, S.usgsPMScottville],
+    sources: [S.digest2026, S.eRegs2025, S.mfgPM, S.fffPM, S.onTheFlyPM, S.hexHub, S.mdnrBrown, S.mdnrChinook, S.seaGrantWild, S.bridgeBag, S.usgsPMBaldwin, S.usgsPMScottville, ...FISH_BALDWIN_COHO, SANBORN_CREEK],
   },
   {
     id: "muskegon-below-croton",

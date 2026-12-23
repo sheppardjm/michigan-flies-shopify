@@ -16,6 +16,15 @@ const status = (n: string, file: string, title: string, year: number): Src => ({
 const trail = (id: string, title: string): Src => ({ title: `MDNR Trout Trails: ${title}`, url: `${TRAIL}/${id}.pdf` });
 const weekly = (date: string, id: string): Src => ({ title: `MDNR weekly fishing report, ${date}`, url: `https://content.govdelivery.com/accounts/MIDNR/bulletins/${id}`, year: Number(date.slice(-4)) });
 
+const bbt = (date: string, path: string): Src => ({ title: `Baldwin Bait and Tackle fishing report, ${date}`, url: `https://fishbaldwin.com/${path}/`, year: Number(date.slice(-4)) });
+export const FISH_BALDWIN_COHO: Src[] = [
+  bbt("October 21, 2026", "2026/10/21/october-21-2026"),
+  bbt("November 19, 2025", "2025/11/19/november-19-2025"),
+  bbt("November 3, 2025", "2025/11/03/november-3-2025"),
+  bbt("September 14, 2025", "2025/09/14/september-14-2025"),
+];
+export const SANBORN_CREEK: Src = status("0290", "0290_2016_SanbornCreek", "Sanborn Creek", 2016);
+
 const S = {
   regs: { title: "MDNR: trout stream regulation map layer", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/0" },
   waters: { title: "MDNR: Better Fishing Waters", url: "https://www.michigan.gov/dnr/things-to-do/fishing/where/better-fishing-waters" },
@@ -35,7 +44,9 @@ const S = {
   bigMiddle: status("0452", "0452_2025_Middle_Branch_Big_Creek", "Middle Branch Big Creek", 2025),
   hunt: { title: "Michigan DNR Research Report 2101: effects of introducing steelhead on resident brook and brown trout in Hunt Creek", url: `${LIB}/ResearchReports/RR2001-RR2101/RR2101.pdf` },
   baldwinPlants: { title: "Michigan Research Report 1538: Investigations of brown trout in a part of Baldwin River, Lake County", url: `${LIB}/ResearchReports/RR1501-RR1600/RR1538.pdf` },
-  sanborn: status("0290", "0290_2016_SanbornCreek", "Sanborn Creek", 2016),
+  sanborn: SANBORN_CREEK,
+  bbtOct6: bbt("October 6, 2026", "2026/10/06/october-6-2026"),
+  bbtMar23: bbt("March 21, 2023", "2023/03/22/march-21-2023"),
   deqPM: { title: "Michigan DEQ: biological survey of the Lincoln and Pere Marquette river watersheds, 2010", url: "https://www.michigan.gov/documents/deq/wrd-monitoring-report-2010-lincoln-pere-marquette-watershed_606823_7.pdf" },
   rock: trail("TT2016018", "Rock River, Rock River Road bridge"),
   suckerTrail: trail("TT2016020", "Sucker River, Old Seney Road bridge"),
@@ -395,6 +406,14 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       title: "Planted browns did not catch on",
       paragraphs: ["Local anglers in the 1950s thought hatchery browns might do better here than elsewhere, so the state tested it. Of 1,481 fingerlings released near Baldwin in October 1953, a crew working the site the next August caught 23, along with 245 wild browns."],
       sources: [S.baldwinPlants],
+    },
+    {
+      title: "What about kings?",
+      paragraphs: [
+        "Chinook are not in the table because no source we found names one in the Baldwin. They are likely. The DNR thinks they spawn in Sanborn Creek, which fish can reach only through the Baldwin, though its 2015 survey caught none. In October 2026 the fly shop in town reported kings spawning throughout the Pere Marquette system.",
+        "Fishing for them is another matter. The Baldwin closes on September 30, and stays closed until the last Saturday in April. The fall runs are fished on the Pere Marquette below M-37.",
+      ],
+      sources: [S.sanborn, S.bbtOct6, S.bbtMar23, S.regs],
     }],
     sections: [{ name: "Baldwin River", regulation: "general", notes: TYPE1 }],
     species: [
