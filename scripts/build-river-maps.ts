@@ -36,6 +36,12 @@
  *            Census Bureau TIGERweb, with the 2020 census count it carries.
  *
  * `--context` redoes that pass for every river without redrawing any line.
+ *
+ * The lines above are drawn for a card: true to about 190 meters. The big map
+ * on a river's own page needs better, so `--lines [riverId ...]` fetches the
+ * same flowlines again and writes them to src/data/river-lines.json, true to
+ * about 20 meters. It leaves river-maps.json alone, and turns down any line
+ * that no longer covers the same water as the card's.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { rivers } from "../src/data/rivers";
@@ -43,8 +49,10 @@ import stockedStreams from "../src/data/stocked-streams.json";
 import { PROFILE_FRAME, plateWindow, type PlaceRef } from "../src/lib/river-plate";
 
 const OUT = "src/data/river-maps.json";
+const LINES_OUT = "src/data/river-lines.json";
 const STATE_URL = "https://tigerweb.geo.census.gov/arcgis/rest/services/Generalized_ACS2024/State_County/MapServer/7/query";
-const NHD_URL = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/4/query";
+/** The EPA's copy of NHDPlus v2.1: the USGS server for the same flowlines answers with timeouts and 502s for days at a time. */
+const NHD_URL = "https://watersgeo.epa.gov/arcgis/rest/services/NHDPlus/NHDPlus/MapServer/2/query";
 const UA = "michiganflies.com river map build (contact via site)";
 const DNR = "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services";
 const DNR_HYDRO = { url: `${DNR}/DNRHydrologyOPENDATA/FeatureServer/2/query`, field: "Name" };
@@ -165,10 +173,19 @@ const DOT_ONLY = new Set(["blind-sucker"]);
 
 type Pt = [number, number];
 
-async function query(url: string, params: Record<string, string>): Promise<GeoJSON> {
-  const res = await fetch(`${url}?${new URLSearchParams({ f: "geojson", outSR: "4326", ...params })}`, { headers: { "User-Agent": UA } });
-  if (!res.ok) throw new Error(`${res.status} for ${url}`);
-  return (await res.json()) as GeoJSON;
+async function query(url: string, params: Record<string, string>, attempt = 0): Promise<GeoJSON> {
+  try {
+    const res = await fetch(`${url}?${new URLSearchParams({ f: "geojson", outSR: "4326", ...params })}`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(40_000) });
+    if (!res.ok) throw new Error(`${res.status} for ${url}`);
+    const json = (await res.json()) as GeoJSON & { error?: { message: string }; exceededTransferLimit?: boolean; properties?: { exceededTransferLimit?: boolean } };
+    if (json.error || !json.features) throw new Error(`${url}: ${json.error?.message ?? "no features"}`);
+    if (json.exceededTransferLimit || json.properties?.exceededTransferLimit) console.warn(`  cut short by the server: ${params.where}`);
+    return json;
+  } catch (e) {
+    if (attempt >= 3) throw e;
+    await new Promise((done) => setTimeout(done, 2000 * (attempt + 1)));
+    return query(url, params, attempt + 1);
+  }
 }
 interface GeoJSON {
   features: { properties: Record<string, unknown>; geometry: { type: string; coordinates: unknown } | null }[];
@@ -247,23 +264,23 @@ function chain(segments: Pt[][]): Pt[][] {
 async function mainStems(name: string, lat: number, lon: number): Promise<{ levelPath: number; lines: Pt[][] } | null> {
   for (const r of [0.08, 0.2, 0.4, 0.7]) {
     const near = await query(NHD_URL, {
-      where: `GNIS_NAME='${name.replace(/'/g, "''")}'`,
+      where: `gnis_name='${name.replace(/'/g, "''")}'`,
       geometry: `${lon - r / COS},${lat - r},${lon + r / COS},${lat + r}`,
       geometryType: "esriGeometryEnvelope",
       inSR: "4326",
-      outFields: "LevelPathI",
+      outFields: "levelpathid",
     });
     let best: { d: number; lp: number } | null = null;
     for (const f of near.features) {
       for (const l of lines(f.geometry)) {
         for (const [x, y] of l) {
           const d = Math.hypot((x - lon) * COS, y - lat);
-          if (!best || d < best.d) best = { d, lp: Number(f.properties.LevelPathI) };
+          if (!best || d < best.d) best = { d, lp: Number(f.properties.levelpathid) };
         }
       }
     }
     if (!best) continue;
-    const stem = await query(NHD_URL, { where: `LevelPathI=${best.lp}`, outFields: "LevelPathI" });
+    const stem = await query(NHD_URL, { where: `levelpathid=${best.lp}`, outFields: "levelpathid" });
     return { levelPath: best.lp, lines: stem.features.flatMap((f) => lines(f.geometry)) };
   }
   return null;
@@ -272,7 +289,7 @@ async function mainStems(name: string, lat: number, lon: number): Promise<{ leve
 const kmBetween = (a: Pt, b: Pt) => Math.hypot((b[0] - a[0]) * COS, b[1] - a[1]) * 111.2;
 
 /** Named lines from one DNR layer inside a box, following the service's paging. */
-async function dnrLines(layer: { url: string; field: string }, names: string[], box: number[]): Promise<Pt[][]> {
+async function dnrLines(layer: { url: string; field: string }, names: string[], box: number[], offsetDeg: number): Promise<Pt[][]> {
   const out: Pt[][] = [];
   for (let offset = 0; ; ) {
     const params = new URLSearchParams({
@@ -283,7 +300,7 @@ async function dnrLines(layer: { url: string; field: string }, names: string[], 
       inSR: "4326",
       outSR: "4326",
       outFields: layer.field,
-      maxAllowableOffset: "0.0004",
+      maxAllowableOffset: String(offsetDeg),
       resultOffset: String(offset),
     });
     const res = await fetch(`${layer.url}?${params}`, { headers: { "User-Agent": UA } });
@@ -306,7 +323,7 @@ async function dnrLines(layer: { url: string; field: string }, names: string[], 
  * river, whose impoundments run longer. The box doubles until the stream no
  * longer reaches its edge.
  */
-async function dnrStem(stream: GeneratedStream & { regs?: boolean }): Promise<Pt[][]> {
+async function dnrStem(stream: GeneratedStream & { regs?: boolean }, offsetDeg = 0.0004): Promise<Pt[][]> {
   const sites = stream.sites.filter((s) => s.lat !== null && s.lon !== null).map((s): Pt => [s.lon!, s.lat!]);
   if (!sites.length) return [];
   const bridge = stream.mapNames.some((n) => /river$/i.test(n)) ? 8 : 2;
@@ -315,7 +332,7 @@ async function dnrStem(stream: GeneratedStream & { regs?: boolean }): Promise<Pt
     let kept: Pt[][] = [];
     for (let pad = 0.45; ; pad *= 2) {
       const box = [Math.min(...sites.map((p) => p[0])) - pad / COS, Math.min(...sites.map((p) => p[1])) - pad, Math.max(...sites.map((p) => p[0])) + pad / COS, Math.max(...sites.map((p) => p[1])) + pad];
-      const pool = await dnrLines(layer, stream.mapNames, box);
+      const pool = await dnrLines(layer, stream.mapNames, box, offsetDeg);
       kept = pool.filter((l) => near(l, sites, 1.5));
       if (!kept.length) break;
       let rest = pool.filter((l) => !kept.includes(l));
@@ -343,19 +360,19 @@ async function dnrStem(stream: GeneratedStream & { regs?: boolean }): Promise<Pt
 async function stemAt({ lon, lat, clip, keep }: { lon: number; lat: number; clip?: number; keep?: (p: Pt) => boolean }): Promise<Pt[][]> {
   const r = 0.04;
   const near = await query(NHD_URL, {
-    where: "FTYPE IN ('StreamRiver','ArtificialPath')",
+    where: "ftype IN (460, 558)", // stream or river, and the path drawn through open water
     geometry: `${lon - r / COS},${lat - r},${lon + r / COS},${lat + r}`,
     geometryType: "esriGeometryEnvelope",
     inSR: "4326",
-    outFields: "LevelPathI,TotDASqKM",
+    outFields: "levelpathid,totdasqkm",
     returnGeometry: "false",
   });
-  const top = near.features.sort((a, b) => Number(b.properties.TotDASqKM) - Number(a.properties.TotDASqKM))[0];
+  const top = near.features.sort((a, b) => Number(b.properties.totdasqkm) - Number(a.properties.totdasqkm))[0];
   if (!top) return [];
   const box: Record<string, string> = clip
     ? { geometry: `${lon - clip / COS},${lat - clip},${lon + clip / COS},${lat + clip}`, geometryType: "esriGeometryEnvelope", inSR: "4326" }
     : {};
-  const stem = await query(NHD_URL, { where: `LevelPathI=${top.properties.LevelPathI}`, outFields: "LevelPathI", ...box });
+  const stem = await query(NHD_URL, { where: `levelpathid=${top.properties.levelpathid}`, outFields: "levelpathid", ...box });
   const all = stem.features.flatMap((f) => lines(f.geometry));
   if (!keep) return all;
   // Split each line where it leaves the kept water, so a dropped stretch never leaves a straight jump behind.
@@ -446,7 +463,67 @@ async function michiganPlaces(): Promise<{ name: string; at: Pt; pop: number }[]
   return out;
 }
 
+/** A river's flowlines, in degrees, from whichever source draws it. */
+async function riverLines(r: (typeof rivers)[number], offsetDeg?: number): Promise<{ all: Pt[][]; stems: number; generated: boolean }> {
+  const stream = GENERATED.get(r.id) ?? FROM_DNR[r.id];
+  if (stream) return { all: await dnrStem(stream, offsetDeg), stems: 1, generated: true };
+  if (AT[r.id]) return { all: await stemAt(AT[r.id]), stems: 1, generated: false };
+  const names = NAMES[r.id];
+  if (!names) throw new Error(`No flowline names for ${r.id}`);
+  const all: Pt[][] = [];
+  const seen = new Set<number>();
+  for (const n of names) {
+    const stem = await mainStems(n, r.centroid.lat, r.centroid.lon);
+    if (!stem || seen.has(stem.levelPath)) continue;
+    seen.add(stem.levelPath);
+    all.push(...stem.lines);
+  }
+  return { all, stems: seen.size || 1, generated: false };
+}
+
+/** `--lines`: the page's own, finer lines, laid on the plates already in river-maps.json. */
+async function buildLines(only: Set<string>) {
+  const maps = JSON.parse(readFileSync(OUT, "utf8")) as { kmPerUnit: number; origin: { lat: number; lon: number }; rivers: Record<string, RiverPlate> };
+  const file: { source: string; builtAt: string; lines: Record<string, string> } = existsSync(LINES_OUT) ? JSON.parse(readFileSync(LINES_OUT, "utf8")) : { source: "", builtAt: "", lines: {} };
+  file.source = "USGS NHDPlus medium-resolution flowlines, and Michigan DNR Reference Hydro and trout regulation lines for the streams built from DNR records. Public domain and unrestricted public records.";
+  const perDegree = 111.2 / maps.kmPerUnit;
+  const fit = ([lon, lat]: Pt): Pt => [(lon - maps.origin.lon) * COS * perDegree, (maps.origin.lat - lat) * perDegree];
+  const queue = rivers.filter((r) => maps.rivers[r.id]?.d && (only.size ? only.has(r.id) : !file.lines[r.id]));
+  const total = queue.length;
+  const refused: string[] = [];
+  const worker = async () => {
+    for (let r = queue.shift(); r; r = queue.shift()) {
+      try {
+        const { all } = await riverLines(r, 0.0001);
+        const drawn = chain(all).map((l) => simplify(l.map(fit), 0.003));
+        // Same water as the card's line: every point of that one lies on this one, and this one stays in its box.
+        const [x0, y0, x1, y1] = maps.rivers[r.id].box;
+        const off = parsePaths(maps.rivers[r.id].d).flat().map((p) => Math.min(...drawn.flatMap((l) => l.slice(1).map((b, i) => perpDist(p, l[i], b)))));
+        const outside = drawn.flat().filter(([x, y]) => x < x0 - 0.06 || x > x1 + 0.06 || y < y0 - 0.06 || y > y1 + 0.06).length;
+        const worst = Math.max(...off);
+        if (!(worst < 0.03) || outside) {
+          refused.push(`${r.id} (card line off by ${worst.toFixed(3)} units, ${outside} points outside its box)`);
+          continue;
+        }
+        file.lines[r.id] = drawn.map((l) => `M${l.map((p) => `${p[0].toFixed(3)} ${p[1].toFixed(3)}`).join("L")}`).join("");
+      } catch (e) {
+        refused.push(`${r.id} (${(e as Error).message})`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 4 }, worker));
+  file.builtAt = new Date().toISOString();
+  file.lines = Object.fromEntries(Object.entries(file.lines).sort(([a], [b]) => a.localeCompare(b)));
+  writeFileSync(LINES_OUT, JSON.stringify(file, null, 1) + "\n");
+  console.log(`${total - refused.length} of ${total} drawn`);
+  if (refused.length) {
+    console.log(`Left as they were:\n  ${refused.join("\n  ")}`);
+    process.exitCode = 1;
+  }
+}
+
 async function main() {
+  if (process.argv.includes("--lines")) return buildLines(new Set(process.argv.slice(2).filter((a) => !a.startsWith("--"))));
   const state = await query(STATE_URL, { where: "STUSAB='MI'", outFields: "NAME" });
   const polys = state.features[0].geometry!.coordinates as Pt[][][];
   // Keep the peninsulas and the larger islands; leave out Isle Royale, which would
@@ -501,28 +578,13 @@ async function main() {
       console.log(`${r.id.padEnd(26)} dot only`);
       continue;
     }
-    const all: Pt[][] = [];
-    const seen = new Set<number>();
-    const generated = GENERATED.get(r.id) ?? FROM_DNR[r.id];
-    if (generated) {
-      all.push(...(await dnrStem(generated)));
-      if (!all.length) {
-        // The DNR's layers do not carry the stream's name near the plant sites: mark where it is.
-        const dot: Pt = [round(c[0]), round(c[1])];
-        out.rivers[r.id] = { d: "", dot, box: [dot[0], dot[1], dot[0], dot[1]] };
-        console.log(`${r.id.padEnd(26)} dot only (no named DNR line)`);
-        continue;
-      }
-    } else if (AT[r.id]) all.push(...(await stemAt(AT[r.id])));
-    else {
-      const names = NAMES[r.id];
-      if (!names) throw new Error(`No flowline names for ${r.id}`);
-      for (const n of names) {
-        const stem = await mainStems(n, r.centroid.lat, r.centroid.lon);
-        if (!stem || seen.has(stem.levelPath)) continue;
-        seen.add(stem.levelPath);
-        all.push(...stem.lines);
-      }
+    const { all, stems, generated } = await riverLines(r);
+    if (!all.length && generated) {
+      // The DNR's layers do not carry the stream's name near the plant sites: mark where it is.
+      const dot: Pt = [round(c[0]), round(c[1])];
+      out.rivers[r.id] = { d: "", dot, box: [dot[0], dot[1], dot[0], dot[1]] };
+      console.log(`${r.id.padEnd(26)} dot only (no named DNR line)`);
+      continue;
     }
     if (!all.length) {
       console.log(`${r.id.padEnd(26)} NO FLOWLINES`);
@@ -539,7 +601,7 @@ async function main() {
     const py = projected.flat().map((p) => p[1]);
     const box: [number, number, number, number] = [round(Math.min(...px)), round(Math.min(...py)), round(Math.max(...px)), round(Math.max(...py))];
     out.rivers[r.id] = { d: toPath(projected, false), dot: [round(dot[0]), round(dot[1])], box };
-    console.log(`${r.id.padEnd(26)} ${seen.size || 1} stem(s), ${projected.length} path(s), dot ${best.toFixed(1)} units off centroid`);
+    console.log(`${r.id.padEnd(26)} ${stems} stem(s), ${projected.length} path(s), dot ${best.toFixed(1)} units off centroid`);
   }
 
   /* Second pass: ends, nearest places and towns, for the plate on each river's own page. */

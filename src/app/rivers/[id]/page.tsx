@@ -64,13 +64,12 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
       <RiverMapDefs />
       {hero ? <FieldBanner photo={hero} /> : null}
       {/*
-        One grid. The DOM runs in a phone's reading order: the lead, the live conditions plate on its own, the river's
-        map plate, the page body, then the sidebar. From lg the named areas make two columns: the lead over the body on
-        the left; on the right the live plate beside the lead, like a dashboard, then the map plate and the sidebar.
-        The body spans down into the last row, the only flexible one, so it starts right under the lead however tall
-        the plate runs.
+        One grid, in a phone's reading order: the lead, the live conditions plate, the map, the page body, the sidebar.
+        From lg the map comes straight after the lead, the full width, as the page's centerpiece. The live plate lies
+        under it as a strip, so a river with many gauges makes it no taller than it has to be, and the body and sidebar
+        make two columns below.
       */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_auto_auto_1fr] lg:[grid-template-areas:'lead_live'_'body_live'_'body_map'_'body_side']">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:[grid-template-areas:'lead_lead'_'map_map'_'live_live'_'body_side']">
         <div className="space-y-3 lg:[grid-area:lead]">
           <p className="text-sm text-muted-foreground">
             <Link href="/rivers" className="hover:underline">
@@ -110,13 +109,14 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             ))}
           </div>
         </div>
-        <div className="lg:self-start lg:[grid-area:live]">
+        <div className="lg:[grid-area:live]">
           <Suspense fallback={<LiveConditionsPlateSkeleton />}>
             <LiveConditions river={river} />
           </Suspense>
         </div>
         <RiverProfilePlate
           riverId={river.id}
+          name={river.name}
           region={river.region}
           dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
           className="lg:[grid-area:map]"

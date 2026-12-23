@@ -105,9 +105,14 @@ export default function AboutDataPage() {
         straight lines to the center of the nearest city, village or census place.
       </p>
       <p>
-        The ground behind the small maps on the rivers page is a photograph, taken from the air and from space, by way of the USGS National Map.
+        The ground behind the river maps is a photograph, taken from the air and from space, by way of the USGS National Map.
         We lightened it, shaded the hills from USGS elevation, and painted the lakes one blue from Census Bureau water maps. Michigan is flat.
         The hills are drawn steeper than they are, or you would not see them at all.
+      </p>
+      <p>
+        Open the map on a river page and it draws the same ground live, as far in as the USGS photographs go. Your browser then asks the USGS,
+        the Census Bureau and the public Mapzen terrain tiles for the pieces it needs. Nothing goes to them until you open it. Close in, the
+        river line fades out. It can be off by a hundred yards, and rivers move. The river in the photograph is the better guide.
       </p>
 
       <h2>Insect photos</h2>
