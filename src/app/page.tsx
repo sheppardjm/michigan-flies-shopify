@@ -36,7 +36,7 @@ export default function HomePage() {
     <div className="wall">
       {/* Rear plane: the river valley in the ground grade behind the first viewport, fading to the white page */}
       {(() => {
-        const ground = fieldPhotoById.get("river-valley-2025-05-14");
+        const ground = fieldPhotoById.get("river-valley");
         return ground ? (
           <div className="plane-plate plane-photo grade grade-ground" aria-hidden="true">
             <Image src={ground.file} alt="" fill sizes="100vw" priority className="plane-photo-image" />
@@ -96,7 +96,7 @@ export default function HomePage() {
       {/* Caught on our flies: two hero catches over the run we swing */}
       {(() => {
         const heroes = fieldPhotosFor({ role: "hero" });
-        const ground = fieldPhotoById.get("casting-2025-05-17");
+        const ground = fieldPhotoById.get("casting");
         if (heroes.length < 2 || !ground) return null;
         const links: Record<string, { href: string; label: string }> = {
           steelhead: { href: "/species/steelhead", label: "Steelhead flies and timing" },
@@ -278,7 +278,7 @@ export default function HomePage() {
       {/* From the river: our own photographs, hung over our own water */}
       {(() => {
         const prints = fieldPhotosFor({ role: "home" });
-        const ground = fieldPhotoById.get("tannin-bank-2025-05-09");
+        const ground = fieldPhotoById.get("tannin-bank");
         if (!prints.length || !ground) return null;
         return (
           <section className="river-band plane-content mb-16 py-12 sm:py-16" aria-labelledby="river-title">
