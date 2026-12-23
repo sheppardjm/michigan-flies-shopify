@@ -3,7 +3,8 @@ import { SpeciesId } from "./schema";
 
 /**
  * The owner's own field photographs, taken on the water. These are the only
- * photographs on the site that are ours. A fish took a fly we tied unless
+ * photographs on the site that are ours. A few were taken by friends on the same
+ * trips and say so in `credit`. A fish took a fly we tied unless
  * `tookOurFly` is false; pages make that claim only when every print shown
  * carries it. Files live in public/photos/field/<river>/ as stripped JPEGs with a
  * credit comment; originals stay in the untracked design/photos folder.
@@ -69,21 +70,9 @@ const raw: z.input<typeof FieldPhoto>[] = [
     riverId: "two-hearted",
     caption: "Tannin water over sand at the bank, May 9, 2025.",
     alt: "Dark tea-colored river water running past a sandy bank with bare alder branches",
-    roles: ["texture", "river"],
+    // The ground of the home page's river band. Off the river page at the owner's request, December 23, 2026.
+    roles: ["texture"],
     focus: "50% 70%",
-  },
-  {
-    id: "hummock-2025-05-09",
-
-    subject: "scene",
-    file: "/photos/field/two-hearted/hummock-2025-05-09.jpg",
-    width: 1200,
-    height: 1600,
-    takenOn: "2025-05-09",
-    riverId: "two-hearted",
-    caption: "Grass hummocks at the edge of the current, May 9, 2025.",
-    alt: "A grass hummock in shallow amber water with the dark main current beyond",
-    roles: ["river"],
   },
   {
     id: "casting-2025-05-17",
@@ -96,22 +85,8 @@ const raw: z.input<typeof FieldPhoto>[] = [
     riverId: "two-hearted",
     caption: "Swinging a run below camp, May 17, 2025.",
     alt: "An angler in waders, seen from behind, casting across a wide dark run lined with spruce",
-    // The ground of the home page's catch band, so not also a print in its strip.
-    roles: ["river"],
-    peopleVisible: true,
-  },
-  {
-    id: "wading-2025-05-14",
-
-    subject: "scene",
-    file: "/photos/field/two-hearted/wading-2025-05-14.jpg",
-    width: 1200,
-    height: 1600,
-    takenOn: "2025-05-14",
-    riverId: "two-hearted",
-    caption: "Working the far bank, May 14, 2025.",
-    alt: "A distant angler wading a wide river bend with a low spring sky",
-    roles: ["river"],
+    // Only the ground of the home page's catch band. Off the river page at the owner's request, December 23, 2026.
+    roles: [],
     peopleVisible: true,
   },
   {
@@ -189,6 +164,57 @@ const raw: z.input<typeof FieldPhoto>[] = [
     peopleVisible: true,
   },
   {
+    id: "chinook-2026-09-24",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/chinook-2026-09-24.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-09-24",
+    riverId: "two-hearted",
+    speciesIds: ["chinook"],
+    caption: "A Chinook gone olive for the fall, September 24, 2026.",
+    alt: "An angler in a camouflage cap and gray jacket standing in the river, holding a large olive Chinook salmon across the current",
+    credit: "friends on the trip",
+    roles: ["river"],
+    peopleVisible: true,
+    // Species read from the photo. Took a fly we tied (the owner, December 23, 2026).
+  },
+  {
+    id: "chinook-2026-09-25-bank",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/chinook-2026-09-25-bank.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-09-25",
+    riverId: "two-hearted",
+    speciesIds: ["chinook"],
+    caption: "A dark Chinook and a muddy bank, September 25, 2026.",
+    alt: "An angler in sunglasses and a muddy vest kneeling on the bank with a large dark Chinook salmon",
+    credit: "friends on the trip",
+    roles: ["river"],
+    peopleVisible: true,
+    // Species read from the photo. Took a fly we tied (the owner, December 23, 2026).
+  },
+  {
+    id: "chinook-2026-09-25-rope",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/chinook-2026-09-25-rope.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-09-25",
+    riverId: "two-hearted",
+    speciesIds: ["chinook"],
+    caption: "A Chinook on the rope, September 25, 2026.",
+    alt: "An angler standing in the river with a fly rod in one hand and a large dark Chinook salmon hanging from a yellow rope in the other",
+    credit: "friends on the trip",
+    roles: ["river"],
+    peopleVisible: true,
+    // Species read from the photo. Took a fly we tied (the owner, December 23, 2026).
+  },
+  {
     id: "on-the-reel-2025-09-28",
 
     subject: "fish",
@@ -202,17 +228,22 @@ const raw: z.input<typeof FieldPhoto>[] = [
     roles: ["home", "river"],
   },
   {
-    id: "camp-2025-05-09",
+    id: "chinook-2026-09-24-later",
 
-    subject: "scene",
-    file: "/photos/field/two-hearted/camp-2025-05-09.jpg",
-    width: 1200,
-    height: 1600,
-    takenOn: "2025-05-09",
+    subject: "fish",
+    file: "/photos/field/two-hearted/chinook-2026-09-24-later.jpg",
+    width: 1600,
+    height: 1200,
+    takenOn: "2026-09-24",
     riverId: "two-hearted",
-    caption: "Camp in the pines, opening week, May 9, 2025.",
-    alt: "Tents and a shelter pitched under red pines on a sandy campsite with blue sky",
+    speciesIds: ["chinook"],
+    caption: "The olive Chinook again, still not happy about it, September 24, 2026.",
+    alt: "An angler in a camouflage cap looking down at the Chinook salmon, its mouth open, with brush and brown water behind",
+    credit: "friends on the trip",
     roles: ["river"],
+    peopleVisible: true,
+    // A landscape print: last on the river page so it leaves no hole in the grid.
+    // Species read from the photo. Took a fly we tied (the owner, December 23, 2026).
   },
   {
     id: "chinook-2026-10-25",

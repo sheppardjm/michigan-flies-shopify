@@ -287,8 +287,8 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 From our trips
               </h2>
               <p className="text-sm text-muted-foreground">
-                Our own photographs on this water, {formatYearSpan(prints.map((p) => p.takenOn))}.{prints.every((p) => p.tookOurFly) ? " Every fish shown took a fly we tied." : ""} Photographs:
-                Jamison Sheppard.
+                Our own photographs on this water, {formatYearSpan(prints.map((p) => p.takenOn))}.{prints.every((p) => p.tookOurFly) ? " Every fish shown took a fly we tied." : ""} Photographs:{" "}
+                {[...new Set(prints.map((p) => p.credit))].join(" and ")}.
               </p>
               <FieldGallery photos={prints} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw" />
             </section>
