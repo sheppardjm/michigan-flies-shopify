@@ -186,7 +186,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
               </ul>
             ) : (
               <p className="text-sm text-muted-foreground">
-                No insect hatches in the calendar {isCurrent ? "today" : `in ${MONTH_NAMES[month - 1]}`}. Eggs, streamers, and midges are the play.
+                No insect hatches in the calendar {isCurrent ? "today" : `in ${MONTH_NAMES[month - 1]}`}. Fish eggs, streamers, and midges, and dress for it.
               </p>
             )}
           </section>
@@ -195,10 +195,9 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             <section className="space-y-3">
               <h2 className="text-xl font-semibold tracking-tight">Eggs in the drift</h2>
               <p className="max-w-3xl text-sm text-muted-foreground">
-                {eggLead(eggRows, isCurrent ? "Right now" : `In ${MONTH_NAMES[month - 1]}`)} Spawning follows water temperature rather than the hatch offset, so these
-                months do not shift.
+                {eggLead(eggRows, isCurrent ? "Right now" : `In ${MONTH_NAMES[month - 1]}`)} Fish spawn by water temperature and not by the hatch offset, so these months do not shift.
                 {eggRows.some((r) => r.status && !r.status.spawnerPresent)
-                  ? " The spawners have left, but eggs are still washing out of the redds. They go pale as they age, so rows marked Washing out list the pale colors."
+                  ? " The spawners have left, but their eggs are still washing out of the redds. They go pale as they age, so rows marked Washing out list the pale colors."
                   : ""}
               </p>
               <RowTable

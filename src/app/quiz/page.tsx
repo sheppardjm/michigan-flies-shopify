@@ -43,8 +43,7 @@ export default async function QuizPage({ searchParams }: PageProps<"/quiz">) {
       <div className="mb-8 space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Find your flies</h1>
         <p className="text-muted-foreground">
-          Where, when, what, and how you are rigged. We match the answer against hatch windows, egg drops, and forage for that
-          river, then tighten it with live water temperature and degree days.
+          Where, when, what fish, and how you are rigged. We check that against hatch windows, egg drops, and forage for the river, then tighten it with live water temperature and degree days. After that it is between you and the fish.
         </p>
       </div>
       <QuizWizard

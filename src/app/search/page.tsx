@@ -36,14 +36,14 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
         </form>
         {query.length >= 2 ? (
           <p className="text-sm text-muted-foreground" aria-live="polite">
-            {total === 0 ? `Nothing matches “${query}”.` : `${total} result${total === 1 ? "" : "s"} for “${query}”.`}
+            {total === 0 ? `Nothing matches “${query}”. We checked twice.` : `${total} result${total === 1 ? "" : "s"} for “${query}”.`}
           </p>
         ) : null}
       </div>
 
       {query.length >= 2 && total === 0 ? (
         <p className="text-muted-foreground">
-          Try a river, a bug, or a pattern name, or let the{" "}
+          Try a river, a bug, or a pattern name. Or let the{" "}
           <Link href="/quiz" className="underline underline-offset-4">
             fly finder
           </Link>{" "}

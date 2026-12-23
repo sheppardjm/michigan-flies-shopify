@@ -943,7 +943,7 @@ async function main() {
       `${count(q.length, "state trout plant")} at ${count(s.sites.length, "site")} since ${RECENT_FROM}, the latest on ${fmtDate(latest.date)}.` +
       regWords +
       (riverSections.length ? classWords : classWords.replace(" It classes", " The DNR classes")) +
-      " This page is built from DNR and USGS records alone. No local hatch chart or guide report has been read for it, so the hatch calendar is the statewide baseline shifted for latitude.";
+      " This page is built from DNR and USGS records alone. We have read no local hatch chart or guide report for it, so the hatch calendar is the statewide baseline shifted for latitude. If you fish it, you know more than we do.";
 
     const river: z.input<typeof River> = {
       id: s.id,

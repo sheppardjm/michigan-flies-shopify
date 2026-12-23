@@ -24,7 +24,7 @@ export default function RiversPage() {
         <p className="max-w-2xl text-muted-foreground">
           {rivers.length} rivers and streams, grouped by the region that sets their hatch offset. We profiled {profiled} of them by hand: fish by month, signature
           hatches, live gauges, and the gear rules from the 2026 digest. The other {planted} are every other stream the Michigan DNR has planted with brown,
-          rainbow or brook trout since {STOCKED_STREAMS_META.recentFromYear}, each built from the DNR&apos;s own stocking, regulation and river-class records.
+          rainbow or brook trout since {STOCKED_STREAMS_META.recentFromYear}. Those are built from the DNR&apos;s own stocking, regulation and river-class records, and each page says so.
         </p>
         <Link href="/rivers/map" className="atlas-action mt-2">
           <MapIcon className="mr-2 size-4" aria-hidden="true" />

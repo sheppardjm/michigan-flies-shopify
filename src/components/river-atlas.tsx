@@ -1271,7 +1271,7 @@ function RiverCard({
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-sm text-muted-foreground">No fish recorded for this water yet.</p>
+          <p className="mt-2 text-sm text-muted-foreground">We have no fish recorded for this water yet.</p>
         )}
         <p className="mt-2.5 text-pretty text-[0.75rem] leading-snug text-muted-foreground">
           Solid months are the peak; the ringed month is {ringedIsFilter && ringed ? MONTH_NAMES[ringed - 1] : "this one"}. Confidence: {CONFIDENCE.A};{" "}

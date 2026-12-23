@@ -46,7 +46,7 @@ const raw: z.input<typeof RegionOffsetList> = [
     offsetDays: -14,
     offsetRangeDays: [-21, -7],
     notes:
-      "The DNR's Southeast region: Huron and Clinton, the Lake Erie, Lake St. Clair and Saginaw Bay tributaries. No printed chart rule covers these rivers directly; the Trails to Trout rule for mid-state rivers (subtract 1-2 weeks) is the nearest published guidance, and Superior Flies places mid-state rivers 3 weeks ahead of the U.P., i.e. one week ahead of the northern baseline. The -14 day default and the -21 day floor extend that rule southward by latitude and are an inference made for this dataset, not a printed figure. These are the warmest, earliest rivers in the state, so the late-season White Fly and Stenonema hatches are proportionally more important and the Huron fishes from the last Saturday in April into late October.",
+      "The DNR's Southeast region: Huron and Clinton, the Lake Erie, Lake St. Clair and Saginaw Bay tributaries. No printed chart covers these rivers directly. The nearest published guidance is the Trails to Trout rule for mid-state rivers (subtract 1-2 weeks), and Superior Flies places mid-state rivers 3 weeks ahead of the U.P., i.e. one week ahead of the northern baseline. We carried that rule south by latitude to get the -14 day default and the -21 day floor. That is our inference, and nobody printed it. These are the warmest, earliest rivers in the state, so the late-season White Fly and Stenonema hatches count for more, and the Huron fishes from the last Saturday in April into late October.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -62,7 +62,7 @@ const raw: z.input<typeof RegionOffsetList> = [
     offsetDays: -10,
     offsetRangeDays: [-14, -7],
     notes:
-      "The DNR's Southwest region: Muskegon, White, Rogue, Grand, Kalamazoo, St. Joseph and Dowagiac (the report groups Muskegon, Grand Haven, South Haven and St. Joseph here; Ludington and north are Northwest). Trails to Trout instructs users of its northern-river dates to subtract 1-2 weeks for mid-state rivers; Superior Flies puts mid-state rivers 3 weeks ahead of the U.P. and northern rivers 2 weeks ahead, which implies the same one-to-two-week lead. Worked example: the 2026 Muskegon Hex peak was June 8-20 against Au Sable June 20-28. The Muskegon tailwater below Croton Dam runs warmer than the northern rivers and is among the first to hatch, with midges and BWOs active all winter; the southern spring creeks (Rogue, Dowagiac) and the warm-water St. Joseph and Kalamazoo sit at the early end of the range.",
+      "The DNR's Southwest region: Muskegon, White, Rogue, Grand, Kalamazoo, St. Joseph and Dowagiac (the report groups Muskegon, Grand Haven, South Haven and St. Joseph here; Ludington and north are Northwest). Trails to Trout says to subtract 1-2 weeks from its northern-river dates for mid-state rivers. Superior Flies puts mid-state rivers 3 weeks ahead of the U.P. and northern rivers 2 weeks ahead, which comes to the same one-to-two-week lead. It held in 2026: the Muskegon Hex peak was June 8-20 against Au Sable June 20-28. The Muskegon tailwater below Croton Dam runs warmer than the northern rivers and is among the first to hatch, with midges and BWOs active all winter. The southern spring creeks (Rogue, Dowagiac) and the warm-water St. Joseph and Kalamazoo sit at the early end of the range.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -85,7 +85,7 @@ const raw: z.input<typeof RegionOffsetList> = [
     offsetDays: 0,
     offsetRangeDays: [0, 14],
     notes:
-      "The DNR's Northeast region, from Tawas and Oscoda to Alpena and Cheboygan: the Au Sable system, the Rifle, and the Cheboygan-area Pigeon, Sturgeon and Black. The Au Sable is the reference river; Trails to Trout calibrates its chart to it and prints 'Use Emergence Dates', and every Hatch.window in this dataset is that baseline. The Rifle fits the same latitude and is treated as baseline. The Tip of the Mitt rivers run behind: Trails to Trout says add 1-2 weeks for the Sturgeon, Pigeon and Black, Superior Flies places them one week behind the northern rivers, and FlyFishFinder about 1-2 weeks later; the Pigeon carries small mayflies, caddis and August Tricos but lacks the big drake and Hex hatches, and the Sturgeon has stoneflies year-round. Those rivers carry their lag in their own offsetDays.",
+      "The DNR's Northeast region, from Tawas and Oscoda to Alpena and Cheboygan: the Au Sable system, the Rifle, and the Cheboygan-area Pigeon, Sturgeon and Black. The Au Sable is the river everything else is measured against. Trails to Trout calibrates its chart to it and prints 'Use Emergence Dates', and every hatch window on this site starts there. The Rifle fits the same latitude, so we treat it as baseline. The Tip of the Mitt rivers run behind. Trails to Trout says add 1-2 weeks for the Sturgeon, Pigeon and Black, Superior Flies places them one week behind the northern rivers, and FlyFishFinder about 1-2 weeks later. The Pigeon carries small mayflies, caddis and August Tricos but lacks the big drake and Hex hatches, and the Sturgeon has stoneflies year-round. Those rivers carry their own lag on their own pages.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -103,7 +103,7 @@ const raw: z.input<typeof RegionOffsetList> = [
     offsetDays: 0,
     offsetRangeDays: [-7, 14],
     notes:
-      "The DNR's Northwest region, from Ludington north through Manistee, Frankfort and Traverse City to Charlevoix and Petoskey: the Manistee system, Little Manistee, Pine, Boardman, Platte, Betsie, Pere Marquette, Big Sable and Jordan. The Manistee shares the Au Sable baseline in every chart, and the Boardman, Pine, Little Manistee, Platte and Betsie are treated as baseline rivers because no chart names them and they fit that latitude. The region spans a real spread: the Pere Marquette and the Ludington rivers run about a week ahead (2026 Hex peak June 10-25 against Au Sable June 20-28), the Big Manistee tailwater below Tippy about five days behind (June 25-July 5), and the spring-fed Jordan, rarely above 60 F, runs Hex in July, two to three weeks behind. Each river carries its own offsetDays; the region default is the baseline.",
+      "The DNR's Northwest region, from Ludington north through Manistee, Frankfort and Traverse City to Charlevoix and Petoskey: the Manistee system, Little Manistee, Pine, Boardman, Platte, Betsie, Pere Marquette, Big Sable and Jordan. The Manistee shares the Au Sable baseline in every chart. No chart names the Boardman, Pine, Little Manistee, Platte or Betsie, so we treat them as baseline rivers because they fit that latitude. The region does not agree with itself. The Pere Marquette and the Ludington rivers run about a week ahead (2026 Hex peak June 10-25 against Au Sable June 20-28), the Big Manistee tailwater below Tippy about five days behind (June 25-July 5), and the spring-fed Jordan, rarely above 60 F, runs Hex in July, two to three weeks behind. Each river carries its own offset. The region default is the baseline.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -129,7 +129,7 @@ const raw: z.input<typeof RegionOffsetList> = [
     offsetDays: 21,
     offsetRangeDays: [14, 28],
     notes:
-      "Trails to Trout instructs users to add 2-4 weeks for Upper Peninsula rivers (Fox, Carp, Ontonagon); Superior Flies, working from a U.P. baseline, says northern rivers subtract 2 weeks; FlyFishFinder says 2-3 weeks. The two charts' own rows show about a two-week lag (Hex peak July 5-21 versus June 21-July 7; Hendrickson peak May 14-21 versus May 1-14; Trico start August 3 versus July 20), and 2026 reports put Fox and Two Hearted Hex 2-3 weeks behind the Au Sable, so +14 to +21 fits the eastern U.P. and the full +28 is reserved for western U.P. and Lake Superior tributaries. The Escanaba runs Hex July-August, the St. Marys Hex peaks in mid-July, and the Chocolay lacks Brown Drakes and Hex altogether. Lake Superior keeps these rivers cold late into spring.",
+      "Trails to Trout says to add 2-4 weeks for Upper Peninsula rivers (Fox, Carp, Ontonagon). Superior Flies, working from a U.P. baseline, says northern rivers subtract 2 weeks, and FlyFishFinder says 2-3 weeks. The two charts' own rows show about a two-week lag (Hex peak July 5-21 versus June 21-July 7; Hendrickson peak May 14-21 versus May 1-14; Trico start August 3 versus July 20), and 2026 reports put Fox and Two Hearted Hex 2-3 weeks behind the Au Sable. So we use +14 to +21 for the eastern U.P. and save the full +28 for western U.P. and Lake Superior tributaries. The Escanaba runs Hex July-August, the St. Marys Hex peaks in mid-July, and the Chocolay lacks Brown Drakes and Hex altogether. Lake Superior keeps these rivers cold late into spring. It does the same to the people.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,

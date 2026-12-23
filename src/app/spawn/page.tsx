@@ -86,8 +86,7 @@ export default function SpawnPage() {
       <header className="space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight">Spawn sacs and skein</h1>
         <p className="max-w-3xl text-muted-foreground">
-          Real salmon and trout eggs are the most common steelhead bait in Michigan, and we sell flies, not bait. This page is here because anglers ask: how spawn
-          is fished, where it is legal, where it will get you a ticket, and how to tie a sac. On flies-only water the answer is always an{" "}
+          Real salmon and trout eggs are the most common steelhead bait in Michigan. We sell flies, not bait, so there is nothing in this for us. The page is here because anglers ask: how spawn is fished, where it is legal, where it will get you a ticket, and how to tie a sac. On flies-only water the answer is always an{" "}
           <Link href="/flies?category=egg" className={LINK}>
             egg fly
           </Link>
@@ -170,9 +169,7 @@ export default function SpawnPage() {
           Spawn or a fly? <EvidenceBadge evidence="A" />
         </h2>
         <p className="max-w-3xl leading-relaxed">
-          Nobody has published catch numbers comparing the two in Michigan, so this is guide experience, not data. The writers who favor spawn point to scent: Buck
-          adds more cure and scent for dirty water because, with less visibility, fish key on smell. The best evidence that flies hold their own comes from a guide
-          service that fishes both. In an October 2010 steelhead report, Betts wrote: <q>Fly fishing has also been great, keeping up with bait fishing
+          Nobody has published catch numbers comparing the two in Michigan. This is guide experience, not data, and it is worth what you think a guide is worth. The writers who favor spawn point to scent: Buck adds more cure and scent for dirty water because, with less visibility, fish key on smell. The best evidence that flies hold their own comes from a guide service that fishes both. In an October 2010 steelhead report, Betts wrote: <q>Fly fishing has also been great, keeping up with bait fishing
           numbers.</q> (<Cite href={SRC.betts.url}>Betts Guide Service</Cite>.)
         </p>
         <p className="max-w-3xl leading-relaxed">
@@ -288,8 +285,7 @@ export default function SpawnPage() {
           How to tie a spawn sac
         </h2>
         <p className="max-w-3xl leading-relaxed">
-          The writers agree on the shape of the job and disagree on the numbers: how long to cure, how many eggs, how many wraps. Where they differ, each step gives
-          the figure with the name of the person who uses it. Clean, cold eggs, a light dusting of cure and a snug twist matter more than any one number.
+          The writers agree on the shape of the job and argue about the numbers: how long to cure, how many eggs, how many wraps. Where they differ, each step gives the figure and the name of the person who uses it. Clean, cold eggs, a light dusting of cure and a snug twist matter more than any one number.
         </p>
         <TyingSheet sheet={spawnSacSheet} flyName="Spawn sac" labels={{ heading: "Tying a spawn sac", comments: "Tips and variations", credit: "Closest published recipe:" }} />
       </section>

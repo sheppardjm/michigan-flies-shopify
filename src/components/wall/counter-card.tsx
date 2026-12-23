@@ -80,7 +80,7 @@ export function CounterCard({
       <h2 id="counter-title" className="headline text-[1.6rem] sm:text-[2rem]">
         What should be on the end of my line?
       </h2>
-      <p className="mt-2.5 max-w-prose text-[0.9375rem] text-muted-foreground">Four questions. The answer is a ranked box for that river on that date, with the reasons.</p>
+      <p className="mt-2.5 max-w-prose text-[0.9375rem] text-muted-foreground">Four questions. You get a ranked box for that river on that date, and the reasons. The fish may see it differently.</p>
 
       <div className="mt-6 grid gap-5">
         <div className="grid gap-1.5">

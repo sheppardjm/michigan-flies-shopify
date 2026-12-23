@@ -89,7 +89,7 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
               <Card>
                 <CardHeader>
                   <CardTitle className="text-base">What the pattern looks like</CardTitle>
-                  <CardDescription>No photograph yet. A bench photo of our own tie replaces this mark when the batch is tied.</CardDescription>
+                  <CardDescription>No photograph yet. When the batch is tied, a bench photo of our own tie goes here.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="relative aspect-[16/7] overflow-hidden rounded-lg border border-border">
@@ -102,7 +102,7 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Season</CardTitle>
-              <CardDescription>Months this pattern is in play across Michigan, derived from what it imitates.</CardDescription>
+              <CardDescription>Months this pattern is in play across Michigan, worked out from what it imitates.</CardDescription>
             </CardHeader>
             <CardContent>
               <MonthGrid active={[...derivedMonths]} />
@@ -227,8 +227,7 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
                     <Link href={`/shop/${fly.id}`}>Reserve this pattern</Link>
                   </Button>
                   <p className="text-xs text-muted-foreground">
-                    Pick size, color and quantity on the store page. We tie to order and confirm by email before anything is charged; checkout opens with the
-                    first batch.
+                    Pick size, color and quantity on the store page. We tie to order and confirm by email before anything is charged. Checkout opens with the first batch.
                   </p>
                 </div>
               )}

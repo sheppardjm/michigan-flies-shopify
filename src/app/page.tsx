@@ -70,7 +70,7 @@ export default function HomePage() {
                   <li className="flex items-start gap-2">
                     <EvidenceBadge evidence="I" />
                     <span>
-                      <span className="font-medium text-ink">Inferred.</span> Our extension, marked.
+                      <span className="font-medium text-ink">Inferred.</span> Our best guess, marked.
                     </span>
                   </li>
                 </ul>
@@ -113,8 +113,7 @@ export default function HomePage() {
                   Caught on our flies
                 </h2>
                 <p className="mt-3 text-base text-cream/85 sm:text-lg">
-                  Spring steelhead in May, fall Chinook in September, on the Two Hearted, on patterns tied at our bench. The calendar behind this site is the
-                  same one we fish.
+                  Spring steelhead in May. Fall Chinook in September. Both on the Two Hearted, both on patterns tied at our bench. We fish by the same calendar you see here. It doesn&apos;t work every day. Nothing does.
                 </p>
               </div>
               <FieldGallery
@@ -148,9 +147,8 @@ export default function HomePage() {
               Pick your river
             </h2>
             <p className="max-w-md text-sm text-muted-foreground">
-              {rivers.length} rivers and streams in the five regions of the DNR weekly fishing report. The U.P. runs about three weeks behind the Au Sable; the
-              southwest runs ten days ahead. Every dot on the plate is a river page: the large dots are the {rivers.filter((r) => r.basis === "researched").length}{" "}
-              reaches we have profiled by hand, the small ones are streams the DNR plants with trout.
+              {rivers.length} rivers and streams, in the five regions of the DNR weekly fishing report. The U.P. runs about three weeks behind the Au Sable. The southwest runs ten days ahead. Neither one cares when you took your vacation. Every dot on the plate is a river page. The large dots are the {rivers.filter((r) => r.basis === "researched").length}{" "}
+              reaches we profiled by hand. The small ones are streams the DNR plants with trout.
             </p>
           </div>
           <div>
@@ -208,11 +206,10 @@ export default function HomePage() {
       <section className="plane-content mx-auto w-full max-w-6xl px-4 pb-16" aria-labelledby="popular-title">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="popular-title" className="headline text-3xl sm:text-4xl">
-            Most asked for
+            First off the bench
           </h2>
           <p className="max-w-md text-sm text-muted-foreground">
-            From the Two Hearted box, our first batch. Each fly with the natural it imitates and the grade of the evidence behind it. Sales will reorder this list once
-            checkout opens.
+            These come from the Two Hearted box, our first batch. Each fly is shown with the natural it imitates and a grade for the evidence behind it. The order is ours for now. Once checkout opens, sales will tell us we were wrong.
           </p>
         </div>
         <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
@@ -294,8 +291,7 @@ export default function HomePage() {
                   From the river
                 </h2>
                 <p className="max-w-md text-sm text-cream/85">
-                  Our own photographs from the Two Hearted, 2022 to 2026. Every fish in them took a fly we tied. The water behind them is the same
-                  river.
+                  We took these on the Two Hearted, 2022 to 2026. Every fish in them took a fly we tied. The fish that didn&apos;t are not pictured. The water behind them is the same river.
                 </p>
               </div>
               <FieldGallery
@@ -324,26 +320,24 @@ export default function HomePage() {
             <div className="flex gap-3">
               <EvidenceBadge evidence="S" className="mt-0.5 shrink-0" />
               <p className="text-sm">
-                <span className="font-semibold">Scientific or agency.</span> Peer-reviewed papers, Michigan DNR reports and weir counts, university checklists, USGS gauges.
-                Thin for hatches: Hex degree days, Michigan caddis being date-driven, a steelhead movement model, two DNR diet studies.
+                <span className="font-semibold">Scientific or agency.</span> Peer-reviewed papers, Michigan DNR reports and weir counts, university checklists, USGS gauges. For hatches the pile is thin: Hex degree days, Michigan caddis being date-driven, a steelhead movement model, two DNR diet studies.
               </p>
             </div>
             <div className="flex gap-3">
               <EvidenceBadge evidence="A" className="mt-0.5 shrink-0" />
               <p className="text-sm">
-                <span className="font-semibold">Angler consensus.</span> Fly shop hatch charts, guides, magazines. Most Michigan-specific dates rest here, and the site says
-                so rather than dressing them up.
+                <span className="font-semibold">Angler consensus.</span> Fly shop hatch charts, guides, magazines. Most Michigan-specific dates rest here. We say so and don&apos;t dress it up.
               </p>
             </div>
             <div className="flex gap-3">
               <EvidenceBadge evidence="I" className="mt-0.5 shrink-0" />
               <p className="text-sm">
-                <span className="font-semibold">Inferred.</span> Our reasonable extension when no source spoke to Michigan. Marked so you can weigh it yourself.
+                <span className="font-semibold">Inferred.</span> No source spoke to Michigan, so we reasoned our way there. It is marked. Weigh it yourself.
               </p>
             </div>
           </div>
           <p className="mt-5 max-w-prose text-sm text-muted-foreground">
-            Live numbers on the board are USGS provisional readings. Calendar windows shift by river region and are gated by water temperature within a week of your date.{" "}
+            Live numbers on the board are USGS provisional readings. The calendar shifts by river region, and within a week of your date the water temperature gets the last word.{" "}
             <Link href="/about-the-data" className="underline underline-offset-4">
               About the data
             </Link>
