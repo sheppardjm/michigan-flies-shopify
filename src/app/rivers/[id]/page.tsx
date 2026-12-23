@@ -343,7 +343,9 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             </section>
           ) : null}
 
-          {river.waterQuality ? <RiverNoteSection note={river.waterQuality} /> : null}
+          {river.notes.map((n) => (
+            <RiverNoteSection key={n.title} note={n} />
+          ))}
         </div>
 
         <aside className="space-y-4 lg:[grid-area:side]">

@@ -473,8 +473,8 @@ export const River = z.object({
   character: z.string(),
   /** A piece of the river's history worth leading the page with. */
   story: RiverNote.optional(),
-  /** A known contamination or water-quality matter anglers should hear about. */
-  waterQuality: RiverNote.optional(),
+  /** Shorter passages for the foot of the page: a tributary without its own page, a contamination notice. */
+  notes: z.array(RiverNote).default([]),
   sections: z.array(RiverSection).default([]),
   /** Where a hand-written record's gear rules were read: the printed digest, or the DNR's regulation map layer. */
   rulesFrom: z.enum(["digest", "dnr-map"]).default("digest"),

@@ -229,6 +229,25 @@ const S = {
     url: "https://www2.dnr.state.mi.us/PUBLICATIONS/PDFS/DNRFishLibrary/ResearchReports/RR1901-RR2000/RR1985.pdf",
     year: 1992,
   },
+  dnrTR7315: {
+    title: "Michigan DNR Technical Report 73-15: the Jordan River",
+    url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/TechnicalReports/TR73-15.pdf",
+    year: 1973,
+  },
+  dnrGaylord55: {
+    title: "Michigan DNR: Gaylord forest compartment 55 review",
+    url: "https://www2.dnr.state.mi.us/publications/pdfs/forestslandwater/Cmpt_Reviews/Gaylord/2024/gay055_comp_info.pdf",
+    year: 2024,
+  },
+  deq2008NW: {
+    title: "Michigan DEQ: 2008 Northwest Michigan watershed monitoring report",
+    url: "https://www.michigan.gov/documents/deq/wrd-monitoring-report-2008-northwest-michigan-watershed_606876_7.pdf",
+  },
+  jordanPlan: {
+    title: "Michigan DNR: Jordan River Natural River Plan",
+    url: "https://www.michigan.gov/-/media/Project/Websites/dnr/Documents/Fisheries/NaturalRivers/Archive/Jordan_River_Plan.pdf",
+    year: 2002,
+  },
   deq2013NW: {
     title: "Michigan DEQ: 2013 Northwest Michigan watershed monitoring report",
     url: "https://www.michigan.gov/documents/deq/wrd-monitoring-report-2013-northwest-michigan-watershed_606878_7.pdf",
@@ -834,6 +853,17 @@ const raw: z.input<typeof RiverList> = [
     locale: "East Jordan, Antrim and Charlevoix Counties",
     character:
       "Fed by numerous springs and rarely above 60 F, with brook trout upstream and wild and lake-run browns, stocked rainbows, coho, Chinook and steelhead below. The Hex comes in July, two to three weeks behind the Au Sable and Manistee; Yellow Sallies and caddis patterns carry the summer. King salmon peak in September and coho run through November.",
+    notes: [
+      {
+        title: "The Green River",
+        paragraphs: [
+          "The Green is the upper Jordan's main tributary, a brook trout stream about 6 miles long that comes in about a mile above Graves Crossing. The DNR doesn't stock it; its trout reproduce on their own.",
+          "A 1973 DNR report describes fast, shallow water with the occasional hole and mostly small, slow-growing brookies. A 2008 state survey rated the habitat good at Green River Road and excellent at M-66 and Pinney Bridge Road. We found no fish counts, water temperatures or hatch records for it.",
+          "Much of the land along the Green is private, and the 1973 report says access was limited to the bridges. The DNR's map layer shows it as Type 1, open from the last Saturday in April through September 30.",
+        ],
+        sources: [S.dnrTR7315, S.dnrGaylord55, S.deq2008NW, S.jordanPlan, S.dnrRegsLayer],
+      },
+    ],
     sections: [
       {
         name: "Graves Crossing to Lake Charlevoix",
@@ -892,14 +922,16 @@ const raw: z.input<typeof RiverList> = [
       ],
       sources: [S.nuhfer1992],
     },
-    waterQuality: {
-      title: "Groundwater contamination",
-      paragraphs: [
-        "A plume of trichloroethylene (TCE), an industrial solvent, is moving through the groundwater from an old factory site in Mancelona, and some of it enters the Cedar. The state's August 2026 fact sheet says TCE has been detected in the river, that it evaporates quickly, and that it has not been detected downstream of where it comes in.",
-        "A 2013 state survey near Schuss Mountain Road rated the river's insect life excellent. We found no later survey.",
-      ],
-      sources: [S.egleWickes, S.deq2013NW],
-    },
+    notes: [
+      {
+        title: "Groundwater contamination",
+        paragraphs: [
+          "A plume of trichloroethylene (TCE), an industrial solvent, is moving through the groundwater from an old factory site in Mancelona, and some of it enters the Cedar. The state's August 2026 fact sheet says TCE has been detected in the river, that it evaporates quickly, and that it has not been detected downstream of where it comes in.",
+          "A 2013 state survey near Schuss Mountain Road rated the river's insect life excellent. We found no later survey.",
+        ],
+        sources: [S.egleWickes, S.deq2013NW],
+      },
+    ],
     rulesFrom: "dnr-map",
     sections: [
       {
