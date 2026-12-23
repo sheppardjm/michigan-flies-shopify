@@ -343,7 +343,7 @@ export function fieldPhotosFor(opts: { riverId?: string; speciesId?: SpeciesId; 
   );
 }
 
-export function formatTakenOn(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
+/** A photograph's caption without the date it ends on. Catches are shown with the day blurred (see CatchDate), so the full date is never printed beside one. */
+export function captionWithoutDate(photo: Pick<FieldPhoto, "caption">): string {
+  return photo.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".");
 }

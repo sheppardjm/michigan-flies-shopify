@@ -1,6 +1,6 @@
 import type { FieldPhoto } from "@/data/field-photos";
-import { formatTakenOn } from "@/data/field-photos";
-import { FieldPrint, PRINT_GRADE } from "@/components/field-print";
+import { captionWithoutDate } from "@/data/field-photos";
+import { CatchDate, FieldPrint, PRINT_GRADE } from "@/components/field-print";
 import { LightboxGroup, LightboxTrigger } from "@/components/lightbox";
 
 /**
@@ -28,8 +28,8 @@ export function FieldGallery({
         frameClassName: PRINT_GRADE,
         caption: (
           <p>
-            <span>{p.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".")}</span>{" "}
-            <span className="live lightbox-date">{formatTakenOn(p.takenOn)}</span>
+            <span>{captionWithoutDate(p)}</span>{" "}
+            <span className="live lightbox-date"><CatchDate iso={p.takenOn} /></span>
             <span className="lightbox-credit"> Photograph: {p.credit}.</span>
           </p>
         ),
@@ -38,7 +38,7 @@ export function FieldGallery({
       <ul className={listClassName}>
         {photos.map((p, i) => (
           <li key={p.id} className={itemClassName}>
-            <LightboxTrigger index={i} label={`Open larger: ${p.caption}`} className="field-print-button">
+            <LightboxTrigger index={i} label={`Open larger: ${captionWithoutDate(p)}`} className="field-print-button">
               <FieldPrint photo={p} sizes={sizes} />
             </LightboxTrigger>
           </li>

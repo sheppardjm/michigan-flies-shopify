@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { FieldPhoto } from "@/data/field-photos";
-import { formatTakenOn } from "@/data/field-photos";
+import { captionWithoutDate } from "@/data/field-photos";
+import { MONTH_NAMES } from "@/lib/season";
 import { cn } from "@/lib/utils";
 
 /**
@@ -11,6 +12,28 @@ import { cn } from "@/lib/utils";
  */
 export const PRINT_GRADE = "grade grade-print";
 export const GROUND_GRADE = "grade grade-ground";
+
+/**
+ * The date of a catch with the last digit of the day blurred: an angler gives
+ * you the month and keeps the day. The blurred figure is always the same
+ * stand-in, so the real one is not in the page's text to be read or copied.
+ */
+export function CatchDate({ iso }: { iso: string }) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const month = MONTH_NAMES[m - 1];
+  const tens = d >= 10 ? String(Math.floor(d / 10)) : "";
+  return (
+    <>
+      <span aria-hidden="true">
+        {month} {tens}
+        <span className="inline-block select-none blur-[0.22em]">8</span>, {y}
+      </span>
+      <span className="sr-only">
+        {month} {y}, day blurred
+      </span>
+    </>
+  );
+}
 
 /**
  * One of our photographs under its grade, with a caption beneath in the
@@ -39,9 +62,9 @@ export function FieldPrint({
       </div>
       {caption ? (
         <figcaption className="field-print-caption">
-          <span className="block">{photo.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".")}</span>
+          <span className="block">{captionWithoutDate(photo)}</span>
           {detail ? <span className="block text-muted-foreground">{detail}</span> : null}
-          <span className="live block">{formatTakenOn(photo.takenOn)}</span>
+          <span className="live block"><CatchDate iso={photo.takenOn} /></span>
         </figcaption>
       ) : null}
     </figure>
