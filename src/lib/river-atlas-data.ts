@@ -1,13 +1,12 @@
 import maps from "@/data/river-maps.json";
 import shores from "@/data/atlas-shores.json";
+import places from "@/data/atlas-places.json";
 import { REGION_LABELS, rivers, speciesById, type RegulationType, type Region, type SpeciesId } from "@/data";
 import { REGION_SHORT } from "@/components/wall/river-card";
 import { encodeRelative, parsePath, unionBox, type Box, type Pt } from "./atlas-geometry";
 
 /** Path data is written on a grid of 1/50 map unit (about 125 m), finer than the 0.03-unit simplification the lines were built with. */
 export const ATLAS_GRID = 50;
-/** Towns smaller than this stay off the map; the plates on river pages name them. */
-const MIN_TOWN_POP = 800;
 
 /**
  * What the statewide river map sends to the browser: every river's line in the
@@ -57,6 +56,12 @@ export interface AtlasTown {
   pop: number;
 }
 
+export interface AtlasCounty {
+  name: string;
+  /** Points inside the county its name may be set at, the roomiest first. */
+  at: Pt[];
+}
+
 export interface AtlasLabel {
   name: string;
   at: Pt;
@@ -87,7 +92,10 @@ export interface AtlasData {
   lakeLabels: AtlasLabel[];
   landLabels: AtlasLabel[];
   rivers: AtlasRiver[];
+  /** Every Michigan city, village and census-designated place, largest first. */
   towns: AtlasTown[];
+  /** The lines between counties, on the ATLAS_GRID, and the names to set once a reader has zoomed in. */
+  counties: { lines: string; names: AtlasCounty[] };
   /** Union of each region's river boxes, for the zoom-to-region buttons. */
   regionBoxes: Record<Region, Box>;
   regionLabels: Record<Region, string>;
@@ -100,7 +108,7 @@ export interface AtlasData {
   source: string;
 }
 
-type RiverShape = { d: string; dot: Pt; box: Box; towns?: AtlasTown[] };
+type RiverShape = { d: string; dot: Pt; box: Box };
 const SHAPES = maps.rivers as unknown as Record<string, RiverShape>;
 
 const mask = (months: number[]) => months.reduce((m, month) => m | (1 << (month - 1)), 0);
@@ -131,12 +139,6 @@ export function buildAtlasData(regulationLayerEdited: string | null): AtlasData 
     });
   }
 
-  // Towns from every river plate, deduplicated by name, largest first.
-  const towns = new Map<string, AtlasTown>();
-  for (const shape of Object.values(SHAPES)) {
-    for (const t of shape.towns ?? []) if (t.pop >= MIN_TOWN_POP && !towns.has(t.name)) towns.set(t.name, { name: t.name, p: t.p, pop: t.pop });
-  }
-
   const regionBoxes = {} as Record<Region, Box>;
   for (const region of Object.keys(REGION_LABELS) as Region[]) {
     const box = unionBox(list.filter((r) => r.region === region).map((r) => r.box));
@@ -164,13 +166,21 @@ export function buildAtlasData(regulationLayerEdited: string | null): AtlasData 
     lakeLabels: shores.labels.lakes as AtlasLabel[],
     landLabels: shores.labels.lands as AtlasLabel[],
     rivers: list,
-    towns: [...towns.values()].sort((a, b) => b.pop - a.pop),
+    // Every census place in the state, largest first, so no part of the map is without a name.
+    towns: places.towns as AtlasTown[],
+    counties: { lines: encodeRelative(parsePath(places.counties.lines), ATLAS_GRID), names: places.counties.names as AtlasCounty[] },
     regionBoxes,
     regionLabels: REGION_LABELS,
     regionShort: REGION_SHORT,
     speciesNames,
     speciesOrder,
     regulationLayerEdited,
-    source: `${maps.source} ${shores.source}`,
+    source: `${maps.source} ${shores.source} ${places.source}`,
   };
+}
+
+/** An ISO date written out ("May 2, 2026"). */
+export function formatIsoDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 }

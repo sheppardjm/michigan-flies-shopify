@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Map as MapIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { RiverAtlasInline } from "@/components/river-atlas-inline";
+import { RiverAtlasKey } from "@/components/river-atlas-key";
 import { RiverMap, RiverMapDefs } from "@/components/river-map";
 import { REGION_LABELS, Region, STOCKED_STREAMS_META, rivers, speciesById, type River } from "@/data";
 
@@ -26,11 +28,22 @@ export default function RiversPage() {
           hatches, live gauges, and the gear rules from the 2026 digest. The other {planted} are every other stream the Michigan DNR has planted with brown,
           rainbow or brook trout since {STOCKED_STREAMS_META.recentFromYear}. Those are built from the DNR&apos;s own stocking, regulation and river-class records, and each page says so.
         </p>
-        <Link href="/rivers/map" className="atlas-action mt-2">
+        <Link href="/rivers/map" className="atlas-action mt-2 lg:hidden">
           <MapIcon className="mr-2 size-4" aria-hidden="true" />
           See them all on the river map
         </Link>
       </div>
+      <section aria-label="River map" className="hidden space-y-4 lg:block">
+        <RiverAtlasInline
+          intro={
+            <div>
+              <h2 className="text-xl font-semibold tracking-tight">River map</h2>
+              <p className="text-sm text-muted-foreground">Click a river for its fish and its gear rules. The list is below the map.</p>
+            </div>
+          }
+        />
+        <RiverAtlasKey />
+      </section>
       {ORDER.map((region) => {
         const list = rivers.filter((r) => r.region === region);
         if (!list.length) return null;
