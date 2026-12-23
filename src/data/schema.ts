@@ -448,6 +448,14 @@ export const RiverSpecies = z.object({
 });
 export type RiverSpecies = z.infer<typeof RiverSpecies>;
 
+/** A titled passage on a river's page, with the sources it rests on. */
+export const RiverNote = z.object({
+  title: z.string(),
+  paragraphs: z.array(z.string()).min(1),
+  sources: z.array(Source).min(1),
+});
+export type RiverNote = z.infer<typeof RiverNote>;
+
 export const River = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
@@ -463,7 +471,13 @@ export const River = z.object({
   /** Nearest county or town for display. */
   locale: z.string(),
   character: z.string(),
+  /** A piece of the river's history worth leading the page with. */
+  story: RiverNote.optional(),
+  /** A known contamination or water-quality matter anglers should hear about. */
+  waterQuality: RiverNote.optional(),
   sections: z.array(RiverSection).default([]),
+  /** Where a hand-written record's gear rules were read: the printed digest, or the DNR's regulation map layer. */
+  rulesFrom: z.enum(["digest", "dnr-map"]).default("digest"),
   gauges: z.array(UsgsGauge).default([]),
   /** USGS site id on a thermally similar river to use when this river has no temperature gauge. */
   proxyTempSiteId: z.string().optional(),

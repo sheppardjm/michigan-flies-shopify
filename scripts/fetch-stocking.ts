@@ -1,7 +1,9 @@
 /**
  * Snapshot Michigan DNR fish stocking records for every river on the site.
  *
- *   pnpm exec tsx scripts/fetch-stocking.ts
+ *   pnpm exec tsx scripts/fetch-stocking.ts [riverId ...]
+ *
+ * Naming rivers fetches only those and keeps the rest of the snapshot, its date included.
  *
  * Queries the FishStockReport table behind the DNR Fish Stocking Database
  * dashboard (events 1979 to present) by waters_id, then writes a compact
@@ -9,7 +11,7 @@
  * the most recent plant per species, and the raw events since RECENT_FROM.
  * Re-run each spring and fall after the DNR posts plants; commit the result.
  */
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { STOCKING_WATERS } from "../src/data/stocking-waters";
 
 const TABLE =
@@ -149,7 +151,10 @@ function summarize(riverId: string, waters: (typeof STOCKING_WATERS)[string], ev
 }
 
 async function main() {
-  const snapshot: StockingSnapshot = {
+  const only = process.argv.slice(2);
+  const unknown = only.filter((id) => !(id in STOCKING_WATERS));
+  if (unknown.length) throw new Error(`No stocking waters mapped for: ${unknown.join(", ")}`);
+  const snapshot: StockingSnapshot = only.length ? JSON.parse(readFileSync("src/data/stocking.json", "utf8")) : {
     fetchedAt: new Date().toISOString(),
     source: {
       name: "Michigan DNR Fish Stocking Database",
@@ -160,6 +165,7 @@ async function main() {
     rivers: {},
   };
   for (const [riverId, waters] of Object.entries(STOCKING_WATERS)) {
+    if (only.length && !only.includes(riverId)) continue;
     if (!waters.length) {
       snapshot.rivers[riverId] = { riverId, waters: [], species: [], recentEvents: [], totalEvents: 0 };
       continue;

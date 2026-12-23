@@ -72,6 +72,14 @@ interface GeneratedStream {
 }
 const GENERATED = new Map((stockedStreams.streams as GeneratedStream[]).map((s) => [s.river.id, s]));
 
+/**
+ * Hand-written rivers drawn from the DNR's lines, as the generated streams are:
+ * added while the USGS server was timing out. The site is a point on the river.
+ */
+const FROM_DNR: Record<string, GeneratedStream> = {
+  "cedar-river-antrim": { river: { id: "cedar-river-antrim" }, mapNames: ["Cedar River"], sites: [{ lat: 44.96945, lon: -85.13895 }] },
+};
+
 /** GNIS names of the flowlines to draw for each river; several names draw several main stems. */
 const NAMES: Record<string, string[]> = {
   "au-sable-holy-waters": ["Au Sable River"],
@@ -472,7 +480,7 @@ async function main() {
     }
     const all: Pt[][] = [];
     const seen = new Set<number>();
-    const generated = GENERATED.get(r.id);
+    const generated = GENERATED.get(r.id) ?? FROM_DNR[r.id];
     if (generated) {
       all.push(...(await dnrStem(generated)));
       if (!all.length) {

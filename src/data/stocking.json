@@ -52834,6 +52834,46 @@
     }
    ],
    "totalEvents": 139
+  },
+  "cedar-river-antrim": {
+   "riverId": "cedar-river-antrim",
+   "waters": [
+    {
+     "watersId": 6459,
+     "name": "Cedar River"
+    }
+   ],
+   "species": [
+    {
+     "species": "Arctic grayling",
+     "firstYear": 1987,
+     "lastYear": 1988,
+     "totalAllYears": 5938,
+     "eventsAllYears": 4,
+     "byYear": {
+      "1987": 3000,
+      "1988": 2938
+     },
+     "latest": {
+      "date": "1988-04-06",
+      "species": "Arctic grayling",
+      "strain": "Signifer-Fluv",
+      "count": 1469,
+      "avgLengthCm": 19.3,
+      "site": "CEDAR RIVE  DR.",
+      "county": "Antrim",
+      "water": "Cedar River",
+      "marking": "adipose clip",
+      "operation": "State Plant"
+     },
+     "strains": [
+      "Tricolor-Lacu",
+      "Signifer-Fluv"
+     ]
+    }
+   ],
+   "recentEvents": [],
+   "totalEvents": 4
   }
  }
 }
