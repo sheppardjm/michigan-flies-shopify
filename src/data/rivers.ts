@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { River, RiverList } from "./schema";
+import { DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
 import stockedStreams from "./stocked-streams.json";
 
 /**
@@ -53,6 +54,7 @@ const S = {
     title: "Superior Flies U.P. Hatch Chart",
     url: "https://www.superior-flies.com/hatch-chart/",
   },
+  dnrMioReport: { title: "Michigan DNR Status of the Fishery Resource Report 0107: Au Sable River, Mio Dam to Alcona Pond", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0107_2007_AuSableRiver.pdf", year: 2007 },
   dnrStocking: {
     title: "Michigan DNR Fish Stocking Database (plants 1979 to present)",
     url: "https://www.michigandnr.com/fishstock/",
@@ -610,6 +612,7 @@ const raw: z.input<typeof RiverList> = [
     species: [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "mixed", confidence: "B", notes: "20-inch-plus browns; DNR stocks browns at Mio, Comins Flats and McKinley." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "stocked", confidence: "B", notes: "5-8 inch rainbows stocked in late April/early May; open to rainbow possession all year in the Trophy Water." },
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "A few. DNR creel clerks recorded them here in 1999 and 2000, and the DNR recommends the river in Oscoda County for them. Months are the season for keeping them." },
     ],
     signatureHatches: ["hex", "brown-drake", "isonychia", "sulphur-invaria", "white-fly"],
     hatchOverrides: [
@@ -621,7 +624,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.gates, SHOP.oldAuSable, SHOP.streamside, SHOP.bettsAuSable],
-    sources: [S.digest2026, S.oldAuSableRivers, S.mfgAuSable, S.streamsideHex, S.anglersAuSable, S.usgsMio],
+    sources: [S.digest2026, S.oldAuSableRivers, S.mfgAuSable, S.streamsideHex, S.anglersAuSable, S.usgsMio, S.dnrMioReport, DNR_SOURCES.recommended],
   },
   {
     id: "au-sable-below-foote-dam",
@@ -1212,12 +1215,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "unknown", confidence: "B", notes: "Browns and rainbows in the main river." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "unknown", confidence: "B", notes: "Rainbow possession open all year in the gear-restricted reach." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "Headwaters." },
+      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [4], origin: "wild", confidence: "B", notes: "Fish of 15 to 25 inches that run up from Mullett Lake in fall, winter and spring, spawn, and are back in the lake by May or June. The DNR calls April the best month. October as the start is our estimate." },
     ],
+    inlandLakeRun: true,
     signatureHatches: ["trico", "tan-caddis", "blue-winged-olive", "sulphur-invaria"],
     hatchOverrides: [],
     absentHatches: ["hex", "brown-drake", "gray-drake"],
     localShops: [SHOP.boyne, SHOP.trueNorth, SHOP.mca],
-    sources: [S.digest2026, S.diyPigeon, S.trails, S.fffMI],
+    sources: [S.digest2026, S.diyPigeon, S.trails, S.fffMI, DNR_SOURCES.trails],
   },
   {
     id: "sturgeon-lp",
@@ -1383,12 +1388,13 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "unknown", confidence: "B", notes: "Resident browns year-round; lake-run browns in fall." },
       { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [3, 4], origin: "stocked", confidence: "C", notes: "A few steelhead; timing inferred from Lake Huron basin pattern." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "Sparse runs." },
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "C", notes: "An occasional fish that drops down from the tributaries, per the DNR." },
     ],
     signatureHatches: ["blue-winged-olive", "hendrickson", "light-cahill", "sulphur-invaria", "white-miller", "hex"],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan],
+    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan, DNR_SOURCES.trails, DNR_SOURCES.recommended],
   },
 
   /* ------------------------------------------------------------------ */
@@ -2175,12 +2181,14 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "B", notes: "Late August-September; odd years strongest." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
+      { speciesId: "brown-trout", months: [5, 6, 7, 8, 9], origin: "mixed", confidence: "B", notes: "Stocked by the DNR, which also reports natural reproduction. It has caught them to 15 inches at Forest Road 3458 and says numbers are not high. The DNR calls it a summer fishery; May and September are our estimate." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], origin: "wild", confidence: "B", notes: "Wild fish, to 11 inches at Forest Road 3458 and 12 inches in the North Branch, per the DNR. It calls them a summer fishery; May and September are our estimate." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.bridgeBag, S.mdnrPink, S.michiganOrgSalmon, S.rr1893, S.trails],
+    sources: [S.bridgeBag, S.mdnrPink, S.michiganOrgSalmon, S.rr1893, S.trails, DNR_SOURCES.trails, S.dnrStocking],
   },
   {
     id: "chocolay",
@@ -2405,7 +2413,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.55, lon: -85.25 },
     locale: "Paradise and Newberry, Luce and Chippewa Counties",
     character:
-      "A large, tannin-stained eastern U.P. river flowing to Whitefish Bay over the Tahquamenon Falls. The research located no hatch chart, run calendar or regulation Type for it; the only species claim available is MDNR's basin-level statement that clear, cold U.P. streams are likely to hold brook trout, which applies to its tributaries more than the main stem.",
+      "A large, tannin-stained eastern U.P. river flowing to Whitefish Bay over the Tahquamenon Falls. The DNR stocks yearling brown trout at the Upper Falls every year, and they drop down to the stair-step rapids just above the Lower Falls, where groundwater comes in and the current quickens. The DNR says few anglers fish that stretch. Wild brook trout hold in the East Branch. We found no hatch chart for the river.",
     sections: [
       {
         name: "Tahquamenon River (Luce and Chippewa Counties)",
@@ -2416,13 +2424,14 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [],
     species: [
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Inferred from MDNR's basin-level statement; no river-specific source retrieved." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "The DNR describes a self-sustaining population in the East Branch, with fish past 14 inches, and recommends the main river for them in Chippewa County. The months are our estimate." },
+      { speciesId: "brown-trout", months: [5, 6, 7, 8, 9], origin: "stocked", confidence: "B", notes: "Between the Upper and Lower Falls, where anglers report 12 to 15 inch fish, per the DNR. The months are our estimate." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrBrook, S.digest2026],
+    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking],
   },
   {
     id: "anna",
@@ -2493,9 +2502,15 @@ export const researchedRivers: River[] = RiverList.parse(raw);
 
 /**
  * Streams the Michigan DNR plants with trout that have no hand-written record,
- * generated from DNR and USGS data by `scripts/build-stocked-streams.ts`.
+ * generated from DNR and USGS data by `scripts/build-stocked-streams.ts`, with
+ * the fish that script cannot see added from `dnr-additions.ts`.
  */
-export const stockedStreamRivers: River[] = RiverList.parse((stockedStreams.streams as { river: z.input<typeof River> }[]).map((s) => s.river));
+export const stockedStreamRivers: River[] = RiverList.parse(
+  (stockedStreams.streams as { river: z.input<typeof River> }[]).map(({ river }) => {
+    const more = DNR_ADDITIONS[river.id];
+    return more ? { ...river, species: [...river.species, ...more.species], sources: [...river.sources, ...more.sources] } : river;
+  }),
+);
 
 /** When the generated streams were built, the plant window that qualified them, and how fresh the DNR regulation layer was. */
 export const STOCKED_STREAMS_META = {

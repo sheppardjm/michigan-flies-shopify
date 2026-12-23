@@ -44,6 +44,7 @@ const URLS = {
   atlas: `${DNR}/DNRFisheriesDataOPENDATA/FeatureServer/0/query`,
   blueRibbon: `${DNR}/DNRFisheriesDataOPENDATA/FeatureServer/2/query`,
   regs: `${DNR}/DNRFisheriesTroutRegsOPENDATA/FeatureServer/0/query`,
+  trails: `${DNR}/TroutTrailPointsOpenData/FeatureServer/0/query`,
   betterWaters: "https://www.michigan.gov/dnr/things-to-do/fishing/where/better-fishing-waters",
 };
 
@@ -80,7 +81,7 @@ function pages(url: string, params: Record<string, string>): Feature[] {
 const FISH = ["Brown trout", "Rainbow trout", "Brook trout", "Chinook salmon", "Coho salmon", "Atlantic salmon", "Pink salmon", "Lake trout", "Splake", "Tiger trout", "Arctic grayling"];
 const inList = (xs: string[]) => `(${xs.map((x) => `'${x}'`).join(",")})`;
 
-interface Plant { watersId: number; water: string; county: string; fish: string; strain: string; isPrivate: boolean; plants: number; count: number; first: number; last: number }
+interface Plant { watersId: number; water: string; county: string; fish: string; strain: string; by: string; isPrivate: boolean; plants: number; count: number; first: number; last: number }
 const plants = () =>
   cached<Plant[]>("plants", () => {
     const stat = (t: string, f: string, n: string) => ({ statisticType: t, onStatisticField: f, outStatisticFieldName: n });
@@ -100,7 +101,7 @@ const plants = () =>
     const year = (ms: unknown) => new Date(Number(ms)).getUTCFullYear();
     return range(0, 1 << 20).map(({ attributes: r }) => ({
       watersId: Number(r.waters_id), water: str(r.Water_Body_Name), county: str(r.County_Name), fish: str(r.SPEC_COMM_Alt), strain: str(r.str_comm),
-      isPrivate: /private/i.test(str(r.Operation)), plants: Number(r.n), count: Number(r.fish ?? 0), first: year(r.a), last: year(r.b),
+      by: str(r.Operation), isPrivate: /private/i.test(str(r.Operation)), plants: Number(r.n), count: Number(r.fish ?? 0), first: year(r.a), last: year(r.b),
     }));
   });
 
@@ -120,6 +121,18 @@ const surveys = () =>
     for (const r of rows) if (!r.county) r.county = nearest(placed, r)?.county ?? "";
     return rows;
   });
+
+interface Trail { place: string; name: string; county: string; lat: number; lon: number; fish: string[]; text: string }
+/** Access points the DNR's biologists wrote up. The species boxes hold errors, so the fish are read from the description. */
+const trails = () =>
+  cached<Trail[]>("trails", () =>
+    pages(URLS.trails, { where: "1=1", outFields: "locationname,locationcounty,speciesdescription,latitude2,longitude2", returnGeometry: "false" }).flatMap(({ attributes: r }) => {
+      const place = str(r.locationname);
+      const name = place.match(/^.*?\b(?:River|Creek|Brook)\b/i)?.[0];
+      const text = str(r.speciesdescription).replace(/\s+/g, " ");
+      const words: [RegExp, string][] = [[/brook ?trout|\bbrook\b/i, "Brook trout"], [/\bbrowns?\b/i, "Brown trout"], [/rainbow/i, "Rainbow trout"], [/steelhead/i, "Steelhead"], [/chinook/i, "Chinook salmon"], [/coho/i, "Coho salmon"], [/pink salmon/i, "Pink salmon"], [/atlantic/i, "Atlantic salmon"], [/splake/i, "Splake"], [/lake trout/i, "Lake trout"]];
+      return name ? [{ place, name, county: str(r.locationcounty), lat: Number(r.latitude2), lon: Number(r.longitude2), fish: words.filter(([re]) => re.test(text)).map(([, f]) => f), text }] : [];
+    }));
 
 interface Listed { county: string; water: string; fish: string[] }
 const betterWaters = () =>
@@ -276,7 +289,8 @@ function auditPages(only: string[]) {
   for (const s of site) {
     for (const p of snapshot[s.river.id]?.species ?? []) {
       if (!FISH.includes(p.species) || p.species === "Rainbow trout") continue;
-      planted(s.river.id, speciesOf(p.species)[0], { first: p.firstYear, last: p.lastYear, plants: p.eventsAllYears, count: p.totalAllYears }, /private/i.test(p.latest.operation ?? "") ? "; the latest was a private plant" : "");
+      const by = p.latest.operation ?? "";
+      planted(s.river.id, speciesOf(p.species)[0], { first: p.firstYear, last: p.lastYear, plants: p.eventsAllYears, count: p.totalAllYears }, by && by !== "State Plant" ? `; the latest was a ${by.toLowerCase()}` : "");
     }
     // The snapshot sums all rainbows. The strain says which were steelhead, so read those from the full table.
     const waters = STOCKING_WATERS[s.river.id] ?? [];
@@ -293,6 +307,18 @@ function auditPages(only: string[]) {
     const key = nameKey(w.water);
     if (!key) continue;
     for (const s of site) if (s.keys.has(key) && s.counties.has(w.county)) for (const f of w.fish) if (/trout|salmon|steelhead|splake/i.test(f)) for (const id of speciesOf(f)) add(s.river.id, id, `on the DNR Better Fishing Waters list for ${w.water}, ${w.county} County`, 3);
+  }
+  const told = new Map<string, Trail[]>();
+  for (const v of trails()) {
+    const key = nameKey(v.name);
+    const near = key ? pagesAt(key, v) : [];
+    if (!near.length) continue;
+    const s = near.reduce((a, b) => (km(a.river.centroid, v) <= km(b.river.centroid, v) ? a : b));
+    for (const f of v.fish) { const k = `${s.river.id}|${f}`; (told.get(k) ?? told.set(k, []).get(k)!).push(v); }
+  }
+  for (const [k, vs] of told) {
+    const [id, fish] = k.split("|");
+    add(id, speciesOf(fish)[0], `described at ${vs.length} DNR Trout Trails access point${vs.length > 1 ? "s" : ""}, e.g. ${vs[0].place}: "${vs[0].text.slice(0, 260)}"`, 4);
   }
   const caught = new Map<string, Survey[]>();
   for (const v of surveys()) {
@@ -339,13 +365,13 @@ function auditPages(only: string[]) {
 
 /* ---------------- missing ---------------- */
 
-interface Candidate { key: string; names: Map<string, number>; counties: Set<string>; ids: Set<number>; plants: Plant[]; surveys: Survey[]; listed: Listed[]; marks: Mark[] }
+interface Candidate { key: string; names: Map<string, number>; counties: Set<string>; ids: Set<number>; plants: Plant[]; surveys: Survey[]; listed: Listed[]; trails: Trail[]; marks: Mark[] }
 
 function auditMissing(top: number) {
   const all: Candidate[] = [];
   const open = (key: string, name: string, county: string, has: (c: Candidate) => boolean = () => false) => {
     let c = all.find((x) => x.key === key && (x.counties.has(county) || has(x)));
-    if (!c) all.push((c = { key, names: new Map(), counties: new Set(), ids: new Set(), plants: [], surveys: [], listed: [], marks: [] }));
+    if (!c) all.push((c = { key, names: new Map(), counties: new Set(), ids: new Set(), plants: [], surveys: [], listed: [], trails: [], marks: [] }));
     c.names.set(name, (c.names.get(name) ?? 0) + 1);
     if (county) c.counties.add(county);
     return c;
@@ -353,6 +379,7 @@ function auditMissing(top: number) {
   for (const p of plants()) if (isStream(p.water)) { const c = open(nameKey(p.water)!, p.water, p.county, (x) => x.ids.has(p.watersId)); c.ids.add(p.watersId); c.plants.push(p); }
   for (const v of surveys()) if (v.name) open(nameKey(v.name)!, v.name, v.county, (x) => x.surveys.some((w) => km(v, w) < 15)).surveys.push(v);
   for (const w of betterWaters()) if (isStream(w.water) && w.fish.some((f) => /trout|salmon|steelhead/i.test(f))) open(nameKey(w.water)!, w.water, w.county).listed.push(w);
+  for (const v of trails()) if (isStream(v.name)) open(nameKey(v.name)!, v.name, v.county, (x) => x.surveys.some((w) => km(v, w) < 15)).trails.push(v);
   for (const m of marks()) if (isStream(m.name)) open(nameKey(m.name)!, m.name, m.county, (x) => m.lat !== undefined && x.surveys.some((w) => km(m as Spot, w) < 15)).marks.push(m);
 
   const siteIds = new Set(Object.values(STOCKING_WATERS).flat().map((w) => w.watersId));
@@ -360,6 +387,7 @@ function auditMissing(top: number) {
     [...c.ids].some((id) => siteIds.has(id)) ||
     site.some((s) => s.keys.has(c.key) && [...c.counties].some((x) => s.counties.has(x))) ||
     c.surveys.some((v) => pagesAt(c.key, v).length > 0) ||
+    c.trails.some((v) => pagesAt(c.key, v).length > 0) ||
     c.marks.some((m) => m.lat !== undefined && pagesAt(c.key, m as Spot).length > 0);
 
   const rows = all.filter((c) => !onSite(c)).map((c) => {
@@ -372,7 +400,7 @@ function auditMissing(top: number) {
     const listed = [...new Set(c.listed.flatMap((l) => l.fish).filter((f) => /trout|salmon|steelhead/i.test(f)))];
     const blue = c.marks.some((m) => m.kind === "blue-ribbon");
     const gear = [...new Set(c.marks.filter((m) => m.kind === "gear").map((m) => m.detail))];
-    const score = (blue ? 6 : 0) + (gear.length ? 3 : 0) + (listed.length ? 4 : 0) + Math.min(3, total / 10) + (last >= YEAR - 15 ? 1 : 0) + Math.min(3, sites / 3) + (newest >= 1985 ? 1 : 0);
+    const score = (blue ? 6 : 0) + (gear.length ? 3 : 0) + (c.trails.length ? 5 : 0) + (listed.length ? 4 : 0) + Math.min(3, total / 10) + (last >= YEAR - 15 ? 1 : 0) + Math.min(3, sites / 3) + (newest >= 1985 ? 1 : 0);
     const name = [...c.names].sort((a, b) => b[1] - a[1])[0][0];
     const stem = c.key.split("|")[1];
     const related = site.filter((s) => s.keys.has(c.key) || (c.key.split("|")[0] && [...s.keys].some((k) => k.split("|")[1] === stem))).map((s) => s.river.id);
@@ -381,20 +409,22 @@ function auditMissing(top: number) {
       name, counties: [...c.counties].sort(), score: Number(score.toFixed(1)), watersIds: [...c.ids],
       flyWater: [...(blue ? ["former DNR Blue Ribbon stream"] : []), ...gear],
       betterWaters: listed,
-      statePlants: total ? { plants: total, first: Math.min(...state.map((p) => p.first)), last, fish: [...new Set(state.map((p) => p.fish))] } : null,
+      trails: c.trails.map((v) => `${v.place}: ${v.text}`),
+      statePlants: total ? { by: [...new Set(state.map((p) => p.by))], plants: total, first: Math.min(...state.map((p) => p.first)), last, fish: [...new Set(state.map((p) => p.fish))] } : null,
       privatePlantsOnly: !total && c.plants.some((p) => p.isPrivate),
       wildLead: wild.length ? { records: wild.length, sites, years: span(wild.map((v) => v.year)), fish: [...new Set(wild.map((v) => v.fish))], neverPlanted: !c.plants.some((p) => p.fish === "Brook trout" || p.fish === "Brown trout") } : null,
       where: wild[0] ? { lat: wild[0].lat, lon: wild[0].lon } : null,
       related,
       decided: out ? `${out.date}: ${out.reason}` : null,
     };
-  }).filter((r) => r.flyWater.length || r.betterWaters.length || r.statePlants || r.wildLead).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  }).filter((r) => r.flyWater.length || r.betterWaters.length || r.trails.length || r.statePlants || r.wildLead).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
 
   const line = (r: (typeof rows)[number]) =>
     `- **${r.name}** (${r.counties.join(", ") || "county unknown"}), score ${r.score}: ${[
       ...r.flyWater,
       r.betterWaters.length ? `DNR list: ${r.betterWaters.join(", ")}` : "",
-      r.statePlants ? `state plants ${r.statePlants.first}-${r.statePlants.last} (${r.statePlants.plants}: ${r.statePlants.fish.join(", ")})` : r.privatePlantsOnly ? "private plants only" : "no trout plants since 1979",
+      r.trails.length ? `${r.trails.length} DNR Trout Trails access point${r.trails.length > 1 ? "s" : ""}: "${r.trails[0].slice(0, 220)}"` : "",
+      r.statePlants ? `${r.statePlants.by.map((b) => b.replace(/ Plant$/, "").toLowerCase()).join(" and ")} plants ${r.statePlants.first}-${r.statePlants.last} (${r.statePlants.plants}: ${r.statePlants.fish.join(", ")})` : r.privatePlantsOnly ? "private plants only" : "no trout plants since 1979",
       r.wildLead ? `surveys ${r.wildLead.years}: ${r.wildLead.fish.join(" and ")} at ${r.wildLead.sites} site${r.wildLead.sites > 1 ? "s" : ""}${r.wildLead.neverPlanted ? ", never planted since 1979" : ""}` : "",
     ].filter(Boolean).join("; ")}`;
   const undecided = rows.filter((r) => !r.decided && !r.related.length);

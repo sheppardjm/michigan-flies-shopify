@@ -5,6 +5,11 @@
   ],
   "keptOff": [
     { "riverId": "elk-river", "species": ["coho", "pink-salmon", "brook-trout"], "date": "2026-12-23", "reason": "No source names coho or pinks in the river, and the DNR's brook trout listing does not say which side of the dam. The page says so in a note." },
-    { "riverId": "cedar-river-antrim", "species": ["arctic-grayling"], "date": "2026-12-23", "reason": "Planted 1987 and 1988 and gone within months. Told in the page's story." }
+    { "riverId": "cedar-river-antrim", "species": ["arctic-grayling"], "date": "2026-12-23", "reason": "Planted 1987 and 1988 and gone within months. Told in the page's story." },
+    { "riverId": "big-sable-above-hamlin", "species": ["coho", "chinook"], "date": "2026-12-23", "reason": "The owner: coho do not get above the dam on the Big Sable. The DNR's list puts Chinook below Hamlin Lake." },
+    { "riverId": "big-sable-below-hamlin", "species": ["brown-trout"], "date": "2026-12-23", "reason": "The DNR's list puts browns above Hamlin Lake, where the other page has them." },
+    { "riverId": "st-marys-rapids", "species": ["brown-trout"], "date": "2026-12-23", "reason": "Recent plants were mostly for a kids' fishing pond, not the rapids." },
+    { "riverId": "au-sable-south-branch", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "The DNR lists rainbows for the Au Sable in Crawford County, but its South Branch access-point write-ups name only brook and brown trout." },
+    { "riverId": "rifle", "species": ["rainbow-trout"], "date": "2026-12-23", "reason": "The DNR means the steelhead already on the page." }
   ]
 }
