@@ -676,6 +676,17 @@ const raw: z.input<typeof RiverList> = [
     locale: "Grayling and Kalkaska, Crawford and Kalkaska Counties",
     character:
       "It fishes like a big spring creek. The water comes clear out of sandy soils and runs over gravel riffles and beds of sand and silt. Browns and brook trout own it, with occasional rainbows. April brings early black stones. Late April to mid-May brings Hendricksons mixed with black caddis. May-June is Sulphurs, tan caddis, March Browns, Black Quills, Yellow Sallies and mahoganies, then June has Brown Drakes, Isonychia and the Hex, which is the one people drive for. July-August turns to Tricos, olive caddis and Cahills. BWOs in 16-22 are fishable year-round.",
+    notes: [
+      {
+        title: "Floating below CCC Bridge",
+        paragraphs: [
+          "The upper 30 miles are for wading. Below that Dan Coppersmith says to float it, in a canoe or a small boat. He says trout of three and four pounds are common in the middle river. There aren't a lot of them, but they are big. On a September 14 his partner hooked one at the boat launch that looked like an 18 inch rainbow, and lost it.",
+          "Cast while you drift. When a spot looks better than the rest, anchor and wade it. There are a lot of miles down there, and he knows people who take a tent and spend three days at it.",
+          "Try the small creeks where they come in. He stopped at one he thought was Ham Creek, though he titled the video Hopkins Creek. Both come in along there. Both are Type 1 trout streams and close after September 30.",
+        ],
+        sources: [COPPERSMITH_RIVERS.manistee, S.dnrRegsLayer],
+      },
+    ],
     sections: [
       {
         name: "Headwaters to Co. Rd. 612",
@@ -711,7 +722,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.currentWorks, SHOP.northernAngler, SHOP.schmidt, SHOP.hawkins],
-    sources: [S.digest2026, S.cwUpperManistee, S.cwChart, S.hexHub, S.tntCharts, S.mdnrBrown],
+    sources: [S.digest2026, S.cwUpperManistee, S.cwChart, S.hexHub, S.tntCharts, S.mdnrBrown, S.dnrRegsLayer, COPPERSMITH_RIVERS.manistee],
   },
   {
     id: "manistee-below-tippy",

@@ -55,6 +55,9 @@ export const COPPERSMITH_RIVERS = {
   paintMain: { title: "Dan Coppersmith, Fishing the Paint River (video)", url: "https://www.youtube.com/watch?v=Pwq6sH7KO5g", year: 2025 },
   silverCreek: { title: "Dan Coppersmith, Fishing Silver Creek (video)", url: "https://www.youtube.com/watch?v=96OT4rrfQxI", year: 2026 },
   eastBranchTahquamenon: { title: "Dan Coppersmith, Fishing the East Branch Tahquamenon River (video)", url: "https://www.youtube.com/watch?v=0bYNPs5CHy8", year: 2022 },
+  manistee: { title: "Dan Coppersmith, Fishing the Manistee River and Hopkins Creek (video)", url: "https://www.youtube.com/watch?v=BAU8QWyJc_0", year: 2022 },
+  indian: { title: "Dan Coppersmith, Fly Fishing the Indian River (video)", url: "https://www.youtube.com/watch?v=B93vDZbn3Qo", year: 2022 },
+  pineChippewa: { title: "Dan Coppersmith, Fishing the Pine River in Michigan U.P. (video)", url: "https://www.youtube.com/watch?v=A8yIDqhP8O4", year: 2023 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
 const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
@@ -264,10 +267,30 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
     sources: [D.recommended],
   },
   "indian-river": {
+    character:
+      "A brown trout river that runs through the Hiawatha National Forest to Indian Lake and the Manistique. It is a Wild and Scenic River and a popular canoe route. The DNR has planted small browns every year since 1979, and some get very big. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "Below the trout water, about where the river reaches Indian Lake",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Not classified as trout water on the DNR's map layer, and open all year. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 8 in.",
+      },
+    ],
+    notes: [
+      {
+        title: "Where the big browns are",
+        paragraphs: [
+          "Dan Coppersmith says the best of it runs from the mouth of the Little Indian down to the County Road 449 bridge. There are springs, deep holes and a lot of wood, and big browns live there. He says some go over 24 inches, and that catching one takes more skill than he has. The DNR says most browns run to 12 inches at the Forest Service campground and the mouth of Delias Run, with some to 20.",
+          "You can wade it, but the depth makes trouble in places. A canoe would cover more water, and parts of the river are cleared regularly for canoes. It is not known for fast fishing. He went on a June 2 and never moved a big one, but he saw a lot of the little planted browns.",
+        ],
+        sources: [COPPERSMITH_RIVERS.indian, D.trails],
+      },
+    ],
     species: [
       { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "B", notes: "The DNR describes them at five access points, up to 11 inches. Months are the open season." },
     ],
-    sources: [D.trails, D.recommended],
+    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.indian],
   },
   "kearsley-creek": {
     species: [

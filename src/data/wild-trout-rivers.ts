@@ -626,6 +626,16 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     centroid: { lat: 46.2291, lon: -84.8742 },
     locale: "Raco and Rudyard, Chippewa County",
     character: `A wild brook trout river in the national forest south of Raco that grows into a steelhead and salmon river on its way to Lake Huron. The upper water is 15 to 20 feet wide and 2 to 4 feet deep, full of logs and overhanging brush. Walleye and perch take over near the mouth. ${NO_CHART}`,
+    notes: [
+      {
+        title: "Getting to it",
+        paragraphs: [
+          "The upper river is hard to fish. Dan Coppersmith tried it on a May 17, in a late spring, and found steelhead still there, too big for the rod he had. Then the brush closed in and the trail quit. His second spot was no better. He drove farther downstream, found room to cast, and lost a nice brook trout.",
+          "The forest roads out here are deep sand. He says not to try them without four wheel drive.",
+        ],
+        sources: [COPPERSMITH_RIVERS.pineChippewa],
+      },
+    ],
     sections: [
       { name: "Upper river and the North Pine", regulation: "general", notes: TYPE1 },
       { name: "Lower river to Lake Huron", regulation: "general", openAllYear: true, notes: TYPE4 },
@@ -636,7 +646,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "steelhead", months: [4, 5], origin: "wild", confidence: "B", notes: "Adults and young fish in the upper river, per the DNR. The months are our estimate from the spring run on nearby rivers." },
       { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list. Run months are estimated from nearby rivers." },
     ],
-    sources: [S.pineTrail, S.trails, S.stocking, S.regs, S.waters],
+    sources: [S.pineTrail, COPPERSMITH_RIVERS.pineChippewa, S.trails, S.stocking, S.regs, S.waters],
   },
   {
     ...BLANK,
