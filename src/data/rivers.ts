@@ -458,6 +458,16 @@ const raw: z.input<typeof RiverList> = [
     locale: "Grayling, Crawford County",
     character:
       "The main stream runs over sand and gravel on groundwater, with browns, rainbows and brook trout in the pools, runs and riffles. The Burton's Landing to Wakeley Bridge reach is the state's flagship flies-only, no-kill water, and the northern Lower Peninsula baseline for every Michigan hatch chart, so every other river gets called early or late because of this one. Hendricksons open the season from the last week of April. Then come Sulphurs, Brown Drakes, Isonychia and a Hex peak of June 20-28, with White Flies at dusk from mid-August and Tricos July through September.",
+    notes: [
+      {
+        title: "Loved to death",
+        paragraphs: [
+          "Dan Coppersmith fished the main stream between Grayling and the South Branch on a September 15. There is a good amount of public access and you can wade it. He says it is best fished from a canoe, and there are plenty of outfitters to rent you one.",
+          "He got a couple of small trout. At the end of the day he met a man of about 70 who had fished here as a teenager and used to go home with six browns between 17 and 24 inches. That day the man had a couple of small ones too. He said the stream is loved to death. Coppersmith says he doesn't know the river well enough to say so himself. He also says that next time he will probably fish the smaller streams nearby.",
+        ],
+        sources: [COPPERSMITH_RIVERS.auSable],
+      },
+    ],
     sections: [
       {
         name: "Burton's Landing to South Wakeley Bridge Rd. (Holy Waters, 9.0 mi)",
@@ -500,7 +510,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.gates, SHOP.gatesFlyShop, SHOP.oldAuSable, SHOP.streamside, SHOP.bettsAuSable, SHOP.jaredMorton],
-    sources: [S.digest2026, S.oldAuSableRivers, S.oldAuSableHatches, S.hexHub, S.mfgAuSable, S.fffAuSable, S.riverReportsAuSable, S.trails, S.gatesChart, S.mdnrBrown],
+    sources: [S.digest2026, S.oldAuSableRivers, S.oldAuSableHatches, S.hexHub, S.mfgAuSable, S.fffAuSable, S.riverReportsAuSable, S.trails, S.gatesChart, S.mdnrBrown, COPPERSMITH_RIVERS.auSable],
   },
   {
     id: "au-sable-north-branch",

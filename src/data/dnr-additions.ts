@@ -60,6 +60,8 @@ export const COPPERSMITH_RIVERS = {
   pineChippewa: { title: "Dan Coppersmith, Fishing the Pine River in Michigan U.P. (video)", url: "https://www.youtube.com/watch?v=A8yIDqhP8O4", year: 2023 },
   northPine: { title: "Dan Coppersmith, Fishing the North Branch Pine River (video)", url: "https://www.youtube.com/watch?v=DYRDxD8H0VA", year: 2023 },
   auTrain: { title: "Dan Coppersmith, Fishing the Au Train River (video)", url: "https://www.youtube.com/watch?v=ZYjhkSD0DRE", year: 2023 },
+  auSable: { title: "Dan Coppersmith, Fishing the Au Sable River in Michigan (video)", url: "https://www.youtube.com/watch?v=oyVrpWrmEt0", year: 2023 },
+  sturgeonDelta: { title: "Dan Coppersmith, Fishing the Sturgeon River in Michigan U.P. East (video)", url: "https://www.youtube.com/watch?v=v-4rmbf1CXA", year: 2024 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
 const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
@@ -404,12 +406,32 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
     sources: [D.recommended],
   },
   "sturgeon-river-delta": {
+    character:
+      "A big, tea-colored stream that runs south through the Hiawatha National Forest to Big Bay de Noc. The DNR describes the middle river as shallow riffles and rapids over bedrock and boulders, about 65 feet wide, with few pools over 4 feet deep. The DNR plants brown trout every year. Steelhead and salmon come up from Lake Michigan. There are several Sturgeon Rivers in Michigan, and this is the Delta County one. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "County Road 442 bridge upstream, about 10 miles",
+        regulation: "general",
+        notes: "Type 1 on the DNR's map layer. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in. The distance is ours, in a straight line.",
+      },
+    ],
+    notes: [
+      {
+        title: "Room to cast",
+        paragraphs: [
+          "Dan Coppersmith says this is a great place to cast a 9 foot 5 weight. The river is big, there are a number of access points, and the fishing pressure is usually low. He was there on a May 31.",
+          "The river gets a bit warm in summer. He thinks the trout go up into the small tributaries to get cool, and there are many of them. Mormon Creek is one, and it is known for brook trout. The DNR says some brook trout hold near Eighteen Mile Creek.",
+          "The DNR says most of the browns run 7 to 10 inches at the Flowing Well campground, with some to 13. Up at County Road 442 a few go 12 to 16.",
+        ],
+        sources: [COPPERSMITH_RIVERS.sturgeonDelta, D.trails],
+      },
+    ],
     species: [
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Adults at two access points, per the DNR. Run months are estimated from nearby rivers." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "C", notes: "Some near Eighteen Mile Creek, per the DNR." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
     ],
-    sources: [D.trails, D.recommended],
+    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.sturgeonDelta],
   },
   "swan-creek": {
     species: [
