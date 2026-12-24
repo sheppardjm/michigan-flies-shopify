@@ -6,7 +6,7 @@ export function HeroLockup() {
     <div className="hero-lockup">
       <TroutLogo className="hero-lockup-mark" priority />
       <h1 className="wordmark hero-lockup-name">Michigan Flies</h1>
-      <p className="hero-lockup-line">Scientifically selected and hand-tied for Great Lakes State rivers</p>
+      <p className="hero-lockup-line">Hand-tied for Michigan rivers. The fish have the final say.</p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { normalize, searchSite } from "./search";
+import { normalize } from "./normalize";
+import { searchSite } from "./search";
 
 const hrefs = (q: string) => searchSite(q).map((r) => r.href);
 

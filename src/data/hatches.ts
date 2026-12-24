@@ -100,7 +100,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The first of the Au Sable's Big Five, starting the last week of April and peaking the first two weeks of May on the northern rivers. Duns emerge mid-afternoon (roughly 2-5 pm on the Au Sable) for one to two hours, and spinners return to the riffles late afternoon to dusk, often compressed into a half hour; cool evenings push the spinner fall to the next morning. Fish a Pheasant Tail or dark-wingcase nymph before the hatch, then an emerger or Regan's Hendrickson Parachute (#14) during it, and a rusty spinner at dusk. The male dun is the darker Red Quill, tied a size smaller.",
+      "The first of the Au Sable's Big Five, and the one that gets people out of the house. It starts the last week of April and peaks the first two weeks of May on the northern rivers. Duns emerge mid-afternoon (roughly 2-5 pm on the Au Sable) for one to two hours. Spinners return to the riffles late afternoon to dusk, often in a half hour, and a cool evening pushes the spinner fall to the next morning. Fish a Pheasant Tail or dark-wingcase nymph before the hatch, then an emerger or Regan's Hendrickson Parachute (#14) during it, and a rusty spinner at dusk. The male dun is the darker Red Quill, tied a size smaller.",
     sources: [
       TRAILS_TO_TROUT,
       OLD_AU_SABLE,
@@ -148,7 +148,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The second of the Au Sable's Big Five and the bread-and-butter afternoon hatch of late May and June on the northern rivers, with dense hatches on the Pere Marquette that create selective risers in slow glides and tail-outs. Emergence is sporadic through the day with an afternoon-to-evening peak, and spinners drop at sunset. Trout routinely refuse duns during this hatch, so emergers and rusty spinners outfish dun patterns; carry pale yellow, orange and olive shades because body color varies. On the Muskegon and Pere Marquette the hatch runs a size smaller and continues through July.",
+      "The second of the Au Sable's Big Five and the steady afternoon hatch of late May and June on the northern rivers. On the Pere Marquette it comes thick, and the trout in the slow glides and tail-outs get particular. Bugs come off here and there through the day with an afternoon-to-evening peak, and spinners drop at sunset. Trout routinely refuse duns during this hatch. Fish emergers and rusty spinners instead, and carry pale yellow, orange and olive, because body color varies. On the Muskegon and Pere Marquette the hatch runs a size smaller and continues through July.",
     sources: [
       TRAILS_TO_TROUT,
       {
@@ -188,7 +188,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The smaller, later sulphur, called the Pale Evening Dun on Michigan charts because it emerges from about 8 pm into darkness in June and early July. It follows or overlaps the larger E. invaria on the same riffles, so when trout start refusing your #14 sulphur in late June, drop to a #18 in the same pale yellow. On the Muskegon it runs #18-20; the Au Sable shops describe it as a miniature eastern sulphur with creamy yellow bodies shading to olive or orange. Fish a low-riding emerger or a CDC dun at dusk and a rusty spinner as it gets dark.",
+      "The smaller, later sulphur. Michigan charts call it the Pale Evening Dun, because it emerges from about 8 pm into darkness in June and early July. It follows or overlaps the larger E. invaria on the same riffles. So when trout start refusing your #14 sulphur in late June, drop to a #18 in the same pale yellow. On the Muskegon it runs #18-20. The Au Sable shops describe it as a miniature eastern sulphur, with creamy yellow bodies shading to olive or orange. Fish a low-riding emerger or a CDC dun at dusk and a rusty spinner as it gets dark and you can no longer see either one.",
     sources: [
       TRAILS_TO_TROUT,
       {
@@ -219,7 +219,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The longest-running mayfly on the Michigan calendar, from mid-April through late October, with the biggest brood the first week of May, a second in mid-June and a third in September. Duns come off midday to mid-afternoon and are best on gray, drizzly days; the tailwaters below Croton and Tippy dams keep BWOs going through the winter. Fish a #18-20 CDC or Sparkle Dun for risers, a Pheasant Tail or olive nymph before and between hatches, and a rusty olive spinner in the evening. Sizes shrink through the season, so carry #16 in spring and #20-22 in fall.",
+      "The longest-running mayfly on the Michigan calendar, from mid-April through late October. The biggest brood comes the first week of May, a second in mid-June and a third in September. Duns come off midday to mid-afternoon and like it best on gray, drizzly days, so they suit Michigan. The tailwaters below Croton and Tippy dams keep BWOs going through the winter. Fish a #18-20 CDC or Sparkle Dun for risers, a Pheasant Tail or olive nymph before and between hatches, and a rusty olive spinner in the evening. They shrink through the season. Carry #16 in spring and #20-22 in fall.",
     sources: [
       TRAILS_TO_TROUT,
       MOTOR_CITY,
@@ -258,7 +258,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The tiny summer and fall olives that sit alongside the standard Baetis and are easy to mistake for midges until you look closely. On the Muskegon they emerge and fall as spinners in the evening from midsummer through November, and trout keying on them demand #24-26 flies on 7X. Fish a sparse CDC emerger or a no-hackle in the film, and switch to a tiny rusty or olive spinner as the light goes. On the northern rivers they matter most from late May through August.",
+      "The tiny summer and fall olives that sit alongside the standard Baetis. You will take them for midges until you look closely. On the Muskegon they emerge and fall as spinners in the evening from midsummer through November, and trout keying on them demand #24-26 flies on 7X. Bring your good glasses. Fish a sparse CDC emerger or a no-hackle in the film, and switch to a tiny rusty or olive spinner as the light goes. On the northern rivers they matter most from late May through August.",
     sources: [TRAILS_TO_TROUT, GRAY_DRAKE_LODGE, SUPERIOR_FLIES],
   },
   {
@@ -280,7 +280,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "A small dark mayfly that comes off midday in the same late-April to mid-May window as the Hendrickson, and is often the reason trout ignore your #14 Hendrickson. Duns emerge slowly in slower water and eddies, so a #18 dark-bodied parachute or a mahogany emerger fished on the edges of the current is the play. The species runs sporadically into July; on the Boardman anglers report about six weeks of Blue Quills from mid-May. Fish a small dark Pheasant Tail before the hatch and a rusty spinner in the afternoon.",
+      "A small dark mayfly that comes off midday in the same late-April to mid-May window as the Hendrickson. It is often the reason trout ignore your #14 Hendrickson. Duns emerge slowly in slower water and eddies, so fish a #18 dark-bodied parachute or a mahogany emerger on the edges of the current. The species runs sporadically into July, and on the Boardman anglers report about six weeks of Blue Quills from mid-May. Fish a small dark Pheasant Tail before the hatch and a rusty spinner in the afternoon.",
     sources: [
       TRAILS_TO_TROUT,
       MOTOR_CITY,
@@ -313,7 +313,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "A large, very dark spring mayfly that emerges midday and early afternoon by crawling out on shore or popping through the surface in slow water, so the hatch is scattered rather than a blanket. It overlaps the Hendrickson and the Upper Manistee lists black quills among its May-June hatches. Trout take it best as a low-floating emerger or a #12 dark parachute; the Borcher's Drake, a Michigan pattern, was tied for this bug and for Isonychia spinners. Nymphs migrate toward slow bank water before emergence, so drift a dark nymph along the edges.",
+      "A large, very dark spring mayfly. It emerges midday and early afternoon, crawling out on shore or popping through the surface in slow water, so the hatch is scattered and never a blanket. It overlaps the Hendrickson, and the Upper Manistee lists black quills among its May-June hatches. Trout take it best as a low-floating emerger or a #12 dark parachute. The Borcher's Drake, a Michigan pattern, was tied for this bug and for Isonychia spinners. Nymphs migrate toward slow bank water before emergence, so drift a dark nymph along the edges.",
     sources: [
       TRAILS_TO_TROUT,
       MOTOR_CITY,
@@ -344,7 +344,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "A fast-water clinging mayfly that shows on Michigan charts from late May into July on the northern rivers and about May 10 on the Muskegon. Epeorus duns often shed the nymphal shuck on the bottom and rise as winged adults, so a soft-hackle or wet fly swung through the riffles at hatch time can outfish a dry. When duns are on the water, a #12-14 gray-bodied parachute or Comparadun fished through pocket water is standard. Duns show on warm afternoons and into early evening.",
+      "A mayfly that clings to rock in fast water. It shows on Michigan charts from late May into July on the northern rivers and about May 10 on the Muskegon. Epeorus duns often shed the nymphal shuck on the bottom and rise as winged adults, so a soft-hackle or wet fly swung through the riffles at hatch time can outfish a dry. When duns are on the water, fish a #12-14 gray-bodied parachute or Comparadun through the pocket water. Duns show on warm afternoons and into early evening.",
     sources: [TRAILS_TO_TROUT, GRAY_DRAKE_LODGE, SUPERIOR_FLIES],
   },
   {
@@ -370,7 +370,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "A big mottled-wing clinger that hatches sporadically from mid-May into July, late morning through evening with a mid-afternoon peak, rather than in dense flurries. Duns take a long time to get off the water in the riffles, which makes them a good target for a #10-12 parachute or Comparadun drifted through fast water and along seams. Nymphs are flat clingers on cobble; a March Brown or Hare's Ear nymph fished in the riffles before the hatch works. Ignore aggregator charts that start this hatch in March; no Michigan shop supports that.",
+      "A big mottled-wing clinger that hatches sporadically from mid-May into July, late morning through evening with a mid-afternoon peak. It doesn't come in flurries. You get one, and then you wait. Duns take a long time to get off the water in the riffles, and that is your chance: a #10-12 parachute or Comparadun drifted through fast water and along seams. Nymphs are flat and hold to cobble, and a March Brown or Hare's Ear nymph fished in the riffles before the hatch works. Ignore aggregator charts that start this hatch in March. No Michigan shop supports that.",
     sources: [
       TRAILS_TO_TROUT,
       {
@@ -403,7 +403,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The large olive mayfly of late May on the Trails to Trout chart, hatching midday to late afternoon and peaking in the second half of May on the northern rivers. It is a much bigger bug than the Baetis olives, so when trout refuse a #18 BWO in late May try a #10-12 olive parachute or Comparadun. A robust olive nymph dead-drifted in the riffles works before the hatch. Treat the species identity as unconfirmed; only the size, color and window are documented.",
+      "The large olive mayfly of late May on the Trails to Trout chart, hatching midday to late afternoon and peaking in the second half of May on the northern rivers. It is a much bigger bug than the Baetis olives. When trout refuse a #18 BWO in late May, try a #10-12 olive parachute or Comparadun. A robust olive nymph dead-drifted in the riffles works before the hatch. Treat the species identity as unconfirmed. The size, color and window are documented, and nothing else is.",
     sources: [TRAILS_TO_TROUT, GRAY_DRAKE_LODGE, SUPERIOR_FLIES],
   },
   {
@@ -424,7 +424,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The pale summer clinger of June through mid-August, coming off in the afternoon and evening on the Upper Manistee, Au Sable and Muskegon. Hatches are scattered rather than heavy, so the Light Cahill is often a searching pattern: a #12-14 cream parachute fished through riffles and pocket water on summer evenings. Spinners fall at dusk over the riffles. A Robert's Yellow Drake covers Cahills, Sulphurs and Brown Drakes in one Michigan pattern.",
+      "The pale summer clinger of June through mid-August, coming off in the afternoon and evening on the Upper Manistee, Au Sable and Muskegon. The hatches are scattered and seldom heavy, so the Light Cahill is often a fly for looking around with: a #12-14 cream parachute through riffles and pocket water on summer evenings. Spinners fall at dusk over the riffles. A Robert's Yellow Drake covers Cahills, Sulphurs and Brown Drakes in one Michigan pattern.",
     sources: [
       TRAILS_TO_TROUT,
       CURRENT_WORKS_MANISTEE,
@@ -453,7 +453,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "Michigan's signature spinner-only hatch: nymphs crawl out on shore to emerge, so the dun stage is not imitated and the whole game is the dusk spinner fall over riffled water. Most important on the Pere Marquette and Muskegon, where spinner flights occur every evening from the third week of May into July, but Gray Drakes occur on most Michigan trout streams including the Boardman and Pine. Fish Ed McCoy's Real McCoy Gray Drake Spinner or a slim-tied #10-12 Adams from 7 pm to dark, and watch for trout targeting mating doubles. Swim a gray Siphlonurus nymph through slow water near wood earlier in the day.",
+      "Michigan's own spinner-only hatch. The nymphs crawl out on shore to emerge, so nobody bothers with the dun, and the whole thing is the dusk spinner fall over riffled water. It matters most on the Pere Marquette and Muskegon, where spinner flights occur every evening from the third week of May into July, but Gray Drakes occur on most Michigan trout streams, including the Boardman and Pine. Fish Ed McCoy's Real McCoy Gray Drake Spinner or a slim-tied #10-12 Adams from 7 pm to dark, and watch for trout taking mating doubles. Swim a gray Siphlonurus nymph through slow water near wood earlier in the day.",
     sources: [
       {
         title: "Hawkins Outfitters, Gray Drake",
@@ -491,7 +491,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The third of the Au Sable's Big Five: short-lived, blizzard-like hatches from about 8 pm to midnight in the first half of June on the northern rivers, late May on the Pere Marquette and Muskegon. Each reach gets three to seven nights before the hatch moves upstream, so the trick is being on the right stretch. Duns emerge at dusk and the spinner fall into darkness is the best fishing; Brown Drakes and Sulphurs drive the evening rise on the South Branch. Fish a #10 Brown Drake dun or spinner, or a Robert's Yellow Drake, and a burrowing-nymph pattern over sand and silt before dark.",
+      "The third of the Au Sable's Big Five, and the easiest to miss. It comes like a blizzard from about 8 pm to midnight in the first half of June on the northern rivers, late May on the Pere Marquette and Muskegon. Each reach gets three to seven nights before the hatch moves upstream, so you have to be on the right stretch, and usually it was last night. Duns emerge at dusk, and the spinner fall into darkness is the best fishing. Brown Drakes and Sulphurs drive the evening rise on the South Branch. Fish a #10 Brown Drake dun or spinner, or a Robert's Yellow Drake, and a burrowing-nymph pattern over sand and silt before dark.",
     sources: [
       TRAILS_TO_TROUT,
       OLD_AU_SABLE,
@@ -539,7 +539,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "S",
     regions: [],
     description:
-      "Michigan's biggest hatch and the last of the Au Sable's Big Five: 4-8 duns emerging in the dark from silt banks on muggy nights from about 10 pm, with spinner falls one to three nights after the first duns. Peak on the Au Sable Holy Water is June 20-28 (Mio Trophy Water is the classic Hex water), Manistee June 25-July 5, Pere Marquette June 10-25, Muskegon tailwater June 8-20, and the U.P. two to three weeks later (Superior Flies peak July 5-21). Fish a Hex dun or spinner such as Robert's Yellow Drake, McCoy's All Day Dun or a Boondoggle Hex on a short 6-foot 2X leader, and a Hex wiggle nymph or Spring Wiggler year-round; trout in prime habitat may see up to 2,000 nymphs a day outside the hatch. Watch water temperature from June 10 and expect the hatch within days once the Au Sable holds 62-65 F.",
+      "Michigan's biggest hatch and the last of the Au Sable's Big Five: 4-8 duns coming up in the dark from silt banks on muggy nights from about 10 pm, with spinner falls one to three nights after the first duns. You stand in the mud in the dark and listen. Peak on the Au Sable Holy Water is June 20-28 (Mio Trophy Water is the classic Hex water), Manistee June 25-July 5, Pere Marquette June 10-25, Muskegon tailwater June 8-20, and the U.P. two to three weeks later (Superior Flies peak July 5-21). Fish a Hex dun or spinner such as Robert's Yellow Drake, McCoy's All Day Dun or a Boondoggle Hex on a short 6-foot 2X leader, and a Hex wiggle nymph or Spring Wiggler year-round. Trout in prime habitat may see up to 2,000 nymphs a day outside the hatch. Watch water temperature from June 10 and expect the hatch within days once the Au Sable holds 62-65 F.",
     sources: [
       {
         title: "Animal Diversity Web, Hexagenia limbata",
@@ -594,7 +594,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The fourth of the Au Sable's Big Five, with a June peak and a second September peak that gives some of the best fall dry-fly fishing. Nymphs are strong swimmers in fast cobble water and crawl out on rocks to emerge, leaving shucks on the stones, so a swum or stripped #10-12 Iso nymph is the primary fish-catcher, and the spinner fall in late evening over moderate current is the surface event. Fall duns often emerge midday and trout do take them on the water; a #12 Adams or Borcher's Drake covers the dun and spinner. Starts the first week of June on the Muskegon and runs sporadically to September.",
+      "The fourth of the Au Sable's Big Five. It peaks in June and again in September, and the second peak gives some of the best fall dry-fly fishing. Nymphs are strong swimmers in fast cobble water and crawl out on rocks to emerge, leaving their shucks on the stones. A swum or stripped #10-12 Iso nymph catches most of the fish, and the spinner fall in late evening over moderate current is the time for a dry. Fall duns often emerge midday, and trout do take them on the water. A #12 Adams or Borcher's Drake covers the dun and spinner. Starts the first week of June on the Muskegon and runs sporadically to September.",
     sources: [
       TRAILS_TO_TROUT,
       {
@@ -625,7 +625,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "An oddball June mayfly with an armored, humpbacked nymph and an extremely fat-bodied adult. Nymphs crawl out to emerge in late morning or midday, so the dun is rarely on the water; the fishable events are the crawling nymph near shore and the spinner fall at 8-9 pm. Standard slim spinner patterns fail because the natural is so stout; tie or buy a #16-18 spinner with a fat dubbed body. A minor hatch, but worth recognizing when trout refuse ordinary June patterns.",
+      "An odd June mayfly with an armored, humpbacked nymph and an extremely fat-bodied adult. It is not a handsome bug. Nymphs crawl out to emerge in late morning or midday, so the dun is rarely on the water. What you can fish is the crawling nymph near shore and the spinner fall at 8-9 pm. Standard slim spinner patterns fail because the natural is so stout. Tie or buy a #16-18 spinner with a fat dubbed body. A minor hatch, but worth knowing when trout refuse ordinary June patterns.",
     sources: [
       MOTOR_CITY,
       {
@@ -657,7 +657,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The tiny morning mayfly of late July through October, fished from 6 to 10 am when the spinner clouds drop onto flat water and pods of trout sip steadily. Duns hatch late evening or very early morning; the mid-morning spinner fall (roughly 9-11 am, keyed to warming air) is the event, and it runs daily for weeks on the Au Sable, Upper Manistee, Boardman and Pigeon, and on the Muskegon between the dam and Henning Park. Fish a #22-24 Trico spinner on 6X-7X, or a double-spinner pattern as the Muskegon guides do, with a long drag-free drift. September Tricos on the South Branch Au Sable are a reliable close to the season.",
+      "The tiny morning mayfly of late July through October, fished from 6 to 10 am, when the spinner clouds drop onto flat water and pods of trout sip steadily and pay you no attention. Duns hatch late evening or very early morning. The mid-morning spinner fall (roughly 9-11 am, keyed to warming air) is what you came for, and it runs daily for weeks on the Au Sable, Upper Manistee, Boardman and Pigeon, and on the Muskegon between the dam and Henning Park. Fish a #22-24 Trico spinner on 6X-7X, or a double-spinner pattern as the Muskegon guides do, with a long drag-free drift. September Tricos on the South Branch Au Sable are a reliable close to the season.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -692,7 +692,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The last big mayfly of the season: a burrowing mayfly that erupts at dusk from about August 14 through September on the Au Sable, Huron, White and Rifle rivers, with huge numbers emerging after dark. The event is compressed into about two hours; males molt to spinners in flight while females stay as duns, so a single cream-bodied, gray-winged pattern (White Wulff, White Parachute, White Comparadun #12-14) covers it. Bright white flies are inaccurate; the naturals are cream with light gray wings. Get in position before dark and expect a short, frantic rise.",
+      "The last big mayfly of the season. It burrows, and it erupts at dusk from about August 14 through September on the Au Sable, Huron, White and Rifle rivers, with huge numbers emerging after dark. It is all over in about two hours. Males molt to spinners in flight while females stay as duns, so a single cream-bodied, gray-winged pattern (White Wulff, White Parachute, White Comparadun #12-14) covers it. The name is wrong. The naturals are cream with light gray wings, and bright white flies are inaccurate. Get in position before dark and expect a short, frantic rise.",
     sources: [
       TRAILS_TO_TROUT,
       MOTOR_CITY,
@@ -726,7 +726,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The small dark mayfly that brings trout up on fall afternoons after the Tricos and before the season closes, mid-September through October on the Pere Marquette and, by the U.P. chart, into November farther north. Duns emerge in slower water and eddies during the warmest part of the day, when they overlap the fall Blue-Winged Olives; a #16-18 mahogany or rusty parachute solves the fish that refuse an olive. Fish a small dark nymph on the edges beforehand and a rusty spinner late in the afternoon. On the Upper Manistee, mahogany duns are also listed among the May-June hatches, where the Blue Quill record applies.",
+      "The small dark mayfly that brings trout up on fall afternoons, after the Tricos and before the season closes: mid-September through October on the Pere Marquette and, by the U.P. chart, into November farther north. Duns emerge in slower water and eddies during the warmest part of the day, which by then isn't saying much. They overlap the fall Blue-Winged Olives, and a #16-18 mahogany or rusty parachute takes the fish that refuse an olive. Fish a small dark nymph on the edges beforehand and a rusty spinner late in the afternoon. On the Upper Manistee, mahogany duns are also listed among the May-June hatches, where the Blue Quill record applies.",
     sources: [
       {
         title: "FlyFishFinder, Pere Marquette River hatches",
@@ -760,7 +760,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The small black caddis that comes off with the Hendricksons in late April and May on the Au Sable, Upper Manistee and Boardman, emerging midday and returning to lay eggs in the late afternoon and evening. Emergence is slow through the surface film, so a low-floating black emerger or a soft-hackle swung at midday usually beats a high-riding dry; in the evening a #18 black elk-hair or CDC caddis covers the egg-layers. Larvae drift heavily before the hatch and are bright yellow-orange, so a small orange or yellow larva works under an indicator. On the Muskegon the black caddis is extremely heavy from mid-May through June at dusk.",
+      "The small black caddis that comes off with the Hendricksons in late April and May on the Au Sable, Upper Manistee and Boardman. It emerges midday and comes back to lay eggs in the late afternoon and evening. It is slow getting through the surface film, so a low-floating black emerger or a soft-hackle swung at midday usually beats a high-riding dry. In the evening a #18 black elk-hair or CDC caddis covers the egg-layers. Larvae drift heavily before the hatch and are bright yellow-orange, so a small orange or yellow larva works under an indicator. On the Muskegon the black caddis is extremely heavy from mid-May through June at dusk.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -797,7 +797,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The spring caddis of late April through May, with intense but brief afternoon emergences and females that ride the water to lay eggs, which is why an egg-laying dry works so well. Look for larvae hanging on silk lines in fast rocky water before the hatch; a green-bodied caddis larva or a soft-hackle swung through the riffles takes fish as the pupae rise. During the hatch fish a #14-16 tan-winged, green-bodied elk-hair or X-caddis from 2 pm to dark. The chart window runs into July but the heavy hatches are the first weeks; the U.P. runs about two weeks behind.",
+      "The spring caddis of late April through May. It comes off hard in the afternoon and doesn't last, and the females ride the water to lay eggs, which is why an egg-laying dry works so well. Look for larvae hanging on silk lines in fast rocky water before the hatch. A green-bodied caddis larva or a soft-hackle swung through the riffles takes fish as the pupae rise. During the hatch fish a #14-16 tan-winged, green-bodied elk-hair or X-caddis from 2 pm to dark. The chart window runs into July, but the heavy hatches are the first weeks. The U.P. runs about two weeks behind.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -835,7 +835,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The all-summer caddis of Michigan rivers, from May through September and heaviest in early-to-mid July, when the Manistee system's caddis abundance peaks an hour or two after sunset. The Trails to Trout chart splits it into Spotted Sedge (#12-16, from May 1) and Cinnamon Caddis (#14-18, from May 20); both are net-spinners that emerge slowly through the film, so a sparkle pupa or soft-hackle swung at dusk is often the best fly. Larvae are available year-round in the riffles and are a steelhead and trout staple. For the egg-laying flights at dark fish a #14-16 tan elk-hair caddis; on the Muskegon the cinnamon caddis (#16) starts mid-May and the tan/olive caddis fishes into August on the Upper Manistee.",
+      "The all-summer caddis of Michigan rivers, from May through September. It is heaviest in early-to-mid July, when the Manistee system's caddis abundance peaks an hour or two after sunset. The Trails to Trout chart splits it into Spotted Sedge (#12-16, from May 1) and Cinnamon Caddis (#14-18, from May 20). Both spin nets and come slowly through the film, so a sparkle pupa or soft-hackle swung at dusk is often the best fly. Larvae are in the riffles year-round and are a steelhead and trout staple. For the egg-laying flights at dark fish a #14-16 tan elk-hair caddis. On the Muskegon the cinnamon caddis (#16) starts mid-May, and the tan/olive caddis fishes into August on the Upper Manistee.",
     sources: [
       TRAILS_TO_TROUT,
       MOTOR_CITY,
@@ -867,7 +867,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The smaller, lighter-winged sibling of the Hydropsyche tan caddis, sitting lower in the watershed and running from May into midsummer on the northern rivers and, in its tiny #18-20 form, from mid-July through October on the Muskegon. Adults emerge and lay eggs in the afternoon and at dusk; trout feed heavily on the spent egg-layers at dark, so a green-bodied X-caddis or a spent partridge caddis fished in the film is the evening fly. The bright green larva is available all year and is a Michigan steelhead staple. Fish a #16-18 green caddis larva or a soft-hackle in the riffles by day.",
+      "The smaller, lighter-winged sibling of the Hydropsyche tan caddis. It sits lower in the watershed and runs from May into midsummer on the northern rivers and, in its tiny #18-20 form, from mid-July through October on the Muskegon. Adults emerge and lay eggs in the afternoon and at dusk. Trout feed heavily on the spent egg-layers at dark, so in the evening fish a green-bodied X-caddis or a spent partridge caddis in the film. The bright green larva is available all year and is a Michigan steelhead staple. Fish a #16-18 green caddis larva or a soft-hackle in the riffles by day.",
     sources: [
       TRAILS_TO_TROUT,
       GRAY_DRAKE_LODGE,
@@ -902,7 +902,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "A free-living caddis larva of fast, cold riffles that trout and steelhead eat year-round; it is one of the classic Michigan nymphs rather than a hatch to wait for. The bright green larva builds no case and gets knocked into the drift constantly, so a #12-16 green caddis larva dead-drifted along the bottom works in any month, and West Michigan TU singles out a green Rhyacophila larva as effective for Muskegon steelhead. Fish it as a point fly under an indicator or in a Euro rig, especially in winter and spring when little else is hatching. Adults are not a significant Michigan surface hatch.",
+      "This is not a hatch to wait for. It is a free-living caddis larva of fast, cold riffles, and trout and steelhead eat it year-round. The bright green larva builds no case and gets knocked into the drift constantly, so a #12-16 green caddis larva dead-drifted along the bottom works in any month. West Michigan TU singles out a green Rhyacophila larva as effective for Muskegon steelhead. Fish it as a point fly under an indicator or in a Euro rig, especially in winter and spring when little else is hatching. Adults are not a significant Michigan surface hatch.",
     sources: [
       {
         title: "Schrems West Michigan TU, Nymph Fishing for Steelhead",
@@ -929,7 +929,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "A pale, almost white caddis of July through September that shows in the afternoon on the northern rivers and swarms at dark on the Muskegon in early fall. It is easy to confuse with the White Fly mayfly in August; the caddis has tent wings and a jerky flight. Fish a #14 white or cream elk-hair caddis or a pale X-caddis at dusk, and a cream pupa swung through the tail-outs just before dark. The Rifle River shops list white millers among the summer hatches.",
+      "A pale, almost white caddis of July through September. It shows in the afternoon on the northern rivers and swarms at dark on the Muskegon in early fall. In August it is easy to confuse with the White Fly mayfly. The caddis has tent wings and flies like it has been drinking. Fish a #14 white or cream elk-hair caddis or a pale X-caddis at dusk, and a cream pupa swung through the tail-outs just before dark. The Rifle River shops list white millers among the summer hatches.",
     sources: [
       TRAILS_TO_TROUT,
       GRAY_DRAKE_LODGE,
@@ -959,7 +959,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The big orange-brown caddis of fall, the Midwest's most abundant Pycnopsyche, with adults active from August and the fishable hatch late September into October in the evening and early morning. Adults skitter and lay eggs on the surface at dusk, so a #10 orange-bodied Stimulator or a bushy elk-hair caddis twitched across the tail-outs draws big browns in the fall. Larvae in wood and pebble cases crawl in slow water and are worth imitating with a cased-caddis nymph. Not the western Dicosmoecus; Michigan's October Caddis is the Great Autumn Brown Sedge.",
+      "The big orange-brown caddis of fall, the Midwest's most abundant Pycnopsyche. Adults are active from August, and the fishable hatch is late September into October in the evening and early morning. Adults skitter and lay eggs on the surface at dusk, so a #10 orange-bodied Stimulator or a bushy elk-hair caddis twitched across the tail-outs draws big browns in the fall. Larvae in wood and pebble cases crawl in slow water and are worth imitating with a cased-caddis nymph. Not the western Dicosmoecus. Michigan's October Caddis is the Great Autumn Brown Sedge.",
     sources: [
       MOTOR_CITY,
       TRAILS_TO_TROUT,
@@ -994,7 +994,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The first insect of the year: tiny black stoneflies crawling on shelf ice and bank snow from January into April, extremely abundant in Michigan's alkaline groundwater rivers. Nymphs migrate toward shore in the drift on warm afternoons, which makes a #16-18 black stonefly nymph a top winter and early-spring steelhead and trout fly on sunny days in clear water. Adults are on the water in the afternoon and occasionally bring trout up on the Muskegon tailwater. Fish it as a point fly with an egg on a dropper for steelhead, and best around 1-4 pm.",
+      "The first insect of the year, and it has poor judgment. Tiny black stoneflies crawl on shelf ice and bank snow from January into April, and they are extremely abundant in Michigan's alkaline groundwater rivers. Nymphs migrate toward shore in the drift on warm afternoons, which makes a #16-18 black stonefly nymph a top winter and early-spring steelhead and trout fly on sunny days in clear water. Adults are on the water in the afternoon and occasionally bring trout up on the Muskegon tailwater. Fish it as a point fly with an egg on a dropper for steelhead, and best around 1-4 pm.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -1032,7 +1032,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The bigger early black stone, #10-14, emerging from late February through April on warm afternoons and the first insect that Michigan steelhead see in numbers. Nymphs crawl to shore to emerge and drift heavily beforehand, so a weighted black stonefly nymph such as the Sly Stone Wiggle drifted along the banks is the main fly; on the Muskegon and Pere Marquette it fishes from mid-February. When females return to lay eggs on sunny afternoons, trout and even steelhead will take a #12-14 black CDC-wing adult skated on the surface. The Upper Manistee lists early black stones as its April hatch.",
+      "The bigger early black stone, #10-14, emerging from late February through April on warm afternoons, and the first insect that Michigan steelhead see in numbers. Nymphs crawl to shore to emerge and drift heavily beforehand, so a weighted black stonefly nymph such as the Sly Stone Wiggle drifted along the banks is the main fly. On the Muskegon and Pere Marquette it fishes from mid-February. When females return to lay eggs on sunny afternoons, trout and even steelhead will take a #12-14 black CDC-wing adult skated on the surface. The Upper Manistee lists early black stones as its April hatch.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -1072,7 +1072,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The brown stonefly that follows the early blacks from mid-March into early May, on the water from early afternoon into evening. Nymphs crawl to the bank to emerge, so a #12 brown stonefly nymph drifted tight to the edges in the afternoon is the main fly; the adults matter mostly when females return to lay eggs on warm afternoons and a brown Stimulator or CDC stone twitched near the bank will draw a rise. It overlaps the first Hendricksons and Blue Quills in late April. Species identity has not been confirmed by any Michigan source.",
+      "The brown stonefly that follows the early blacks from mid-March into early May, on the water from early afternoon into evening. Nymphs crawl to the bank to emerge, so drift a #12 brown stonefly nymph tight to the edges in the afternoon. The adults matter mostly when females return to lay eggs on warm afternoons, and then a brown Stimulator or CDC stone twitched near the bank will draw a rise. It overlaps the first Hendricksons and Blue Quills in late April. Species identity has not been confirmed by any Michigan source.",
     sources: [TRAILS_TO_TROUT, SUPERIOR_FLIES, UMMZ_PLECOPTERA],
   },
   {
@@ -1093,7 +1093,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "A small yellow stonefly that trickles off on afternoons from May through June and sporadically into summer on the Upper Manistee, Au Sable, Jordan and Pine. Nymphs migrate to slow bank water before emergence, so drift a #12-14 yellow-brown stonefly nymph along the edges; the fishable surface event is females dipping to lay eggs in the afternoon, when a #14 yellow Stimulator or a yellow elk-hair caddis is a fine searching pattern. Motor City Anglers lists it late May through June at #12-14. On the Muskegon the chart's #14 golden stones are probably large Yellow Sallies.",
+      "A small yellow stonefly that trickles off on afternoons from May through June and sporadically into summer on the Upper Manistee, Au Sable, Jordan and Pine. Nymphs migrate to slow bank water before emergence, so drift a #12-14 yellow-brown stonefly nymph along the edges. On top, what you want is females dipping to lay eggs in the afternoon, and a #14 yellow Stimulator or a yellow elk-hair caddis is a fine thing to search with then. Motor City Anglers lists it late May through June at #12-14. On the Muskegon the chart's #14 golden stones are probably large Yellow Sallies.",
     sources: [
       TRAILS_TO_TROUT,
       MOTOR_CITY,
@@ -1130,7 +1130,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "Michigan's large golden stoneflies emerge from mid-May through early August by crawling out on shore at night and around dawn, so the nymph is the fished stage. Nymphs spend two or more years in the riffles and migrate to slower bank water before emergence; a #6-8 golden stonefly nymph fished tight to the banks in June is a proven big-trout fly, and Hawkins' Mattress Thrasher covers the adult. Egg-laying adults on summer evenings can bring up big fish where they are locally abundant. Paragnetina media is common in Michigan collections but no source gives it separate dates.",
+      "Michigan's large golden stoneflies emerge from mid-May through early August by crawling out on shore at night and around dawn, when you are asleep, so the nymph is the stage to fish. Nymphs spend two or more years in the riffles and migrate to slower bank water before emergence. A #6-8 golden stonefly nymph fished tight to the banks in June is a proven big-trout fly, and Hawkins' Mattress Thrasher covers the adult. Egg-laying adults on summer evenings can bring up big fish where they are locally abundant. Paragnetina media is common in Michigan collections, but no source gives it separate dates.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -1164,7 +1164,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "The largest Michigan stonefly, up to two inches, widespread in the state but mostly nocturnal, so it is generally fished as a nymph rather than a hatch. On the Pine River, the coldest, fastest river in the Lower Peninsula, Pteronarcys nymphs #2-6 are the staple food and the best big-rainbow fly; on the Au Sable, guides note stoneflies producing quality trout in early May. Emergence is sporadic and after dark from mid-May through June, when a big dark adult fished after dark on the Muskegon or Manistee can move a large brown. Dead-drift a heavy #4-6 black stonefly nymph along the bottom of fast runs any month of the year.",
+      "The largest Michigan stonefly, up to two inches, which is more bug than most people want on their neck. It is widespread in the state but mostly nocturnal, so it is generally fished as a nymph and not as a hatch. On the Pine River, the coldest, fastest river in the Lower Peninsula, Pteronarcys nymphs #2-6 are the staple food and the best big-rainbow fly. On the Au Sable, guides note stoneflies producing quality trout in early May. Emergence is sporadic and after dark from mid-May through June, when a big dark adult fished after dark on the Muskegon or Manistee can move a large brown. Dead-drift a heavy #4-6 black stonefly nymph along the bottom of fast runs any month of the year.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -1208,7 +1208,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "Midges hatch every month of the year and are the main winter surface food on the Muskegon and Manistee tailwaters, where trout rise to #20-24 black midges on warm afternoons near springs from mid-December through April. On the northern rivers the charts list them June through October, but they are a fallback whenever nothing larger is hatching. Fish a black or olive midge larva or pupa (Zebra Midge) under an indicator by day, and a Griffith's Gnat or a tiny CDC emerger to sipping fish in the afternoon. Winter fishing peaks around 4 pm when water temperature rises slightly.",
+      "Midges hatch every month of the year. They are the main winter surface food on the Muskegon and Manistee tailwaters, where trout rise to #20-24 black midges on warm afternoons near springs from mid-December through April. Warm is a relative word. On the northern rivers the charts list them June through October, but there they are what you fish when nothing larger is hatching. Fish a black or olive midge larva or pupa (Zebra Midge) under an indicator by day, and a Griffith's Gnat or a tiny CDC emerger to sipping fish in the afternoon. Winter fishing peaks around 4 pm when water temperature rises slightly.",
     sources: [
       TRAILS_TO_TROUT,
       SUPERIOR_FLIES,
@@ -1238,7 +1238,7 @@ const raw: z.input<typeof HatchList> = [
     evidence: "A",
     regions: [],
     description:
-      "Yellow crane flies show up with the Sulphurs in late May and June, and their long-legged, pale yellow adults skittering on the surface are often confused with mayflies. Adults are a minor surface food, but a #16 yellow crane fly or a light-colored skater can take fish that ignore the sulphur duns at dusk. The larger value is the larva: a one- to three-inch grub-like larva that lives in silt and bank mud and washes into the drift in high water, when a #8-12 crane fly larva dead-drifted deep is worth a try. Not treated as a major hatch by any Michigan source.",
+      "Yellow crane flies show up with the Sulphurs in late May and June, and their long-legged, pale yellow adults skittering on the surface are often confused with mayflies. Adults are a minor surface food, but a #16 yellow crane fly or a light-colored skater can take fish that ignore the sulphur duns at dusk. The larva is worth more: a one- to three-inch grub-like thing that lives in silt and bank mud and washes into the drift in high water. Then a #8-12 crane fly larva dead-drifted deep is worth a try. Not treated as a major hatch by any Michigan source.",
     sources: [
       GRAY_DRAKE_LODGE,
       {

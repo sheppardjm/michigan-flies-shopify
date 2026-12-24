@@ -457,7 +457,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.67, lon: -84.6 },
     locale: "Grayling, Crawford County",
     character:
-      "Sand and gravel bottom, groundwater-fed main stream with trout-filled pools, runs and riffles holding browns, rainbows and brook trout. The Burton's Landing to Wakeley Bridge reach is the state's flagship flies-only, no-kill water and the northern Lower Peninsula baseline for every Michigan hatch chart. Hendricksons open the season from the last week of April, followed by Sulphurs, Brown Drakes, Isonychia and a Hex peak of June 20-28, with White Flies at dusk from mid-August and Tricos July through September.",
+      "The main stream runs over sand and gravel on groundwater, with browns, rainbows and brook trout in the pools, runs and riffles. The Burton's Landing to Wakeley Bridge reach is the state's flagship flies-only, no-kill water, and the northern Lower Peninsula baseline for every Michigan hatch chart, so every other river gets called early or late because of this one. Hendricksons open the season from the last week of April. Then come Sulphurs, Brown Drakes, Isonychia and a Hex peak of June 20-28, with White Flies at dusk from mid-August and Tricos July through September.",
     sections: [
       {
         name: "Burton's Landing to South Wakeley Bridge Rd. (Holy Waters, 9.0 mi)",
@@ -513,7 +513,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.8, lon: -84.48 },
     locale: "Lovells, Crawford County",
     character:
-      "A flies-only dry-fly fishery with brook, brown and rainbow trout, running from Sheep Ranch to the main stream. It shares the Au Sable hatch sequence but, in RiverReports' phrase, has \"its own timing and vagaries.\" DNR diet work on this branch (1962-1971) found trout diets 70-80 percent fish, the scientific root of Michigan's streamer culture.",
+      "Flies-only water for people who like a dry fly, with brook, brown and rainbow trout, from Sheep Ranch to the main stream. It keeps the Au Sable hatch sequence but, in RiverReports' phrase, has \"its own timing and vagaries.\" DNR diet work on this branch (1962-1971) found trout diets 70-80 percent fish. That is the scientific root of Michigan's streamer culture, and bad news for the small trout.",
     sections: [
       {
         name: "Sheep Ranch to confluence with the Mainstream (20.7 mi)",
@@ -545,7 +545,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.56, lon: -84.57 },
     locale: "Roscommon, Crawford County",
     character:
-      "Cold, clear and spring-fed year-round, flowing north from Houghton Lake through the Mason Tract; a 50 F reading in late September is cited as typical of its thermal stability. Brown Drakes and Sulphurs drive the evening rises, Hex arrives in late June with mousing after dark, and Tricos carry September. The Chase Bridge to Lower High Banks reach is flies-only and no-kill.",
+      "Cold, clear and spring-fed year-round, flowing north from Houghton Lake through the Mason Tract. A 50 F reading in late September is cited as typical, which tells you how little the weather gets to it. Brown Drakes and Sulphurs bring the evening rises. Hex arrives in late June, with mousing after dark, and Tricos carry September. The Chase Bridge to Lower High Banks reach is flies-only and no-kill.",
     sections: [
       {
         name: "Chase Bridge to Lower High Banks (4.3 mi)",
@@ -583,7 +583,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.66, lon: -84.05 },
     locale: "Mio, Oscoda County",
     character:
-      "Larger boat water below Mio Dam with an abundance of trophy-size trout; the Mio Trophy Water is famous for the Hex hatch, when the biggest browns in the system feed after dark during the late-June emergence. DNR stocks 5-8 inch rainbows and browns at Mio, Comins Flats and McKinley in late April or early May. Anglers of the Au Sable ask people to stay off Mio-Alcona when morning water at Mio Dam is 70 F or warmer.",
+      "Bigger water below Mio Dam, better from a boat, with an abundance of trophy-size trout. The Mio Trophy Water is famous for the Hex hatch, when the biggest browns in the system feed after dark during the late-June emergence. DNR stocks 5-8 inch rainbows and browns at Mio, Comins Flats and McKinley in late April or early May. Anglers of the Au Sable ask people to stay off Mio-Alcona when morning water at Mio Dam is 70 F or warmer. Do what they ask.",
     sections: [
       {
         name: "Mio Dam to Mio power line",
@@ -638,7 +638,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.44, lon: -83.4 },
     locale: "Oscoda, Iosco County",
     character:
-      "The lower river from Foote Dam to Lake Huron is steelhead and salmon water fished late fall through early spring. Foote Dam blocks migrants, so the reach concentrates steelhead (October through May, best March to early May), fall Chinook and coho, and an experimental Atlantic salmon return that shows October-December and is caught on streamers and nymphs January through April. DNR is concentrating its Au Sable stocking on steelhead and Atlantic salmon, including a net-pen acclimation study near the mouth.",
+      "The lower river from Foote Dam to Lake Huron is steelhead and salmon water, fished late fall through early spring, when sensible people are indoors. Foote Dam stops the fish, so they stack up in this reach: steelhead October through May, best March to early May, then fall Chinook and coho, and an experimental Atlantic salmon return that shows October-December and is caught on streamers and nymphs January through April. DNR is concentrating its Au Sable stocking on steelhead and Atlantic salmon, including a net-pen acclimation study near the mouth.",
     sections: [
       {
         name: "Foote Dam to Lake Huron",
@@ -675,7 +675,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.68, lon: -84.85 },
     locale: "Grayling and Kalkaska, Crawford and Kalkaska Counties",
     character:
-      "Fishes like a big spring creek: clear water from sandy soils, gravel riffles and sand and silt beds, with browns and brook trout dominant plus occasional rainbows. April brings early black stones, late April to mid-May Hendricksons mixed with black caddis, May-June Sulphurs, tan caddis, March Browns, Black Quills, Yellow Sallies and mahoganies, then June Brown Drakes, Isonychia and the Hex, the premier June event. July-August turn to Tricos, olive caddis and Cahills, with BWO 16-22 fishable year-round.",
+      "It fishes like a big spring creek. The water comes clear out of sandy soils and runs over gravel riffles and beds of sand and silt. Browns and brook trout own it, with occasional rainbows. April brings early black stones. Late April to mid-May brings Hendricksons mixed with black caddis. May-June is Sulphurs, tan caddis, March Browns, Black Quills, Yellow Sallies and mahoganies, then June has Brown Drakes, Isonychia and the Hex, which is the one people drive for. July-August turns to Tricos, olive caddis and Cahills. BWOs in 16-22 are fishable year-round.",
     sections: [
       {
         name: "Headwaters to Co. Rd. 612",
@@ -724,7 +724,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.26, lon: -86.05 },
     locale: "Wellston, Manistee County",
     character:
-      "A 200-300 foot wide run-of-river tailwater whose trout diet runs to scuds, sowbugs, midges, Baetis, eggs and fry, with BWOs fishing through winter. Hex peaks June 25 to July 5, a little later than the Au Sable, and the tailwater extends the window. It is the state's most crowded fall salmon water (kings from Labor Day through late September, coho through October), a premier spring steelhead river, and called the most dependable summer-run steelhead fishery in the state.",
+      "A run-of-river tailwater, 200-300 foot wide. The trout eat scuds, sowbugs, midges, Baetis, eggs and fry, and the BWOs fish through winter. Hex peaks June 25 to July 5, a little later than the Au Sable, and the tailwater stretches the window. It is the state's most crowded fall salmon water, with kings from Labor Day through late September and coho through October, and you will not be alone. It is also a premier spring steelhead river, and called the most dependable summer-run steelhead fishery in the state.",
     sections: [
       {
         name: "Tippy Dam to Railroad Bridge below M-55",
@@ -765,7 +765,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.1, lon: -85.95 },
     locale: "Irons and Freesoil, Lake and Manistee Counties",
     character:
-      "Wild brook, brown and rainbow trout above the weir, and the state's only steelhead egg source below it: the run is unstocked and mostly wild, the weir is boarded in mid-March and egg takes run mid-April (April 14-22 in 2026). Wild Chinook supply the fall egg take (September 29 to October 8 in 2025). Hatches named include Hex, Brown Drakes, caddis and smaller mayflies; the Spencer's to Johnson's bridge reach is flies-only. An April 15, 2026 power failure at the weir killed more than 1,700 adult steelhead.",
+      "Wild brook, brown and rainbow trout above the weir. Below it, the state's only steelhead egg source: the run is unstocked and mostly wild, the weir is boarded in mid-March, and egg takes run mid-April (April 14-22 in 2026). Wild Chinook supply the fall egg take (September 29 to October 8 in 2025). Hatches named include Hex, Brown Drakes, caddis and smaller mayflies. The Spencer's to Johnson's bridge reach is flies-only. On April 15, 2026 the power failed at the weir and more than 1,700 adult steelhead died.",
     sections: [
       {
         name: "North Peacock Trail (Spencer's Bridge) to Johnson Rd. (Johnson's Bridge) (7.5 mi)",
@@ -806,7 +806,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.15, lon: -85.75 },
     locale: "Hoxeyville, Lake and Wexford Counties",
     character:
-      "Called the coldest, fastest river in Lower Michigan; groundwater keeps it 69 F or colder, with July-August water in the high 50s or low 60s, and it holds more resident rainbows than any other Lower Michigan stream (wild McCloud-strain fish). It is not primarily a surface river: Pteronarcys nymphs 2-6, sculpins and baitfish are the key foods, though Gray Drakes, Cahills, Sulphurs and yellow stoneflies are present. Best mid-May through September; only two guide services are permitted to float it.",
+      "Called the coldest, fastest river in Lower Michigan. Groundwater keeps it 69 F or colder, with July-August water in the high 50s or low 60s, and it holds more resident rainbows than any other Lower Michigan stream (wild McCloud-strain fish). It is not primarily a surface river, so leave the pretty box in the truck. The fish eat Pteronarcys nymphs 2-6, sculpins and baitfish, though Gray Drakes, Cahills, Sulphurs and yellow stoneflies are present. Best mid-May through September. Only two guide services are permitted to float it.",
     sections: [
       {
         name: "Elm Flats Public Access Site downstream (Lake County)",
@@ -843,7 +843,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.65, lon: -85.5 },
     locale: "Traverse City, Grand Traverse County",
     character:
-      "A relatively small freestone-type stream with wild brook and brown trout, birthplace of the Adams dry fly, described as cold and clear with lighter pressure. Brown Bridge (2012), Boardman (2017) and Sabin (2018) dams were removed and FishPass replaced the Union Street Dam in 2025, reconnecting over 160 miles. Hendricksons and black caddis in May, Sulphurs, Brown Drakes and Isonychia in June, Gray Drakes and Hex in late June and July, then terrestrials, Tricos and Baetis late July into August.",
+      "The Adams dry fly was born here. It is a relatively small freestone-type stream with wild brook and brown trout, described as cold and clear with lighter pressure. Brown Bridge (2012), Boardman (2017) and Sabin (2018) dams came out, and FishPass replaced the Union Street Dam in 2025, reconnecting over 160 miles. A river does better without dams. Hendricksons and black caddis in May, Sulphurs, Brown Drakes and Isonychia in June, Gray Drakes and Hex in late June and July, then terrestrials, Tricos and Baetis late July into August.",
     sections: [
       {
         name: "Boardman River (Grand Traverse County) Type 4 reach",
@@ -879,7 +879,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 45.05, lon: -85.05 },
     locale: "East Jordan, Antrim and Charlevoix Counties",
     character:
-      "Fed by numerous springs and rarely above 60 F, with brook trout upstream and wild and lake-run browns, stocked rainbows, coho, Chinook and steelhead below. The Hex comes in July, two to three weeks behind the Au Sable and Manistee; Yellow Sallies and caddis patterns carry the summer. King salmon peak in September and coho run through November.",
+      "Springs feed it, a great many of them, and it is rarely above 60 F. Brook trout hold upstream, with wild and lake-run browns, stocked rainbows, coho, Chinook and steelhead below. The cold makes everything late. The Hex comes in July, two to three weeks behind the Au Sable and Manistee. Yellow Sallies and caddis patterns carry the summer. King salmon peak in September and coho run through November.",
     notes: [
       {
         title: "The Green River",
@@ -1190,7 +1190,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 45.2, lon: -84.45 },
     locale: "Vanderbilt, Otsego and Cheboygan Counties",
     character:
-      "A cold, high-gradient Tip-of-the-Mitt river with browns and rainbows and brook trout in the headwaters; the 2015 dam removal cooled it further. It has plenty of smaller mayflies, caddis and even Tricos most mornings in mid-to-late August, but not the big-bug hatches like drakes and Hex. Fall brings hoppers, beetles and flying ants. Trails to Trout says to add one to two weeks to northern-river dates here.",
+      "A cold, steep Tip-of-the-Mitt river with browns and rainbows, and brook trout in the headwaters. The 2015 dam removal cooled it further. It has plenty of smaller mayflies and caddis, and even Tricos most mornings in mid-to-late August, but not the big-bug hatches like drakes and Hex. If you came for the Hex you came to the wrong river. Fall brings hoppers, beetles and flying ants. Trails to Trout says to add one to two weeks to northern-river dates here.",
     sections: [
       {
         name: "Old Vanderbilt Rd. to Elk Hill",
@@ -1236,7 +1236,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 45.3, lon: -84.6 },
     locale: "Wolverine and Indian River, Cheboygan County",
     character:
-      "A 15 foot-per-mile gradient river, well oxygenated and quite cold, with stoneflies available year-round and caddis and mayflies (Hendricksons, Gray and Brown Drakes, Hex) through spring. Terrestrials carry summer, and fall is by far the best time as steelhead and migratory browns run up from Burt Lake from mid-September. Add one to two weeks to northern-river hatch dates.",
+      "It drops 15 foot-per-mile, and it is quite cold and full of oxygen, and it does not wait for you to find your feet. Stoneflies are available year-round, with caddis and mayflies (Hendricksons, Gray and Brown Drakes, Hex) through spring. Terrestrials carry summer. Fall is by far the best time, when steelhead and migratory browns run up from Burt Lake from mid-September. Add one to two weeks to northern-river hatch dates.",
     sections: [
       {
         name: "Afton/Wolverine Rd. to Burt Lake",
@@ -1269,7 +1269,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 45.1, lon: -84.3 },
     locale: "Tin Shanty Bridge, Otsego and Montmorency Counties",
     character:
-      "The third Pigeon River Country stream, sharing the Pigeon and Sturgeon's hatches of drakes, Hex, caddis and Sulphurs on a one-to-two-week delay from the Au Sable baseline. MDNR names the Black River system among the state's best brook trout streams. The Tin Shanty Bridge to Town Corner Lake Stairs reach is artificial-lures-only with a two-brook-trout cap.",
+      "The third Pigeon River Country stream. It shares the Pigeon and Sturgeon's hatches of drakes, Hex, caddis and Sulphurs, one to two weeks behind the Au Sable baseline. MDNR names the Black River system among the state's best brook trout streams. The Tin Shanty Bridge to Town Corner Lake Stairs reach is artificial-lures-only with a two-brook-trout cap.",
     sections: [
       {
         name: "Tin Shanty Bridge Rd. to Town Corner Lake Stairs (4.4 mi)",
@@ -1305,7 +1305,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.68, lon: -86.0 },
     locale: "Honor, Benzie County",
     character:
-      "Groundwater-fed with stable flows that barely respond to rain. The upper river from Bronson to Platte Lake is brown trout water, particularly productive at night during the Hex hatch in the soft, silty pools above the lake. Below the lake it is the state coho hatchery river: kings arrive in September ahead of the coho, the lower river fills around September 20, and the weir egg take ran October 16-28 in 2025 with roughly 772,000 coho stocked.",
+      "Groundwater feeds it, and the flow barely moves for rain. The upper river from Bronson to Platte Lake is brown trout water, best at night during the Hex hatch, in the soft, silty pools above the lake. Below the lake it is the state coho hatchery river. Kings arrive in September ahead of the coho, the lower river fills around September 20, and the weir egg take ran October 16-28 in 2025, with roughly 772,000 coho stocked.",
     sections: [
       {
         name: "US-31 bridge at Veteran's Park to Lake Michigan",
@@ -1338,7 +1338,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.6, lon: -86.05 },
     locale: "Benzonia and Thompsonville, Benzie County",
     character:
-      "A 30-60 foot wide river with sand, gravel and clay bottom that is easily affected by rain and run-off. It hosts the earliest kings on the coast, in fishable numbers by the last weeks of August and peaking late September to early October, then coho climbing mid-October, steelhead staging mid-October with a November peak, and lake-run browns October-November. Its Hex runs two to three weeks behind the Au Sable and Manistee.",
+      "A 30-60 foot wide river over sand, gravel and clay, and a good rain ruins it easily. It gets the earliest kings on the coast, in fishable numbers by the last weeks of August and peaking late September to early October. Then coho climb in mid-October, steelhead stage mid-October with a November peak, and lake-run browns come October-November. Its Hex runs two to three weeks behind the Au Sable and Manistee.",
     sections: [
       {
         name: "Kurick Rd. to M-22",
@@ -1375,7 +1375,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.22, lon: -83.95 },
     locale: "Sterling and West Branch, Ogemaw and Arenac Counties",
     character:
-      "A very clear brown-trout river described as spring-fed with lighter pressure, with sparse runs of Chinook, a few steelhead and lake-run browns in fall. Hatches include BWO, Hendricksons, Cahills, Sulphurs, White Millers and an occasional Hex; the late June to early July Hex is called one of Michigan's underfished Hex events.",
+      "A very clear brown-trout river, described as spring-fed with lighter pressure, with sparse runs of Chinook, a few steelhead and lake-run browns in fall. Very clear means they saw you first. Hatches include BWO, Hendricksons, Cahills, Sulphurs, White Millers and an occasional Hex. The late June to early July Hex is called one of Michigan's underfished Hex events.",
     sections: [
       {
         name: "Sage Lake Rd. to Saginaw Bay",
@@ -1412,7 +1412,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 43.95, lon: -85.95 },
     locale: "Baldwin, Lake County",
     character:
-      "The upper flies-only water is 30-50 feet wide, spring-fed, cold and clear over gravel runs; the Baldwin River tributary was the first U.S. river stocked with brown trout (1884). April BWO and black stones, May Hendricksons, Sulphurs and black caddis, Brown Drakes in May, Gray Drakes from mid-May, Hex June 10-25 (often starting the first week of June), Sulphurs through July, Tricos and hoppers in summer and fall Mahogany Duns. It is also a premier steelhead river, a wild Chinook river, and the M-37 to Gleason's Landing reach is flies-only, no-kill.",
+      "The upper flies-only water is 30-50 feet wide, spring-fed, cold and clear over gravel runs. The Baldwin River tributary was the first U.S. river stocked with brown trout (1884). April has BWO and black stones. May has Hendricksons, Sulphurs, black caddis and Brown Drakes, with Gray Drakes from mid-May. Hex runs June 10-25, often starting the first week of June, and Sulphurs go through July. Summer is Tricos and hoppers, and fall is Mahogany Duns. It is also a premier steelhead river and a wild Chinook river, and none of this is a secret. The M-37 to Gleason's Landing reach is flies-only, no-kill.",
     sections: [
       {
         name: "M-37 to downstream edge of the boat ramp at Gleason's Landing (8.5 mi)",
@@ -1480,7 +1480,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 43.45, lon: -85.7 },
     locale: "Newaygo, Newaygo County",
     character:
-      "An alkaline, eutrophic tailwater with a very intricate insect system over gravel, rock and vegetation; the tailwater runs warmer than northern rivers, putting its Hex (June 8-20) among the state's first, while midges, scuds and BWOs stay active all winter. Gray Drake spinner flights come off every evening from the third week of May to the third week of July, Sulphurs from the third week of May, Isonychia and Stenonema June through September, Tricos at dawn and Pseudocloeon to November. It is also a wild-Chinook river and a major steelhead fishery with surface feeding beginning at 50-60 F in May-June.",
+      "A rich, alkaline tailwater over gravel, rock and vegetation, with more kinds of bugs than you have boxes for. It runs warmer than northern rivers, which puts its Hex (June 8-20) among the state's first, while midges, scuds and BWOs stay active all winter. Gray Drake spinner flights come off every evening from the third week of May to the third week of July. Sulphurs come from the third week of May, Isonychia and Stenonema June through September, Tricos at dawn, and Pseudocloeon to November. It is also a wild-Chinook river and a major steelhead fishery, with surface feeding beginning at 50-60 F in May-June.",
     sections: [
       {
         name: "Croton Dam downstream (Newaygo County)",
@@ -1547,7 +1547,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.11, lon: -86.25 },
     locale: "Free Soil, Mason County",
     character:
-      "A sand-and-gravel trout stream that gathers in the Manistee National Forest north of the Pere Marquette and winds west to Hamlin Lake. The DNR supports it with Sturgeon River strain brown trout yearlings each spring at the Darr Road, Stephens Road, Schoenherr Road and Freesoil Road crossings, so browns are the main game above the lake, with brook trout in the cold upper feeders. Hamlin Lake Dam blocks lake-run fish, so this reach is resident-trout water; expect Pere Marquette-like hatch timing a week or so ahead of the Au Sable.",
+      "A sand-and-gravel trout stream that gathers in the Manistee National Forest north of the Pere Marquette and winds west to Hamlin Lake. The DNR supports it with Sturgeon River strain brown trout yearlings each spring at the Darr Road, Stephens Road, Schoenherr Road and Freesoil Road crossings. So it is mostly browns above the lake, with brook trout in the cold upper feeders. Hamlin Lake Dam blocks lake-run fish, and what lives here stays here. Expect Pere Marquette-like hatch timing, a week or so ahead of the Au Sable.",
     sections: [
       {
         name: "Big Sable River above Hamlin Lake (Mason and Lake Counties)",
@@ -1585,7 +1585,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.03, lon: -86.49 },
     locale: "Ludington State Park, Mason County",
     character:
-      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water with sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October, and steelhead follow in fall, hold through the winter and run again in spring. Warm summer outflow from Hamlin Lake makes this a run-timing fishery rather than trout water. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15. Field note: float fishing with centerpin gear is the only method we have seen take fish below the dam.",
+      "The short outlet from Hamlin Lake Dam to Lake Michigan inside Ludington State Park, roughly a mile and a half of slow, lake-warmed water over sand and gravel. The DNR imprints about 100,000 Chinook and 30,000 coho a year in net pens here, so fall salmon return to the park stretch in September and October. Steelhead follow in fall, hold through the winter and run again in spring. The summer water comes warm out of Hamlin Lake, so this is a place to meet a run, and no place to look for trout. Listed as a salmon river in the 2026 digest, with the single-hook terminal-gear rules from August 1 to November 15. Field note: float fishing with centerpin gear is the only method we have seen take fish below the dam. We sell flies, and we would have liked to write something else.",
     sections: [
       {
         name: "Mouth upstream to Hamlin Lake Dam",
@@ -1639,7 +1639,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 43.55, lon: -86.1 },
     locale: "Hesperia, Newaygo and Oceana Counties",
     character:
-      "A spring-fed wetland river with brown and brook trout in the upper river and steelhead and salmon below Hesperia Dam. Stoneflies late February through April, then Hendricksons, BWO, Sulphurs, Brown and Gray Drakes and Hex in spring and early summer, White Flies and a plethora of caddis later. Fall salmon arrive in September, fall steelhead October-November and the spring run is best in April.",
+      "A spring-fed wetland river with brown and brook trout in the upper river, and steelhead and salmon below Hesperia Dam. Stoneflies late February through April. Hendricksons, BWO, Sulphurs, Brown and Gray Drakes and Hex in spring and early summer. White Flies and a great many caddis later. Fall salmon arrive in September, fall steelhead October-November, and the spring run is best in April.",
     sections: [
       {
         name: "Hesperia Dam to White Lake",
@@ -1673,7 +1673,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 43.15, lon: -85.6 },
     locale: "Rockford, Kent County",
     character:
-      "A southern spring creek whose 42 miles above Rockford Dam hold rainbows, browns and brook trout, with the lower seven miles a steelhead and salmon fishery; its mayflies, caddis and stoneflies are described as comparable to the Au Sable. Steelhead run February-May and in fall (October is often the best month), and summer-run fish show up even though DNR does not stock Skamania here.",
+      "A southern spring creek. The 42 miles above Rockford Dam hold rainbows, browns and brook trout, and the lower seven miles are for steelhead and salmon. Its mayflies, caddis and stoneflies are described as comparable to the Au Sable. Steelhead run February-May and in fall (October is often the best month), and summer-run fish show up even though DNR does not stock Skamania here. Nobody told the fish.",
     sections: [
       {
         name: "Rockford Dam to Grand River",
@@ -1708,7 +1708,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 42.97, lon: -85.68 },
     locale: "Grand Rapids, Kent County",
     character:
-      "A big-water migratory fishery in downtown Grand Rapids with no trout hatch chart; smallmouth 12-17 inches between Lansing and Grand Rapids. Kings and coho run September through mid-November (248,000 coho stocked, the state's second-largest plant), fall steelhead arrive late September with a November peak, thousands of spring steelhead stack below the dam March-May, summer Skamania runs begin late May, and lake-run browns peak in October.",
+      "Big water in downtown Grand Rapids, with a city looking down at you while you miss fish. It has no trout hatch chart. Smallmouth run 12-17 inches between Lansing and Grand Rapids. Kings and coho run September through mid-November (248,000 coho stocked, the state's second-largest plant). Fall steelhead arrive late September with a November peak, thousands of spring steelhead stack below the dam March-May, summer Skamania runs begin late May, and lake-run browns peak in October.",
     sections: [
       {
         name: "Sixth Street Dam to Lake Michigan",
@@ -1746,7 +1746,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 41.95, lon: -86.35 },
     locale: "Berrien Springs and Niles, Berrien County",
     character:
-      "A massive boat-fishery waterway shared with Indiana, fished with large streamers, spey flies and marabou patterns rather than hatch-matching. It is the only Michigan river with an agency-documented Skamania summer-run program: fish return from mid-to-late June, hold until a February to mid-March spawn, and the Berrien Springs fishery has become unpredictable. Coho run September, Chinook October, and migrating coho are caught as late as Christmas.",
+      "A massive river, shared with Indiana and fished from boats, with large streamers, spey flies and marabou patterns. Nobody matches a hatch here. It is the only Michigan river with an agency-documented Skamania summer-run program. The fish return from mid-to-late June and hold until a February to mid-March spawn, and the Berrien Springs fishery has become unpredictable. Coho run September, Chinook October, and migrating coho are caught as late as Christmas.",
     sections: [
       {
         name: "Indiana line to Lake Michigan",
@@ -1780,7 +1780,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 42.6, lon: -85.85 },
     locale: "Allegan and New Richmond, Allegan County",
     character:
-      "A warm southern river best known for smallmouth (April-May prime), with steelhead fall through winter and Chinook and coho from September below Allegan (Calkins) Dam. Finding the depth fish are holding at matters more than fly selection; no trout hatch chart exists.",
+      "A warm southern river best known for smallmouth (April-May prime), with steelhead fall through winter and Chinook and coho from September below Allegan (Calkins) Dam. Find the depth the fish are holding at. It matters more than the fly, and it hurts us to say it. No trout hatch chart exists.",
     sections: [
       {
         name: "Calkins Dam to US-31",
@@ -1814,7 +1814,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 41.95, lon: -86.15 },
     locale: "Dowagiac and Niles, Cass and Berrien Counties",
     character:
-      "Similar in size and character to the Pere Marquette or the Rogue, a southern spring creek with stocked browns. Hatches include little black stoneflies, Hendricksons, Sulphurs, Cahills, mahoganies, Gray and Brown Drakes and Hex, with caddis year-round and late-summer terrestrials. Skamania steelhead arrive in summer, kings and coho in fall, and drop-back steelhead in spring.",
+      "A southern spring creek with stocked browns, similar in size and character to the Pere Marquette or the Rogue. Hatches include little black stoneflies, Hendricksons, Sulphurs, Cahills, mahoganies, Gray and Brown Drakes and Hex, with caddis year-round and late-summer terrestrials. Skamania steelhead arrive in summer, kings and coho in fall, and drop-back steelhead in spring.",
     sections: [
       {
         name: "Source to St. Joseph River confluence (including Dowagiac Drain)",
@@ -1847,7 +1847,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 42.3, lon: -83.65 },
     locale: "Ann Arbor, Washtenaw and Wayne Counties",
     character:
-      "A warm-water Blue Ribbon smallmouth river from Dexter to Ypsilanti with a short stocked-trout reach below Proud Lake Dam and a steelhead ladder at Flat Rock. Isonychia, the mulberry hatch and Michigan's other Hex hatch (June-July), White Flies July-September, caddis, hoppers and ants; it fishes from the last Saturday in April to late October. The Flat Rock run of 3,000-5,000 steelhead is essentially all hatchery fish (50,000-60,000 smolts a year), driven by rain, dam drawdowns, temperature drops and the Lake Erie seiche.",
+      "A warm-water Blue Ribbon smallmouth river from Dexter to Ypsilanti, with a short stocked-trout reach below Proud Lake Dam and a steelhead ladder at Flat Rock. It has Isonychia, the mulberry hatch, which is what it sounds like, and Michigan's other Hex hatch (June-July), then White Flies July-September, caddis, hoppers and ants. It fishes from the last Saturday in April to late October. The Flat Rock run of 3,000-5,000 steelhead is essentially all hatchery fish (50,000-60,000 smolts a year), driven by rain, dam drawdowns, temperature drops and the Lake Erie seiche.",
     sections: [
       {
         name: "50 yards below Proud Lake Dam to 100 yards below Wixom Rd. (2.0 mi)",
@@ -1896,7 +1896,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 42.6, lon: -83.05 },
     locale: "Rochester and Sterling Heights, Oakland and Macomb Counties",
     character:
-      "Southeast Michigan's steelhead river: the fall run starts mid-October with most fish reaching the Ryan Road area late November to early December, and the spring run begins in earnest mid-March with the best fishing in early April, on 27,000-37,000 stocked smolts with some natural reproduction. Paint Creek, opened by the breached Yates Dam, is arguably the best southeast Michigan trout stream, managed for browns with a growing wild rainbow population. No hatch chart was found.",
+      "Southeast Michigan's steelhead river. The fall run starts mid-October, with most fish reaching the Ryan Road area late November to early December. The spring run begins in earnest mid-March, with the best fishing in early April. It runs on 27,000-37,000 stocked smolts with some natural reproduction. Paint Creek, opened by the breached Yates Dam, is arguably the best southeast Michigan trout stream, managed for browns with a growing wild rainbow population. No hatch chart was found.",
     sections: [
       {
         name: "Paint Creek, Gunn Rd. to Tienken Rd. (5.0 mi)",
@@ -1938,7 +1938,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.65, lon: -85.5 },
     locale: "Newberry and Deer Park, Luce County",
     character:
-      "The premier eastern U.P. steelhead river and a Blue Ribbon brook trout stream (36 miles), with steelhead, Chinook, coho, pinks and stocked rainbows joining the brook trout, and a very healthy sculpin population. Fall Chinook and coho enter from the mouth at Lake Superior in September and October; the adjacent Blind Sucker River carries the same fall mix in the DNR's 1976 survey. Good hatches of Hendricksons, Sulphurs, BWOs, drakes, caddis and stoneflies; the Hex is limited and runs mid-July, two to three weeks behind the Au Sable. Spring steelhead peak mid-May, usually, later than most Michigan streams; fall fish peak in November.",
+      "The premier eastern U.P. steelhead river and a Blue Ribbon brook trout stream (36 miles). Steelhead, Chinook, coho, pinks and stocked rainbows join the brook trout, and there are a very healthy number of sculpins for all of them to eat. Fall Chinook and coho enter from the mouth at Lake Superior in September and October. The adjacent Blind Sucker River carries the same fall mix in the DNR's 1976 survey. Good hatches of Hendricksons, Sulphurs, BWOs, drakes, caddis and stoneflies. The Hex is limited and runs mid-July, two to three weeks behind the Au Sable. Spring steelhead peak mid-May, usually, later than most Michigan streams, and fall fish peak in November.",
     sections: [
       {
         name: "Two Hearted River (Luce County)",
@@ -2006,7 +2006,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.68, lon: -85.72 },
     locale: "Between Grand Marais and Deer Park, Luce County",
     character:
-      "A small Lake Superior tributary just west of the Two Hearted, 15 to 40 feet wide, flowing from the Blind Sucker Wildlife Flooding to the lake. The DNR classifies the reach below the dam as warmwater, but spring and fall temperatures suit anadromous fish: steelhead, suckers and smelt in spring, and steelhead, Chinook, coho and some brook trout in fall, with gravel runs that provide spawning habitat. Steelhead fishing is rated good in May and steelhead and salmon good in October and November. Access at the mouth is rough; the rest of the stream is easy to reach and fish.",
+      "A small Lake Superior tributary just west of the Two Hearted, 15 to 40 feet wide, flowing from the Blind Sucker Wildlife Flooding to the lake. The name does it no favors. The DNR classifies the reach below the dam as warmwater, but spring and fall temperatures suit fish that come up from the lake: steelhead, suckers and smelt in spring, and steelhead, Chinook, coho and some brook trout in fall, with gravel runs to spawn on. Steelhead fishing is rated good in May, and steelhead and salmon good in October and November. Access at the mouth is rough. The rest of the stream is easy to reach and fish.",
     sections: [
       {
         name: "Blind Sucker River (Luce County)",
@@ -2040,7 +2040,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.35, lon: -85.95 },
     locale: "Seney, Schoolcraft County",
     character:
-      "A small, spring-fed main stem and East Branch with wild brook trout to two or three pounds, best in August and September; no area fly shops, guides or websites publish reports. Trails to Trout groups it with the U.P. rivers that run two to four weeks behind the Au Sable, and its Hex is two to three weeks behind the northern Lower Peninsula.",
+      "A small, spring-fed main stem and East Branch with wild brook trout to two or three pounds, best in August and September. No area fly shops, guides or websites publish reports, so you will have to go and look. Trails to Trout groups it with the U.P. rivers that run two to four weeks behind the Au Sable, and its Hex is two to three weeks behind the northern Lower Peninsula.",
     sections: [
       {
         name: "Fox River State Forest Campground to M-28 (7.6 mi)",
@@ -2078,7 +2078,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.1, lon: -87.3 },
     locale: "Cornell and Gwinn, Delta and Marquette Counties",
     character:
-      "The U.P.'s largest trout river, with brook trout upstream, big browns and rainbows in the wider water, and browns plus smallmouth below Boney Falls; crayfish patterns are a staple and fall is best for big browns. The aggregator grid shows Grannom and Hendrickson April-May, Gray and Brown Drakes June-July, Sulphurs June-August, Hex July-August, Tricos August-September and White Fly September-October. About 48,000 coho are stocked each year.",
+      "The U.P.'s largest trout river. Brook trout upstream, big browns and rainbows in the wider water, and browns plus smallmouth below Boney Falls. Crayfish patterns are a staple, and fall is best for big browns. The one hatch grid we have comes from an aggregator. It shows Grannom and Hendrickson April-May, Gray and Brown Drakes June-July, Sulphurs June-August, Hex July-August, Tricos August-September and White Fly September-October. About 48,000 coho are stocked each year.",
     sections: [
       {
         name: "Boney Falls Dam to mouth of Silver Creek (14.2 mi)",
@@ -2119,7 +2119,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.6, lon: -89.1 },
     locale: "Ewen and Ontonagon, Ontonagon and Gogebic Counties",
     character:
-      "A four-branch western U.P. system with brook, brown and rainbow trout, steelhead and lake-run salmon; the Middle Branch carries two Blue Ribbon segments. Hatches include Hex, Brown Drakes, black caddis and Hendricksons, with Sulphurs, Cahills, Isonychia and mahoganies. Steelhead typically start to run in the first few weeks of April, with November fall fish, and lake-run salmon show after mid-August. Trails to Trout says to add two to four weeks to northern-river dates.",
+      "Four branches in the western U.P. with brook, brown and rainbow trout, steelhead and lake-run salmon. The Middle Branch carries two Blue Ribbon segments. Hatches include Hex, Brown Drakes, black caddis and Hendricksons, with Sulphurs, Cahills, Isonychia and mahoganies. Steelhead typically start to run in the first few weeks of April, with November fall fish, and lake-run salmon show after mid-August. Trails to Trout says to add two to four weeks to northern-river dates. It is a long way north.",
     sections: [
       {
         name: "Middle Branch Ontonagon",
@@ -2171,7 +2171,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.05, lon: -84.75 },
     locale: "St. Ignace, Mackinac County",
     character:
-      "A southeastern U.P. Lake Huron tributary named with the St. Marys as Michigan's best pink salmon water, running late August through September with odd years strongest. Steelhead are present October through May and the river is one of six where the NRC cut the spring limit to one fish March 15 to May 15 in 2022. No hatch chart was located.",
+      "A southeastern U.P. tributary of Lake Huron, named with the St. Marys as Michigan's best pink salmon water. The pinks run late August through September, and odd years are strongest. Steelhead are present October through May, and the river is one of six where the NRC cut the spring limit to one fish March 15 to May 15 in 2022. No hatch chart was located.",
     sections: [
       {
         name: "Carp River (Mackinac County)",
@@ -2206,7 +2206,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.45, lon: -87.3 },
     locale: "Harvey and Marquette, Marquette County",
     character:
-      "A Marquette-area river that stays largely free of ice, with brown, rainbow and brook trout plus steelhead and salmon. It has reliable hatches of Hendricksons, March Browns, Cahills, Blue-Winged Olives and a variety of caddis, though Brown Drakes and Hex are uncommon. Pinks are the most reliable salmon (late August-September), steelhead are more prevalent starting in October and early May is the best spring window; Chinook and coho are diminishing.",
+      "A Marquette-area river that stays largely free of ice, with brown, rainbow and brook trout plus steelhead and salmon. It has reliable hatches of Hendricksons, March Browns, Cahills, Blue-Winged Olives and a variety of caddis, though Brown Drakes and Hex are uncommon. Pinks are the most reliable salmon (late August-September). Steelhead are more prevalent starting in October, and early May is the best spring window. Chinook and coho are diminishing.",
     sections: [
       {
         name: "Big Creek confluence to Lake Superior",
@@ -2242,7 +2242,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.85, lon: -88.15 },
     locale: "Skanee, Baraga County",
     character:
-      "A Lake Superior brook trout river in the Huron Mountains and one of the 2015 coaster brook trout restoration areas (20-inch minimum, one fish), where spawning migrations of coasters into streams begin in mid-July. Wild spring steelhead peak April to early May with a November fall window. No hatch chart was located.",
+      "A Lake Superior brook trout river in the Huron Mountains, and one of the 2015 coaster brook trout restoration areas (20-inch minimum, one fish). Coasters begin moving into streams to spawn in mid-July. Wild spring steelhead peak April to early May, with a November fall window. No hatch chart was located.",
     sections: [
       {
         name: "Big Eric's Bridge to Lake Superior",
@@ -2303,7 +2303,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.65, lon: -89.75 },
     locale: "Wakefield and the Porcupine Mountains, Gogebic County",
     character:
-      "A western U.P. Lake Superior river holding brown, rainbow and lake trout with coho, pink and king salmon running after mid-August, and wild spring steelhead peaking April to early May with November fall fish. The USGS gauge near Connorville reports water temperature. No hatch chart was located.",
+      "A western U.P. Lake Superior river holding brown, rainbow and lake trout, with coho, pink and king salmon running after mid-August. Wild spring steelhead peak April to early May, with November fall fish. The USGS gauge near Connorville reports water temperature. No hatch chart was located.",
     sections: [
       {
         name: "Manabezho Falls to Lake Superior",
@@ -2339,7 +2339,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.65, lon: -88.55 },
     locale: "Alston and Baraga, Baraga and Houghton Counties",
     character:
-      "A designated Blue Ribbon trout stream and one of the finest steelhead rivers in the U.P., flowing through the Sturgeon River Gorge to Portage Lake and the Keweenaw Waterway. The USGS gauge near Alston reports water temperature. No hatch chart was located.",
+      "A designated Blue Ribbon trout stream and one of the finest steelhead rivers in the U.P. It goes through the Sturgeon River Gorge to Portage Lake and the Keweenaw Waterway. The USGS gauge near Alston reports water temperature. No hatch chart was located.",
     sections: [
       {
         name: "US-41 to Prickett Dam",
@@ -2376,7 +2376,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.5, lon: -84.35 },
     locale: "Sault Ste. Marie, Chippewa County",
     character:
-      "The Great Lakes connecting channel below the compensating works and the Cloverland hydro plant. Michigan's only established Atlantic salmon river fishery (LSSU releases about 40,000 a year): adults stage in the tailrace from late June through August on smelt and juvenile salmonids, switch to insects when the Hex emerges in mid-July, and spawn in the rapids in late October. It is also the most outstanding pink salmon fishery this side of Alaska (late August to early October, odd years strongest), with steelhead in the rapids mid-May to mid-June and in fall, Chinook from late August and coho mid-October into December.",
+      "The Great Lakes connecting channel, below the compensating works and the Cloverland hydro plant. A great deal of water in a hurry. This is Michigan's only established Atlantic salmon river fishery (LSSU releases about 40,000 a year). Adults stage in the tailrace from late June through August on smelt and juvenile salmonids, switch to insects when the Hex emerges in mid-July, and spawn in the rapids in late October. It is also the most outstanding pink salmon fishery this side of Alaska (late August to early October, odd years strongest), with steelhead in the rapids mid-May to mid-June and in fall, Chinook from late August and coho mid-October into December.",
     sections: [
       {
         name: "St. Marys Rapids and river (Michigan waters)",
@@ -2449,7 +2449,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.4, lon: -86.6 },
     locale: "Munising, Alger County",
     character:
-      "The Munising Bay tributary that MDNR calls the best coho fishing in the U.P., with the run in September-October. A DNR diet study here found brown trout under 11.8 inches fed primarily on caddis (Trichoptera) while larger fish ate mostly fish, selecting stocked coho smolts in May and slimy sculpins June-October. No hatch chart was located.",
+      "The Munising Bay tributary that MDNR calls the best coho fishing in the U.P., with the run in September-October. A DNR diet study here found brown trout under 11.8 inches fed primarily on caddis (Trichoptera). The larger ones ate mostly fish, picking stocked coho smolts in May and slimy sculpins June-October. No hatch chart was located.",
     sections: [
       {
         name: "Anna River (Alger County)",
@@ -2481,7 +2481,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.8, lon: -87.8 },
     locale: "Big Bay, Marquette County",
     character:
-      "Often cited as the only remaining stream on Lake Superior's south shore with a significant coaster brook trout population; adult numbers are up about 70 percent since 2002 but remain small, protected by an 18-inch, one-fish rule and a shortened season ending August 14. Coaster migrations begin in mid-July. Two USGS gauges report water temperature. No hatch chart was located.",
+      "Often cited as the only remaining stream on Lake Superior's south shore with a significant coaster brook trout population. Adult numbers are up about 70 percent since 2002 but remain small, and they are protected by an 18-inch, one-fish rule and a shortened season ending August 14. There are not many of these fish left. Be careful with them. Coaster migrations begin in mid-July. Two USGS gauges report water temperature. No hatch chart was located.",
     sections: [
       {
         name: "Salmon Trout River (Marquette County)",

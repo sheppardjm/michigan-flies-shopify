@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchSelect } from "@/components/ui/search-select";
 import { formatUsd } from "@/lib/pricing";
 
 /**
@@ -24,48 +24,15 @@ export function PreorderPanel({ fly, price }: { fly: { id: string; name: string;
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
         <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="size">Size</Label>
-          <Select value={size} onValueChange={setSize}>
-            <SelectTrigger id="size" className="w-full">
-              <SelectValue placeholder="Size" />
-            </SelectTrigger>
-            <SelectContent>
-              {fly.hookSizes.map((s) => (
-                <SelectItem key={s} value={`#${s}`}>
-                  #{s}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SearchSelect id="size" value={size} onValueChange={setSize} placeholder="Size" searchLabel="Type a size" options={fly.hookSizes.map((s) => ({ value: `#${s}`, label: `#${s}` }))} />
         </div>
         <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="color">Color</Label>
-          <Select value={color} onValueChange={setColor}>
-            <SelectTrigger id="color" className="w-full">
-              <SelectValue placeholder="Color" />
-            </SelectTrigger>
-            <SelectContent>
-              {(fly.colors.length ? fly.colors : ["Standard"]).map((c) => (
-                <SelectItem key={c} value={c}>
-                  {c}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SearchSelect id="color" value={color} onValueChange={setColor} placeholder="Color" searchLabel="Type a color" options={(fly.colors.length ? fly.colors : ["Standard"]).map((c) => ({ value: c, label: c }))} />
         </div>
         <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="qty">Quantity</Label>
-          <Select value={qty} onValueChange={setQty}>
-            <SelectTrigger id="qty" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {["3", "6", "12", "24"].map((q) => (
-                <SelectItem key={q} value={q}>
-                  {q}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <SearchSelect id="qty" value={qty} onValueChange={setQty} placeholder="Quantity" searchLabel="Type a number" options={["3", "6", "12", "24"].map((q) => ({ value: q, label: q }))} />
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">

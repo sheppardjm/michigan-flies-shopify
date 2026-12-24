@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchSelect } from "@/components/ui/search-select";
 import { ANY_FISH, OTHER_SETUP } from "@/lib/recommend";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { Region, SpeciesId, Technique } from "@/data/schema";
@@ -80,30 +80,23 @@ export function CounterCard({
       <h2 id="counter-title" className="headline text-[1.6rem] sm:text-[2rem]">
         What should be on the end of my line?
       </h2>
-      <p className="mt-2.5 max-w-prose text-[0.9375rem] text-muted-foreground">Four questions. The answer is a ranked box for that river on that date, with the reasons.</p>
+      <p className="mt-2.5 max-w-prose text-[0.9375rem] text-muted-foreground">Four questions. You get a ranked box for that river on that date, and the reasons. The fish may see it differently.</p>
 
       <div className="mt-6 grid gap-5">
         <div className="grid gap-1.5">
           <label htmlFor="counter-river" className="field-label">
             River
           </label>
-          <Select value={riverId} onValueChange={setRiverId}>
-            <SelectTrigger id="counter-river" className="h-11 w-full bg-card">
-              <SelectValue placeholder="Choose a river" />
-            </SelectTrigger>
-            <SelectContent className="max-h-80">
-              {byRegion.map(([region, list]) => (
-                <SelectGroup key={region}>
-                  <SelectLabel>{regionLabels[region]}</SelectLabel>
-                  {list.map((r) => (
-                    <SelectItem key={r.id} value={r.id}>
-                      {r.name}
-                    </SelectItem>
-                  ))}
-                </SelectGroup>
-              ))}
-            </SelectContent>
-          </Select>
+          <SearchSelect
+            id="counter-river"
+            value={riverId}
+            onValueChange={setRiverId}
+            placeholder="Choose a river"
+            searchLabel="Type a river"
+            emptyText="No river by that name."
+            className="h-11 bg-card"
+            options={byRegion.flatMap(([region, list]) => list.map((r) => ({ value: r.id, label: r.name, group: regionLabels[region] })))}
+          />
         </div>
         <div className="grid gap-1.5 sm:max-w-xs">
           <label htmlFor="counter-date" className="field-label">

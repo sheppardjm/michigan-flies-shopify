@@ -114,7 +114,7 @@ export function QuizWizard({
         <Card>
           <CardHeader>
             <CardTitle>Which river?</CardTitle>
-            <CardDescription>Hatch timing shifts by two to four weeks between the Muskegon and the Two Hearted, so start here.</CardDescription>
+            <CardDescription>Hatches come two to four weeks apart between the Muskegon and the Two Hearted, so the river comes first.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="relative">
@@ -190,8 +190,7 @@ export function QuizWizard({
           <CardHeader>
             <CardTitle>What are you after?</CardTitle>
             <CardDescription>
-              Pick one or more. {river ? `Fish documented in the ${river.name} are marked. ` : ""}Each species has a different feeding model, which changes the fly
-              box as much as the date does.
+              Pick one or more. {river ? `Fish documented in the ${river.name} are marked. ` : ""}Each fish feeds its own way, and that changes the fly box as much as the date does.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -211,7 +210,7 @@ export function QuizWizard({
               <span className="space-y-1">
                 <span className="block font-medium leading-tight">Whatever&apos;s biting</span>
                 <span className="block text-xs font-normal text-muted-foreground">
-                  Rank the box for every fish documented in {river ? `the ${river.name}` : "the river"} on that date. Pick this when you would be happy with anything.
+                  Rank the box for every fish documented in {river ? `the ${river.name}` : "the river"} on that date. Pick this if you would be happy with anything. Most days you should be.
                 </span>
               </span>
             </Label>
@@ -265,11 +264,11 @@ export function QuizWizard({
         <Card>
           <CardHeader>
             <CardTitle>What is your setup?</CardTitle>
-            <CardDescription>Pick every rig you are carrying. We only recommend flies you can actually fish; &ldquo;other&rdquo; ranks by timing alone.</CardDescription>
+            <CardDescription>Pick every rig you are carrying. We only recommend flies you can actually fish. &quot;Other&quot; ranks by timing alone.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="grid gap-2 sm:grid-cols-2">
-              {[...techniques, { id: OTHER_SETUP as Technique, label: "Other", description: "A rig not on this list. Nothing is excluded and nothing is weighted; the ranking is hatch, egg and forage timing alone." }].map((t) => {
+              {[...techniques, { id: OTHER_SETUP as Technique, label: "Other", description: "A rig not on this list. We leave nothing out and weigh nothing. The ranking is hatch, egg and forage timing alone." }].map((t) => {
                 const on = setup.includes(t.id);
                 return (
                   <Label

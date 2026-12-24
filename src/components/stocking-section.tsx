@@ -102,7 +102,7 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
       ) : (
         <Card>
           <CardContent className="py-6 text-sm text-muted-foreground">
-            Nothing stocked in the last five years. The fish in this water are wild or drop down from stocked reaches upstream.
+            Nothing stocked in the last five years. The fish in this water are wild, or they dropped down from stocked reaches upstream.
           </CardContent>
         </Card>
       )}

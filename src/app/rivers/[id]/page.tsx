@@ -64,13 +64,12 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
       <RiverMapDefs />
       {hero ? <FieldBanner photo={hero} /> : null}
       {/*
-        One grid. The DOM runs in a phone's reading order: the lead, the live conditions plate on its own, the river's
-        map plate, the page body, then the sidebar. From lg the named areas make two columns: the lead over the body on
-        the left; on the right the live plate beside the lead, like a dashboard, then the map plate and the sidebar.
-        The body spans down into the last row, the only flexible one, so it starts right under the lead however tall
-        the plate runs.
+        One grid, in a phone's reading order: the lead, the live conditions plate, the map, the page body, the sidebar.
+        From lg the map comes straight after the lead, the full width, as the page's centerpiece. The live plate lies
+        under it as a strip, so a river with many gauges makes it no taller than it has to be, and the body and sidebar
+        make two columns below.
       */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_auto_auto_1fr] lg:[grid-template-areas:'lead_live'_'body_live'_'body_map'_'body_side']">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:[grid-template-areas:'lead_lead'_'map_map'_'live_live'_'body_side']">
         <div className="space-y-3 lg:[grid-area:lead]">
           <p className="text-sm text-muted-foreground">
             <Link href="/rivers" className="hover:underline">
@@ -110,13 +109,14 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             ))}
           </div>
         </div>
-        <div className="lg:self-start lg:[grid-area:live]">
+        <div className="lg:[grid-area:live]">
           <Suspense fallback={<LiveConditionsPlateSkeleton />}>
             <LiveConditions river={river} />
           </Suspense>
         </div>
         <RiverProfilePlate
           riverId={river.id}
+          name={river.name}
           region={river.region}
           dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
           className="lg:[grid-area:map]"
@@ -186,7 +186,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
               </ul>
             ) : (
               <p className="text-sm text-muted-foreground">
-                No insect hatches in the calendar {isCurrent ? "today" : `in ${MONTH_NAMES[month - 1]}`}. Eggs, streamers, and midges are the play.
+                No insect hatches in the calendar {isCurrent ? "today" : `in ${MONTH_NAMES[month - 1]}`}. Fish eggs, streamers, and midges, and dress for it.
               </p>
             )}
           </section>
@@ -195,10 +195,9 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             <section className="space-y-3">
               <h2 className="text-xl font-semibold tracking-tight">Eggs in the drift</h2>
               <p className="max-w-3xl text-sm text-muted-foreground">
-                {eggLead(eggRows, isCurrent ? "Right now" : `In ${MONTH_NAMES[month - 1]}`)} Spawning follows water temperature rather than the hatch offset, so these
-                months do not shift.
+                {eggLead(eggRows, isCurrent ? "Right now" : `In ${MONTH_NAMES[month - 1]}`)} Fish spawn by water temperature and not by the hatch offset, so these months do not shift.
                 {eggRows.some((r) => r.status && !r.status.spawnerPresent)
-                  ? " The spawners have left, but eggs are still washing out of the redds. They go pale as they age, so rows marked Washing out list the pale colors."
+                  ? " The spawners have left, but their eggs are still washing out of the redds. They go pale as they age, so rows marked Washing out list the pale colors."
                   : ""}
               </p>
               <RowTable
@@ -288,8 +287,8 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 From our trips
               </h2>
               <p className="text-sm text-muted-foreground">
-                Our own photographs on this water, {formatYearSpan(prints.map((p) => p.takenOn))}.{prints.every((p) => p.tookOurFly) ? " Every fish shown took a fly we tied." : ""} Photographs:
-                Jamison Sheppard.
+                Our own photographs on this water, {formatYearSpan(prints.map((p) => p.takenOn))}.{prints.every((p) => p.tookOurFly) ? " Every fish shown took a fly we tied." : ""} Photographs:{" "}
+                {[...new Set(prints.map((p) => p.credit))].join(" and ")}.
               </p>
               <FieldGallery photos={prints} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw" />
             </section>

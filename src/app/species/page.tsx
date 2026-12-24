@@ -18,8 +18,7 @@ export default function SpeciesIndexPage() {
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Fish</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Eight species, four feeding models. Whether a fish is matching a hatch, hunting sculpins, keying on eggs, or striking out of aggression
-          decides the fly box more than the calendar does.
+          Eight species, four feeding models. One fish matches the hatch, one hunts sculpins, one keys on eggs, and one is only angry. Which one you are after decides the fly box more than the calendar does.
         </p>
       </div>
       <div className="grid gap-4 md:grid-cols-2">

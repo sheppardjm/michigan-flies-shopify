@@ -137,7 +137,7 @@ async function Results({
             </PlateReveal>
           ) : (
             <Card>
-              <CardContent className="py-8 text-center text-muted-foreground">No matches. Try a different setup.</CardContent>
+              <CardContent className="py-8 text-center text-muted-foreground">Nothing matches. Try a different setup.</CardContent>
             </Card>
           )}
         </section>
@@ -147,7 +147,7 @@ async function Results({
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Hatches</CardTitle>
-              <CardDescription>Windows shifted for {river.name}; overrides from local charts where we have them.</CardDescription>
+              <CardDescription>Windows shifted for {river.name}. Where we have a local chart, we use that instead.</CardDescription>
             </CardHeader>
             <CardContent>
               {result.hatches.length ? (
@@ -177,7 +177,7 @@ async function Results({
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm text-muted-foreground">No insect hatches in the calendar for this date.</p>
+                <p className="text-sm text-muted-foreground">No insect hatches in the calendar for this date. It happens a good deal.</p>
               )}
             </CardContent>
           </Card>
@@ -206,7 +206,7 @@ async function Results({
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-sm text-muted-foreground">No spawning fish dropping eggs for these species this month.</p>
+                  <p className="text-sm text-muted-foreground">None of these fish are dropping eggs here this month.</p>
                 )}
               </CardContent>
             </Card>
@@ -224,7 +224,7 @@ async function Results({
                     ))}
                   </div>
                 ) : (
-                  <p className="text-sm text-muted-foreground">Nothing notable beyond insects.</p>
+                  <p className="text-sm text-muted-foreground">Nothing worth naming besides insects.</p>
                 )}
               </CardContent>
             </Card>
@@ -240,8 +240,7 @@ async function Results({
             <CardHeader>
               <CardTitle className="text-base">Live conditions</CardTitle>
               <CardDescription>
-                Your date is outside the seven-day forecast window, so these results use the calendar and regional offsets only. Check back the week
-                of your trip for water temperature and degree-day adjustments.
+                Your date is outside the seven-day forecast window, so this is the calendar and the regional offsets and nothing more. Come back the week of your trip. We will have water temperature and degree days by then, and they may disagree.
               </CardDescription>
             </CardHeader>
           </Card>

@@ -9,13 +9,12 @@ export function SiteFooter() {
         <div className="min-w-0 space-y-4">
           <TroutLogo className="max-w-[180px]" />
           <p className="wordmark text-[1.35rem]">Michigan Flies</p>
-          <p className="max-w-[16rem] leading-snug text-cream-dim">Scientifically selected and hand-tied for Great Lakes State rivers</p>
+          <p className="max-w-[16rem] leading-snug text-cream-dim">Hand-tied for Michigan rivers. The fish have the final say.</p>
         </div>
         <div className="min-w-0 space-y-2.5">
           <p className="label-caps">How the timing works</p>
           <p className="leading-relaxed md:max-w-prose">
-            Hatch windows start from Au Sable and Manistee charts and shift by river, then adjust to live USGS water temperature and growing
-            degree days from gridMET. Every claim carries a tag: S for scientific, A for angler consensus, I for our inference.{" "}
+            Hatch windows start from Au Sable and Manistee charts and shift by river, then adjust to live USGS water temperature and growing degree days from gridMET. Every claim carries a tag: S for scientific, A for angler consensus, I for our inference. The bugs are not bound by any of it.{" "}
             <Link href="/about-the-data" className="underline">
               Read about the data
             </Link>

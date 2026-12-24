@@ -1,6 +1,5 @@
 import type { FieldPhoto } from "@/data/field-photos";
-import { formatTakenOn } from "@/data/field-photos";
-import { FieldPrint, PRINT_GRADE } from "@/components/field-print";
+import { CatchDate, FieldPrint, PRINT_GRADE } from "@/components/field-print";
 import { LightboxGroup, LightboxTrigger } from "@/components/lightbox";
 
 /**
@@ -28,8 +27,8 @@ export function FieldGallery({
         frameClassName: PRINT_GRADE,
         caption: (
           <p>
-            <span>{p.caption.replace(/,\s*[A-Z][a-z]+ \d{1,2}, \d{4}\.$/, ".")}</span>{" "}
-            <span className="live lightbox-date">{formatTakenOn(p.takenOn)}</span>
+            <span>{p.caption}</span>{" "}
+            <span className="live lightbox-date"><CatchDate takenOn={p.takenOn} /></span>
             <span className="lightbox-credit"> Photograph: {p.credit}.</span>
           </p>
         ),

@@ -184,9 +184,9 @@ export function hatchStatusesForRiver(river: River, date: Date, conditions?: Con
       const [lo, hi] = gate;
       if (status !== "off" && waterF < lo - 3) {
         status = status === "peak" || status === "active" ? "approaching" : status;
-        gateNote = `Water is ${waterF.toFixed(0)} °F, below the ${lo} °F emergence threshold; expect this hatch to lag the calendar.`;
+        gateNote = `Water is ${waterF.toFixed(0)} °F, below the ${lo} °F emergence threshold. Expect this hatch to run behind the calendar.`;
       } else if (status !== "off" && waterF > hi + 8) {
-        gateNote = `Water is ${waterF.toFixed(0)} °F, well above the ${lo}–${hi} °F range; the hatch may be finishing early.`;
+        gateNote = `Water is ${waterF.toFixed(0)} °F, well above the ${lo}–${hi} °F range. The hatch may be finishing early.`;
       }
     }
     out.push({ hatch, evaluation, status, window, offsetDays, overridden: Boolean(override), gateNote });
@@ -260,7 +260,7 @@ function feedingWeight(species: Species, fly: Fly): { factor: number; reason?: s
       return { factor: 1.0 };
     case "aggression-striker":
       if (fly.category === "attractor" || fly.category === "streamer" || fly.category === "egg" || fly.category === "wet")
-        return { factor: 1.3, reason: `${species.name} stop feeding in the river and strike out of aggression` };
+        return { factor: 1.3, reason: `${species.name} stop feeding in the river and strike because they are angry` };
       if (isDryish) return { factor: 0.3 };
       return { factor: 0.9 };
     case "in-river-feeder":
@@ -284,7 +284,7 @@ export function recommend(input: QuizInput, limit = 12): QuizResult {
     confidence: presenceEntry?.confidence,
   };
   if (!presenceEntry) {
-    warnings.push(`${species.name} are not documented in the ${river.name}. Recommendations below assume general Michigan behavior.`);
+    warnings.push(`${species.name} are not documented in the ${river.name}. What follows assumes general Michigan behavior.`);
   } else if (!speciesPresence.present) {
     warnings.push(`${species.name} are not usually in the ${river.name} in ${monthName(month)}; typical months are ${presenceEntry.months.map(monthName).join(", ")}.`);
   }
@@ -411,7 +411,7 @@ export function recommend(input: QuizInput, limit = 12): QuizResult {
   recommendations.sort((a, b) => b.score - a.score || a.fly.name.localeCompare(b.fly.name));
 
   if (recommendations.length === 0) {
-    warnings.push(`No patterns matched ${species.name} with your setup on this date. Try adding a setup or choosing "other".`);
+    warnings.push(`Nothing matched ${species.name} with your setup on this date. Try adding a setup or choosing "other".`);
   }
 
   return {

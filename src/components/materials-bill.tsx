@@ -21,8 +21,7 @@ export function MaterialsBill({ bill, flyName }: { bill: BillItem[]; flyName: st
         <CardTitle className="text-base">Materials to buy</CardTitle>
         <CardDescription>
           Everything one {flyName} takes, each item once: {required} {required === 1 ? "item" : "items"}
-          {optional ? `, plus ${optional} optional` : ""}. Quantities are for a single fly. We do not sell components yet; when we do, these will link to
-          them.
+          {optional ? `, plus ${optional} optional` : ""}. Quantities are for a single fly. You will not tie a single fly. We do not sell components yet; when we do, these will link to them.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5 text-sm">

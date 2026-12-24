@@ -13,8 +13,7 @@ export default function AboutDataPage() {
     <article className="prose prose-neutral mx-auto w-full max-w-3xl px-4 py-8 dark:prose-invert sm:py-12">
       <h1 className="text-3xl font-semibold tracking-tight">About the data</h1>
       <p className="lead text-muted-foreground">
-        This site models Michigan&apos;s fly calendar as three thermal processes rather than one date table: insect emergence, egg availability,
-        and forage. Here is what each rests on.
+        Bugs, eggs, and bait all run on water temperature. So this site models Michigan&apos;s fly calendar as three thermal processes, insect emergence, egg availability, and forage, and doesn&apos;t use one date table. Here is what each rests on. Some of it is solid. Some of it is a man in a fly shop who is usually right.
       </p>
 
       <h2>Evidence tags</h2>
@@ -29,7 +28,7 @@ export default function AboutDataPage() {
         </li>
         <li className="flex items-start gap-2">
           <EvidenceBadge evidence="I" className="mt-1" />
-          <span>Inference: a reasonable extension we made when no source spoke directly to Michigan.</span>
+          <span>Inference: no source spoke directly to Michigan, so we extended what we had as far as seemed reasonable.</span>
         </li>
       </ul>
 
@@ -38,9 +37,7 @@ export default function AboutDataPage() {
         Baseline windows are for the Au Sable and Manistee. We group rivers by the Michigan DNR weekly fishing report&apos;s five regions
         (Southeast, Southwest, Northeast, and Northwest Lower Peninsula, and the Upper Peninsula). Southwest rivers run about one to two weeks
         ahead, the southeast a little more, the Tip of the Mitt rivers in the two northern regions one to two weeks behind, and the Upper
-        Peninsula two to four weeks behind. Each river carries its own offset; where a river&apos;s own chart gives a window, we use it instead. The scientific layer is thin: <em>Hexagenia limbata</em> has a real degree-day model (emergence at or above 20 °C
-        water after roughly 1,800 to 2,030 degree days above 10 °C), and Michigan caddis are date-driven rather than temperature-driven. Everything
-        else is guide consensus, and we say so.
+        Peninsula two to four weeks behind. Each river carries its own offset; where a river&apos;s own chart gives a window, we use it instead. The scientific layer is thin: <em>Hexagenia limbata</em> has a real degree-day model (emergence at or above 20 °C water after roughly 1,800 to 2,030 degree days above 10 °C), and Michigan caddis are date-driven rather than temperature-driven. Everything else is guide consensus. That is less than we would like, and we won&apos;t pretend otherwise.
       </p>
 
       <h2>Growing degree days</h2>
@@ -70,8 +67,7 @@ export default function AboutDataPage() {
 
       <h2>Fish presence</h2>
       <p>
-        Species-by-river-by-month tables are anchored on DNR weir counts and stocking records and carry a confidence letter: A for weir or
-        stocking data, B for multiple angler sources, C for inference. Runs shift with the year&apos;s weather; use the months as a guide.
+        Species-by-river-by-month tables rest on DNR weir counts and stocking records and carry a confidence letter: A for weir or stocking data, B for multiple angler sources, C for inference. Runs shift with the year&apos;s weather. Use the months as a guide, and don&apos;t bet the vacation on one of them.
       </p>
 
       <h2>Stocking</h2>
@@ -108,6 +104,16 @@ export default function AboutDataPage() {
         follows the river&apos;s main stem or, on the DNR stream pages, the stream as far as its name carries. Distances in the key are
         straight lines to the center of the nearest city, village or census place.
       </p>
+      <p>
+        The ground behind the river maps is a photograph, taken from the air and from space, by way of the USGS National Map.
+        We lightened it, shaded the hills from USGS elevation, and painted the lakes one blue from Census Bureau water maps. Michigan is flat.
+        The hills are drawn steeper than they are, or you would not see them at all.
+      </p>
+      <p>
+        Open the map on a river page and it draws the same ground live, as far in as the USGS photographs go. Your browser then asks the USGS,
+        the Census Bureau and the public Mapzen terrain tiles for the pieces it needs. Nothing goes to them until you open it. Close in, the
+        river line fades out. It can be off by a hundred yards, and rivers move. The river in the photograph is the better guide.
+      </p>
 
       <h2>Insect photos</h2>
       <p>
@@ -131,7 +137,7 @@ export default function AboutDataPage() {
       </p>
 
       <p>
-        Questions or corrections are welcome. Start with the <Link href="/rivers">river</Link> or <Link href="/hatches">hatch</Link> page in
+        If we have something wrong, tell us. We would rather hear it than keep it. Start with the <Link href="/rivers">river</Link> or <Link href="/hatches">hatch</Link> page in
         question; every record lists its sources.
       </p>
     </article>
