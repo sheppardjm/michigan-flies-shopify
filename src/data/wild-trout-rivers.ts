@@ -147,6 +147,13 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         paragraphs: ["The DNR gives 15 miles from the M-73 bridge to M-189, and another 8 from M-189 to Scott Lake. Expect to drag over rocks in low water. Trees have been dropped into both stretches as cover for adult trout."],
         sources: [S.bruleM73, S.bruleM189],
       },
+      {
+        title: "A 19 inch brown",
+        paragraphs: [
+          "Dan Coppersmith had a slow spring morning here, and then he hooked a 19 inch brown near the bank. He had two flies on. The fish ate the soft hackle and left the Woolly Bugger alone. It ran, it wrapped the line around him and swam between his legs, and he landed it anyway and put it back where he caught it.",
+        ],
+        sources: [COPPERSMITH_RIVERS.brule],
+      },
     ],
     sections: [
       { name: "Brule Lake to US-2", regulation: "general", notes: "Type 1 water under the Michigan-Wisconsin boundary rules, open for trout from the last Saturday in April through September 30. Check the boundary-water pages of the current Michigan digest before you keep a fish." },
@@ -156,7 +163,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "B", notes: "To 14 to 18 inches, per the DNR, and mostly wild. The state planted them in 1979 and 2000. Months are the open season." },
       { speciesId: "brown-trout", months: OPEN, origin: "wild", confidence: "B", notes: "To 20 to 24 inches, per the DNR, and mostly wild. Months are the open season." },
     ],
-    sources: [S.bruleM73, S.bruleM189, S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon],
+    sources: [S.bruleM73, S.bruleM189, S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon, COPPERSMITH_RIVERS.brule],
   },
   {
     ...BLANK,
@@ -544,6 +551,16 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       ],
       sources: [S.otter1973],
     },
+    notes: [
+      {
+        title: "Wading the West Branch",
+        paragraphs: [
+          "Dan Coppersmith started near Pike Lake Road. There is room to cast there, but not many holes deep enough to hold fish. He liked it better downstream at Donken-Tapiola Road, where there are plenty of holes and pools. He says it is as easy a stream to wade as you will find.",
+          "On a June 9 he caught several rainbows on a Woolly Bugger. Then he found deep water with shade and wood in it, and he cast to it several times with a Woolly Bugger behind a spinner. A brown came out and took it, went under a log, and broke him off. He guessed it at 15 inches. The West Branch is not known for browns.",
+        ],
+        sources: [COPPERSMITH_RIVERS.westBranchOtter],
+      },
+    ],
     sections: [
       { name: "North and West branches", regulation: "general", notes: TYPE1 },
       { name: "Main river to Otter Lake", regulation: "general", openAllYear: true, notes: "Type 3 (open all year; brook/brown 15 in, others 10 in)." },
@@ -551,9 +568,10 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     species: [
       { speciesId: "brook-trout", months: OPEN, origin: "mixed", confidence: "A", notes: "Wild fish in the North and West branches, with tribal plants through 2025 and state plants until 2010. Months are the open season on the branches." },
       { speciesId: "steelhead", months: [4, 5, 10, 11], origin: "unknown", confidence: "C", notes: "The state described fine spring and fall runs in 1973. We found no recent count. The months are our estimate from that." },
-      { speciesId: "brown-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "A small population in the North Branch in 1973. We found nothing newer. Months are the open season." },
+      { speciesId: "brown-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "A small population in the North Branch in 1973. Dan Coppersmith hooked one of about 15 inches in the West Branch more recently, and says that branch is not known for them. Months are the open season." },
+      { speciesId: "rainbow-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "Dan Coppersmith caught several in the West Branch in June. They may be young steelhead. Months are the open season." },
     ],
-    sources: [S.otter1973, S.otterTrail, S.stocking, S.regs],
+    sources: [S.otter1973, S.otterTrail, S.stocking, S.regs, COPPERSMITH_RIVERS.westBranchOtter],
   },
   {
     ...BLANK,

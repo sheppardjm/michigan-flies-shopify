@@ -2079,7 +2079,22 @@ const raw: z.input<typeof RiverList> = [
     locale: "Cornell and Gwinn, Delta and Marquette Counties",
     character:
       "The U.P.'s largest trout river. Brook trout upstream, big browns and rainbows in the wider water, and browns plus smallmouth below Boney Falls. Crayfish patterns are a staple, and fall is best for big browns. The one hatch grid we have comes from an aggregator. It shows Grannom and Hendrickson April-May, Gray and Brown Drakes June-July, Sulphurs June-August, Hex July-August, Tricos August-September and White Fly September-October. About 48,000 coho are stocked each year.",
+    notes: [
+      {
+        title: "The Middle Branch",
+        paragraphs: [
+          "Dan Coppersmith says the Middle Branch has good fishing for browns and brook trout, mostly in its middle and lower parts. Many miles of it have no easy way in. Near County Road 565 it looks good, but the land is private and the water is too deep and strong to wade.",
+          "M-35 crosses it twice. At the crossing above Cataract Basin the river is slow and deep and not much for trout, though a trail goes upstream and you can fish from the bank. The crossing near Gwinn is the better one for trout.",
+        ],
+        sources: [COPPERSMITH_RIVERS.middleBranchEscanaba],
+      },
+    ],
     sections: [
+      {
+        name: "Middle, East and West branches",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
       {
         name: "Boney Falls Dam to mouth of Silver Creek (14.2 mi)",
         regulation: "artificial-lures-only",
@@ -2106,7 +2121,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.riversNorth, SHOP.caddisShack, SHOP.intoTheWild, SHOP.superiorFlies],
-    sources: [S.digest2026, S.diyEscanaba, S.flyShackEscanaba, S.glaCoho, S.hexHub, S.superiorFlies, S.wiSteelheadStrains],
+    sources: [S.digest2026, S.diyEscanaba, S.flyShackEscanaba, S.glaCoho, S.hexHub, S.superiorFlies, S.wiSteelheadStrains, S.dnrRegsLayer, COPPERSMITH_RIVERS.middleBranchEscanaba],
   },
   {
     id: "ontonagon",

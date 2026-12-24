@@ -16,8 +16,11 @@ Read 2026-12-24 from transcripts the owner supplied, with the on-screen titles a
 | Powder Mill Creek (Gogebic Co.) | https://www.youtube.com/watch?v=wM1On7PaBKg | 2021-10-21 | May 30, no year |
 | East Branch Presque Isle (Gogebic Co.) | https://www.youtube.com/watch?v=tjXkZF3HKMY | 2021-11-08 | June 1, no year |
 | East Branch Ontonagon | https://www.youtube.com/watch?v=Zu0T1l9mDCw | 2021-11-11 | Early June |
+| West Branch Otter (Houghton Co.) | https://www.youtube.com/watch?v=U8Dn6HaZxDM | 2021-11-23 | June 9, no year |
+| Middle Branch Escanaba (Marquette Co.) | https://www.youtube.com/watch?v=N0R4s4HIHnY | 2021-12-03 | September 19, no year |
+| Brule (Iron Co.) | https://www.youtube.com/watch?v=VKbp63-cRuE | 2016-06-19 | "One spring morning" |
 
-Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs, "tank elders" is tag alders, "adagen" is Ontonagon, "avitable" is wadable, "willy worm" is taken to be Woolly Worm. The lower Black tributary list was read off the screen.
+Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs, "tank elders" is tag alders, "adagen" is Ontonagon, "avitable" is wadable, "dunkin tabula road" is Donken-Tapiola Road (checked against Census TIGER roads), "gwynne" is Gwinn, "soft tackle" is soft hackle, "willy worm" is taken to be Woolly Worm. The lower Black tributary list was read off the screen.
 
 Checked against other sources the same day:
 
@@ -29,7 +32,8 @@ Checked against other sources the same day:
 - East Branch Ontonagon: Trails to Trout lists the same 13 miles, Lower Dam Falls to Sparrow Rapids. https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/ The regulation layer changes from Type 1 to Type 3 at about 46.486 N, 88.890 W; "Kenton" is our name for that point.
 - Black (Gogebic): the same layer makes only the last half mile or so Type 3, from about 46.659 N. The salmon species come from the Bluffs Inn page already cited in river_by_river_hatch_calendars.md, not reopened.
 - East Branch Presque Isle: he says it is the only branch with trout. The DNR layer also designates the South Branch and part of the West Branch, so the page gives both.
+- Escanaba: the regulation layer has the Middle, East and West branches as Type 1. The page had listed only the Boney Falls reach.
 
-General tips in the FAQ: beaver dams above and below (Iron, Black), rapids and not slow water (Fence), cold tributaries without a falls (lower Black), bank fishing in high water (lower Black), evenings (Ford, West Branch Sturgeon). The log jam line is the owner's, 2026-12-24.
+General tips in the FAQ: beaver dams above and below (Iron, Black), rapids and not slow water (Fence), cold tributaries without a falls (lower Black), bank fishing in high water (lower Black), several casts to deep shaded wood for a big brown (West Branch Otter), evenings (Ford, West Branch Sturgeon). The log jam line is the owner's, 2026-12-24.
 
 Not checked: the summer move of Ford brook trout to the headwaters, fish to 18 inches, and browns in the lower Iron rest on Coppersmith alone.
