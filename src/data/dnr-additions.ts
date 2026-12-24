@@ -499,7 +499,7 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
       },
     ],
     species: [],
-    sources: [D.regs, COPPERSMITH_RIVERS.driggs],
+    sources: [COPPERSMITH_RIVERS.driggs],
   },
   "east-branch-whitefish-river": {
     character:
