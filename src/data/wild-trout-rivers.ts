@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import { COPPERSMITH_RIVERS } from "./dnr-additions";
+import { COPPERSMITH_RIVERS, DNR_SOURCES } from "./dnr-additions";
 import type { River, Source } from "./schema";
 
 /**
@@ -95,6 +95,22 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         sources: [S.paint],
       },
       {
+        title: "Wading the South Branch",
+        paragraphs: [
+          "Dan Coppersmith counts 18 miles of Blue Ribbon water, from the North Branch up to the Forest Highway 149 bridge. There are about a half dozen places to get in, and the wading is generally easy the whole way. He says the lower river holds a steadier level than most U.P. streams and has a good mix of insects. Most of the trout are average, and there are a few very big ones of both kinds.",
+          "By the Highway 16 bridge the stream has lost much of its size. It still has trout.",
+        ],
+        sources: [COPPERSMITH_RIVERS.paint],
+      },
+      {
+        title: "Cooks Run",
+        paragraphs: [
+          "Cooks Run feeds the South Branch, and Coppersmith calls it one of the few spring creeks in the U.P. The six miles from US-2 down to the river were Blue Ribbon water. You can reach it from US-2, Highway 16 and Basswood Road. The DNR says its brook and brown trout are all wild, with brook trout to 12 inches and browns past 20.",
+          "The upper part is narrow for a fly rod, and Coppersmith kept hanging his in the trees. The lower part is wider and deeper. Cress bugs, which are sowbugs, crawl on the bottom where you can see them. He says the brook trout are plentiful. On a June 8 he also landed a 16 inch brown there, on a borrowed spinning rod, and let it go.",
+        ],
+        sources: [COPPERSMITH_RIVERS.cooksRun, DNR_SOURCES.trails],
+      },
+      {
         title: "The other branches",
         paragraphs: ["The North Branch gets little groundwater and runs warm in summer. Trout there depend on cold tributaries such as 33 Creek and Golden Creek. The main river below the forks is trout water only in the cool months of spring and fall, though the trout in it tend to be larger. The state planted browns there until 1997."],
         sources: [S.paintRivers, S.stocking],
@@ -103,13 +119,15 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     sections: [
       { name: "South Branch above Cooks Run, and the North Branch", regulation: "general", notes: TYPE1 },
       { name: "South Branch, Cooks Run to the North Branch", regulation: "general", openAllYear: true, notes: "Type 2, with a 7 in minimum for brook trout and 12 in for browns. From October 1 to the last Saturday in April it is artificial flies only, and trout must be released. Children under 12 may keep one of 8 to 12 in." },
+      { name: "Cooks Run above Forest Highway 16", regulation: "general", notes: TYPE1 },
+      { name: "Cooks Run, Forest Highway 16 to the South Branch", regulation: "general", openAllYear: true, notes: "Type 2, with a 7 in minimum for brook trout and 12 in for browns. From October 1 to the last Saturday in April it is artificial flies only, and trout must be released. Children under 12 may keep one of 8 to 12 in." },
       { name: "Main river below the forks", regulation: "general", openAllYear: true, notes: "Type 1 for a short reach at the forks, then not classified as trout water, and open all year." },
     ],
     species: [
       { speciesId: "brook-trout", months: ALL, origin: "wild", confidence: "A", notes: "Throughout the South Branch, reaching about 12 inches. The state last planted them there in 1985." },
       { speciesId: "brown-trout", months: ALL, origin: "wild", confidence: "A", notes: "South Branch below Basswood, and often over 20 inches, per the DNR. A 2017 survey found fewer than in 2011 at one of its two stations." },
     ],
-    sources: [S.paint, S.paintTrail, S.paintRivers, S.stocking, S.regs, S.waters, S.blueRibbon],
+    sources: [S.paint, S.paintTrail, S.paintRivers, S.stocking, S.regs, S.waters, S.blueRibbon, DNR_SOURCES.trails, COPPERSMITH_RIVERS.paint, COPPERSMITH_RIVERS.cooksRun],
   },
   {
     ...BLANK,

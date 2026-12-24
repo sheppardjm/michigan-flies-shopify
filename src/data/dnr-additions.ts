@@ -38,6 +38,8 @@ export const COPPERSMITH_RIVERS = {
   ford: { title: "Dan Coppersmith, Fly Fishing the Ford River (video)", url: "https://www.youtube.com/watch?v=bMLNKQRA5bM", year: 2021 },
   presqueIsle: { title: "Dan Coppersmith, Fishing the Presque Isle River (video)", url: "https://www.youtube.com/watch?v=FvJaPPu-JW4", year: 2021 },
   iron: { title: "Dan Coppersmith, Fishing the Iron River (video)", url: "https://www.youtube.com/watch?v=PkVsjgFHaMY", year: 2021 },
+  paint: { title: "Dan Coppersmith, Fly Fishing the South Branch Paint River (video)", url: "https://www.youtube.com/watch?v=ry4wnnNfc6Y", year: 2021 },
+  cooksRun: { title: "Dan Coppersmith, Hot Fishing in Cooks Run (video)", url: "https://www.youtube.com/watch?v=gyJJ4z76tmg", year: 2021 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
 
