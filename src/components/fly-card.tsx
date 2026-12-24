@@ -20,6 +20,11 @@ export function hookSizeLabel(sizes: number[]): string {
   return sorted.length === 1 ? `#${sorted[0]}` : `#${sorted[0]}–${sorted[sorted.length - 1]}`;
 }
 
+/** A fly's sizes: by weight for a jig, by hook for everything else. */
+export function flySizeLabel(fly: { hookSizes: number[]; weights: string[] }): string {
+  return fly.weights.length ? fly.weights.join(", ") : hookSizeLabel(fly.hookSizes);
+}
+
 export function FlyCard({
   fly,
   reasons = [],
@@ -88,7 +93,7 @@ export function FlyCard({
           ))}
           <Badge variant="secondary">{CATEGORY_LABELS[fly.category]}</Badge>
           <Badge variant="outline" className="font-mono">
-            {hookSizeLabel(fly.hookSizes)}
+            {flySizeLabel(fly)}
           </Badge>
           {fly.colors.slice(0, 3).map((c) => (
             <Badge key={c} variant="outline" className="max-w-full" title={c}>

@@ -368,6 +368,8 @@ export const Fly = z.object({
   /** Egg sources it imitates (by egg source id). */
   eggSourceIds: z.array(z.string()).default([]),
   hookSizes: z.array(z.number().int()),
+  /** Weights for a pattern sized by weight, not hook (a jig), e.g. ["1/32 oz"]. Shown in place of hook sizes. */
+  weights: z.array(z.string()).default([]),
   /** Named color variants to tie/sell, e.g. ["Oregon Cheese", "Chartreuse"]. */
   colors: z.array(z.string()).default([]),
   /** Target species this fly is recommended for. */

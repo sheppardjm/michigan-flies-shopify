@@ -172,6 +172,10 @@ const S = {
   outfishAuSable: src("Outfish, Au Sable fishing guide", "https://www.outfish.in/au_sable/fishing-guide"),
   coppersmith: src("Dan Coppersmith, How to Fly Fish with a Spinning Rod, Part 11: Streamers (video)", "https://www.youtube.com/watch?v=ELO8-M1fKhg"),
   coppersmithNymphs: src("Dan Coppersmith, How to Fly Fish with a Spinning Rod, Part 9: Nymphs (video)", "https://www.youtube.com/watch?v=j3EfTmh7M74"),
+  glaRigs: src("Great Lakes Angler, 3 Must-Have Spring Steelhead Rigs (Brian Kelly)", "https://glangler.com/blogs/articles/must-have-steelhead-rigs"),
+  gfWintering: src("Game & Fish, How to Catch Cold Steelhead in Wintering Pools (Matt Straw)", "https://www.gameandfishmag.com/editorial/winter-steelhead-trout-fishing/517956"),
+  gfFloatRigs: src("Game & Fish, Tempt Tributary Steelheads With Float Rigs (Matt Straw)", "https://www.gameandfishmag.com/editorial/tempt-tributary-steelheads-with-float-rig/460502"),
+  ifJets: src("In-Fisherman, Jets, Floats, and Steel (Matt Straw)", "https://www.in-fisherman.com/editorial/jets-floats-and-steel/156476"),
   diyHuron: src("DIY Fly Fishing, Huron River", "https://diyflyfishing.com/huron-river-michigan/"),
 } as const;
 
@@ -2795,6 +2799,25 @@ const raw: z.input<typeof FlyList> = [
     description:
       "A loud little nymph out of southwest Wisconsin, and trout can see it coming. Dan Coppersmith has caught trout on it in many rivers. Drift it, or trail a #12 behind a spoon. Not many places sell it.",
     sources: [S.coppersmithNymphs],
+  },
+  /* ---------------------------------------------------------------- */
+  /* Jigs                                                              */
+  /* ---------------------------------------------------------------- */
+  {
+    id: "marabou-jig",
+    name: "Marabou Jig",
+    category: "attractor",
+    hookSizes: [],
+    weights: ["1/32 oz", "1/16 oz"],
+    colors: ["Pink", "Pink and white", "Red and chartreuse"],
+    species: ["steelhead", "coho"],
+    techniques: ["nymph-indicator"],
+    months: [11, 12, 1, 2, 3, 4],
+    priority: 2,
+    evidence: "A",
+    description:
+      "Marabou on a small jig head, hung under a float. The current moves the feathers and you mostly stand there. Ours have taken steelhead and a late coho on the Big Sable. Winter steelhead won't go far for a meal, so drift it slowly, right at them, and now and then twitch the rod tip. Matt Straw fishes 1/32 to 1/16 oz jigs on large rivers and had a day on the Big Manistee when the fish took pink jigs and refused yellow, green, black and purple. Great Lakes Angler says marabou jigs work with bait or without. Tip one with a waxworm or a spawn bag and it is bait, so do that only where bait is legal.",
+    sources: [S.glaRigs, S.gfWintering, S.gfFloatRigs, S.ifJets],
   },
 ];
 

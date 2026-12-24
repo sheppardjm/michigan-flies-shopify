@@ -15,7 +15,7 @@ Evidence class A: one angler's experience, not Michigan-specific. The owner vouc
 - Method 1: two different nymphs, heavier first, near the bottom under a floating crankbait. Method 2: behind a slow-sinking spoon, often best in slow streams, larger nymphs only.
 - Behind a spoon, on-screen lists. Yes: #10 Red Squirrel, #12 Pink Squirrel, #12 beadhead Prince. No: Copper John, Pheasant Tail, Hare's Ear, midges ("just too thin"; midges are on the screen list only).
 
-Left off the site: crawfish oil on nymphs. He says it of high mountain lakes, and scent may matter under Michigan gear rules (not checked).
+Left off the site: crawfish oil on nymphs. He says it of high mountain lakes, and scented material is illegal on Michigan flies-only streams (2026 digest, see egg_patterns_spawn_timing.md).
 
 Fly pages added 2026-12-24: Copper John, Prince Nymph, Red Squirrel Nymph, Pink Squirrel.
 - Inferred, not in the video: all-year season, resident trout as the species, the #12 and #14 Copper John between his two sizes.

@@ -9,12 +9,14 @@ import { EvidenceBadge } from "@/components/evidence-badge";
 import { MonthGrid } from "@/components/month-grid";
 import { SourceList } from "@/components/source-list";
 import { AddToCartButton } from "@/components/add-to-cart-button";
-import { hookSizeLabel } from "@/components/fly-card";
+import { flySizeLabel } from "@/components/fly-card";
 import { InsectThumb, PhotoCredit } from "@/components/insect-photo";
 import { FlyReferenceCard } from "@/components/fly-reference-photo";
 import { TyingSheet } from "@/components/tying-sheet";
 import { FlyPlaceholder } from "@/components/fly-placeholder";
 import { MaterialsBill } from "@/components/materials-bill";
+import { FieldGallery } from "@/components/field-gallery";
+import { fieldPhotosFor } from "@/data/field-photos";
 import { getFlyReferencePhotos } from "@/lib/fly-photos";
 import { getHatchHero } from "@/lib/photos";
 import { CATEGORY_LABELS, TECHNIQUE_LABELS, eggSourceById, flies, flyById, forageById, hatchById, speciesById, tyingByFlyId } from "@/data";
@@ -42,6 +44,7 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
   const linkedHatches = fly.hatchIds.map((h) => hatchById.get(h)).filter(Boolean);
   const linkedEggs = fly.eggSourceIds.map((e) => eggSourceById.get(e)).filter(Boolean);
   const linkedForage = fly.forageIds.map((f) => forageById.get(f)).filter(Boolean);
+  const caught = fieldPhotosFor({ flyId: fly.id });
   const derivedMonths = new Set<number>(fly.months);
   for (const h of linkedHatches) for (const m of windowMonths(h!.window)) derivedMonths.add(m);
   for (const e of linkedEggs) for (const m of e!.months) derivedMonths.add(m);
@@ -64,7 +67,7 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
         <p className="max-w-3xl">{fly.description}</p>
         <div className="flex flex-wrap gap-1.5">
           <Badge variant="outline" className="font-mono">
-            {hookSizeLabel(fly.hookSizes)}
+            {flySizeLabel(fly)}
           </Badge>
           {fly.colors.map((c) => (
             <Badge key={c} variant="secondary" className="h-auto max-w-full whitespace-normal text-left">
@@ -98,6 +101,17 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
                 </CardContent>
               </Card>
             )
+          ) : null}
+          {caught.length ? (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Fish that took one</CardTitle>
+                <CardDescription>Our photographs. We tied the ones they ate.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <FieldGallery photos={caught} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3" sizes="(min-width: 640px) 220px, 45vw" />
+              </CardContent>
+            </Card>
           ) : null}
           <Card>
             <CardHeader>
