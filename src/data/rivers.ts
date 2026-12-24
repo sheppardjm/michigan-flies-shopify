@@ -1412,7 +1412,23 @@ const raw: z.input<typeof RiverList> = [
     locale: "Sterling and West Branch, Ogemaw and Arenac Counties",
     character:
       "A very clear brown-trout river, described as spring-fed with lighter pressure, with sparse runs of Chinook, a few steelhead and lake-run browns in fall. Very clear means they saw you first. Hatches include BWO, Hendricksons, Cahills, Sulphurs, White Millers and an occasional Hex. The late June to early July Hex is called one of Michigan's underfished Hex events.",
+    notes: [
+      {
+        title: "The upper river",
+        paragraphs: [
+          "The upper Rifle runs through the Rifle River State Recreation Area. Resident browns are the main trout up there, and Dan Coppersmith knows local anglers who catch them up to 20 inches. DNR surveys found them to 19. He says deep water drawn from Devoe Lake keeps the top end cooler in summer.",
+          "He hiked in from the access on a May 6, and the brush was so thick that it took a few tries and a deer path to get back to the water. The DNR says Ranch Road bridge is a good place to get on, and that the fishing is best right after the opener.",
+          "He calls it a good steelhead stream and says the big lake-run browns are abundant. The guide we used for this page is less cheerful about both.",
+        ],
+        sources: [COPPERSMITH_RIVERS.rifle, DNR_SOURCES.trails],
+      },
+    ],
     sections: [
+      {
+        name: "Above Sage Lake Rd.",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
       {
         name: "Sage Lake Rd. to Saginaw Bay",
         regulation: "general",
@@ -1431,7 +1447,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan, DNR_SOURCES.trails, DNR_SOURCES.recommended],
+    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrRegsLayer, COPPERSMITH_RIVERS.rifle],
   },
 
   /* ------------------------------------------------------------------ */

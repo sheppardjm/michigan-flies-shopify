@@ -14,6 +14,7 @@ import type { RiverNote, RiverSection, RiverSpecies, Source } from "./schema";
  */
 const W = (title: string, id: string, year: number) => ({ title: `MDNR weekly fishing report, ${title}`, url: `https://content.govdelivery.com/accounts/MIDNR/bulletins/${id}`, year });
 export const DNR_SOURCES = {
+  regs: { title: "Michigan DNR: Trout and Salmon Inland Stream Regulation Types (map layer)", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/0", year: 2026 },
   trails: { title: "MDNR: Trout Trails access points", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/TroutTrailPointsOpenData/FeatureServer" },
   recommended: { title: "MDNR: Better Fishing Waters", url: "https://www.michigan.gov/dnr/things-to-do/fishing/where/better-fishing-waters", year: 2026 },
   oct28: W("October 28, 2026", "430c1d6", 2026),
@@ -32,6 +33,8 @@ export const DNR_SOURCES = {
   tamarack: { title: "Michigan DNR Status of the Fishery Resource Report 0344: Tamarack Creek", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0344_2020_TamarackCreek.pdf", year: 2020 },
 } satisfies Record<string, z.input<typeof Source>>;
 const D = DNR_SOURCES;
+
+const WHITEFISH_WSR = { title: "National Wild and Scenic Rivers System: Whitefish River", url: "https://www.fws.gov/rivers/river/whitefish" };
 
 /** Dan Coppersmith's river videos. The owner vouches for him as a source on U.P. rivers. */
 export const COPPERSMITH_RIVERS = {
@@ -62,6 +65,9 @@ export const COPPERSMITH_RIVERS = {
   auTrain: { title: "Dan Coppersmith, Fishing the Au Train River (video)", url: "https://www.youtube.com/watch?v=ZYjhkSD0DRE", year: 2023 },
   auSable: { title: "Dan Coppersmith, Fishing the Au Sable River in Michigan (video)", url: "https://www.youtube.com/watch?v=oyVrpWrmEt0", year: 2023 },
   auSableSouthBranch: { title: "Dan Coppersmith, Fishing the South Branch Au Sable River in Michigan (video)", url: "https://www.youtube.com/watch?v=J66siFf9yKw", year: 2023 },
+  littleIndian: { title: "Dan Coppersmith, Fly Fishing the Little Indian River (video)", url: "https://www.youtube.com/watch?v=EKjmEuOZwP0", year: 2025 },
+  whitefish: { title: "Dan Coppersmith, Fishing the Whitefish River, Michigan U.P. (video)", url: "https://www.youtube.com/watch?v=dPm0-zk_VMw", year: 2026 },
+  rifle: { title: "Dan Coppersmith, Fishing the Rifle River, Michigan (video)", url: "https://www.youtube.com/watch?v=S0FYR24iJQ4", year: 2026 },
   sturgeonDelta: { title: "Dan Coppersmith, Fishing the Sturgeon River in Michigan U.P. East (video)", url: "https://www.youtube.com/watch?v=v-4rmbf1CXA", year: 2024 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
@@ -304,11 +310,19 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
         ],
         sources: [COPPERSMITH_RIVERS.indian, D.trails],
       },
+      {
+        title: "The Little Indian",
+        paragraphs: [
+          "The Little Indian comes in through the national forest. It is mostly brook trout, with a few browns. Coppersmith says most of the brook trout are small, and now and then there is a better one. The water is clean and tannin stained, and it runs over sand with a lot of wood in it.",
+          "The branches in the stream make casting hard, but the woods along it are easy to walk through. He fished it on a June 1 near where it meets the Indian, and he caught a brook trout. The DNR's map makes it a Type 1 trout stream, open from the last Saturday in April through September 30.",
+        ],
+        sources: [COPPERSMITH_RIVERS.littleIndian, D.regs],
+      },
     ],
     species: [
       { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "B", notes: "The DNR describes them at five access points, up to 11 inches. Months are the open season." },
     ],
-    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.indian],
+    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.indian, COPPERSMITH_RIVERS.littleIndian],
   },
   "kearsley-creek": {
     species: [
@@ -461,10 +475,55 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
     ],
     sources: [D.sep23, D.oct14, D.oct28, D.recommended],
   },
+  "east-branch-whitefish-river": {
+    character:
+      "A brook trout and steelhead stream that starts in cold springs and runs south through remote national forest to meet the West Branch. The DNR plants both fish. Wild Chinook run up the Whitefish in fall. We found no hatch chart for it, so the dates here are regional estimates.",
+    notes: [
+      {
+        title: "Getting to it",
+        paragraphs: [
+          "The East Branch starts in a number of cold springs, and Dan Coppersmith calls the brook trout fishing good. Most of it runs through national forest, with few roads or trails near it. He tried the logging roads on a June 4 and says it was like being lost in a maze. Without four wheel drive he would have been stuck in the mud.",
+          "He caught a rainbow. Steelhead and salmon come up from Lake Michigan into both branches. The DNR says to fish where the riffles drop into the pools at County Road 38.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, D.trails],
+      },
+      {
+        title: "Below the forks",
+        paragraphs: [
+          "The main Whitefish runs about 12 miles from the forks to Lake Michigan. Coppersmith says it holds only a limited number of resident trout, and most of them spend part of their time in the tributaries. The federal page lists smallmouth, pike and walleye in the lower river.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, WHITEFISH_WSR],
+      },
+    ],
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "wild", confidence: "C", notes: "The federal Wild and Scenic Rivers page gives the Whitefish a significant run of wild Chinook, and Dan Coppersmith says salmon run up both branches. Run months are copied from the Escanaba River." },
+    ],
+    sources: [D.trails, WHITEFISH_WSR, COPPERSMITH_RIVERS.whitefish],
+  },
   "west-branch-whitefish-river": {
+    character:
+      "The longer branch of the Whitefish. It is brook trout water with small spring creeks feeding it, and the DNR plants more brook trout every year. Steelhead and wild Chinook come up from Lake Michigan. We found no hatch chart for it, so the dates here are regional estimates.",
+    notes: [
+      {
+        title: "Spring and fall",
+        paragraphs: [
+          "Dan Coppersmith says to fish the West Branch in spring and fall, when the brook trout are in the main stream. In summer they may go up into the small spring-fed tributaries to get cool. Spring and fall are also when there is enough water to float it. The federal Wild and Scenic Rivers page says much of the river is too shallow for a canoe in summer.",
+          "This is remote country. He was there on a June 4.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, WHITEFISH_WSR],
+      },
+      {
+        title: "Below the forks",
+        paragraphs: [
+          "The main Whitefish runs about 12 miles from the forks to Lake Michigan. Coppersmith says it holds only a limited number of resident trout, and most of them spend part of their time in the tributaries. The federal page lists smallmouth, pike and walleye in the lower river.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, WHITEFISH_WSR],
+      },
+    ],
     species: [
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Adults, and young fish up to about 10 inches, per the DNR. Run months are estimated from nearby rivers." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "wild", confidence: "C", notes: "The federal Wild and Scenic Rivers page gives the Whitefish a significant run of wild Chinook, and Dan Coppersmith says salmon run up both branches. Run months are copied from the Escanaba River." },
     ],
-    sources: [D.trails],
+    sources: [D.trails, WHITEFISH_WSR, COPPERSMITH_RIVERS.whitefish],
   },
 };
