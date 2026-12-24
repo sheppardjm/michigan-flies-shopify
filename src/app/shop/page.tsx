@@ -54,7 +54,7 @@ async function Catalog() {
           Every pattern, by the piece
         </h2>
         <p className="max-w-2xl text-sm text-muted-foreground">
-          {flies.length} patterns, each tied to order. Prices are provisional until checkout opens; reserving costs nothing and we confirm by email.
+          {flies.length} patterns, each tied to order. Prices are provisional until checkout opens. Reserving costs nothing, and we confirm by email.
         </p>
       </div>
       {CATALOGUE_ORDER.map((cat) => {
@@ -83,13 +83,13 @@ export default async function ShopPage() {
       <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:py-12">
         <div className="space-y-2">
           <h1 className="text-3xl font-semibold tracking-tight">Shop</h1>
-          <p className="max-w-2xl text-muted-foreground">Flies tied at the bench for Michigan water. Every pattern on the site can be reserved now; checkout opens with the first batch.</p>
+          <p className="max-w-2xl text-muted-foreground">We tie these flies at the bench for Michigan water. You can reserve any pattern on the site now. Checkout opens with the first batch.</p>
         </div>
         <CollectionGrid />
         <Alert>
           <AlertTitle>Reserve now, pay when checkout opens</AlertTitle>
           <AlertDescription>
-            Each store page takes a size, color and quantity and sends us a note. Nothing is charged until we confirm. Use the{" "}
+            Pick a size, color and quantity on the store page and it sends us a note. Nothing is charged until we confirm. Use the{" "}
             <Link href="/quiz" className="underline underline-offset-4">
               fly finder
             </Link>{" "}
@@ -105,7 +105,7 @@ export default async function ShopPage() {
     <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:py-12">
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Shop</h1>
-        <p className="max-w-2xl text-muted-foreground">Flies tied at the bench for Michigan water. Sizes and colors follow the patterns in the fly finder.</p>
+        <p className="max-w-2xl text-muted-foreground">We tie these flies at the bench for Michigan water. Sizes and colors follow the patterns in the fly finder.</p>
       </div>
       <CollectionGrid />
       {products.length ? (

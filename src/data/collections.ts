@@ -30,7 +30,7 @@ export const collections: Collection[] = [
     id: "two-hearted-first-batch",
     title: "Two Hearted River box",
     description:
-      "Our first batch: the 55 patterns the Two Hearted calls for across the year, from spring steelhead eggs and stonefly nymphs through summer brook trout dries, Hex, and mice, to the fall Chinook, coho, and pink salmon run. Sized and colored for a Lake Superior freestone that runs two to three weeks behind the Au Sable.",
+      "Our first batch: the 55 patterns the Two Hearted calls for across the year. Spring steelhead eggs and stonefly nymphs, then summer brook trout dries, Hex, and mice, then the fall run of Chinook, coho, and pink salmon. Sized and colored for a Lake Superior freestone that runs two to three weeks behind the Au Sable and is in no hurry about it.",
     riverId: "two-hearted",
     shopifyHandle: "two-hearted-river-box",
     status: "coming-soon",

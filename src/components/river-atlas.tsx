@@ -16,7 +16,7 @@ import {
 } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { MonthGrid } from "@/components/month-grid";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SearchSelect } from "@/components/ui/search-select";
 import { filterParams, isFiltered, matches, monthCounts, NO_FILTER, readFilter, type AtlasFilter } from "@/lib/atlas-filter";
 import { buildHitShape, centerIn, fitBox, hitTest, NO_INSETS, toMap, toScreen, unionBox, zoomAround, type Box, type Insets, type Pt, type View } from "@/lib/atlas-geometry";
 import { MONTH_NAMES } from "@/lib/season";
@@ -61,7 +61,7 @@ const CONFIDENCE: Record<"A" | "B" | "C", string> = {
 };
 
 /** How far in past the whole-state fit a reader can zoom. */
-const MAX_ZOOM = 14;
+const MAX_ZOOM = 22.4;
 /** How far in a framed river may pull the view; a reader already deeper keeps their zoom. */
 const FRAME_ZOOM = 8;
 /** Pixels a press may wander before it becomes a drag. */
@@ -75,6 +75,13 @@ const SHORE_FADE = 18;
 const SHORE_INSET = 6;
 /** Lake and state names show from this scale (screen pixels per map unit), once the lakes are wide enough on screen to hold them. */
 const NAME_SCALE = 4.2;
+/** County lines show from this scale, and their names from the next: at the whole state they would only be a net over the rivers. */
+const COUNTY_SCALE = 9;
+const COUNTY_NAME_SCALE = 14;
+/** Rivers are named beside their dots from this scale, where a view holds a handful of them. */
+const RIVER_NAME_SCALE = 24;
+/** Zoomed in this far, smaller towns fill in until a view has at least this many. */
+const TOWN_FILL = 10;
 
 /** Lake water and its lines: lake steel laid into the plate's card paper. */
 const steel = (pct: number) => `color-mix(in oklch, var(--marine) ${pct}%, var(--card))`;
@@ -122,7 +129,8 @@ const noSubscribe = () => () => {};
 type Rect = [number, number, number, number];
 const sameRects = (a: Rect[], b: Rect[]) => a.length === b.length && a.every((r, i) => r.every((n, j) => Math.abs(n - b[i][j]) < 0.5));
 
-export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.ReactNode }) {
+/** `embedded`: the map sits in a longer page, so a plain scroll moves the page and only a pinch, or the wheel with Ctrl or Command held, zooms. */
+export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData; intro: React.ReactNode; embedded?: boolean }) {
   const q = data.grid;
   const byId = useMemo(() => new Map(data.rivers.map((r) => [r.id, r])), [data.rivers]);
   const shapes = useMemo(() => data.rivers.map((r) => buildHitShape(r.id, r.d, r.dot, r.basis === "researched", q)), [data.rivers, q]);
@@ -298,7 +306,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
       // full-page capture), never a real one; fitting the state to it would draw Michigan a few pixels wide.
       if (r.width < 120 || r.height < 120) return;
       setSize((old) => (old && old.W === r.width && old.H === r.height ? old : { W: r.width, H: r.height }));
-      // A link to /rivers/map?river=<id>&fish=<id>&month=<mon> opens on that river and filter once the plate has a size.
+      // A link to /rivers/map (or, on a wide screen, /rivers) with ?river=<id>&fish=<id>&month=<mon> opens on that river and filter once the plate has a size.
       if (!linkRead.current) {
         linkRead.current = true;
         const params = new URLSearchParams(window.location.search);
@@ -505,7 +513,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
     const onWheel = (e: WheelEvent) => {
       const v = viewRef.current;
       const sz = sizeRef.current;
-      if (!v || !sz) return;
+      if (!v || !sz || (embedded && !e.ctrlKey && !e.metaKey)) return;
       e.preventDefault();
       cancelGlide();
       const r = el.getBoundingClientRect();
@@ -515,7 +523,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [clampView]);
+  }, [clampView, embedded]);
 
   const zoomBy = (factor: number) => {
     const v = viewRef.current;
@@ -583,9 +591,14 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
       ? `${shown.cx - size.W / 2 / shown.s} ${shown.cy - size.H / 2 / shown.s} ${size.W / shown.s} ${size.H / shown.s}`
       : `-3 -3 ${data.width + 6} ${data.height + 6}`;
 
+  /** The rivers drawn in full, which are the ones named; the hand-profiled go first. */
+  const named = useMemo(
+    () => data.rivers.filter((r) => !active || active.has(r.id)).sort((a, b) => Number(b.basis === "researched") - Number(a.basis === "researched")),
+    [data.rivers, active],
+  );
   const lettering = useMemo(
-    () => (shown && size ? placeLettering(data.lakeLabels, data.landLabels, data.towns, shown, size.W, size.H, furniture) : null),
-    [data.lakeLabels, data.landLabels, data.towns, shown, size, furniture],
+    () => (shown && size ? placeLettering(data.lakeLabels, data.landLabels, data.towns, data.counties.names, named, shown, size.W, size.H, furniture) : null),
+    [data.lakeLabels, data.landLabels, data.towns, data.counties.names, named, shown, size, furniture],
   );
   const zoomedOut = shown ? shown.s <= minScale * 1.01 : false;
   const atMost = shown ? shown.s >= minScale * MAX_ZOOM * 0.98 : false;
@@ -637,32 +650,19 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
     data.rivers.filter((r) => r.region === region && (!active || active.has(r.id) || r.id === selectedId)).sort((a, b) => a.name.localeCompare(b.name));
 
   const picker = (
-    <Select
+    <SearchSelect
+      aria-label="Find a river on the map"
       value={selectedId ?? ""}
       onValueChange={(id) => {
         focusCard.current = true;
         select(id);
       }}
-    >
-      <SelectTrigger aria-label="Find a river on the map" className="h-11 w-full shrink-0 border-ink/60 bg-card lg:w-80 lg:shrink-0">
-        <SelectValue placeholder={active ? (active.size ? `Find one of ${active.size} rivers` : "No river matches") : "Find a river"} />
-      </SelectTrigger>
-      <SelectContent className="max-h-80">
-        {NORTH_TO_SOUTH.map((region) => {
-          const list = listed(region);
-          return list.length ? (
-            <SelectGroup key={region}>
-              <SelectLabel>{data.regionLabels[region]}</SelectLabel>
-              {list.map((r) => (
-                <SelectItem key={r.id} value={r.id}>
-                  {r.name}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          ) : null;
-        })}
-      </SelectContent>
-    </Select>
+      placeholder={active ? (active.size ? `Find one of ${active.size} rivers` : "No river matches") : "Find a river"}
+      searchLabel="Type a river"
+      emptyText={active ? "No river by that name with the fish and month you picked." : "No river by that name."}
+      className="h-11 shrink-0 border-ink/60 bg-card lg:w-80"
+      options={NORTH_TO_SOUTH.flatMap((region) => listed(region).map((r) => ({ value: r.id, label: r.name, group: data.regionLabels[region] })))}
+    />
   );
 
   return (
@@ -804,6 +804,7 @@ export function RiverAtlas({ data, intro }: { data: AtlasData; intro: React.Reac
             <Shores shores={data.shores} outline={data.outline} q={q} />
             <Land outline={data.outline} isleRoyale={data.shores.isleRoyale} q={q} />
             <Channels d={data.shores.channels} q={q} />
+            {shown && shown.s >= COUNTY_SCALE ? <CountyLines d={data.counties.lines} q={q} /> : null}
             <RiverLines rivers={data.rivers} q={q} active={active} />
             {hovered ? <Highlight river={hovered} q={q} kind="hover" /> : null}
             {selected ? <Highlight river={selected} q={q} kind="selected" /> : null}
@@ -962,6 +963,15 @@ const Channels = memo(function Channels({ d, q }: { d: string; q: number }) {
 });
 
 /** Rivers in lake steel: hand-profiled reaches heavy over a card halo, DNR streams as hairlines, and, under a filter, the rest faded to a ghost. */
+/** The lines between counties, dashed and faint under the rivers, so ground without a river still says where it is. */
+const CountyLines = memo(function CountyLines({ d, q }: { d: string; q: number }) {
+  return (
+    <g transform={`scale(${1 / q})`}>
+      <path d={d} fill="none" stroke="var(--ink-2)" strokeWidth={1} strokeDasharray="5 4" opacity={0.5} vectorEffect="non-scaling-stroke" />
+    </g>
+  );
+});
+
 const RiverLines = memo(function RiverLines({ rivers, q, active }: { rivers: AtlasRiver[]; q: number; active: Set<string> | null }) {
   const on = (r: AtlasRiver) => !active || active.has(r.id);
   const ghost = active ? rivers.filter((r) => r.d && !active.has(r.id)) : [];
@@ -1040,6 +1050,8 @@ function SelectedDot({ river, q }: { river: AtlasRiver; q: number }) {
 }
 
 interface PlacedTown {
+  /** The name with its spot on the map: Michigan has two Sand Lakes and two Bear Lakes. */
+  id: string;
   name: string;
   /** Screen position. */
   x: number;
@@ -1059,12 +1071,15 @@ interface PlacedName {
 interface Placed {
   lakes: PlacedName[];
   lands: PlacedName[];
+  counties: PlacedName[];
+  rivers: PlacedTown[];
   towns: PlacedTown[];
 }
 
 /** Tracking of the lake and state names, in ems; their width is estimated from it to keep towns off them. */
 const LAKE_TRACK = 0.32;
 const LAND_TRACK = 0.42;
+const COUNTY_TRACK = 0.16;
 /** Archivo's capitals at 112.5% width run 0.70 to 0.75 em a letter in the map's names (measured); the upper end keeps the boxes covering them. */
 const CAP_WIDTH = 0.75;
 
@@ -1092,12 +1107,26 @@ function Lettering({ placed, W, H }: { placed: Placed; W: number; H: number }) {
           </text>
         ))}
       </g>
+      <g className="label-caps" textAnchor="middle" style={{ letterSpacing: `${COUNTY_TRACK}em`, fill: "var(--ink-2)", paintOrder: "stroke", stroke: "var(--card)", strokeWidth: 3, strokeLinejoin: "round" }}>
+        {placed.counties.map((n) => (
+          <text key={n.name} x={n.x} y={n.y} style={{ fontSize: n.size }}>
+            {n.name}
+          </text>
+        ))}
+      </g>
+      <g style={{ fontSize: 12.5, fontWeight: 600, fill: "color-mix(in oklch, var(--marine) 72%, var(--ink))", paintOrder: "stroke", stroke: "var(--card)", strokeWidth: 3.2, strokeLinejoin: "round" }}>
+        {placed.rivers.map((r) => (
+          <text key={r.id} x={r.x + (r.anchor === "start" ? 9 : -9)} y={r.y + 4.2} textAnchor={r.anchor}>
+            {r.name}
+          </text>
+        ))}
+      </g>
       {placed.towns.map((t) => (
-        <circle key={`dot-${t.name}`} cx={t.x} cy={t.y} r={2.4} fill="var(--card)" stroke="var(--ink)" strokeWidth={1.2} />
+        <circle key={`dot-${t.id}`} cx={t.x} cy={t.y} r={2.4} fill="var(--card)" stroke="var(--ink)" strokeWidth={1.2} />
       ))}
       <g style={{ fontSize: 12.5, fontWeight: 500, fill: "var(--ink)", paintOrder: "stroke", stroke: "var(--card)", strokeWidth: 3.2, strokeLinejoin: "round" }}>
         {placed.towns.map((t) => (
-          <text key={t.name} x={t.x + (t.anchor === "start" ? 5.5 : -5.5)} y={t.y + 4.2} textAnchor={t.anchor}>
+          <text key={t.id} x={t.x + (t.anchor === "start" ? 5.5 : -5.5)} y={t.y + 4.2} textAnchor={t.anchor}>
             {t.name}
           </text>
         ))}
@@ -1109,12 +1138,14 @@ function Lettering({ placed, W, H }: { placed: Placed; W: number; H: number }) {
 /**
  * Where every name goes for this view. The plate's furniture is taken first,
  * then the lakes (bays only once zoomed in), then the states and provinces,
- * then the towns: the more screen a map unit gets, the smaller the towns
+ * then, zoomed in, the rivers at their dots, then the towns: the more screen a map unit gets, the smaller the towns
  * allowed (a phone's whole-state map names only cities; zoomed in to a county,
- * villages of 800), placed largest first, right of the dot or left of it.
+ * every village), placed largest first, right of the dot or left of it. Where
+ * a zoomed-in view holds few of that size, smaller ones fill it. County names
+ * go last, each at the first of its points with room, so no ground is blank.
  * Nothing is set over a name already placed, and nothing hangs off the plate.
  */
-function placeLettering(lakes: AtlasLabel[], lands: AtlasLabel[], towns: AtlasData["towns"], view: View, W: number, H: number, furniture: Rect[]): Placed {
+function placeLettering(lakes: AtlasLabel[], lands: AtlasLabel[], towns: AtlasData["towns"], counties: AtlasData["counties"]["names"], rivers: AtlasRiver[], view: View, W: number, H: number, furniture: Rect[]): Placed {
   const taken: Rect[] = [...furniture];
   const clear = (b: Rect) => !taken.some((t) => b[0] < t[2] && b[2] > t[0] && b[1] < t[3] && b[3] > t[1]);
   const onPlate = (b: Rect) => b[0] >= 4 && b[1] >= 4 && b[2] <= W - 4 && b[3] <= H - 4;
@@ -1155,9 +1186,25 @@ function placeLettering(lakes: AtlasLabel[], lands: AtlasLabel[], towns: AtlasDa
   const placedLands = view.s >= NAME_SCALE ? setNames(lands, () => land, LAND_TRACK) : [];
 
   const minPop = view.s < 4.5 ? 15000 : view.s < 9 ? 6000 : view.s < 16 ? 2500 : view.s < 28 ? 1300 : 0;
+  const placedRivers: PlacedTown[] = [];
+  for (const r of view.s >= RIVER_NAME_SCALE ? rivers : []) {
+    const [x, y] = toScreen(r.dot, view, W, H);
+    if (x < 8 || x > W - 8 || y < 8 || y > H - 8) continue;
+    // The reach in parentheses is the card's to give.
+    const name = r.name.replace(/\s*\(.*\)$/, "");
+    const w = name.length * 7 + 4;
+    const right: Rect = [x + 7, y - 8, x + 9 + w, y + 8];
+    const left: Rect = [x - 9 - w, y - 8, x - 7, y + 8];
+    const side = right[2] < W - 4 && clear(right) ? right : left[0] > 4 && clear(left) ? left : null;
+    if (!side) continue;
+    taken.push([x - 7, y - 7, x + 7, y + 7], side);
+    placedRivers.push({ id: r.id, name, x, y, anchor: side === right ? "start" : "end" });
+  }
+
   const placedTowns: PlacedTown[] = [];
   for (const t of towns) {
-    if (t.pop < minPop) continue;
+    // Largest first, so past the cutoff every town left is smaller too.
+    if (t.pop < minPop && (view.s < COUNTY_SCALE || placedTowns.length >= TOWN_FILL)) break;
     const [x, y] = toScreen(t.p, view, W, H);
     if (x < 8 || x > W - 8 || y < 8 || y > H - 8) continue;
     const w = t.name.length * 6.6 + 4;
@@ -1168,10 +1215,22 @@ function placeLettering(lakes: AtlasLabel[], lands: AtlasLabel[], towns: AtlasDa
     const side = right[2] < W - 4 && clear(right) ? right : left[0] > 4 && clear(left) ? left : null;
     if (!side) continue;
     taken.push(dot, side);
-    placedTowns.push({ name: t.name, x, y, anchor: side === right ? "start" : "end" });
+    placedTowns.push({ id: `${t.name}-${t.p.join()}`, name: t.name, x, y, anchor: side === right ? "start" : "end" });
     if (placedTowns.length >= 48) break;
   }
-  return { lakes: placedLakes, lands: placedLands, towns: placedTowns };
+  const placedCounties: PlacedName[] = [];
+  for (const c of view.s >= COUNTY_NAME_SCALE ? counties : []) {
+    for (const p of c.at) {
+      const [x, y] = toScreen(p, view, W, H);
+      if (x < 0 || x > W || y < 0 || y > H) continue;
+      const box = nameBox(x, y, c.name, 12, COUNTY_TRACK, 0);
+      if (!onPlate(box) || !clear(box)) continue;
+      taken.push(box);
+      placedCounties.push({ name: c.name, x, y, rotate: 0, size: 12 });
+      break;
+    }
+  }
+  return { lakes: placedLakes, lands: placedLands, counties: placedCounties, rivers: placedRivers, towns: placedTowns };
 }
 
 /** A round number of miles drawn between 48 and 120 screen pixels. */
@@ -1271,7 +1330,7 @@ function RiverCard({
             ))}
           </ul>
         ) : (
-          <p className="mt-2 text-sm text-muted-foreground">No fish recorded for this water yet.</p>
+          <p className="mt-2 text-sm text-muted-foreground">We have no fish recorded for this water yet.</p>
         )}
         <p className="mt-2.5 text-pretty text-[0.75rem] leading-snug text-muted-foreground">
           Solid months are the peak; the ringed month is {ringedIsFilter && ringed ? MONTH_NAMES[ringed - 1] : "this one"}. Confidence: {CONFIDENCE.A};{" "}

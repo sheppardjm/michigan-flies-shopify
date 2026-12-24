@@ -35,7 +35,7 @@ export default async function FliesPage({ searchParams }: PageProps<"/flies">) {
       <div className="space-y-2">
         <h1 className="text-3xl font-semibold tracking-tight">Fly patterns</h1>
         <p className="max-w-2xl text-muted-foreground">
-          {flies.length} patterns, each linked to what it imitates so the fly finder can put it in season. Filter by type, fish, or setup.
+          {flies.length} patterns, more than any vest will hold. Each is linked to what it imitates so the fly finder can put it in season. Filter by type, fish, or setup.
         </p>
       </div>
 

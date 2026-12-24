@@ -68,8 +68,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           <CardHeader>
             <CardTitle className="text-base">Why these flies</CardTitle>
             <CardDescription>
-              Each pattern earned its place by ranking in the top four for at least one month, fish, and setup on the {river.name}. The month strip shows
-              when the fly finder calls for it here.
+              Each pattern ranked in the top four for at least one month, fish, and setup on the {river.name}. The rest stayed home. The month strip shows when the fly finder calls for it here.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm sm:grid-cols-2">

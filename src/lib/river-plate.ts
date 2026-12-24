@@ -19,7 +19,10 @@ export interface PlateFrame {
 /** The small plate on a river card: the river in its region. */
 export const CARD_FRAME: PlateFrame = { aspect: 16 / 10, minWidth: 11, pad: 0.16 };
 
-/** The plate on a river's own page: closer in, with room for town names (about 25 km at its narrowest). */
+/** The plate across a river's own page, from 768 pixels: the river in the middle and the country on both sides (about 40 km at its narrowest). */
+export const WIDE_FRAME: PlateFrame = { aspect: 1120 / 500, minWidth: 6.5, pad: 0.16 };
+
+/** The plate on a river's own page on a phone: closer in, with room for town names (about 25 km at its narrowest). */
 export const PROFILE_FRAME: PlateFrame = { aspect: 4 / 3, minWidth: 4, pad: 0.26 };
 
 export interface PlateWindow {

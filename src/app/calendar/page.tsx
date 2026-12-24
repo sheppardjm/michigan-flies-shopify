@@ -44,8 +44,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
       <div className="space-y-3">
         <h1 className="text-3xl font-semibold tracking-tight">Hatch calendar</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Baseline windows come from Au Sable and Manistee charts. Pick a DNR fishing-report region to shift them, or a river to apply its own offset and any
-          local chart overrides. Live water temperature and degree-day adjustments appear on river pages and in the fly finder.
+          These dates start on the Au Sable and Manistee charts. Your river keeps its own time. Pick it, and we use its own offset and any local chart we have. Or pick its DNR fishing-report region. Live water temperature and degree-day adjustments are on the river pages and in the fly finder.
         </p>
         <div className="flex flex-wrap gap-2">
           {ORDER.map((r) => (
@@ -128,7 +127,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold tracking-tight">Eggs in the drift</h2>
-        <p className="text-sm text-muted-foreground">Spawn timing is a water-temperature event, not a regional offset, so these rows do not shift.</p>
+        <p className="text-sm text-muted-foreground">Fish spawn when the water temperature suits them, whatever region they are in, so these rows do not shift.</p>
         <RowTable
           titleLabel="Egg source"
           stripLabel="Months"

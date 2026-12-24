@@ -158,10 +158,10 @@ export default async function HatchPage({ params }: PageProps<"/hatches/[id]">) 
                   {hatch.trigger.degreeDays.notes ? ` (${hatch.trigger.degreeDays.notes})` : ""}
                 </p>
               ) : null}
-              {hatch.trigger.dateDriven ? <p>Calendar date predicts this hatch better than water temperature in Michigan.</p> : null}
+              {hatch.trigger.dateDriven ? <p>In Michigan the calendar date predicts this hatch better than water temperature does.</p> : null}
               {hatch.trigger.notes ? <p className="text-muted-foreground">{hatch.trigger.notes}</p> : null}
               {!hatch.trigger.waterTempF && !hatch.trigger.degreeDays && !hatch.trigger.dateDriven && !hatch.trigger.notes ? (
-                <p className="text-muted-foreground">No documented trigger beyond the calendar.</p>
+                <p className="text-muted-foreground">Nobody has documented a trigger for this one. All we have is the calendar.</p>
               ) : null}
             </CardContent>
           </Card>

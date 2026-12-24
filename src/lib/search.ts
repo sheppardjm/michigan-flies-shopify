@@ -14,6 +14,7 @@ import {
 import { collections } from "@/data/collections";
 import { formatMoney } from "./shopify/types";
 import { searchProducts } from "./shopify/products";
+import { normalize } from "./normalize";
 import type { SearchResult } from "./search-types";
 
 /**
@@ -46,17 +47,6 @@ const PAGES: { title: string; subtitle: string; href: string; keywords: string[]
   { title: "About the data", subtitle: "Sources and how the calendar works", href: "/about-the-data", keywords: ["sources", "methodology", "evidence"] },
   { title: "Cart", subtitle: "Your order", href: "/cart", keywords: ["checkout", "bag", "basket"] },
 ];
-
-/** Lowercase, strip accents and apostrophes, collapse punctuation to spaces. */
-export function normalize(s: string): string {
-  return s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/['’]/g, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
-}
 
 /** Crude plural folding so "hendricksons" finds "Hendrickson" and "eggs" finds "Egg". */
 function stem(word: string): string {

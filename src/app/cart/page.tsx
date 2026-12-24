@@ -21,7 +21,7 @@ export default async function CartPage() {
       {lines.length === 0 ? (
         <Card>
           <CardContent className="space-y-3 py-10 text-center text-muted-foreground">
-            <p>Your cart is empty.</p>
+            <p>Your cart is empty. It weighs less that way.</p>
             <Button asChild variant="outline">
               <Link href="/quiz">Find flies for your trip</Link>
             </Button>

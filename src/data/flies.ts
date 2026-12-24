@@ -193,7 +193,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The Au Sable guide standard for the first of the Big Five hatches, fished from the last week of April into mid May when water holds 50 to 55 F. Duns come off mid-afternoon (2 to 5 pm on the Au Sable) for one to two hours; drift it drag-free over riffles and tailouts. Carry both the dark male and lighter female shades in #12 and #14.",
+      "The Au Sable guide standard for the first of the Big Five hatches, fished from the last week of April into mid May when water holds 50 to 55 F. Duns come off mid-afternoon (2 to 5 pm on the Au Sable) for one to two hours, so eat lunch early. Drift it drag-free over riffles and tailouts. Carry both the dark male and lighter female shades in #12 and #14.",
     sources: [S.streamsideHend, S.oldAuSable, S.tnHend, S.ttt],
   },
   {
@@ -212,7 +212,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Rusty spinner for the Hendrickson fall, which happens late afternoon into dusk over riffles and is often compressed into about thirty minutes. Cool evenings suppress the fall and push it to the next morning. Fish it flush in the film below riffles from late April through mid May.",
+      "A rusty spinner for the Hendrickson fall. That happens late afternoon into dusk over riffles, and it is often over in about thirty minutes. A cool evening puts it off to the next morning. Fish it flush in the film below riffles from late April through mid May.",
     sources: [S.streamsideHend, S.tnHend],
   },
   {
@@ -264,7 +264,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Old Au Sable Fly Shop names a #12 to #14 Pheasant Tail as the Hendrickson nymph, and it covers every Michigan Ephemerella and Baetis nymph before and during a hatch. A beadhead #10 is a standard trailer fly in U.P. steelhead rigs, and #12 to #20 versions take pink salmon in clear water. Fish it dead-drifted under an indicator or on a tight line in the weeks before each mayfly hatch.",
+      "If you could only have one nymph it might be this one. Old Au Sable Fly Shop names a #12 to #14 Pheasant Tail as the Hendrickson nymph, and it covers every Michigan Ephemerella and Baetis nymph before and during a hatch. A beadhead #10 is a standard trailer fly in U.P. steelhead rigs, and #12 to #20 versions take pink salmon in clear water. Fish it dead-drifted under an indicator or on a tight line in the weeks before each mayfly hatch.",
     sources: [S.oldAuSable, S.caddisShack, S.mnPink],
   },
   {
@@ -282,7 +282,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Michigan Sulphurs emerge slowly through the film and trout often refuse duns, so emergers with a trailing shuck outfish the dry from mid May through July on the Au Sable, Pere Marquette and Muskegon. Fish it low in the film during the afternoon and evening emergence in 52 to 60 F water; size #16 for invaria and #18 to #20 for dorothea.",
+      "Michigan Sulphurs come slowly through the film and trout often refuse the duns, and they will do it in front of you all evening. An emerger with a trailing shuck outfishes the dry from mid May through July on the Au Sable, Pere Marquette and Muskegon. Fish it low in the film during the afternoon and evening emergence in 52 to 60 F water. Size #16 for invaria and #18 to #20 for dorothea.",
     sources: [S.hallowedSulphur, S.gdlChart, S.tnSulphur, S.tnDorothea],
   },
   {
@@ -337,7 +337,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Grayling's all-purpose pale mayfly, an extended deer-hair body under a parachute post, sized #4 through #18 to cover Sulphurs, Cahills, Brown Drakes and the Hex. Hawkins names a large Roberts Yellow Drake as a Hex dun and spinner; fish it after dark in late June on a short 6 ft 2X leader. Every Au Sable shop stocks it.",
+      "Grayling's all-purpose pale mayfly, an extended deer-hair body under a parachute post, sized #4 through #18 to cover Sulphurs, Cahills, Brown Drakes and the Hex. Hawkins names a large Roberts Yellow Drake as a Hex dun and spinner. Fish it after dark in late June on a short 6 ft 2X leader. Every Au Sable shop stocks it, and they are not wrong.",
     sources: [S.hawkinsPatterns, S.hawkinsHex, S.tnHex],
   },
   {
@@ -355,7 +355,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Baetis hatch three broods in Michigan, with the biggest in early May, a second in late June and a third in September, and they run through winter on the Muskegon and Big Manistee tailwaters. Current Works lists BWOs #16 to #22 as year-round on the Upper Manistee. Fish it midday, especially on overcast, drizzly afternoons, and go down to #24 for the late-season Pseudocloeon on the Muskegon.",
+      "Baetis hatch three broods in Michigan, with the biggest in early May, a second in late June and a third in September, and they run through winter on the Muskegon and Big Manistee tailwaters. Current Works lists BWOs #16 to #22 as year-round on the Upper Manistee. Fish it midday, on the overcast, drizzly afternoons nobody else wants. Go down to #24 for the late-season Pseudocloeon on the Muskegon.",
     sources: [S.ttt, S.cwUpperManistee, S.gdlChart, S.tnBWO],
   },
   {
@@ -428,7 +428,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Michigan's March Brown (Maccaffertium vicarium) hatches mid May into July once water reaches the mid 50s, sporadically through the afternoon rather than in a blizzard. The same species appears as the paler Gray Fox, so carry both shades in #10 to #12. Strongest on the Upper Manistee, Muskegon and Chocolay.",
+      "Michigan's March Brown (Maccaffertium vicarium) hatches mid May into July, so the name is no help to you. It wants water in the mid 50s and comes sporadically through the afternoon, never in a blizzard. The same species appears as the paler Gray Fox, so carry both shades in #10 to #12. Strongest on the Upper Manistee, Muskegon and Chocolay.",
     sources: [S.ttt, S.cwUpperManistee, S.gdlChart, S.tnMarchBrown],
   },
   {
@@ -446,7 +446,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Cream Stenacron and Maccaffertium mayflies hatch from early June to mid August, 2 pm to 10 pm, and carry the evening fishing after the Hex on the Upper Manistee, Au Sable and Muskegon. Fish a #12 to #14 cream parachute or Catskill tie in the last two hours of light through July and August.",
+      "Cream Stenacron and Maccaffertium mayflies hatch from early June to mid August, 2 pm to 10 pm, and carry the evening fishing after the Hex on the Upper Manistee, Au Sable and Muskegon. Fish a #12 to #14 cream parachute or Catskill tie in the last two hours of light through July and August. You can still see it when you can't see much else.",
     sources: [S.ttt, S.cwAfterHex, S.gdlChart],
   },
   {
@@ -465,7 +465,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Michigan's own fly, born on the Boardman, and still the default searching dry on every river in the state. Hawkins recommends a slim-tied #10 to #12 Adams for Gray Drake spinner falls at dusk on the Pere Marquette and Muskegon, and smaller sizes pass for most gray-winged mayflies from April through October.",
+      "Michigan's own fly, born on the Boardman, and still the first dry to tie on when you don't know what to tie on, on every river in the state. Hawkins recommends a slim-tied #10 to #12 Adams for Gray Drake spinner falls at dusk on the Pere Marquette and Muskegon. Smaller sizes pass for most gray-winged mayflies from April through October.",
     sources: [S.diyBoardman, S.hawkinsGray, S.hawkinsPatterns],
   },
   {
@@ -502,7 +502,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Brown Drakes hatch at dusk into darkness for only three to seven nights per reach, moving upriver, from late May to mid June on the Au Sable, Pere Marquette and Upper Manistee (mid June to mid July in the U.P.). Fish a #8 to #12 extended-body parachute from 8 pm to midnight over sand and silt flats where the nymphs burrow.",
+      "Brown Drakes hatch at dusk into darkness for only three to seven nights per reach, moving upriver, from late May to mid June on the Au Sable, Pere Marquette and Upper Manistee (mid June to mid July in the U.P.). If you heard about it from somebody, you are late. Fish a #8 to #12 extended-body parachute from 8 pm to midnight over sand and silt flats where the nymphs burrow.",
     sources: [S.oldAuSable, S.ttt, S.superior, S.tnBrownDrake],
   },
   {
@@ -539,7 +539,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A Hex dun named by Hawkins for the giant Michigan mayfly, which emerges after dark once water reaches 68 F, peaking June 21 to July 7 on the Au Sable and Manistee (June 8 to 20 on the Muskegon, two to three weeks later in the U.P.). Fish it from 10 pm on a 6 ft 2X leader over silt banks, casting to the sound of rises.",
+      "A Hex dun, named by Hawkins, for the giant Michigan mayfly that emerges after dark once water reaches 68 F. It peaks June 21 to July 7 on the Au Sable and Manistee (June 8 to 20 on the Muskegon, two to three weeks later in the U.P.). Fish it from 10 pm on a 6 ft 2X leader over silt banks. You can't see the rise. Cast to the sound of it.",
     sources: [S.hawkinsHex, S.miHubHex, S.gatesHexin, S.ttt],
   },
   {
@@ -558,7 +558,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Ed McCoy's high-floating Hex pattern, recommended by Hawkins alongside the All Day Dun and a large Roberts Yellow Drake. It rides through the chop of a night rise and is easy to track by sound and feel. Fish it during the late June to mid July Hex window on the Au Sable, Manistee, Pere Marquette and Rifle.",
+      "Ed McCoy's high-floating Hex pattern, recommended by Hawkins alongside the All Day Dun and a large Roberts Yellow Drake. It rides through the chop of a night rise, and you can track it by sound and feel, which is all you will have. Fish it during the late June to mid July Hex window on the Au Sable, Manistee, Pere Marquette and Rifle.",
     sources: [S.hawkinsHex, S.streamsideHex],
   },
   {
@@ -576,7 +576,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Hex spinners fall shortly after dark one to three nights after the duns emerge, and the spent-wing pattern is what the largest browns eat once the flat is covered in dead bugs. Fish a #4 to #8 spinner from about 10:30 pm on Au Sable, Manistee and Pere Marquette silt flats in late June and early July.",
+      "Hex spinners fall shortly after dark, one to three nights after the duns emerge, and the spent-wing pattern is what the largest browns eat once the flat is covered in dead bugs. Fish a #4 to #8 spinner from about 10:30 pm on Au Sable, Manistee and Pere Marquette silt flats in late June and early July. Call in sick beforehand.",
     sources: [S.hawkinsHex, S.tnHex, S.rrAuSable],
   },
   {
@@ -593,7 +593,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Current Works' number one Michigan steelhead fly, because most steelhead rivers (Muskegon, Manistee, Pere Marquette, Au Sable, St. Marys) hold silt-burrowing Hexagenia and trout may see up to 2,000 nymphs a day outside the hatch. Fish #6 to #8 under an indicator or chuck-and-duck year-round for steelhead, in the two weeks before the June hatch for trout, and in July for St. Marys Atlantic salmon.",
+      "Current Works' number one Michigan steelhead fly. Most steelhead rivers (Muskegon, Manistee, Pere Marquette, Au Sable, St. Marys) hold silt-burrowing Hexagenia, and trout may see up to 2,000 nymphs a day outside the hatch. The rest of us only think about them in June. Fish #6 to #8 under an indicator or chuck-and-duck year-round for steelhead, in the two weeks before the June hatch for trout, and in July for St. Marys Atlantic salmon.",
     sources: [S.cwTop5, S.perfectStMarys, S.riversNorthAtl, S.bettsPM, S.tnHex, S.caddisShack],
   },
   {
@@ -611,7 +611,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A yellow chenille and fox squirrel Hex nymph that has been a Michigan steelhead fly for more than fifty years. Schrems West Michigan TU calls it effective year-round and especially in winter on the Muskegon. Dead-drift it on the bottom in runs below gravel; the bright variants double as an attractor in stained water.",
+      "A yellow chenille and fox squirrel Hex nymph that has been a Michigan steelhead fly for more than fifty years. It is not much to look at. Schrems West Michigan TU calls it effective year-round and especially in winter on the Muskegon. Dead-drift it on the bottom in runs below gravel. The bright variants double as an attractor in stained water.",
     sources: [S.swmtu, S.tnHex],
   },
   {
@@ -629,7 +629,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Chuck Hawkins' choice for turbid spring water, an articulated rabbit-strip Hex nymph whose tail moves when the fish cannot see far. Fish it under an indicator during runoff in March and April on the Manistee and Betsie, and again in high fall water.",
+      "Chuck Hawkins' choice for turbid spring water, an articulated rabbit-strip Hex nymph whose tail moves when the fish cannot see far. Fish it under an indicator during runoff in March and April on the Manistee and Betsie, and again in high fall water, when the river looks like something you'd pour down a drain.",
     sources: [S.orvisSpring],
   },
   {
@@ -680,7 +680,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 1,
     evidence: "A",
     description:
-      "Dan Caruso's slim mahogany Isonychia nymph, with the pale back stripe of the natural and a copper bead that he chose to show up in tannic water. Fish it along the bottom with split shot, let it swing at the end of the drift, or hang it below a dry fly. It comes from northern New York rather than Michigan, but the insect is the same swimming nymph.",
+      "Dan Caruso's slim mahogany Isonychia nymph, with the pale back stripe of the natural and a copper bead that he chose to show up in tannic water. Fish it along the bottom with split shot, let it swing at the end of the drift, or hang it below a dry fly. It comes from northern New York rather than Michigan. We forgive it. The insect is the same swimming nymph.",
     sources: [S.flymenIso, S.ggIso, S.tnIso],
   },
   {
@@ -714,7 +714,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The morning spinner fall, 6 to 10 am, from July 20 to mid October on the Au Sable, Boardman and Pere Marquette (August 3 onward in the U.P.). Supinski's Muskegon chart says fish #24 double spinner patterns, since fish gorge on clumps. Requires 6X to 7X and a downstream drift over flat water.",
+      "For the morning spinner fall, 6 to 10 am, from July 20 to mid October on the Au Sable, Boardman and Pere Marquette (August 3 onward in the U.P.). Supinski's Muskegon chart says fish #24 double spinner patterns, since fish gorge on clumps. It takes 6X to 7X and a downstream drift over flat water, and it takes patience, which most of us left at home.",
     sources: [S.ttt, S.gdlChart, S.tnTrico, S.wiflyTrico],
   },
   {
@@ -732,7 +732,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Ephoron hatches at dusk for about two hours from around August 14 through September once water reaches 65 to 70 F, on the Au Sable, White, Huron and Escanaba. FlyFishFinder lists the White Parachute, White Wulff and White Comparadun in #14 to #16; the naturals are cream with gray wings, so avoid pure white. Females never molt, so one pattern covers dun and spinner.",
+      "Ephoron hatches at dusk for about two hours from around August 14 through September once water reaches 65 to 70 F, on the Au Sable, White, Huron and Escanaba. FlyFishFinder lists the White Parachute, White Wulff and White Comparadun in #14 to #16. The naturals are cream with gray wings, so avoid pure white, whatever the name says. Females never molt, so one pattern covers dun and spinner.",
     sources: [S.fffMI, S.rrAuSable, S.streamsideWhite, S.tnWhiteFly],
   },
   {
@@ -784,7 +784,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The generalist buggy nymph for Michigan's clinger mayflies and caddis pupae, and MidCurrent lists a #10 to #14 Hare's Ear among winter steelhead nymphs. Dead-drift it under an indicator all season for trout, and as a trailer behind an egg or stonefly for steelhead.",
+      "It looks like something you'd find in a coat pocket, and it looks like that to a trout too. It stands in for Michigan's clinger mayflies and caddis pupae, and MidCurrent lists a #10 to #14 Hare's Ear among winter steelhead nymphs. Dead-drift it under an indicator all season for trout, and as a trailer behind an egg or stonefly for steelhead.",
     sources: [S.midWinter, S.mnPink],
   },
   /* ---------------------------------------------------------------- */
@@ -806,7 +806,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Black-bodied #20 to #24 midges are the main winter food on the Muskegon tailwater from November through April, with heavy hatches near springs on warm afternoons. Fish a Zebra Midge as a dropper under a small indicator or behind a scud; it also takes pink salmon in clear water and St. Marys Atlantics feeding on midges in late summer.",
+      "Black-bodied #20 to #24 midges are the main winter food on the Muskegon tailwater from November through April, with heavy hatches near springs on warm afternoons. Tie it on before you leave the truck, while you can feel your fingers. Fish it as a dropper under a small indicator or behind a scud. It also takes pink salmon in clear water and St. Marys Atlantics feeding on midges in late summer.",
     sources: [S.gdlChart, S.mnPink, S.fishsens],
   },
   {
@@ -825,7 +825,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "I",
     description:
-      "A cluster-midge dry for trout surface-feeding on winter midges near Muskegon springs and on summer evenings on northern rivers. Fish it on 6X to 7X in slow seams when fish are dimpling on clusters of adults, typically warm afternoons from December through April on the tailwaters.",
+      "A dry for trout eating midges in clusters, on winter afternoons near Muskegon springs and on summer evenings on northern rivers. Fish it on 6X to 7X in slow seams when fish are dimpling, typically warm afternoons from December through April on the tailwaters. The trout think it is several bugs. Let them.",
     sources: [S.gdlChart, S.ttt],
   },
   {
@@ -843,7 +843,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 1,
     evidence: "I",
     description:
-      "A worm-like one to three inch larva that gets dislodged in high water, when it is most useful as a heavy point fly. Michigan sources treat crane flies mainly as yellow adults beside the Sulphurs, so this is a generic high-water nymph for spring and fall flows.",
+      "A worm-like larva, one to three inch long and nobody's idea of pretty, that gets knocked loose in high water. That is when to fish it, as a heavy point fly. Michigan sources treat crane flies mainly as yellow adults beside the Sulphurs, so call this a generic high-water nymph for spring and fall flows.",
     sources: [S.dakotaCrane, S.orvisCrane, S.gdlChart],
   },
   {
@@ -883,7 +883,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "I",
     description:
-      "The all-purpose adult caddis for Michigan's May through October caddis season, which Houghton's Manistee work shows peaking in early to mid July with flight heaviest an hour or two after sunset. Carry tan #14 to #16 for Hydropsyche, black #16 to #20 for the spring black caddis, and #8 to #10 orange for October Caddis. Skitter it at dusk when egg-layers are on the water.",
+      "The all-purpose adult caddis for Michigan's May through October caddis season. Houghton's Manistee work shows that season peaking in early to mid July, with flight heaviest an hour or two after sunset. Carry tan #14 to #16 for Hydropsyche, black #16 to #20 for the spring black caddis, and #8 to #10 orange for October Caddis. Skitter it at dusk when egg-layers are on the water. For once, drag is on your side.",
     sources: [S.ttt, S.mca, S.gdlChart],
   },
   {
@@ -972,7 +972,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A Michigan steelhead staple: the green Rhyacophila larva is 'effective on the Muskegon River for steelhead' and Current Works lists caddis #6 to #12 among its top five, bright green or chartreuse for stained water and olive or cream naturals for low clear flows. Betts names green caddis larvae with Hex nymphs and eggs on the Pere Marquette flies-only water. Fish it as the trailer behind an egg or stonefly, year-round.",
+      "A Michigan steelhead staple. The green Rhyacophila larva is 'effective on the Muskegon River for steelhead,' and Current Works lists caddis #6 to #12 among its top five, bright green or chartreuse for stained water and olive or cream naturals for low clear flows. Betts names green caddis larvae with Hex nymphs and eggs on the Pere Marquette flies-only water. Fish it as the trailer behind an egg or stonefly, year-round.",
     sources: [S.swmtu, S.cwTop5, S.bettsPM, S.bettsSpring, S.caddisShack],
   },
   {
@@ -1008,7 +1008,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Hydropsyche and Cheumatopsyche net-spinners are the season-long caddis from May through September on every Michigan river, and the Muskegon is 'world renowned' for them. Pupal wing pads darken a day before emergence; swing a tan or olive pupa on the rise toward dusk, or hang it under an Elk Hair. St. Marys Atlantics feed on caddis pupae from mid July.",
+      "Hydropsyche and Cheumatopsyche spin nets on the bottom and hatch all season, May through September, on every Michigan river, and the Muskegon is 'world renowned' for them. Pupal wing pads darken a day before emergence. Swing a tan or olive pupa on the rise toward dusk, or hang it under an Elk Hair. St. Marys Atlantics feed on caddis pupae from mid July.",
     sources: [S.tnHydro, S.tnCheuma, S.gdlChart, S.ttt, S.bettsAtlantic],
   },
   {
@@ -1026,7 +1026,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Muskegon trout feed heavily on spent 'quad-wing' egg-layers at dusk, and the same happens on the Au Sable and Manistee when female caddis die on the water after ovipositing. Fish a flush-floating spent pattern on 6X in the foam lines in the last light from May through September.",
+      "Muskegon trout feed heavily on spent 'quad-wing' egg-layers at dusk, and the same happens on the Au Sable and Manistee when female caddis lay their eggs and die on the water. Fish a flush-floating spent pattern on 6X in the foam lines in the last light from May through September.",
     sources: [S.gdlChart],
   },
   {
@@ -1062,7 +1062,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Pycnopsyche, about 20 mm and uniformly reddish brown, flies mostly August through October in Michigan, listed as October Caddis #8 to #14 on state charts. Skate or dead-drift a big orange-brown caddis in the evening and morning from late September into October on the Au Sable, Manistee and Pere Marquette; fall steelhead occasionally rise to it.",
+      "Pycnopsyche, about 20 mm and reddish brown all over, flies mostly August through October in Michigan and is listed as October Caddis #8 to #14 on state charts. Skate or dead-drift a big orange-brown caddis in the evening and morning from late September into October on the Au Sable, Manistee and Pere Marquette. Fall steelhead occasionally rise to it. Don't plan on it.",
     sources: [S.ttt, S.mca, S.tnPycno],
   },
   /* ---------------------------------------------------------------- */
@@ -1083,7 +1083,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The Little Black Stonefly (Allocapnia, Taeniopteryx) is the first insect steelhead see in numbers, peaking late February through April, and Current Works ranks it among Michigan's top five steelhead flies, best on sunny days in clear water. Nymphs stir at 36 F water and crawl on shelf ice; fish a weighted #8 to #12 stone as the point fly with an egg on a tag, and #14 to #18 for the tiny winter stones. Chuck Hawkins ties it large during spring runoff.",
+      "The Little Black Stonefly (Allocapnia, Taeniopteryx) is the first insect steelhead see in numbers, peaking late February through April. Current Works ranks it among Michigan's top five steelhead flies, best on sunny days in clear water. Nymphs stir at 36 F water and crawl on shelf ice, and you will be standing there too. Fish a weighted #8 to #12 stone as the point fly with an egg on a tag, and #14 to #18 for the tiny winter stones. Chuck Hawkins ties it large during spring runoff.",
     sources: [S.cwTop5, S.swmtu, S.hallowedStone, S.orvisSpring, S.gdlStone, S.caddisShack, S.bettsPM],
   },
   {
@@ -1155,7 +1155,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A U.P. steelhead guide's nymph rig runs double-bead stoneflies and Pat's Rubber Legs #8 to #10 in black and brown as the point fly ahead of an egg or caddis. For trout it is a generic big stonefly for the Pine, Upper Manistee and Sturgeon, fished deep in fast water year-round; Michigan trout sources do not name it, so treat the trout use as generic.",
+      "Chenille and rubber legs, and it works. A U.P. steelhead guide's nymph rig runs double-bead stoneflies and Pat's Rubber Legs #8 to #10 in black and brown as the point fly ahead of an egg or caddis. For trout it is a big stonefly for the Pine, Upper Manistee and Sturgeon, fished deep in fast water year-round. Michigan trout sources do not name it, so treat the trout use as generic.",
     sources: [S.caddisShack],
   },
   {
@@ -1189,7 +1189,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Pteronarcys dorsata nymphs live two to four years, so the #2 to #6 nymph is available all year and is the Pine River staple, where Hawkins calls it a river of nymphs, sculpins and baitfish rather than a surface river. Bounce it through fast pockets on the Pine, Sturgeon and Upper Manistee; the adults emerge sporadically at night from mid May to June and are rarely fished.",
+      "Pteronarcys dorsata nymphs live two to four years, so the #2 to #6 nymph is available all year. It is the staple on the Pine, which Hawkins calls a river of nymphs, sculpins and baitfish rather than a surface river. Bounce it through fast pockets on the Pine, Sturgeon and Upper Manistee, and bring more than one, because the bottom will want some. The adults emerge sporadically at night from mid May to June and are rarely fished.",
     sources: [S.hawkinsPine, S.tnPtero, S.wiflyPtero, S.ttt],
   },
   {
@@ -1245,7 +1245,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A McFly Foam or Glo Bug yarn core under a yarn veil that goes translucent when wet, imitating the milky, non-viable eggs that make up most of the drift. Tied on a Gamakatsu C14S or TMC 2457 #8 to #12 (TMC 105 #6 to #10 for salmon); natural combinations for clear water, Chartreuse over Flame and Flame over Cerise for high or stained flows. Fish it behind spawning salmon from September through November, with aging-egg colors through winter, and natural steelhead-egg shades in March and April on the Manistee, Betsie, PM, Muskegon and Au Sable.",
+      "A McFly Foam or Glo Bug yarn core under a yarn veil that goes translucent when wet. It imitates the milky, dead eggs that make up most of the drift. Tied on a Gamakatsu C14S or TMC 2457 #8 to #12 (TMC 105 #6 to #10 for salmon), in natural combinations for clear water, Chartreuse over Flame and Flame over Cerise for high or stained flows. Fish it behind spawning salmon from September through November, with aging-egg colors through winter, and natural steelhead-egg shades in March and April on the Manistee, Betsie, PM, Muskegon and Au Sable.",
     sources: [S.cwNuke, S.cwEgg, S.nomadNuke, S.usgsEggColor, S.midEgg],
   },
   {
@@ -1261,7 +1261,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The original yarn egg, still in every Michigan steelhead box in Oregon Cheese, Golden and Chartreuse per Current Works, with a #12 short-shank scud hook the all-around Pere Marquette size and #14 to #16 for low clear water. For salmon, Trails to Trout advises blue, black and chartreuse pre-spawn and red, pink and orange during the spawn, in #6 to #8. Cream and pale yellow versions carry through the winter and the April to May sucker spawn.",
+      "The original yarn egg. It is a ball of yarn, and there is no use pretending otherwise, and it is still in every Michigan steelhead box. Current Works has it in Oregon Cheese, Golden and Chartreuse, with a #12 short-shank scud hook the all-around Pere Marquette size and #14 to #16 for low clear water. For salmon, Trails to Trout advises blue, black and chartreuse pre-spawn and red, pink and orange during the spawn, in #6 to #8. Cream and pale yellow versions carry through the winter and the April to May sucker spawn.",
     sources: [S.cwTop5, S.midEgg, S.tttSalmon, S.bettsMuskegon, S.supinski, S.midWinter],
   },
   {
@@ -1278,7 +1278,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "S",
     description:
-      "Loops of angora or knitting yarn imitating the 2 to 3 mm pale-yellow egg clusters of white suckers and redhorse, which spawn late April into late May (peak around May 10 in the Detroit River study) on the same gravel trout and drop-back steelhead use. Betts reports over 100,000 redhorse ascending the Muskegon in May and June with big trout feeding behind the redds, and Current Works and Betts both fish pale yellow sucker spawn for spring steelhead and walleye eggs. Fish it #10 to #14 under an indicator directly below sucker redds; the U.P. window runs into June.",
+      "Loops of angora or knitting yarn, for the 2 to 3 mm pale-yellow egg clusters of white suckers and redhorse. They spawn late April into late May (peak around May 10 in the Detroit River study) on the same gravel trout and drop-back steelhead use. Nobody goes for the suckers. Go for what is behind them. Betts reports over 100,000 redhorse ascending the Muskegon in May and June with big trout feeding behind the redds, and Current Works and Betts both fish pale yellow sucker spawn for spring steelhead and walleye eggs. Fish it #10 to #14 under an indicator directly below sucker redds. The U.P. window runs into June.",
     sources: [S.manny, S.seaGrantSucker, S.bettsSucker, S.bettsMuskegon, S.cwEgg, S.tntEggs, S.hatchSucker, S.toFlyFish],
   },
   {
@@ -1311,7 +1311,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "A Sucker Spawn tied with dyed pearl Diamond Braid instead of yarn, so it flashes in off-color water. Supinski lists 'Krystal Meth weave eggs' among PM, Muskegon, Au Sable and Platte winter staples, and Great Lakes guides rate it best in dirty water. Retail sizes #8 to #14; fish it larger and brighter as flows rise.",
+      "A Sucker Spawn tied with dyed pearl Diamond Braid instead of yarn, so it flashes in off-color water. We didn't name it. Supinski lists 'Krystal Meth weave eggs' among PM, Muskegon, Au Sable and Platte winter staples, and Great Lakes guides rate it best in dirty water. Retail sizes #8 to #14. Fish it larger and brighter as flows rise.",
     sources: [S.supinski, S.tsEggs, S.toFlyFish, S.fleegers],
   },
   {
@@ -1345,7 +1345,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "A pale egg with a contrasting blood dot, designed by Great Lakes guide Jeff Blood to resemble a spawn-bag cluster. Its washed-out body matches aging eggs from November through February, when most drifting eggs are milky with patches of color. Fish it #10 to #14 in clear winter water.",
+      "A pale egg with a blood dot, designed by Great Lakes guide Jeff Blood to resemble a spawn-bag cluster. Its washed-out body matches aging eggs from November through February, when most drifting eggs are milky with patches of color. Fish it #10 to #14 in clear winter water.",
     sources: [S.tsEggs, S.midEgg, S.usgsEggColor],
   },
   {
@@ -1378,7 +1378,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A multi-color yarn rag egg that Hawkins calls 'a deadly fly' under a float on the Manistee and that 'will fool most salmon and steelhead.' Chuck Hawkins sizes it dime-sized in pinks and oranges before runoff, quarter-sized in chartreuse, orange and bright yellow during runoff, and muted afterward; Kraimer fishes a quarter-sized Clown as the attractor above a smaller realistic egg. Fish it under an 8 to 20 g float or chuck-and-duck from fall through April.",
+      "A yarn rag egg in several colors that would embarrass a parade. Hawkins calls it 'a deadly fly' under a float on the Manistee and says it 'will fool most salmon and steelhead.' Chuck Hawkins sizes it dime-sized in pinks and oranges before runoff, quarter-sized in chartreuse, orange and bright yellow during runoff, and muted afterward. Kraimer fishes a quarter-sized Clown as the attractor above a smaller realistic egg. Fish it under an 8 to 20 g float or chuck-and-duck from fall through April.",
     sources: [S.hawkinsManistee, S.orvisSpring, S.orvisTop10, S.tntEggs, S.toFlyFish],
   },
   {
@@ -1463,7 +1463,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A leech profile with an egg hot spot, recognized as one of the most effective flies on Great Lakes tributary steelhead streams and, per Current Works, less intrusive than most patterns for selective fish. Betts fishes it for Pere Marquette fall salmon, and Michigan coho anglers swing it through runs and tailouts. Dead-drift or swing black, purple or olive bodies with chartreuse, orange, red or pink heads from September through April; #8 versions take pink salmon.",
+      "A leech with an egg in its mouth. Whether a leech does that is the leech's business. It is recognized as one of the most effective flies on Great Lakes tributary steelhead streams and, per Current Works, less intrusive than most patterns for selective fish. Betts fishes it for Pere Marquette fall salmon, and Michigan coho anglers swing it through runs and tailouts. Dead-drift or swing black, purple or olive bodies with chartreuse, orange, red or pink heads from September through April. #8 versions take pink salmon.",
     sources: [S.wikiESL, S.cwESL, S.midESL, S.bettsPM, S.miGuideCoho, S.flylordsSalmon, S.intoFF],
   },
   /* ---------------------------------------------------------------- */
@@ -1501,7 +1501,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "A bright pink and chartreuse head over a leech body on a #2 to #4 3XL streamer hook, 'one of the most reliable Midwest swung fly patterns' and exceptional in cold winter water when steelhead are lethargic. Swing it slow and deep on a Skagit head and sink tip from November through the spring on the Muskegon, Manistee and U.P. rivers.",
+      "A bright pink and chartreuse head over a leech body on a #2 to #4 3XL streamer hook. It is 'one of the most reliable Midwest swung fly patterns' and exceptional in cold winter water, when steelhead are lethargic and so are you. Swing it slow and deep on a Skagit head and sink tip from November through the spring on the Muskegon, Manistee and U.P. rivers.",
     sources: [S.mcaGrapefruit, S.caddisShack, S.feenstraGallery],
   },
   {
@@ -1572,7 +1572,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Shank or tube-tied swing flies of two to four inches, fished Intruder-style #2 to #4 by U.P. steelhead guides and #4 to 1/0 for Great Lakes salmon in chartreuse, red, orange, black and blue. Pink and orange or black and blue for steelhead aggression in fall and high water; swing on a Skagit setup with 12 to 14 ft rods.",
+      "Shank or tube-tied swing flies of two to four inches, about the size of a small bird. U.P. steelhead guides fish them Intruder-style in #2 to #4, and they go #4 to 1/0 for Great Lakes salmon in chartreuse, red, orange, black and blue. Use pink and orange or black and blue to make a steelhead mad in fall and high water. Swing on a Skagit setup with 12 to 14 ft rods.",
     sources: [S.caddisShack, S.flylordsSalmon, S.midWinter, S.intoFF, S.hawkinsManistee],
   },
   {
@@ -1605,7 +1605,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Current Works reaches for black leeches (String Leech, Silvey's Tail Light, Miles Davis, Larimer's Reverse Marabou) in high, dirty water, when a dark silhouette shows better than any natural color. Betsie salmon anglers use dark leeches with flash dead-drifted or swung. Fish it during spring runoff and after fall rains.",
+      "For high, dirty water. Current Works reaches for black leeches then (String Leech, Silvey's Tail Light, Miles Davis, Larimer's Reverse Marabou), because a dark silhouette shows better than any natural color. Betsie salmon anglers use dark leeches with flash, dead-drifted or swung. Fish it during spring runoff and after fall rains, when you should have checked the gauge first.",
     sources: [S.cwTop5, S.intoFF],
   },
   {
@@ -1719,7 +1719,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Current Works fishes Rabbit Strip Leeches on sink tips with 9 to 10 weight rods for fresh salmon in the lower Betsie and Manistee, and MidCurrent lists bunny leeches with hot-spot heads #2 to #6 for aggressive steelhead. Strip or swing it through the first holding water above the lake from late August through October.",
+      "Current Works fishes Rabbit Strip Leeches on sink tips with 9 to 10 weight rods for fresh salmon in the lower Betsie and Manistee, and MidCurrent lists bunny leeches with hot-spot heads #2 to #6 for aggressive steelhead. Wet, it casts like a sock. Strip or swing it through the first holding water above the lake from late August through October.",
     sources: [S.cwSalmon, S.midWinter],
   },
   /* ---------------------------------------------------------------- */
@@ -1738,7 +1738,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The most-cited Michigan salmon fly: black, olive and purple buggers for Chinook and coho, 'essential' on the Pere Marquette, swung or dead-drifted into staged fish from September through October, especially in off-color water. A #8 beadhead in black, olive or pink is the standard pink salmon fly on the St. Marys and Carp in September, and #8 to #12 buggers serve brook trout and small browns all season. Downsize and slow down for trout, upsize and add a hot head for salmon.",
+      "The most-cited Michigan salmon fly, and it catches everything else too. Black, olive and purple buggers for Chinook and coho, 'essential' on the Pere Marquette, swung or dead-drifted into staged fish from September through October, especially in off-color water. A #8 beadhead in black, olive or pink is the standard pink salmon fly on the St. Marys and Carp in September, and #8 to #12 buggers serve brook trout and small browns all season. Go smaller and slower for trout. Go bigger and add a hot head for salmon.",
     sources: [S.flylordsSalmon, S.outfittersNorth, S.diyPM, S.miGuideCoho, S.mnPink, S.jsPink, S.caddisShack],
   },
   {
@@ -1770,7 +1770,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 1,
     evidence: "I",
     description:
-      "A bead-chain-eyed West Coast salmon fly with a bright chenille body and long tail that sinks fast and swims hook-up. It is a generic aggression fly for Michigan Chinook and coho, swung or bounced through runs in September and October; Michigan sources do not name it.",
+      "A bead-chain-eyed West Coast salmon fly with a bright chenille body and long tail that sinks fast and swims hook-up. Swing or bounce it through runs in September and October to pick a fight with Chinook and coho. Michigan sources do not name it, so it is a generic choice here.",
     sources: [],
   },
   {
@@ -1788,7 +1788,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "I",
     description:
-      "Krystal Flash and Flashabou-winged flies (Pope's, California Neon, Pink Pop Cycle) built for coho, which respond to flash more than kings. Chartreuse is best in low light or slightly murky water. Strip or swing them for fresh chrome coho in the lower Platte, Manistee, Betsie and St. Joseph from mid September into November; the recommendation is general coho lore, not Michigan-sourced.",
+      "Krystal Flash and Flashabou-winged flies (Pope's, California Neon, Pink Pop Cycle) built for coho, which like shiny things more than kings do. Chartreuse is best in low light or slightly murky water. Strip or swing them for fresh chrome coho in the lower Platte, Manistee, Betsie and St. Joseph from mid September into November. The recommendation is general coho lore, not Michigan-sourced.",
     sources: [S.bigYCoho, S.miGuideCoho],
   },
   {
@@ -1872,7 +1872,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 1,
     evidence: "I",
     description:
-      "A classic eastern Canadian Atlantic salmon fly, swung or waked on the surface. Its use on the St. Marys is unverified; the notes found no Michigan source naming classic Atlantic patterns, so treat it as a generic option for July through October rapids fishing.",
+      "A classic eastern Canadian Atlantic salmon fly, swung or waked on the surface. We can't tell you it works on the St. Marys. That is unverified, and we found no Michigan source naming classic Atlantic patterns. Treat it as a generic option for July through October rapids fishing.",
     sources: [],
   },
   {
@@ -1888,7 +1888,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 1,
     evidence: "I",
     description:
-      "A cigar-shaped deer-hair dry that is skated or dead-drifted over holding Atlantic salmon. Generic to Atlantic salmon fishing and not named by any Michigan source for the St. Marys; a niche option for warm, low water in late summer.",
+      "A cigar-shaped deer-hair dry, skated or dead-drifted over holding Atlantic salmon. It belongs to Atlantic salmon fishing in general, and no Michigan source names it for the St. Marys. Try it in warm, low water in late summer, and don't expect much company.",
     sources: [],
   },
   /* ---------------------------------------------------------------- */
@@ -1907,7 +1907,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The deer-hair-head sculpin archetype that every Michigan articulated streamer descends from. Slimy and mottled sculpins are the most available forage in Michigan trout streams (about 90 percent of prey in the Anna River), so a #4 to #8 Muddler fished dead-drift and stripped along the bottom works year-round; small Muddlers #8 to #12 serve brook trout, and a weighted #8 takes pink salmon.",
+      "The deer-hair-head sculpin that every Michigan articulated streamer descends from. Slimy and mottled sculpins are the most available forage in Michigan trout streams (about 90 percent of prey in the Anna River), so a #4 to #8 Muddler fished dead-drift and stripped along the bottom works year-round. Small Muddlers #8 to #12 serve brook trout, and a weighted #8 takes pink salmon. It is old and it still works. We should all be so lucky.",
     sources: [S.wikiMuddler, S.rr1759, S.mnPink],
   },
   {
@@ -1978,7 +1978,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Galloup's heavy-headed articulated streamer: natural 'mimics everything from sculpins to juvenile trout and chub minnows' and is the go-to in clear or pressured water, olive suits clear to slightly stained flows, and Crawdad Orange is for off-color or stained water. Fish four to six inch versions with a heavy tip in spring runoff and again in October and November; MeatEater lists it for average fall flows.",
+      "Galloup's heavy-headed articulated streamer, and no, you can't explain the name to your mother. Natural 'mimics everything from sculpins to juvenile trout and chub minnows' and is the go-to in clear or pressured water, olive suits clear to slightly stained flows, and Crawdad Orange is for off-color or stained water. Fish four to six inch versions with a heavy tip in spring runoff and again in October and November. MeatEater lists it for average fall flows.",
     sources: [S.fgDungeon, S.murraysDungeon, S.meatEater, S.wfsGalloup],
   },
   {
@@ -2012,7 +2012,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "I",
     description:
-      "A Galloup articulated streamer with a rabbit-strip body and a deer-hair collar, a slimmer cousin of the Sex Dungeon from the Michigan streamer school. The notes did not find a Michigan source naming it; fish it as you would a Zoo Cougar in the April to May and late September to November streamer windows.",
+      "A Galloup articulated streamer from the Michigan streamer school, with a rabbit-strip body and a deer-hair collar, a slimmer cousin of the Sex Dungeon with a name no better. We did not find a Michigan source naming it. Fish it as you would a Zoo Cougar in the April to May and late September to November streamer windows.",
     sources: [],
   },
   {
@@ -2029,7 +2029,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "I",
     description:
-      "A Galloup articulated streamer with a broad marabou and rabbit profile and a heavy head for deep, fast runs. Not named in the Michigan notes; treat it as a generic member of the Michigan-born articulated family, in black or dark olive for high or stained spring and fall water.",
+      "A Galloup articulated streamer with a broad marabou and rabbit profile and a heavy head for deep, fast runs. No Michigan source we found names it. Treat it as a generic member of the Michigan-born articulated family, in black or dark olive for high or stained spring and fall water.",
     sources: [],
   },
   {
@@ -2064,7 +2064,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Hawkins' olive streamer for cloudy days and slightly stained water on the Manistee and Boardman, part of his top ten Michigan flies with the natural Nutcracker and the ginger Little Rascal. Strip it along wood and undercut banks in April, May and the fall.",
+      "Hawkins' olive streamer for cloudy days and slightly stained water on the Manistee and Boardman, part of his top ten Michigan flies with the natural Nutcracker and the ginger Little Rascal. Strip it along wood and undercut banks in April, May and the fall. The wood will take a few.",
     sources: [S.orvisTop10],
   },
   {
@@ -2098,7 +2098,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "A weighted, rubber-legged Michigan classic that Hawkins fishes 'on a floating line near the structure' and says 'can produce at times when nothing else will.' Current Works lists Skunks among its terrestrials. Twitch it along banks and through log jams from late May through September as a cross between a drowned hopper and a small sculpin.",
+      "A weighted, rubber-legged Michigan classic that Hawkins fishes 'on a floating line near the structure' and says 'can produce at times when nothing else will.' Those times come around. Current Works lists Skunks among its terrestrials. Twitch it along banks and through log jams from late May through September, somewhere between a drowned hopper and a small sculpin.",
     sources: [S.orvisTop10, S.cwTerr],
   },
   {
@@ -2187,7 +2187,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "A foam hopper and cicada that floats a heavy dropper, listed by RiverReports with the Parachute Hopper, Charlie Boy and Moorish Hopper for August on the Au Sable. Fish it hopper-dropper style along banks and under overhanging cedars from mid July through September.",
+      "A foam hopper and cicada that will float a heavy dropper and most of your troubles. RiverReports lists it with the Parachute Hopper, Charlie Boy and Moorish Hopper for August on the Au Sable. Fish it hopper-dropper style along banks and under overhanging cedars from mid July through September.",
     sources: [S.rrAuSable, S.cwTerr],
   },
   {
@@ -2204,7 +2204,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Current Works names Chernobyl Ants among its Michigan terrestrials for the July and August peak, along with Club Sandwiches and Fuzzy Wuzzies. A big foam attractor that suggests hoppers, beetles and cicadas at once; plop it against the bank and twitch on the Manistee and Betsie.",
+      "A big piece of foam that looks a little like hoppers, beetles and cicadas and not much like an ant. Current Works names Chernobyl Ants among its Michigan terrestrials for the July and August peak, along with Club Sandwiches and Fuzzy Wuzzies. Plop it against the bank and twitch on the Manistee and Betsie.",
     sources: [S.cwTerr],
   },
   {
@@ -2221,7 +2221,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "I",
     description:
-      "A white-winged foam hopper that is the most common dry-dropper indicator fly in the country, though the notes found no Michigan guide naming it. Use it from July through September to float a nymph along Au Sable and Manistee banks, or in yellow during the golden stone weeks of June.",
+      "A white-winged foam hopper, and the most common dry-dropper indicator fly in the country, though we found no Michigan guide naming it. Use it from July through September to float a nymph along Au Sable and Manistee banks, or in yellow during the golden stone weeks of June. You can see it from a long way off, and past a certain age that matters.",
     sources: [],
   },
   {
@@ -2292,7 +2292,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 1,
     evidence: "I",
     description:
-      "A foam beetle in metallic green and copper for the July and August Japanese beetle flight along riparian trees. The notes found no Michigan source specific to Japanese beetles, so treat it as a generic summer beetle option for the southern and mid-state rivers.",
+      "A foam beetle in metallic green and copper for the July and August Japanese beetle flight along riparian trees. They eat the garden and the trout eat them. We found no Michigan source specific to Japanese beetles, so treat it as a generic summer beetle option for the southern and mid-state rivers.",
     sources: [],
   },
   {
@@ -2326,7 +2326,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 1,
     evidence: "A",
     description:
-      "Current Works names cicadas among Michigan's summer terrestrials, sporadic rather than an annual hatch. Plop a big foam cicada against the bank during July and August when you hear them in the trees; no Michigan source gives periodical brood years.",
+      "Current Works names cicadas among Michigan's summer terrestrials. They are sporadic, and you can't set a calendar by them. Plop a big foam cicada against the bank during July and August when you hear them in the trees. No Michigan source gives periodical brood years.",
     sources: [S.cwTerr],
   },
   {
@@ -2364,7 +2364,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Foam back, deer or elk hair body and rabbit-strip tail, sold in #4 and #6, the most widely stocked mouse for Michigan night fishing. Mousing runs July through September with late August and September prime; cast tight to the bank after 10:30 pm and swing or slow-strip it across shallow flats on the Au Sable, Pere Marquette and Upper Manistee at 52 to 68 F water.",
+      "Foam back, deer or elk hair body and rabbit-strip tail, sold in #4 and #6, the most widely stocked mouse for Michigan night fishing. Mousing runs July through September, with late August and September prime. Cast tight to the bank after 10:30 pm and swing or slow-strip it across shallow flats on the Au Sable, Pere Marquette and Upper Manistee at 52 to 68 F water.",
     sources: [S.tridentMouse, S.fffMorrish, S.mangledNight, S.sippingMouse, S.troutChasers],
   },
   {
@@ -2382,7 +2382,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "Joe Cermele's 'mousified gurgler with good wake,' which Sipping Mayflies says to 'just buy and be done with it.' The foam lip pushes water on a slow steady strip with pauses, so fish feel it in the dark; fish it on pitch-dark nights on a stout 8 to 12 lb leader, letting it swing around toward the bank.",
+      "Joe Cermele's 'mousified gurgler with good wake,' which Sipping Mayflies says to 'just buy and be done with it.' We sell flies, and we have no quarrel with that. The foam lip pushes water on a slow steady strip with pauses, so fish feel it in the dark. Fish it on pitch-dark nights on a stout 8 to 12 lb leader, letting it swing around toward the bank.",
     sources: [S.blueStreamMouse, S.sippingMouse, S.mntuMouse],
   },
   {
@@ -2435,7 +2435,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Foam-lipped gurglers and waking flies round out the Michigan night box per Mangled Fly, pushing a wake that big browns track in the dark. A black gurgler also works for a dark Hex or big caddis after the main hatch; strip it steadily across flats from June to mid September.",
+      "Foam-lipped gurglers and waking flies round out the Michigan night box per Mangled Fly. They push a wake that big browns track in the dark. A black gurgler also works for a dark Hex or big caddis after the main hatch. Strip it steadily across flats from June to mid September.",
     sources: [S.mangledNight, S.cwSeasons],
   },
   /* ---------------------------------------------------------------- */
@@ -2455,7 +2455,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "I",
     description:
-      "A chenille worm for high, off-color water in spring and after fall rains, when earthworms and aquatic worms wash into the drift. The DNR lists worms in brook trout diets but the notes found no Michigan guide naming it; fish it as a heavy point fly with an egg or nymph trailer during March to May runoff, including for steelhead.",
+      "A piece of chenille on a hook. Some people are ashamed of it. The fish are not. It is for high, off-color water in spring and after fall rains, when earthworms and aquatic worms wash into the drift. The DNR lists worms in brook trout diets, but we found no Michigan guide naming it. Fish it as a heavy point fly with an egg or nymph trailer during March to May runoff, including for steelhead.",
     sources: [S.mdnrBrook],
   },
   {
@@ -2472,7 +2472,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "I",
     description:
-      "A soft silicone worm with more action than chenille, fished the same way as a San Juan in high spring water for trout and steelhead. Not named in Michigan sources; a generic runoff fly that pairs with a Clown Egg under an indicator from March through May. Silicone counts as an artificial fly only if it is attached with thread and unscented.",
+      "A soft silicone worm with more action than chenille and less dignity, fished the same way as a San Juan in high spring water for trout and steelhead. Michigan sources don't name it. It is a generic runoff fly that pairs with a Clown Egg under an indicator from March through May. Silicone counts as an artificial fly only if it is attached with thread and unscented.",
     sources: [],
   },
   {
