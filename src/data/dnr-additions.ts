@@ -50,6 +50,10 @@ export const COPPERSMITH_RIVERS = {
   westBranchOtter: { title: "Dan Coppersmith, Fishing West Branch Otter River (video)", url: "https://www.youtube.com/watch?v=U8Dn6HaZxDM", year: 2021 },
   middleBranchEscanaba: { title: "Dan Coppersmith, Fishing the Middle Branch Escanaba River (video)", url: "https://www.youtube.com/watch?v=N0R4s4HIHnY", year: 2021 },
   brule: { title: "Dan Coppersmith, 19 Inch Brule River Brown Trout (video)", url: "https://www.youtube.com/watch?v=VKbp63-cRuE", year: 2016 },
+  northBranchOtter: { title: "Dan Coppersmith, Fishing North Branch Otter River (video)", url: "https://www.youtube.com/watch?v=Ej7IAbVRGiI", year: 2022 },
+  southBranchPaint2: { title: "Dan Coppersmith, Fishing South Branch Paint River, 2nd Try (video)", url: "https://www.youtube.com/watch?v=Q6d2GE2E-pA", year: 2023 },
+  paintMain: { title: "Dan Coppersmith, Fishing the Paint River (video)", url: "https://www.youtube.com/watch?v=Pwq6sH7KO5g", year: 2025 },
+  silverCreek: { title: "Dan Coppersmith, Fishing Silver Creek (video)", url: "https://www.youtube.com/watch?v=96OT4rrfQxI", year: 2026 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
 const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };

@@ -19,6 +19,10 @@ Read 2026-12-24 from transcripts the owner supplied, with the on-screen titles a
 | West Branch Otter (Houghton Co.) | https://www.youtube.com/watch?v=U8Dn6HaZxDM | 2021-11-23 | June 9, no year |
 | Middle Branch Escanaba (Marquette Co.) | https://www.youtube.com/watch?v=N0R4s4HIHnY | 2021-12-03 | September 19, no year |
 | Brule (Iron Co.) | https://www.youtube.com/watch?v=VKbp63-cRuE | 2016-06-19 | "One spring morning" |
+| North Branch Otter (Houghton Co.) | https://www.youtube.com/watch?v=Ej7IAbVRGiI | 2022-01-19 | September 15, no year |
+| South Branch Paint, 2nd try (Iron Co.) | https://www.youtube.com/watch?v=Q6d2GE2E-pA | 2023-09-27 | June 16, no year |
+| Paint, main river (Iron Co.) | https://www.youtube.com/watch?v=Pwq6sH7KO5g | 2025-12-22 | June 14, no year |
+| Silver Creek (Luce Co.) | https://www.youtube.com/watch?v=96OT4rrfQxI | 2026-07-06 | May 21, no year |
 
 Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs, "tank elders" is tag alders, "adagen" is Ontonagon, "avitable" is wadable, "dunkin tabula road" is Donken-Tapiola Road (checked against Census TIGER roads), "gwynne" is Gwinn, "soft tackle" is soft hackle, "willy worm" is taken to be Woolly Worm. The lower Black tributary list was read off the screen.
 
@@ -33,6 +37,9 @@ Checked against other sources the same day:
 - Black (Gogebic): the same layer makes only the last half mile or so Type 3, from about 46.659 N. The salmon species come from the Bluffs Inn page already cited in river_by_river_hatch_calendars.md, not reopened.
 - East Branch Presque Isle: he says it is the only branch with trout. The DNR layer also designates the South Branch and part of the West Branch, so the page gives both.
 - Escanaba: the regulation layer has the Middle, East and West branches as Type 1. The page had listed only the Boney Falls reach.
+- Silver Creek: the title card says Luce County, tributary of the Tahquamenon. The regulation layer's WaterID 3521 (46.434 N to 46.354 N, about 85.63 W, Type 1) is the only Silver Creek that fits, and matches the map in the video. The DNR stocking database has a "Silver Creek Pond" in Luce County (waters_id 10300, brook trout, 43 plants, 1979 to 2025) and no plants in the creek. We take it for one of the headwater ponds he mentions; the database gives no location to prove it.
+- Inferred for Silver Creek: the 18 day hatch offset, copied from the Teaspoon Creek pages near Newberry, and the groundwater class, from his springs and the DNR's cold classes nearby.
+- North Branch Otter: he says the state stocks fingerling brook trout. The DNR database shows state plants there until 2010 and tribal plants through 2025, so the page says only "some planted."
 
 General tips in the FAQ: beaver dams above and below (Iron, Black), rapids and not slow water (Fence), cold tributaries without a falls (lower Black), bank fishing in high water (lower Black), several casts to deep shaded wood for a big brown (West Branch Otter), evenings (Ford, West Branch Sturgeon). The log jam line is the owner's, 2026-12-24.
 

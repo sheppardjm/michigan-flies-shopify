@@ -99,8 +99,17 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         paragraphs: [
           "Dan Coppersmith counts 18 miles of Blue Ribbon water, from the North Branch up to the Forest Highway 149 bridge. There are about a half dozen places to get in, and the wading is generally easy the whole way. He says the lower river holds a steadier level than most U.P. streams and has a good mix of insects. Most of the trout are average, and there are a few very big ones of both kinds.",
           "By the Highway 16 bridge the stream has lost much of its size. It still has trout.",
+          "Thunderstorms chased him off the first time without a fish. He went back six years later, on a June 16, to the lower half, with a 7 and a half foot 4 weight. He caught a bunch of trout, and he credits a red Copper John. There was a little red stonefly on the water that may explain it. Then the thunderstorms came back.",
         ],
-        sources: [COPPERSMITH_RIVERS.paint],
+        sources: [COPPERSMITH_RIVERS.paint, COPPERSMITH_RIVERS.southBranchPaint2],
+      },
+      {
+        title: "The main river",
+        paragraphs: [
+          "The Paint proper starts where the North and South branches meet and runs 45 miles, mostly through forest. Coppersmith says the top of it is brown trout water, and it turns into warm water with smallmouth, pike and musky. A musky has sometimes been found in the upper part, and trout fishermen worry about how many trout one can eat.",
+          "It is wide and usually shallow enough to wade, though a canoe may be better. He saw stoneflies and small minnows on a June 14 and caught nothing. He thinks the trout may have had too much else to eat.",
+        ],
+        sources: [COPPERSMITH_RIVERS.paintMain],
       },
       {
         title: "Cooks Run",
@@ -127,7 +136,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "brook-trout", months: ALL, origin: "wild", confidence: "A", notes: "Throughout the South Branch, reaching about 12 inches. The state last planted them there in 1985." },
       { speciesId: "brown-trout", months: ALL, origin: "wild", confidence: "A", notes: "South Branch below Basswood, and often over 20 inches, per the DNR. A 2017 survey found fewer than in 2011 at one of its two stations." },
     ],
-    sources: [S.paint, S.paintTrail, S.paintRivers, S.stocking, S.regs, S.waters, S.blueRibbon, DNR_SOURCES.trails, COPPERSMITH_RIVERS.paint, COPPERSMITH_RIVERS.cooksRun],
+    sources: [S.paint, S.paintTrail, S.paintRivers, S.stocking, S.regs, S.waters, S.blueRibbon, DNR_SOURCES.trails, COPPERSMITH_RIVERS.paint, COPPERSMITH_RIVERS.southBranchPaint2, COPPERSMITH_RIVERS.paintMain, COPPERSMITH_RIVERS.cooksRun],
   },
   {
     ...BLANK,
@@ -560,6 +569,13 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         ],
         sources: [COPPERSMITH_RIVERS.westBranchOtter],
       },
+      {
+        title: "The North Branch",
+        paragraphs: [
+          "Coppersmith calls the North Branch pristine, and good for brook trout, some wild and some planted. The bottom is mostly gravel with some sand and a lot of riffles. On a September 15 he took a brook trout on a little wet fly. Steelhead and brown trout come up from Lake Superior to spawn, so you may hook a small one of either.",
+        ],
+        sources: [COPPERSMITH_RIVERS.northBranchOtter],
+      },
     ],
     sections: [
       { name: "North and West branches", regulation: "general", notes: TYPE1 },
@@ -571,7 +587,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "brown-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "A small population in the North Branch in 1973. Dan Coppersmith hooked one of about 15 inches in the West Branch more recently, and says that branch is not known for them. Months are the open season." },
       { speciesId: "rainbow-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "Dan Coppersmith caught several in the West Branch in June. They may be young steelhead. Months are the open season." },
     ],
-    sources: [S.otter1973, S.otterTrail, S.stocking, S.regs, COPPERSMITH_RIVERS.westBranchOtter],
+    sources: [S.otter1973, S.otterTrail, S.stocking, S.regs, COPPERSMITH_RIVERS.westBranchOtter, COPPERSMITH_RIVERS.northBranchOtter],
   },
   {
     ...BLANK,
@@ -620,5 +636,38 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list. Run months are estimated from nearby rivers." },
     ],
     sources: [S.pineTrail, S.trails, S.stocking, S.regs, S.waters],
+  },
+  {
+    ...BLANK,
+    id: "silver-creek-luce",
+    name: "Silver Creek (Luce County)",
+    system: "Tahquamenon",
+    region: "upper-peninsula",
+    basin: "lake-superior",
+    thermalClass: "groundwater",
+    offsetDays: 18,
+    centroid: { lat: 46.3917, lon: -85.6309 },
+    locale: "Northwest of Newberry, Luce County",
+    character: `A small brook trout creek, about 6 miles long, that runs south to the Tahquamenon. The water is clear and the sand is light, and it is brushy enough to make you say so. Parts of it run through state forest that is open to the public. There are other Silver Creeks in the U.P.; this is the one by Newberry. ${NO_CHART.replace("river", "creek")}`,
+    notes: [
+      {
+        title: "Fishing in the brush",
+        paragraphs: [
+          "Dan Coppersmith says to bring a short rod and expect to roll cast a lot. The brush is a real annoyance. The bugs were thick on the May 21 he was there, and he says they are not much of a problem if you dress for them. A small brook trout came up for his fly and missed.",
+          "He points out the watercress, which is a good sign of spring water. The birding is good here too.",
+        ],
+        sources: [COPPERSMITH_RIVERS.silverCreek],
+      },
+      {
+        title: "The ponds",
+        paragraphs: [
+          "Coppersmith says there are a couple of trout ponds in the headwaters. The DNR plants brook trout in a Silver Creek Pond in Luce County, most recently 450 fish averaging 8.9 inches on May 21, 2025.",
+        ],
+        sources: [COPPERSMITH_RIVERS.silverCreek, S.stocking],
+      },
+    ],
+    sections: [{ name: "Silver Creek", regulation: "general", notes: `${TYPE1} Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.` }],
+    species: [{ speciesId: "brook-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "Dan Coppersmith had one come up for his fly and miss. We found no survey, and no state plants in the creek itself. Months are the open season." }],
+    sources: [COPPERSMITH_RIVERS.silverCreek, S.regs, S.stocking],
   },
 ];

@@ -105,6 +105,7 @@ const FROM_DNR: Record<string, GeneratedStream & { regs?: boolean }> = {
   "rock-river": { river: { id: "rock-river" }, mapNames: ["Rock River"], sites: [{ lat: 46.3992, lon: -86.8957 }] },
   "sucker-river": { river: { id: "sucker-river" }, mapNames: ["Sucker River", "West Branch Sucker River"], sites: [{ lat: 46.5802, lon: -85.9929 }] },
   "otter-river": { river: { id: "otter-river" }, mapNames: ["Otter River", "North Branch Otter River", "West Branch Otter River"], sites: [{ lat: 46.861, lon: -88.6197 }] },
+  "silver-creek-luce": { river: { id: "silver-creek-luce" }, mapNames: ["Silver Creek"], sites: [{ lat: 46.3917, lon: -85.6309 }] },
   "cedar-river-gladwin": { regs: true, river: { id: "cedar-river-gladwin" }, mapNames: ["Cedar River", "West Branch Cedar River", "Middle Branch Cedar River"], sites: [{ lat: 44.0419, lon: -84.6209 }] },
   "pine-river-chippewa": { river: { id: "pine-river-chippewa" }, mapNames: ["Pine River", "North Pine River"], sites: [{ lat: 46.1543, lon: -84.6059 }] },
 };
