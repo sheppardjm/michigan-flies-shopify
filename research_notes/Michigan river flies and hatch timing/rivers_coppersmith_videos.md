@@ -34,6 +34,8 @@ Read 2026-12-24 from transcripts the owner supplied, with the on-screen titles a
 | Little Indian (Schoolcraft Co.) | https://www.youtube.com/watch?v=EKjmEuOZwP0 | 2025-04-21 | June 1, no year |
 | Whitefish, East and West branches (Delta Co.) | https://www.youtube.com/watch?v=dPm0-zk_VMw | 2026-02-23 | June 4, no year |
 | Rifle (Ogemaw Co.) | https://www.youtube.com/watch?v=S0FYR24iJQ4 | 2026-06-22 | May 6, no year |
+| Driggs (Schoolcraft Co.) | https://www.youtube.com/watch?v=tSQBF2VlH60 | 2026-10-19 | May 19, no year |
+| Tahquamenon, upper river (Luce Co.) | https://www.youtube.com/watch?v=GoqfQwJFVRY | 2026-08-03 | May 22, no year |
 | Sturgeon (Delta Co.) | https://www.youtube.com/watch?v=v-4rmbf1CXA | 2024-01-08 | May 31, no year |
 
 Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs, "tank elders" is tag alders, "adagen" is Ontonagon, "avitable" is wadable, "dunkin tabula road" is Donken-Tapiola Road (checked against Census TIGER roads), "gwynne" is Gwinn, "soft tackle" is soft hackle, "willy worm" is taken to be Woolly Worm. The lower Black tributary list was read off the screen.
@@ -63,6 +65,7 @@ Checked against other sources the same day:
 - Whitefish: the plans doc filed this video under "Laughing Whitefish River (new)." The title card says Whitefish River, East and West Branches, Delta County, which runs to Lake Michigan. The Laughing Whitefish is an Alger County river that runs to Lake Superior. For that one we found only the regulation layer (Type 1, then Type 4 below about 46.463 N) and two rainbow plants in 1986 and 1987, and nothing on what lives there now, so it has no page.
 - Whitefish fish: https://www.fws.gov/rivers/river/whitefish gives a large steelhead run and wild Chinook. He says he saw dead salmon while fishing; with a June 4 title card that is odd, so it is left off the page.
 - Rifle: the captions' "Devon Lake" is Devoe Lake, checked against USGS hydrography. The DNR layer changes from Type 1 to Type 3 at about 44.363 N, 84.049 W, and Trout Trails puts that change at Sage Lake Road.
+- Driggs: the captions' "Greg's Lake" is Driggs Lake, checked against USGS hydrography. The regulation layer has the river as Type 1 from about 46.456 N down to about 46.320 N, 86.116 W, and unclassified above and below. The size he gives for his fish is garbled in the captions, so it is left out.
 
 General tips in the FAQ: beaver dams above and below (Iron, Black), rapids and not slow water (Fence), cold tributaries without a falls (lower Black), bank fishing in high water (lower Black), several casts to deep shaded wood for a big brown (West Branch Otter), evenings (Ford, West Branch Sturgeon). The log jam line is the owner's, 2026-12-24.
 

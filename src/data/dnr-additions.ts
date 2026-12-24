@@ -68,6 +68,8 @@ export const COPPERSMITH_RIVERS = {
   littleIndian: { title: "Dan Coppersmith, Fly Fishing the Little Indian River (video)", url: "https://www.youtube.com/watch?v=EKjmEuOZwP0", year: 2025 },
   whitefish: { title: "Dan Coppersmith, Fishing the Whitefish River, Michigan U.P. (video)", url: "https://www.youtube.com/watch?v=dPm0-zk_VMw", year: 2026 },
   rifle: { title: "Dan Coppersmith, Fishing the Rifle River, Michigan (video)", url: "https://www.youtube.com/watch?v=S0FYR24iJQ4", year: 2026 },
+  driggs: { title: "Dan Coppersmith, Fishing the Driggs River, Michigan (video)", url: "https://www.youtube.com/watch?v=tSQBF2VlH60", year: 2026 },
+  tahquamenon: { title: "Dan Coppersmith, Fly Fishing the Tahquamenon River, Michigan (video)", url: "https://www.youtube.com/watch?v=GoqfQwJFVRY", year: 2026 },
   sturgeonDelta: { title: "Dan Coppersmith, Fishing the Sturgeon River in Michigan U.P. East (video)", url: "https://www.youtube.com/watch?v=v-4rmbf1CXA", year: 2024 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
@@ -474,6 +476,30 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "B", notes: "Reported near the 9th Street Dam in Alpena through September and October 2026. By late October they were dark and past spawning." },
     ],
     sources: [D.sep23, D.oct14, D.oct28, D.recommended],
+  },
+  "driggs-river": {
+    character:
+      "A brook trout river that runs from Driggs Lake to the Manistique, a lot of it through state forest. The middle is the part to fish. The DNR plants brook trout every year. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "Below the trout water, from about 8 miles west of Seney to the Manistique",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Not classified as trout water on the DNR's map layer, and open all year. So is the first half mile or so below Driggs Lake. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 8 in. The distance is ours, in a straight line.",
+      },
+    ],
+    notes: [
+      {
+        title: "Fish the middle",
+        paragraphs: [
+          "Dan Coppersmith says the top end gets too warm for trout in summer, and the bottom end has smallmouth. In between there are a lot of miles that hold brook trout consistently. The river gets bigger fast where Ross Creek comes in, and he calls that a good trout stream too.",
+          "He fished it on a May 19. It was 60 degrees when he started and 45 half an hour later. Bring a coat. He caught a brook trout that he was very happy about.",
+        ],
+        sources: [COPPERSMITH_RIVERS.driggs],
+      },
+    ],
+    species: [],
+    sources: [D.regs, COPPERSMITH_RIVERS.driggs],
   },
   "east-branch-whitefish-river": {
     character:

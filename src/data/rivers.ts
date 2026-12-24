@@ -2543,6 +2543,15 @@ const raw: z.input<typeof RiverList> = [
       "A large, tannin-stained eastern U.P. river flowing to Whitefish Bay over the Tahquamenon Falls. The DNR stocks yearling brown trout at the Upper Falls every year, and they drop down to the stair-step rapids just above the Lower Falls, where groundwater comes in and the current quickens. The DNR says few anglers fish that stretch. Wild brook trout hold in the East Branch. We found no hatch chart for the river.",
     notes: [
       {
+        title: "The upper river",
+        paragraphs: [
+          "Dan Coppersmith says the upper river has good brook trout fishing. He caught several on a May 22, with a 7 foot rod and a 3 weight line. The fish were often tight to the wood, and the cast had to be right on it to get a strike. One of them came at the fly about eight times before he hooked it.",
+          "Some of it runs through state forest and some of it is private. Bring a good map that shows the public land. His did not match the roads, and he had a hard time finding the river at all. The roads are rough and sandy, and he says not to try them without four wheel drive and high clearance.",
+          "He saw grass growing on a log in the stream. He took that for a sign that the flow holds steady, which is probably good for trout.",
+        ],
+        sources: [COPPERSMITH_RIVERS.tahquamenon],
+      },
+      {
         title: "The East Branch",
         paragraphs: [
           "Go for the brook trout. Dan Coppersmith says they average 10 to 15 inches here, with a bigger one now and then. The DNR says they are self-sustaining, and that its surveys found averages above 10 inches and fish past 14.",
@@ -2572,14 +2581,14 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [],
     species: [
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "The DNR describes a self-sustaining population in the East Branch, with fish past 14 inches, and recommends the main river for them in Chippewa County. The months are our estimate." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "The DNR describes a self-sustaining population in the East Branch, with fish past 14 inches, and recommends the main river for them in Chippewa County. Dan Coppersmith caught them in the upper river in Luce County. The months are our estimate." },
       { speciesId: "brown-trout", months: [5, 6, 7, 8, 9], origin: "stocked", confidence: "B", notes: "Between the Upper and Lower Falls, where anglers report 12 to 15 inch fish, per the DNR. The months are our estimate." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking, S.dnrRegsLayer, COPPERSMITH_RIVERS.eastBranchTahquamenon],
+    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking, S.dnrRegsLayer, COPPERSMITH_RIVERS.eastBranchTahquamenon, COPPERSMITH_RIVERS.tahquamenon],
   },
   {
     id: "anna",
