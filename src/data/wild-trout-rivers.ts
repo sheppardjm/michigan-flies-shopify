@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { COPPERSMITH_RIVERS } from "./dnr-additions";
 import type { River, Source } from "./schema";
 
 /**
@@ -157,10 +158,21 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         paragraphs: ["Iron mines around the town pumped acid water into the lower river. In the 1960s the state called the Iron an excellent brook trout stream above that point, and reported mostly mediocre trout fishing in the Brule below its mouth. We found no recent DNR account of the trout in the lower river."],
         sources: [S.bruleIron],
       },
+      {
+        title: "Fishing it",
+        paragraphs: [
+          "Dan Coppersmith calls it a very good brook trout stream. Bridge crossings are common and get you to much of it. Fish both above and below any beaver dam. Leave the South Branch alone, because it has little water and few fish.",
+          "Below town, he says, the brook trout are fewer and larger, and a few brown trout turn up near the Brule. He fished on a windy May 23, left the fly rod behind, and caught brook trout on a spinning rod with a #14 Henryville Special.",
+        ],
+        sources: [COPPERSMITH_RIVERS.iron],
+      },
     ],
     sections: [{ name: "Iron River and its North Branch", regulation: "general", notes: TYPE1 }],
-    species: [{ speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "B", notes: "On the DNR's recommended list, and the main trout in its 1960s collections. We found no state plants since 1979. Months are the open season." }],
-    sources: [S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon],
+    species: [
+      { speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "B", notes: "On the DNR's recommended list, and the main trout in its 1960s collections. We found no state plants since 1979. Months are the open season." },
+      { speciesId: "brown-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "A few near the Brule, per Dan Coppersmith. Months are the open season." },
+    ],
+    sources: [S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon, COPPERSMITH_RIVERS.iron],
   },
   {
     ...BLANK,

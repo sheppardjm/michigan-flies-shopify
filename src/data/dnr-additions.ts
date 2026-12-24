@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { RiverSpecies, Source } from "./schema";
+import type { RiverNote, RiverSection, RiverSpecies, Source } from "./schema";
 
 /**
  * Fish that DNR records put in a generated river page's water, beyond what the
@@ -33,7 +33,26 @@ export const DNR_SOURCES = {
 } satisfies Record<string, z.input<typeof Source>>;
 const D = DNR_SOURCES;
 
-export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecies>[]; sources: z.input<typeof Source>[]; absentEggs?: string[] }> = {
+/** Dan Coppersmith's river videos. The owner vouches for him as a source on U.P. rivers. */
+export const COPPERSMITH_RIVERS = {
+  ford: { title: "Dan Coppersmith, Fly Fishing the Ford River (video)", url: "https://www.youtube.com/watch?v=bMLNKQRA5bM", year: 2021 },
+  presqueIsle: { title: "Dan Coppersmith, Fishing the Presque Isle River (video)", url: "https://www.youtube.com/watch?v=FvJaPPu-JW4", year: 2021 },
+  iron: { title: "Dan Coppersmith, Fishing the Iron River (video)", url: "https://www.youtube.com/watch?v=PkVsjgFHaMY", year: 2021 },
+} satisfies Record<string, z.input<typeof Source>>;
+const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
+
+interface DnrAddition {
+  species: z.input<typeof RiverSpecies>[];
+  sources: z.input<typeof Source>[];
+  absentEggs?: string[];
+  /** Replaces the generated description, once somebody has read more than agency records for the stream. */
+  character?: string;
+  /** Gear rules for reaches away from the plant sites, listed first. */
+  sections?: z.input<typeof RiverSection>[];
+  notes?: z.input<typeof RiverNote>[];
+}
+
+export const DNR_ADDITIONS: Record<string, DnrAddition> = {
   "au-train-river": {
     species: [
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "wild", confidence: "B", notes: "A wild population of 7 to 10 inch fish, per the DNR." },
@@ -139,10 +158,39 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
     sources: [D.recommended],
   },
   "ford-river": {
+    character:
+      "Two rivers with one name. The upper Ford, in Dickinson County, is brook trout water, and 16 miles of it were on the state's Blue Ribbon list. The lower river, in Delta County, is big and warm, and the Michigan DNR plants steelhead there: seven state trout plants at one site since 2022, the latest on May 11, 2026. No hatch chart covers this river, so the hatch calendar is the statewide baseline shifted for latitude.",
+    sections: [
+      {
+        name: "Headwaters to Northland Truck Trail",
+        regulation: "general",
+        openAllYear: false,
+        notes: "Type 1, designated trout stream. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+    ],
+    notes: [
+      {
+        title: "The upper river, around Ralph",
+        paragraphs: [
+          "Dan Coppersmith calls the upper section strictly brook trout water, with fish to 18 inches possible. At Ralph the river is deep and the banks are brushy, and he says to fish it from a canoe. Turner Road reaches many miles of river above there. So does a railroad grade, which he says only looks abandoned. The bottom is sand and the water is still deep, but you can wade it in places, and he likes it for the larger brook trout.",
+          "Farther up, in the Copper Country State Forest, the river gets shallow and steep and runs over gravel and cobble.",
+          "The Ford gets warm in summer. The brook trout leave for the headwaters and the small tributaries, and you should look for them there.",
+        ],
+        sources: [COPPERSMITH_RIVERS.ford, BLUE_RIBBON],
+      },
+      {
+        title: "One evening in early June",
+        paragraphs: [
+          "Coppersmith fished it on a June 5 and saw nobody. The fish turned on at 6 p.m., to a #14 Copper John and a #14 wet fly fished together. Caddis came off at 7, brook trout started rising, and he changed to a #16 Elk Hair Caddis and took the best fish of the video.",
+        ],
+        sources: [COPPERSMITH_RIVERS.ford],
+      },
+    ],
     species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "B", notes: "In the upper river in Dickinson County, to 18 inches, per Dan Coppersmith. They move to the headwaters and small tributaries when the river warms in summer. Months are the open season." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. The DNR last planted them here in 2014. Run months are estimated from nearby rivers." },
     ],
-    sources: [D.recommended],
+    sources: [D.recommended, COPPERSMITH_RIVERS.ford, BLUE_RIBBON],
   },
   "grand-lansing-lyons": {
     species: [

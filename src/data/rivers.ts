@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { River, RiverList } from "./schema";
-import { DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
+import { COPPERSMITH_RIVERS, DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
 import stockedStreams from "./stocked-streams.json";
 import { FISH_BALDWIN_COHO, SANBORN_CREEK, wildTroutRivers } from "./wild-trout-rivers";
 
@@ -2304,7 +2304,26 @@ const raw: z.input<typeof RiverList> = [
     locale: "Wakefield and the Porcupine Mountains, Gogebic County",
     character:
       "A western U.P. Lake Superior river holding brown, rainbow and lake trout, with coho, pink and king salmon running after mid-August. Wild spring steelhead peak April to early May, with November fall fish. The USGS gauge near Connorville reports water temperature. No hatch chart was located.",
+    notes: [
+      {
+        title: "Above the falls",
+        paragraphs: [
+          "The river forms from branches near the Wisconsin line and runs 42 miles north to Lake Superior. Dan Coppersmith says brook trout live in most of it. The upper river is wide and slow. You can wade most of that, but he thinks you may do better in a canoe. There are springs near Marenisco, and some of the larger brook trout come down there from the East Branch in summer.",
+          "Five miles below Marenisco the river steepens at Yondota Falls, the first of nine named falls. From there the ground is rough and the access is often hard. The brook trout run smaller than average for the region. He fished it on a September 12 and took one on a #14 Henryville Special.",
+        ],
+        sources: [
+          COPPERSMITH_RIVERS.presqueIsle,
+          { title: "U.S. Fish and Wildlife Service: Presque Isle River, Wild and Scenic Rivers", url: "https://www.fws.gov/rivers/river/presque-isle" },
+        ],
+      },
+    ],
     sections: [
+      {
+        name: "Above Manabezho Falls",
+        regulation: "general",
+        openAllYear: false,
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
       {
         name: "Manabezho Falls to Lake Superior",
         regulation: "general",
@@ -2316,7 +2335,7 @@ const raw: z.input<typeof RiverList> = [
     species: [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Per Bluffs Inn fishing page." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Per Bluffs Inn fishing page." },
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Inferred from the western U.P. brook/brown pattern." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "Through most of the river, per Dan Coppersmith. The U.S. Fish and Wildlife Service calls the East Branch population outstanding. The months are inferred." },
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "April to early May and November. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Lake-run fish after mid-August." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Lake-run fish after mid-August." },
@@ -2326,7 +2345,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan, S.miller1974],
+    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan, S.miller1974, S.dnrRegsLayer, COPPERSMITH_RIVERS.presqueIsle],
   },
   {
     id: "sturgeon-up",
@@ -2513,7 +2532,16 @@ export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRi
 export const stockedStreamRivers: River[] = RiverList.parse(
   (stockedStreams.streams as { river: z.input<typeof River> }[]).map(({ river }) => {
     const more = DNR_ADDITIONS[river.id];
-    return more ? { ...river, species: [...river.species, ...more.species], sources: [...river.sources, ...more.sources], absentEggs: more.absentEggs ?? river.absentEggs } : river;
+    if (!more) return river;
+    return {
+      ...river,
+      character: more.character ?? river.character,
+      sections: [...(more.sections ?? []), ...(river.sections ?? [])],
+      notes: [...(river.notes ?? []), ...(more.notes ?? [])],
+      species: [...river.species, ...more.species],
+      sources: [...river.sources, ...more.sources],
+      absentEggs: more.absentEggs ?? river.absentEggs,
+    };
   }),
 );
 
