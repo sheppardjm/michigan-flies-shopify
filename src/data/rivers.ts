@@ -2359,7 +2359,18 @@ const raw: z.input<typeof RiverList> = [
     locale: "Alston and Baraga, Baraga and Houghton Counties",
     character:
       "A designated Blue Ribbon trout stream and one of the finest steelhead rivers in the U.P. It goes through the Sturgeon River Gorge to Portage Lake and the Keweenaw Waterway. The USGS gauge near Alston reports water temperature. No hatch chart was located.",
+    notes: [
+      {
+        title: "The West Branch",
+        paragraphs: [
+          "The West Branch is a small stream in Houghton County with brook trout, browns and rainbows. Dan Coppersmith puts five miles of Blue Ribbon water between Highway 38 and West Branch Sturgeon Falls. You can get in at the Highway 38 and South Laird Road bridges, or walk in through national forest from South Laird Road. He says the woods are open and easy to hike, and so is the stream once you reach it.",
+          "It has a lot of good spots and few other people. He was there on a June 4 and says early June brings some terrific mayfly hatches. At 6 p.m. he changed to a spinning rod, the fishing got better, and a Woolly Bugger took trout.",
+        ],
+        sources: [COPPERSMITH_RIVERS.westBranchSturgeon],
+      },
+    ],
     sections: [
+      { name: "West Branch, and the main river above US-41", regulation: "general", notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in." },
       {
         name: "US-41 to Prickett Dam",
         regulation: "general",
@@ -2375,14 +2386,15 @@ const raw: z.input<typeof RiverList> = [
     gauges: [G.sturgeonAlston],
     species: [
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "One of the finest steelhead rivers in the U.P.; Lake Superior timing (April-early May, November). As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Blue Ribbon trout water; species mix not itemized in sources." },
-      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Blue Ribbon trout water; species mix not itemized in sources." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "In the West Branch, per Dan Coppersmith. Our other sources call the river Blue Ribbon trout water and do not say which trout. The months are inferred." },
+      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "In the West Branch, per Dan Coppersmith. Our other sources call the river Blue Ribbon trout water and do not say which trout. The months are inferred." },
+      { speciesId: "rainbow-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "In the West Branch, per Dan Coppersmith. He does not say whether they are resident fish or young steelhead. Months are the open season." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.mfgUP, S.tsSuperior, S.usgsMichigan, S.miller1974],
+    sources: [S.digest2026, S.mfgUP, S.tsSuperior, S.usgsMichigan, S.miller1974, S.dnrRegsLayer, COPPERSMITH_RIVERS.westBranchSturgeon],
   },
   {
     id: "st-marys-rapids",
