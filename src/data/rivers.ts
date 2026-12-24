@@ -2120,6 +2120,17 @@ const raw: z.input<typeof RiverList> = [
     locale: "Ewen and Ontonagon, Ontonagon and Gogebic Counties",
     character:
       "Four branches in the western U.P. with brook, brown and rainbow trout, steelhead and lake-run salmon. The Middle Branch carries two Blue Ribbon segments. Hatches include Hex, Brown Drakes, black caddis and Hendricksons, with Sulphurs, Cahills, Isonychia and mahoganies. Steelhead typically start to run in the first few weeks of April, with November fall fish, and lake-run salmon show after mid-August. Trails to Trout says to add two to four weeks to northern-river dates. It is a long way north.",
+    notes: [
+      {
+        title: "The East Branch",
+        paragraphs: [
+          "Dan Coppersmith calls it a long and very good trout stream, with 13 miles of Blue Ribbon water from Lower Dam Falls to Sparrow Rapids. Most of the land is public, but there are only a few direct ways in. If you will hike through the woods, you can have miles of it to yourself.",
+          "Brook trout are the most numerous fish in the upper part, and he says fish over 12 inches are not uncommon. There are browns to 20 inches, and steelhead may stay into early June. He fished it in early June and took a brook trout on a Parachute Adams.",
+          "The river is bigger below M-28, where the Jumbo River comes in. Sparrow Rapids has parking, a campground and a path to the water, and it draws steelhead and salmon anglers in fall. You can usually wade it with care and a staff. The DNR says to look in the splash pools below the rock ledges and in the deep bends.",
+        ],
+        sources: [COPPERSMITH_RIVERS.eastBranchOntonagon, S.blueRibbon, DNR_SOURCES.trails],
+      },
+    ],
     sections: [
       {
         name: "Middle Branch Ontonagon",
@@ -2127,7 +2138,12 @@ const raw: z.input<typeof RiverList> = [
         notes: "Type 2 (last Sat. April - Sep. 30; brook 10 in, brown 12 in).",
       },
       {
-        name: "East Branch Ontonagon",
+        name: "East Branch above Kenton",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+      {
+        name: "East Branch from Kenton down",
         regulation: "general",
         openAllYear: true,
         notes: "Type 3 (open all year; brook/brown 15 in, others 10 in).",
@@ -2141,7 +2157,7 @@ const raw: z.input<typeof RiverList> = [
     gauges: [],
     species: [
       { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "All branches." },
-      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "B", notes: "Middle Branch Blue Ribbon water." },
+      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "B", notes: "Middle Branch Blue Ribbon water, and the East Branch, to 20 inches there per Dan Coppersmith." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Named with brook and brown." },
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4], origin: "wild", confidence: "B", notes: "First few weeks of April; November fall fish; predominantly wild. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Lake-run salmon after mid-August." },
@@ -2158,7 +2174,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.riversNorth],
-    sources: [S.digest2026, S.diyOntonagon, S.tsSuperior, S.trails, S.superiorFlies, S.blueRibbon, S.miller1974],
+    sources: [S.digest2026, S.diyOntonagon, S.tsSuperior, S.trails, S.superiorFlies, S.blueRibbon, S.miller1974, S.dnrRegsLayer, DNR_SOURCES.trails, COPPERSMITH_RIVERS.eastBranchOntonagon],
   },
   {
     id: "carp-mackinac",
@@ -2316,6 +2332,14 @@ const raw: z.input<typeof RiverList> = [
           { title: "U.S. Fish and Wildlife Service: Presque Isle River, Wild and Scenic Rivers", url: "https://www.fws.gov/rivers/river/presque-isle" },
         ],
       },
+      {
+        title: "The East Branch",
+        paragraphs: [
+          "Dan Coppersmith says this is the only one of the three branches with trout in it. The DNR also lists the South Branch and part of the West Branch as trout streams. The East Branch starts out warm and then cools enough for brook trout, which average 8 to 10 inches. There are plenty of creek chubs, and they will eat your Woolly Bugger too.",
+          "It runs wild through the Ottawa National Forest. The easiest ways in are Forest Road 7300 and, four miles downstream, Forest Road 6881. Several four-wheel drive roads pass nearby. You are not likely to see many people.",
+        ],
+        sources: [COPPERSMITH_RIVERS.eastBranchPresqueIsle, S.dnrRegsLayer],
+      },
     ],
     sections: [
       {
@@ -2345,7 +2369,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan, S.miller1974, S.dnrRegsLayer, COPPERSMITH_RIVERS.presqueIsle],
+    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan, S.miller1974, S.dnrRegsLayer, COPPERSMITH_RIVERS.presqueIsle, COPPERSMITH_RIVERS.eastBranchPresqueIsle],
   },
   {
     id: "sturgeon-up",

@@ -11,8 +11,13 @@ Read 2026-12-24 from transcripts the owner supplied, with the on-screen titles a
 | Cooks Run (Iron Co.) | https://www.youtube.com/watch?v=gyJJ4z76tmg | 2021-04-21 | June 8, no year |
 | Fence (Iron Co.) | https://www.youtube.com/watch?v=_RJQpwbhQzo | 2021-04-25 | September 23, no year |
 | West Branch Sturgeon (Houghton Co.) | https://www.youtube.com/watch?v=b29IoOCyMeY | 2021-05-08 | June 4, no year |
+| Upper Black (Gogebic Co.) | https://www.youtube.com/watch?v=_4WuMM4edUQ | 2021-05-12 | Late May |
+| Lower Black (Gogebic Co.) | https://www.youtube.com/watch?v=NN05OthdCD0 | 2021-05-18 | Late May |
+| Powder Mill Creek (Gogebic Co.) | https://www.youtube.com/watch?v=wM1On7PaBKg | 2021-10-21 | May 30, no year |
+| East Branch Presque Isle (Gogebic Co.) | https://www.youtube.com/watch?v=tjXkZF3HKMY | 2021-11-08 | June 1, no year |
+| East Branch Ontonagon | https://www.youtube.com/watch?v=Zu0T1l9mDCw | 2021-11-11 | Early June |
 
-Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs.
+Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs, "tank elders" is tag alders, "adagen" is Ontonagon, "avitable" is wadable, "willy worm" is taken to be Woolly Worm. The lower Black tributary list was read off the screen.
 
 Checked against other sources the same day:
 
@@ -21,5 +26,10 @@ Checked against other sources the same day:
 - Gear rules: DNR regulation map layer. The upper Ford (west of about 87.64 W) and the Presque Isle above about 46.707 N are Type 1, last Saturday in April to September 30. Both pages had listed only the lower, open-all-year reach. The names given to those boundaries, Northland Truck Trail and Manabezho Falls, are from the 2026 digest. https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/0
 - Cooks Run: the DNR Trout Trails points layer (NF-16 and Basswood Road bridges) gives natural reproduction, no stocking, brook trout to 12 inches and browns over 20. https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/TroutTrailPointsOpenData/FeatureServer
 - Sturgeon (Baraga and Houghton): the same regulation layer has the West Branch, and the main river east of about 88.47 W, as Type 1. The US-41 name for that boundary is from the 2026 digest.
+- East Branch Ontonagon: Trails to Trout lists the same 13 miles, Lower Dam Falls to Sparrow Rapids. https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/ The regulation layer changes from Type 1 to Type 3 at about 46.486 N, 88.890 W; "Kenton" is our name for that point.
+- Black (Gogebic): the same layer makes only the last half mile or so Type 3, from about 46.659 N. The salmon species come from the Bluffs Inn page already cited in river_by_river_hatch_calendars.md, not reopened.
+- East Branch Presque Isle: he says it is the only branch with trout. The DNR layer also designates the South Branch and part of the West Branch, so the page gives both.
+
+General tips in the FAQ: beaver dams above and below (Iron, Black), rapids and not slow water (Fence), cold tributaries without a falls (lower Black), bank fishing in high water (lower Black), evenings (Ford, West Branch Sturgeon). The log jam line is the owner's, 2026-12-24.
 
 Not checked: the summer move of Ford brook trout to the headwaters, fish to 18 inches, and browns in the lower Iron rest on Coppersmith alone.

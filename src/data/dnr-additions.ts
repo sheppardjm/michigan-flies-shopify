@@ -42,7 +42,13 @@ export const COPPERSMITH_RIVERS = {
   cooksRun: { title: "Dan Coppersmith, Hot Fishing in Cooks Run (video)", url: "https://www.youtube.com/watch?v=gyJJ4z76tmg", year: 2021 },
   fence: { title: "Dan Coppersmith, Fishing the Fence River (video)", url: "https://www.youtube.com/watch?v=_RJQpwbhQzo", year: 2021 },
   westBranchSturgeon: { title: "Dan Coppersmith, Fishing the West Branch Sturgeon River (video)", url: "https://www.youtube.com/watch?v=b29IoOCyMeY", year: 2021 },
+  upperBlack: { title: "Dan Coppersmith, Fishing the Upper Black River (video)", url: "https://www.youtube.com/watch?v=_4WuMM4edUQ", year: 2021 },
+  lowerBlack: { title: "Dan Coppersmith, Fishing the Lower Black River (video)", url: "https://www.youtube.com/watch?v=NN05OthdCD0", year: 2021 },
+  powderMill: { title: "Dan Coppersmith, Fishing Powder Mill Creek (video)", url: "https://www.youtube.com/watch?v=wM1On7PaBKg", year: 2021 },
+  eastBranchPresqueIsle: { title: "Dan Coppersmith, Fishing the East Branch Presque Isle River (video)", url: "https://www.youtube.com/watch?v=tjXkZF3HKMY", year: 2021 },
+  eastBranchOntonagon: { title: "Dan Coppersmith, Fishing the East Branch Ontonagon River (video)", url: "https://www.youtube.com/watch?v=Zu0T1l9mDCw", year: 2021 },
 } satisfies Record<string, z.input<typeof Source>>;
+const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
 const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
 
 interface DnrAddition {
@@ -75,10 +81,51 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
     sources: [D.sep16, D.sep30, D.oct21, D.oct1y25, D.recommended],
   },
   "black-river-gogebic": {
+    character:
+      "The Black runs 42 miles from the Wisconsin line to Lake Superior, and US-2 cuts it into two rivers. Above the highway there are a lot of small brook trout. Below it there are fewer trout and some very large ones, and then five major waterfalls. The Michigan DNR plants brook trout here: ten state trout plants at two sites since 2022, the latest on May 12, 2026. No hatch chart covers this river, so the hatch calendar is the statewide baseline shifted for latitude.",
+    sections: [
+      {
+        name: "Last stretch before Lake Superior",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Type 3, designated trout stream. Open all year. All tackle allowed, bait included. Minimum size: brook trout 15 in, brown trout 15 in, rainbow trout 10 in.",
+      },
+    ],
+    notes: [
+      {
+        title: "Above US-2",
+        paragraphs: [
+          "Go in spring or fall. Dan Coppersmith says the brook trout average 7 to 10 inches then, and the action is good. In summer the water warms and the trout suffer for it. He says they don't live long enough up here to get big.",
+          "Most of the land is Gogebic County Forest. Three good gravel roads reach the river, and you can catch fish right off the bridges. It is often deep over sand and gravel, but there is usually a shallow place to cross, and you can usually wade along the bank. The tag alders are thick and not hard to walk through.",
+          "Fish the beaver dams. They make the summer water warmer, and they also hold some of the larger trout. He caught his on a Woolly Bugger behind a small spoon.",
+        ],
+        sources: [COPPERSMITH_RIVERS.upperBlack],
+      },
+      {
+        title: "Below US-2",
+        paragraphs: [
+          "The river warms in summer here too, and the trout go looking for cold tributaries. Brook trout also spawn in them. Coppersmith's advice is to find a stretch where the fish can swim into a tributary with no waterfall in the way. He lists Powder Mill, Six Mile, Narrows, Reed, Kirby and Sand Island creeks.",
+          "He came in late May with the gauge at Bessemer reading 450 cubic feet per second, where 150 is normal for the time of year. It was hard to wade, so he fished near the bank. He caught a 13 inch brook trout on his first cast and a brown on his second. It was a bright, sunny day, and he was using a #8 crystal olive Woolly Bugger with a bead head behind a bright yellow spoon.",
+          "He knows of a local angler who took three brook trout of 19 to 20 inches in one evening.",
+        ],
+        sources: [COPPERSMITH_RIVERS.lowerBlack],
+      },
+      {
+        title: "The falls and the harbor",
+        paragraphs: [
+          "The lower 14 miles follow a National Scenic Byway, with trails to the five major waterfalls. Rainbow Falls is the last one. Steelhead and salmon run up to it from Lake Superior, and a trail gets you to the water below it. Black River Harbor is known for northern pike, and Coppersmith says 40 inch fish are not uncommon there.",
+        ],
+        sources: [COPPERSMITH_RIVERS.lowerBlack],
+      },
+    ],
     species: [
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls, per Dan Coppersmith. Run months are copied from the Presque Isle River, the next river east." },
+      { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls. Dan Coppersmith says salmon run there, and the Bluffs Inn names coho. Run months are copied from the Presque Isle River." },
+      { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls. Dan Coppersmith says salmon run there, and the Bluffs Inn names kings. Run months are copied from the Presque Isle River." },
+      { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls. Dan Coppersmith says salmon run there, and the Bluffs Inn names pinks. Run months are copied from the Presque Isle River." },
       { speciesId: "brown-trout", months: [4, 5, 6, 7, 8, 9], origin: "mixed", confidence: "B", notes: "The DNR says the river holds both wild and stocked browns. Its last plant was in 2019. Months are the open season." },
     ],
-    sources: [D.trails],
+    sources: [D.trails, COPPERSMITH_RIVERS.upperBlack, COPPERSMITH_RIVERS.lowerBlack, BLUFFS_INN],
   },
   "black-river-south-haven": {
     species: [
@@ -273,6 +320,22 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "stocked", confidence: "C", notes: "On the DNR's recommended list for both branches. It planted browns in the Pentwater channel from 1996 to 2018." },
     ],
     sources: [D.oct14, D.sep17, D.recommended],
+  },
+  "powder-mill-creek": {
+    character:
+      "A cold creek that joins the Black River near Bessemer, and a place the Black's trout go when their own river gets warm. The Michigan DNR plants brook trout here: eight state trout plants at four sites since 2022, the latest on May 23, 2023. No hatch chart covers this creek, so the hatch calendar is the statewide baseline shifted for latitude.",
+    notes: [
+      {
+        title: "Fish from the Black River",
+        paragraphs: [
+          "Dan Coppersmith says the creek has a good population of brook trout that live there. Larger ones come up from the Black in summer to get out of the warm water, and again in fall to spawn. They can go about a mile and a half, and then a large waterfall stops them. There is a public park at the falls.",
+          "The fishing stays good for several more miles above that. Upstream of US-2 the creek is narrow and hard to cast in. On a May 30 he took brook trout from small deep spots on a little Woolly Bugger and a little Woolly Worm.",
+        ],
+        sources: [COPPERSMITH_RIVERS.powderMill],
+      },
+    ],
+    species: [],
+    sources: [COPPERSMITH_RIVERS.powderMill],
   },
   "prairie-creek": {
     species: [

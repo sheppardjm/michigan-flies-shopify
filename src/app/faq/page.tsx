@@ -314,6 +314,46 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "Where do I look for trout on a river I don't know?",
+    a: (
+      <>
+        Start with the wood. Fish both above and below every beaver dam, and do the same at a log jam. In rocky rivers, fish the rapids and the water just below them. When you come to a long slow stretch, walk past it to the next rapids. Bridges are easy places to get in, and sometimes you can catch fish without leaving them. In a small creek, look for the one deep spot. If the river is too high to wade, stay by the bank and fish close to it. The river advice here and in the next answer comes mostly from Dan Coppersmith&apos;s U.P. videos. The{" "}
+        <Link href="/rivers/iron-river" className={LINK}>
+          Iron
+        </Link>
+        ,{" "}
+        <Link href="/rivers/fence-river" className={LINK}>
+          Fence
+        </Link>{" "}
+        and{" "}
+        <Link href="/rivers/black-river-gogebic" className={LINK}>
+          Black
+        </Link>{" "}
+        pages link to them.
+      </>
+    ),
+  },
+  {
+    q: "Where do brook trout go in summer?",
+    a: (
+      <>
+        To cold water. When a river warms up, they move into the headwaters and the small tributaries. Look for a tributary they can swim into, with no waterfall in the way. On the{" "}
+        <Link href="/rivers/black-river-gogebic" className={LINK}>
+          Black River
+        </Link>{" "}
+        in Gogebic County that means creeks like{" "}
+        <Link href="/rivers/powder-mill-creek" className={LINK}>
+          Powder Mill
+        </Link>
+        . Fish the warm rivers in spring and fall. In June, stay for the evening. On the{" "}
+        <Link href="/rivers/ford-river" className={LINK}>
+          Ford
+        </Link>{" "}
+        the trout turned on at 6 p.m. and the caddis came at 7.
+      </>
+    ),
+  },
+  {
     q: "How accurate are the hatch dates?",
     a: (
       <>
