@@ -27,6 +27,8 @@ Read 2026-12-24 from transcripts the owner supplied, with the on-screen titles a
 | Manistee, middle river, and a tributary (Kalkaska Co.) | https://www.youtube.com/watch?v=BAU8QWyJc_0 | 2022-05-08 | September 14, no year |
 | Indian (Schoolcraft Co.) | https://www.youtube.com/watch?v=B93vDZbn3Qo | 2022-11-16 | June 2, no year |
 | Pine (Chippewa Co.) | https://www.youtube.com/watch?v=A8yIDqhP8O4 | 2023-05-03 | May 17, no year |
+| North Branch Pine (Chippewa Co.) | https://www.youtube.com/watch?v=DYRDxD8H0VA | 2023-06-07 | May 21, no year |
+| Au Train (Alger Co.) | https://www.youtube.com/watch?v=ZYjhkSD0DRE | 2023-04-05 | June 3, no year |
 
 Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs, "tank elders" is tag alders, "adagen" is Ontonagon, "avitable" is wadable, "dunkin tabula road" is Donken-Tapiola Road (checked against Census TIGER roads), "gwynne" is Gwinn, "soft tackle" is soft hackle, "willy worm" is taken to be Woolly Worm. The lower Black tributary list was read off the screen.
 
@@ -47,6 +49,8 @@ Checked against other sources the same day:
 - Tahquamenon: the regulation layer has the East Branch as Type 1 down to about 46.394 N, 85.173 W and the main river as Type 1 down to about 46.364 N, 85.688 W; below those both are unclassified and open all year. The distances from Eckerman and Newberry on the page are ours, measured in a straight line. East Branch brook trout sizes also come from the DNR Trout Trails points layer (Old Hatchery and Railroad Grade).
 - Manistee tributary: the title card says Ham Creek and he says "I think it's called Ham Creek," but the YouTube title says Hopkins Creek. The regulation layer and the USGS hydrography have both, joining the Manistee near 44.519 N, 85.292 W (Ham) and 44.514 N, 85.334 W (Hopkins), both Type 1. The page gives both names. "Below CCC Bridge" is our reading of "the middle section," from his map and those creek mouths. He says the Manistee is about 100 miles long, which looks short to us; left off the page.
 - Indian: the regulation layer changes from Type 1 to unclassified at about 46.010 N, 86.358 W. "About where the river reaches Indian Lake" is our description of that point. Usual brown trout sizes are from the DNR Trout Trails points layer.
+- North Branch Pine: the DNR regulation layer calls it the North Pine River, Type 1 throughout, as the page already had it.
+- Au Train: he spells it "Au Trane." The trout sizes he gives match the DNR Trout Trails points layer, which also gives natural reproduction of browns and the wading limit.
 
 General tips in the FAQ: beaver dams above and below (Iron, Black), rapids and not slow water (Fence), cold tributaries without a falls (lower Black), bank fishing in high water (lower Black), several casts to deep shaded wood for a big brown (West Branch Otter), evenings (Ford, West Branch Sturgeon). The log jam line is the owner's, 2026-12-24.
 

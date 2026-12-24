@@ -2621,7 +2621,8 @@ export const stockedStreamRivers: River[] = RiverList.parse(
       character: more.character ?? river.character,
       sections: [...(more.sections ?? []), ...(river.sections ?? [])],
       notes: [...(river.notes ?? []), ...(more.notes ?? [])],
-      species: [...river.species, ...more.species],
+      // An addition for a fish the generated record already lists replaces that entry.
+      species: [...river.species.filter((s) => !more.species.some((m) => m.speciesId === s.speciesId)), ...more.species],
       sources: [...river.sources, ...more.sources],
       absentEggs: more.absentEggs ?? river.absentEggs,
     };

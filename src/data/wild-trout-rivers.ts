@@ -635,6 +635,14 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         ],
         sources: [COPPERSMITH_RIVERS.pineChippewa],
       },
+      {
+        title: "The North Branch",
+        paragraphs: [
+          "The DNR calls it the North Pine. It is brook trout water in the Hiawatha National Forest, so you can park along a forest road and walk through the woods to it. Coppersmith says the North Branch has a lot of branches in it, and they come from all directions, not just north.",
+          "He carried a 6 and a half foot 3 weight spin-fly rod and used it as a spinning rod, because the brush made that easier to cast. He still snagged a lot and lost some flies. Most of it is too deep to wade. That was a May 21, and nothing bit.",
+        ],
+        sources: [COPPERSMITH_RIVERS.northPine],
+      },
     ],
     sections: [
       { name: "Upper river and the North Pine", regulation: "general", notes: TYPE1 },
@@ -646,7 +654,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "steelhead", months: [4, 5], origin: "wild", confidence: "B", notes: "Adults and young fish in the upper river, per the DNR. The months are our estimate from the spring run on nearby rivers." },
       { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list. Run months are estimated from nearby rivers." },
     ],
-    sources: [S.pineTrail, COPPERSMITH_RIVERS.pineChippewa, S.trails, S.stocking, S.regs, S.waters],
+    sources: [S.pineTrail, COPPERSMITH_RIVERS.pineChippewa, COPPERSMITH_RIVERS.northPine, S.trails, S.stocking, S.regs, S.waters],
   },
   {
     ...BLANK,

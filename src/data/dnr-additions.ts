@@ -58,6 +58,8 @@ export const COPPERSMITH_RIVERS = {
   manistee: { title: "Dan Coppersmith, Fishing the Manistee River and Hopkins Creek (video)", url: "https://www.youtube.com/watch?v=BAU8QWyJc_0", year: 2022 },
   indian: { title: "Dan Coppersmith, Fly Fishing the Indian River (video)", url: "https://www.youtube.com/watch?v=B93vDZbn3Qo", year: 2022 },
   pineChippewa: { title: "Dan Coppersmith, Fishing the Pine River in Michigan U.P. (video)", url: "https://www.youtube.com/watch?v=A8yIDqhP8O4", year: 2023 },
+  northPine: { title: "Dan Coppersmith, Fishing the North Branch Pine River (video)", url: "https://www.youtube.com/watch?v=DYRDxD8H0VA", year: 2023 },
+  auTrain: { title: "Dan Coppersmith, Fishing the Au Train River (video)", url: "https://www.youtube.com/watch?v=ZYjhkSD0DRE", year: 2023 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
 const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
@@ -75,13 +77,26 @@ interface DnrAddition {
 
 export const DNR_ADDITIONS: Record<string, DnrAddition> = {
   "au-train-river": {
+    character:
+      "A brown trout river that comes out of the Cleveland Cliffs Basin, goes over Au Train Falls and runs down to Au Train Lake and Lake Superior. The browns are wild and planted both. The brook trout are wild. The DNR says the water between the basin and the lake is the only part you can wade. We found no hatch chart for it, so the dates here are regional estimates.",
+    notes: [
+      {
+        title: "Below the falls",
+        paragraphs: [
+          "Park at the falls overlook. You can fish downstream from there for a few miles. Most of the river is sent around the falls to a power station, and Dan Coppersmith says the fishing begins where the channel from the station meets the main one. He hooked a nice fish there on a June 3. It swam into the fast current and got off.",
+          "Most of the browns are 10 to 15 inches, and now and then one goes over 20. The brook trout run 7 to 10. The DNR says there is wood through the whole stretch, hard on light tackle, and some deep holes where the big browns hold. There is another way in at a road crossing downstream, but it looked too deep to wade.",
+        ],
+        sources: [COPPERSMITH_RIVERS.auTrain, D.trails],
+      },
+    ],
     species: [
+      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "mixed", confidence: "A", notes: "The DNR plants yearlings every year to add to the wild ones. Most are 10 to 15 inches, with some over 20. Open all year on part of the river and for the trout season on the rest; see the gear rules." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "wild", confidence: "B", notes: "A wild population of 7 to 10 inch fish, per the DNR." },
       { speciesId: "steelhead", months: [4, 5], origin: "unknown", confidence: "C", notes: "The DNR describes spawning steelhead in spring. The months are our estimate from that." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
     ],
-    sources: [D.trails, D.recommended],
+    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.auTrain],
   },
   "bear-river": {
     species: [
