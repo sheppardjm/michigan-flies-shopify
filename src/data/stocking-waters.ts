@@ -158,7 +158,7 @@ export const HAND_STOCKING_WATERS: Record<string, DnrWater[]> = {
   "big-creek-oscoda": [],
   "hunt-creek": [],
   "rock-river": [],
-  // The DNR plants a Silver Creek Pond in Luce County (waters_id 10300), not the creek.
+  // The DNR plants Silver Creek Pond (waters_id 10300) at the head of this creek. The creek itself was last planted in 1964 (Report 0169).
   "silver-creek-luce": [],
 };
 

@@ -52,6 +52,7 @@ const S = {
   rock: trail("TT2016018", "Rock River, Rock River Road bridge"),
   suckerTrail: trail("TT2016020", "Sucker River, Old Seney Road bridge"),
   sucker1975: { title: "Michigan DNR Fisheries Technical Report 75-5: The Sucker River (Trout Streams of Michigan No. 17), William J. Gruhn", url: `${LIB}/TechnicalReports/TR75-5.pdf`, year: 1975 },
+  silver: { title: "Michigan DNR Status of the Fishery Resource Report 0169: Silver Creek, Luce County (James R. Waybrant)", url: "https://www.midnr.com/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0169_2010_SilverCreek.pdf", year: 2010 },
   otterTrail: trail("TT2017055", "West Branch Otter River"),
   otter1973: { title: "Michigan DNR Fisheries Technical Report 73-20: The Otter River (Trout Streams of Michigan No. 8), Raymond P. Juetten", url: `${LIB}/TechnicalReports/TR73-20.pdf`, year: 1973 },
   cedar: { title: "MDNR: Cedars for the Cedar, Gladwin County trout benefit from partnership", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/b9c405", year: 2014 },
@@ -648,7 +649,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     offsetDays: 18,
     centroid: { lat: 46.3917, lon: -85.6309 },
     locale: "Northwest of Newberry, Luce County",
-    character: `A small brook trout creek, about 6 miles long, that runs south to the Tahquamenon. The water is clear and the sand is light, and it is brushy enough to make you say so. Parts of it run through state forest that is open to the public. There are other Silver Creeks in the U.P.; this is the one by Newberry. ${NO_CHART.replace("river", "creek")}`,
+    character: `A small brook trout creek that starts at Silver Creek Pond and runs about 6 miles south to the Tahquamenon. It averages 15 feet wide and 1 to 4 feet deep, nearly all of it over sand, with a lot of wood in it. The DNR calls the trout population modest and says about three miles are open to anglers in practice. There are other Silver Creeks in the U.P.; this is the one by Newberry. ${NO_CHART.replace("river", "creek")}`,
     notes: [
       {
         title: "Fishing in the brush",
@@ -659,15 +660,24 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         sources: [COPPERSMITH_RIVERS.silverCreek],
       },
       {
+        title: "Where to get on it",
+        paragraphs: [
+          "Two roads cross the creek. Silver Creek Road is about two and a half miles below the pond, and Camp 6 Road is about a mile below that. Above Silver Creek Road the creek runs through a narrow valley with steep sides. Below it the land goes flat and wet, and the DNR calls the lowest reaches inaccessible.",
+          "The DNR shocked 750 feet of creek above the Silver Creek Road bridge in September 2009. It found 44 brook trout from 2 to 10 inches, 57 percent of them legal at 7, and 76 mottled sculpins. The trout were growing slightly faster than the state average. With that many sculpins around, we would try a small Muddler.",
+        ],
+        sources: [S.silver],
+      },
+      {
         title: "The ponds",
         paragraphs: [
-          "Coppersmith says there are a couple of trout ponds in the headwaters. The DNR plants brook trout in a Silver Creek Pond in Luce County, most recently 450 fish averaging 8.9 inches on May 21, 2025.",
+          "Silver Creek Pond is 11 acres and was dammed in the early 1960s where there had been beaver ponds. Brockies Pond, on a small tributary, is 6. In 2010 the DNR said both were planted with brook trout every year and fished well. Silver Creek Pond last got 450 fish averaging 8.9 inches, on May 21, 2025. A third pond, Buckys, was taken out in 2008.",
+          "The creek itself has not been planted since 1964. The DNR thinks few pond trout get down over the dams, which drop 11 to 12 feet.",
         ],
-        sources: [COPPERSMITH_RIVERS.silverCreek, S.stocking],
+        sources: [S.silver, S.stocking],
       },
     ],
     sections: [{ name: "Silver Creek", regulation: "general", notes: `${TYPE1} Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.` }],
-    species: [{ speciesId: "brook-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "Dan Coppersmith had one come up for his fly and miss. We found no survey, and no state plants in the creek itself. Months are the open season." }],
-    sources: [COPPERSMITH_RIVERS.silverCreek, S.regs, S.stocking],
+    species: [{ speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "A", notes: "From 2 to 10 inches in the DNR's 2009 survey. Natural reproduction, possibly with a few strays from the planted ponds upstream. Months are the open season." }],
+    sources: [S.silver, COPPERSMITH_RIVERS.silverCreek, S.regs, S.stocking],
   },
 ];
