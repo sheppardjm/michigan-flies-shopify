@@ -274,6 +274,46 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
     ),
   },
   {
+    q: "What size nymph should I use?",
+    a: (
+      <>
+        Bigger in spring, smaller in fall. Many nymphs are at their largest in spring, just before they hatch. Then the adults lay their eggs and die, and the river is full of small ones. Fish a{" "}
+        <Link href="/flies/pheasant-tail-nymph" className={LINK}>
+          Pheasant Tail
+        </Link>{" "}
+        in #14 in spring and #18 in fall. Not every bug keeps that schedule, and some stoneflies take two years to grow up. Midges are always small. Start with a #18 and fish it slowly.
+      </>
+    ),
+  },
+  {
+    q: "How do I fish nymphs on a spinning rod?",
+    a: (
+      <>
+        Drift them near the bottom under a floating crankbait. Use two different nymphs with the heavier one first. A{" "}
+        <Link href="/flies/copper-john" className={LINK}>
+          Copper John
+        </Link>{" "}
+        is heavy enough to do a sinker&apos;s work. In slow water it is often better to trail a nymph behind a slow-sinking spoon. You cover more water, and the speed seems to make trout eat. Use a nymph they can see at that speed: a #10{" "}
+        <Link href="/flies/red-squirrel-nymph" className={LINK}>
+          Red Squirrel
+        </Link>
+        , a #12{" "}
+        <Link href="/flies/pink-squirrel" className={LINK}>
+          Pink Squirrel
+        </Link>{" "}
+        or a #12 beadhead{" "}
+        <Link href="/flies/prince-nymph" className={LINK}>
+          Prince
+        </Link>
+        . Copper Johns, Pheasant Tails, Hare&apos;s Ears and midges are too thin for it. A lure is not a fly, so keep these rigs off flies-only water, and check the gear rules everywhere else. This comes from{" "}
+        <a href="https://www.youtube.com/watch?v=j3EfTmh7M74" className={LINK}>
+          Dan Coppersmith&apos;s video on nymphs
+        </a>
+        .
+      </>
+    ),
+  },
+  {
     q: "How accurate are the hatch dates?",
     a: (
       <>
