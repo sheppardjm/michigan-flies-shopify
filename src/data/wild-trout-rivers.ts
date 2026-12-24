@@ -204,12 +204,23 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     centroid: { lat: 46.2917, lon: -88.167 },
     locale: "North of Crystal Falls, Iron County",
     character: `A remote brook trout river in the Michigamme drainage, formed by an East and a West Branch. Twelve miles below the East Branch were once on the state's Blue Ribbon list. The DNR's own note on it is "early season," and it also lists pike, walleye and smallmouth, so expect the lower river to warm. We found no survey report on it. ${NO_CHART}`,
+    notes: [
+      {
+        title: "Getting in, and where they are",
+        paragraphs: [
+          "Dan Coppersmith says there are many big brook trout between the forks and the Michigamme Reservoir. It is wild, remote country with a few long dirt roads, and some of them may want four-wheel drive. All of them want more signs. Bring your maps.",
+          "The trout tend to hold in the rapids and just below them. When you come to a long slow stretch, he says to walk past it to the next rapids. Creek chubs live there too, and now and then a smallmouth.",
+          "He and a partner fished it on a September 23. They put one brook trout at 16 inches, bigger than either had ever caught, and he says there are larger ones.",
+        ],
+        sources: [COPPERSMITH_RIVERS.fence],
+      },
+    ],
     sections: [
       { name: "Upper river, the East Branch and the lower West Branch", regulation: "general", notes: TYPE1 },
       { name: "Lowest reach of the main river, and the upper West Branch", regulation: "general", openAllYear: true, notes: "Not classified as trout water, and open all year." },
     ],
-    species: [{ speciesId: "brook-trout", months: ALL, peakMonths: [4, 5, 6], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for the main river and the West Branch, marked \"early season.\" The peak months are our reading of that. The last state plant we found was in 1979." }],
-    sources: [{ title: "MDNR: Fishing waters, Northern Lake Michigan Management Unit", url: "https://www.michigan.gov/-/media/Project/Websites/dnr/Documents/Fisheries/Mgt/FishingWatersNLMMU.pdf" }, S.waters, S.stocking, S.regs, S.blueRibbon],
+    species: [{ speciesId: "brook-trout", months: ALL, peakMonths: [4, 5, 6], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for the main river and the West Branch, marked \"early season.\" The peak months are our reading of that. The last state plant we found was in 1979. Dan Coppersmith also found them in late September, some of them big." }],
+    sources: [{ title: "MDNR: Fishing waters, Northern Lake Michigan Management Unit", url: "https://www.michigan.gov/-/media/Project/Websites/dnr/Documents/Fisheries/Mgt/FishingWatersNLMMU.pdf" }, S.waters, S.stocking, S.regs, S.blueRibbon, COPPERSMITH_RIVERS.fence],
   },
   {
     ...BLANK,

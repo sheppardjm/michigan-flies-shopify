@@ -9,8 +9,9 @@ Read 2026-12-24 from transcripts the owner supplied, with the on-screen titles a
 | Iron (Iron Co.) | https://www.youtube.com/watch?v=PkVsjgFHaMY | 2021-04-06 | May 23, no year |
 | South Branch Paint (Iron Co.) | https://www.youtube.com/watch?v=ry4wnnNfc6Y | 2021-04-15 | May 24, no year |
 | Cooks Run (Iron Co.) | https://www.youtube.com/watch?v=gyJJ4z76tmg | 2021-04-21 | June 8, no year |
+| Fence (Iron Co.) | https://www.youtube.com/watch?v=_RJQpwbhQzo | 2021-04-25 | September 23, no year |
 
-Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video).
+Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs.
 
 Checked against other sources the same day:
 
