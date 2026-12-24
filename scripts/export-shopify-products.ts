@@ -60,7 +60,7 @@ function bodyHtml(fly: Fly): string {
 }
 
 function rowsFor(fly: Fly): string[] {
-  const sizes = [...fly.hookSizes].sort((a, b) => a - b).map((s) => `#${s}`);
+  const sizes = fly.weights.length ? fly.weights : [...fly.hookSizes].sort((a, b) => a - b).map((s) => `#${s}`);
   const colors = fly.colors.length ? fly.colors : ["Standard"];
   const tags = [
     CATEGORY_LABELS[fly.category],
@@ -77,7 +77,7 @@ function rowsFor(fly: Fly): string[] {
   let first = true;
   for (const size of sizes) {
     for (const color of colors) {
-      const sku = `${fly.id}-${size.replace("#", "s")}-${color.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`.slice(0, 64);
+      const sku = `${fly.id}-${size.replace("#", "s").replace(/[^a-z0-9]+/gi, "-")}-${color.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`.slice(0, 64);
       const row: Record<(typeof COLUMNS)[number], string | number | boolean> = {
         Handle: fly.id,
         Title: first ? fly.name : "",

@@ -12,8 +12,8 @@ import { formatUsd } from "@/lib/pricing";
  * size and color they would order and hands off to email until Shopify is live.
  * Swapped for <AddToCartButton> automatically once a product exists.
  */
-export function PreorderPanel({ fly, price }: { fly: { id: string; name: string; hookSizes: number[]; colors: string[] }; price: number }) {
-  const [size, setSize] = useState(fly.hookSizes[0] ? `#${fly.hookSizes[0]}` : "");
+export function PreorderPanel({ fly, price }: { fly: { id: string; name: string; sizes: string[]; colors: string[] }; price: number }) {
+  const [size, setSize] = useState(fly.sizes[0] ?? "");
   const [color, setColor] = useState(fly.colors[0] ?? "Standard");
   const [qty, setQty] = useState("6");
   const subject = encodeURIComponent(`Pre-order: ${fly.name}`);
@@ -24,7 +24,7 @@ export function PreorderPanel({ fly, price }: { fly: { id: string; name: string;
       <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)]">
         <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="size">Size</Label>
-          <SearchSelect id="size" value={size} onValueChange={setSize} placeholder="Size" searchLabel="Type a size" options={fly.hookSizes.map((s) => ({ value: `#${s}`, label: `#${s}` }))} />
+          <SearchSelect id="size" value={size} onValueChange={setSize} placeholder="Size" searchLabel="Type a size" options={fly.sizes.map((s) => ({ value: s, label: s }))} />
         </div>
         <div className="grid min-w-0 gap-1.5">
           <Label htmlFor="color">Color</Label>

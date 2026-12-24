@@ -17,12 +17,18 @@ import { cn } from "@/lib/utils";
  * paint comes off, and the photograph shows the water as it is. The river line
  * goes with it: it is good to some tens of meters, and close in the river
  * itself is the better guide.
+ *
+ * Roads and the names of streams come from OpenStreetMap through OpenFreeMap,
+ * which asks for no key and sets no limits, but must be credited. If it is
+ * down the rest of the map still opens. Its tiles hold highways far out,
+ * county roads from zoom 11 or so, and forest roads and two-tracks from 13.
  */
 
 const PHOTO = "basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}";
 const WATER =
   "tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Hydro/MapServer/export?bbox={bbox-epsg-3857}&bboxSR=3857&imageSR=3857&size=256,256&format=png32&transparent=true&layers=show:1&f=image";
 const GROUND = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+const ROADS = "https://tiles.openfreemap.org/planet";
 const LAKE = [139, 180, 200] as const;
 const BARE = "rgb(176, 186, 160)";
 
@@ -96,6 +102,22 @@ function paintWater(px: Uint8ClampedArray) {
   for (let i = 0; i < px.length; i += 4) if (px[i + 3]) [px[i], px[i + 1], px[i + 2], px[i + 3]] = [...LAKE, Math.min(255, px[i + 3] * 2)];
 }
 
+type Expr = maplibregl.ExpressionSpecification;
+const HIGHWAY: Expr = ["match", ["get", "class"], ["motorway", "trunk", "primary"], true, false];
+const TRACK: Expr = ["match", ["get", "class"], ["track", "path"], true, false];
+const ROAD: Expr = ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary", "minor", "service"], true, false];
+/** A road's number as people here say it: I-75, US-2, M-28. */
+const NUMBER: Expr = [
+  "match",
+  ["coalesce", ["get", "network"], ""],
+  "us-interstate", ["concat", "I-", ["get", "ref"]],
+  "us-highway", ["concat", "US-", ["get", "ref"]],
+  "us-state", ["concat", "M-", ["get", "ref"]],
+  ["coalesce", ["get", "ref"], ""],
+];
+/** A back road's name with its number, "33rd Road (442)", or whichever of the two it has. */
+const ROAD_NAME: Expr = ["case", ["all", ["has", "name"], ["has", "ref"]], ["concat", ["get", "name"], " (", ["get", "ref"], ")"], ["coalesce", ["get", "name"], ["get", "ref"], ""]];
+
 let ready = false;
 function setUp() {
   if (ready) return;
@@ -159,6 +181,7 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
             photo: { type: "raster", tiles: [`mi-photo://${PHOTO}`], tileSize: 256, maxzoom: 16, attribution: "Photographs: USGS, USDA" },
             ground: { type: "raster-dem", tiles: [GROUND], encoding: "terrarium", tileSize: 256, maxzoom: 13, attribution: "Elevation: USGS 3DEP, Mapzen terrain tiles" },
             water: { type: "raster", tiles: [`mi-water://${WATER}`], tileSize: 256, maxzoom: 13, attribution: "Water and towns: US Census Bureau" },
+            osm: { type: "vector", url: ROADS },
             shores: { type: "geojson", data: collection([...shores.land.map((l) => l.d), shores.isleRoyale].flatMap(trace).map((ring) => ({ type: "Feature" as const, properties: {}, geometry: { type: "Polygon" as const, coordinates: [[...ring, ring[0]]] } }))) },
             river: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: trace(document.getElementById(lineId)?.getAttribute("d") ?? "") } } },
             towns: { type: "geojson", data: collection(atlasPlaces.towns.map((t) => point(t.p, { name: t.name, pop: t.pop }))) },
@@ -191,6 +214,31 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
               },
             },
             { id: "water", type: "raster", source: "water", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 12, 1, 13.5, 0] } },
+            {
+              id: "tracks",
+              type: "line",
+              source: "osm",
+              "source-layer": "transportation",
+              minzoom: 12.5,
+              filter: TRACK,
+              paint: { "line-color": card, "line-width": ["interpolate", ["linear"], ["zoom"], 12.5, 1, 17, 2.5], "line-dasharray": [3, 2], "line-opacity": 0.85 },
+            },
+            ...[
+              { id: "road-edge", color: ink, more: 2 },
+              { id: "road", color: card, more: 0 },
+            ].map(({ id, color, more }) => ({
+              id,
+              type: "line" as const,
+              source: "osm",
+              "source-layer": "transportation",
+              filter: ROAD,
+              layout: { "line-cap": "round" as const, "line-join": "round" as const },
+              paint: {
+                "line-color": color,
+                "line-opacity": 0.85,
+                "line-width": ["interpolate", ["linear"], ["zoom"], 7, ["case", HIGHWAY, 1 + more, 0.4 + more / 2], 12, ["case", HIGHWAY, 2.4 + more, 1.4 + more], 17, ["case", HIGHWAY, 6 + more, 4 + more]] as Expr,
+              },
+            })),
             ...[
               { id: "river-edge", color: card, wide: 9 },
               { id: "river-line", color: marine, wide: 4.5 },
@@ -201,6 +249,37 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
               layout: { "line-cap": "round" as const, "line-join": "round" as const },
               paint: { "line-color": color, "line-width": wide, "line-opacity": ["interpolate", ["linear"], ["zoom"], 13, 1, 14.5, 0] as maplibregl.ExpressionSpecification },
             })),
+            // Level, not bent along the water: a trout stream turns too sharply for lettering to follow.
+            {
+              id: "stream-names",
+              type: "symbol",
+              source: "osm",
+              "source-layer": "waterway",
+              minzoom: 9.5,
+              filter: ["has", "name"],
+              layout: { "symbol-placement": "line", "symbol-spacing": 130, "text-rotation-alignment": "viewport", "text-max-angle": 360, "text-field": ["get", "name"], "text-font": ["Archivo Medium"], "text-size": 13.5, "text-letter-spacing": 0.03, "text-max-width": 9 },
+              paint: { "text-color": marine, "text-halo-color": card, "text-halo-width": 1.8 },
+            },
+            {
+              id: "road-names",
+              type: "symbol",
+              source: "osm",
+              "source-layer": "transportation_name",
+              minzoom: 11,
+              filter: ["all", ["!", HIGHWAY], ["any", ["has", "name"], ["has", "ref"]]],
+              layout: { "symbol-placement": "line", "symbol-spacing": 190, "text-max-angle": 75, "text-field": ROAD_NAME, "text-font": ["Archivo Medium"], "text-size": ["interpolate", ["linear"], ["zoom"], 11, 12, 15, 14] },
+              paint: lettering,
+            },
+            {
+              id: "highway-numbers",
+              type: "symbol",
+              source: "osm",
+              "source-layer": "transportation_name",
+              minzoom: 6,
+              filter: ["all", HIGHWAY, ["has", "ref"]],
+              layout: { "symbol-placement": "line", "symbol-spacing": 160, "text-rotation-alignment": "viewport", "text-field": NUMBER, "text-font": ["Archivo Bold"], "text-size": 13 },
+              paint: { ...lettering, "text-halo-width": 2.4 },
+            },
             { id: "town-dots", type: "circle", source: "towns", filter: [">=", ["get", "pop"], ["step", ["zoom"], 8000, 8.5, 1500, 10, 0]], paint: { "circle-radius": 3.2, "circle-color": card, "circle-stroke-color": ink, "circle-stroke-width": 1.6 } },
             {
               id: "town-names",

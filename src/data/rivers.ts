@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { River, RiverList } from "./schema";
-import { DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
+import { COPPERSMITH_RIVERS, DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
 import stockedStreams from "./stocked-streams.json";
 import { FISH_BALDWIN_COHO, SANBORN_CREEK, wildTroutRivers } from "./wild-trout-rivers";
 
@@ -458,6 +458,16 @@ const raw: z.input<typeof RiverList> = [
     locale: "Grayling, Crawford County",
     character:
       "The main stream runs over sand and gravel on groundwater, with browns, rainbows and brook trout in the pools, runs and riffles. The Burton's Landing to Wakeley Bridge reach is the state's flagship flies-only, no-kill water, and the northern Lower Peninsula baseline for every Michigan hatch chart, so every other river gets called early or late because of this one. Hendricksons open the season from the last week of April. Then come Sulphurs, Brown Drakes, Isonychia and a Hex peak of June 20-28, with White Flies at dusk from mid-August and Tricos July through September.",
+    notes: [
+      {
+        title: "Loved to death",
+        paragraphs: [
+          "Dan Coppersmith fished the main stream between Grayling and the South Branch on a September 15. There is a good amount of public access and you can wade it. He says it is best fished from a canoe, and there are plenty of outfitters to rent you one.",
+          "He got a couple of small trout. At the end of the day he met a man of about 70 who had fished here as a teenager and used to go home with six browns between 17 and 24 inches. That day the man had a couple of small ones too. He said the stream is loved to death. Coppersmith says he doesn't know the river well enough to say so himself. He also says that next time he will probably fish the smaller streams nearby.",
+        ],
+        sources: [COPPERSMITH_RIVERS.auSable],
+      },
+    ],
     sections: [
       {
         name: "Burton's Landing to South Wakeley Bridge Rd. (Holy Waters, 9.0 mi)",
@@ -500,7 +510,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.gates, SHOP.gatesFlyShop, SHOP.oldAuSable, SHOP.streamside, SHOP.bettsAuSable, SHOP.jaredMorton],
-    sources: [S.digest2026, S.oldAuSableRivers, S.oldAuSableHatches, S.hexHub, S.mfgAuSable, S.fffAuSable, S.riverReportsAuSable, S.trails, S.gatesChart, S.mdnrBrown],
+    sources: [S.digest2026, S.oldAuSableRivers, S.oldAuSableHatches, S.hexHub, S.mfgAuSable, S.fffAuSable, S.riverReportsAuSable, S.trails, S.gatesChart, S.mdnrBrown, COPPERSMITH_RIVERS.auSable],
   },
   {
     id: "au-sable-north-branch",
@@ -545,8 +555,23 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.56, lon: -84.57 },
     locale: "Roscommon, Crawford County",
     character:
-      "Cold, clear and spring-fed year-round, flowing north from Houghton Lake through the Mason Tract. A 50 F reading in late September is cited as typical, which tells you how little the weather gets to it. Brown Drakes and Sulphurs bring the evening rises. Hex arrives in late June, with mousing after dark, and Tricos carry September. The Chase Bridge to Lower High Banks reach is flies-only and no-kill.",
+      "Cold, clear and spring-fed year-round, flowing north from Lake St. Helen through the Mason Tract. A 50 F reading in late September is cited as typical, which tells you how little the weather gets to it. Brown Drakes and Sulphurs bring the evening rises. Hex arrives in late June, with mousing after dark, and Tricos carry September. The Chase Bridge to Lower High Banks reach is flies-only and no-kill.",
+    notes: [
+      {
+        title: "Floating the Mason Tract",
+        paragraphs: [
+          "Dan Coppersmith put a canoe in at Campbell's on a September 13 and fished the middle of the river, through the Mason Tract. You can float it or wade it. The springs along the way keep it cool.",
+          "Browns are the main trout. He says 20 inch fish are not uncommon, and he saw one that looked to be 24. He thinks the best time for the big ones is probably June and July, when the Hex is on. There are some brook trout too, and they go up to 13 inches.",
+        ],
+        sources: [COPPERSMITH_RIVERS.auSableSouthBranch],
+      },
+    ],
     sections: [
+      {
+        name: "Above Chase Bridge to about 7 miles east of Roscommon",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in. The distance is ours, in a straight line.",
+      },
       {
         name: "Chase Bridge to Lower High Banks (4.3 mi)",
         regulation: "flies-only",
@@ -570,7 +595,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.gates, SHOP.oldAuSable],
-    sources: [S.digest2026, S.hubSouthBranch, S.oldAuSableRivers],
+    sources: [S.digest2026, S.hubSouthBranch, S.oldAuSableRivers, S.dnrRegsLayer, COPPERSMITH_RIVERS.auSableSouthBranch],
   },
   {
     id: "au-sable-below-mio",
@@ -676,6 +701,17 @@ const raw: z.input<typeof RiverList> = [
     locale: "Grayling and Kalkaska, Crawford and Kalkaska Counties",
     character:
       "It fishes like a big spring creek. The water comes clear out of sandy soils and runs over gravel riffles and beds of sand and silt. Browns and brook trout own it, with occasional rainbows. April brings early black stones. Late April to mid-May brings Hendricksons mixed with black caddis. May-June is Sulphurs, tan caddis, March Browns, Black Quills, Yellow Sallies and mahoganies, then June has Brown Drakes, Isonychia and the Hex, which is the one people drive for. July-August turns to Tricos, olive caddis and Cahills. BWOs in 16-22 are fishable year-round.",
+    notes: [
+      {
+        title: "Floating below CCC Bridge",
+        paragraphs: [
+          "The upper 30 miles are for wading. Below that Dan Coppersmith says to float it, in a canoe or a small boat. He says trout of three and four pounds are common in the middle river. There aren't a lot of them, but they are big. On a September 14 his partner hooked one at the boat launch that looked like an 18 inch rainbow, and lost it.",
+          "Cast while you drift. When a spot looks better than the rest, anchor and wade it. There are a lot of miles down there, and he knows people who take a tent and spend three days at it.",
+          "Try the small creeks where they come in. He stopped at one he thought was Ham Creek, though he titled the video Hopkins Creek. Both come in along there. Both are Type 1 trout streams and close after September 30.",
+        ],
+        sources: [COPPERSMITH_RIVERS.manistee, S.dnrRegsLayer],
+      },
+    ],
     sections: [
       {
         name: "Headwaters to Co. Rd. 612",
@@ -711,7 +747,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.currentWorks, SHOP.northernAngler, SHOP.schmidt, SHOP.hawkins],
-    sources: [S.digest2026, S.cwUpperManistee, S.cwChart, S.hexHub, S.tntCharts, S.mdnrBrown],
+    sources: [S.digest2026, S.cwUpperManistee, S.cwChart, S.hexHub, S.tntCharts, S.mdnrBrown, S.dnrRegsLayer, COPPERSMITH_RIVERS.manistee],
   },
   {
     id: "manistee-below-tippy",
@@ -1376,7 +1412,23 @@ const raw: z.input<typeof RiverList> = [
     locale: "Sterling and West Branch, Ogemaw and Arenac Counties",
     character:
       "A very clear brown-trout river, described as spring-fed with lighter pressure, with sparse runs of Chinook, a few steelhead and lake-run browns in fall. Very clear means they saw you first. Hatches include BWO, Hendricksons, Cahills, Sulphurs, White Millers and an occasional Hex. The late June to early July Hex is called one of Michigan's underfished Hex events.",
+    notes: [
+      {
+        title: "The upper river",
+        paragraphs: [
+          "The upper Rifle runs through the Rifle River State Recreation Area. Resident browns are the main trout up there, and Dan Coppersmith knows local anglers who catch them up to 20 inches. DNR surveys found them to 19. He says deep water drawn from Devoe Lake keeps the top end cooler in summer.",
+          "He hiked in from the access on a May 6, and the brush was so thick that it took a few tries and a deer path to get back to the water. The DNR says Ranch Road bridge is a good place to get on, and that the fishing is best right after the opener.",
+          "He calls it a good steelhead stream and says the big lake-run browns are abundant. The guide we used for this page is less cheerful about both.",
+        ],
+        sources: [COPPERSMITH_RIVERS.rifle, DNR_SOURCES.trails],
+      },
+    ],
     sections: [
+      {
+        name: "Above Sage Lake Rd.",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
       {
         name: "Sage Lake Rd. to Saginaw Bay",
         regulation: "general",
@@ -1395,7 +1447,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan, DNR_SOURCES.trails, DNR_SOURCES.recommended],
+    sources: [S.digest2026, S.diyRifle, S.hexHub, S.fffMI, S.usgsMichigan, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrRegsLayer, COPPERSMITH_RIVERS.rifle],
   },
 
   /* ------------------------------------------------------------------ */
@@ -2079,7 +2131,22 @@ const raw: z.input<typeof RiverList> = [
     locale: "Cornell and Gwinn, Delta and Marquette Counties",
     character:
       "The U.P.'s largest trout river. Brook trout upstream, big browns and rainbows in the wider water, and browns plus smallmouth below Boney Falls. Crayfish patterns are a staple, and fall is best for big browns. The one hatch grid we have comes from an aggregator. It shows Grannom and Hendrickson April-May, Gray and Brown Drakes June-July, Sulphurs June-August, Hex July-August, Tricos August-September and White Fly September-October. About 48,000 coho are stocked each year.",
+    notes: [
+      {
+        title: "The Middle Branch",
+        paragraphs: [
+          "Dan Coppersmith says the Middle Branch has good fishing for browns and brook trout, mostly in its middle and lower parts. Many miles of it have no easy way in. Near County Road 565 it looks good, but the land is private and the water is too deep and strong to wade.",
+          "M-35 crosses it twice. At the crossing above Cataract Basin the river is slow and deep and not much for trout, though a trail goes upstream and you can fish from the bank. The crossing near Gwinn is the better one for trout.",
+        ],
+        sources: [COPPERSMITH_RIVERS.middleBranchEscanaba],
+      },
+    ],
     sections: [
+      {
+        name: "Middle, East and West branches",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
       {
         name: "Boney Falls Dam to mouth of Silver Creek (14.2 mi)",
         regulation: "artificial-lures-only",
@@ -2106,7 +2173,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.riversNorth, SHOP.caddisShack, SHOP.intoTheWild, SHOP.superiorFlies],
-    sources: [S.digest2026, S.diyEscanaba, S.flyShackEscanaba, S.glaCoho, S.hexHub, S.superiorFlies, S.wiSteelheadStrains],
+    sources: [S.digest2026, S.diyEscanaba, S.flyShackEscanaba, S.glaCoho, S.hexHub, S.superiorFlies, S.wiSteelheadStrains, S.dnrRegsLayer, COPPERSMITH_RIVERS.middleBranchEscanaba],
   },
   {
     id: "ontonagon",
@@ -2120,6 +2187,17 @@ const raw: z.input<typeof RiverList> = [
     locale: "Ewen and Ontonagon, Ontonagon and Gogebic Counties",
     character:
       "Four branches in the western U.P. with brook, brown and rainbow trout, steelhead and lake-run salmon. The Middle Branch carries two Blue Ribbon segments. Hatches include Hex, Brown Drakes, black caddis and Hendricksons, with Sulphurs, Cahills, Isonychia and mahoganies. Steelhead typically start to run in the first few weeks of April, with November fall fish, and lake-run salmon show after mid-August. Trails to Trout says to add two to four weeks to northern-river dates. It is a long way north.",
+    notes: [
+      {
+        title: "The East Branch",
+        paragraphs: [
+          "Dan Coppersmith calls it a long and very good trout stream, with 13 miles of Blue Ribbon water from Lower Dam Falls to Sparrow Rapids. Most of the land is public, but there are only a few direct ways in. If you will hike through the woods, you can have miles of it to yourself.",
+          "Brook trout are the most numerous fish in the upper part, and he says fish over 12 inches are not uncommon. There are browns to 20 inches, and steelhead may stay into early June. He fished it in early June and took a brook trout on a Parachute Adams.",
+          "The river is bigger below M-28, where the Jumbo River comes in. Sparrow Rapids has parking, a campground and a path to the water, and it draws steelhead and salmon anglers in fall. You can usually wade it with care and a staff. The DNR says to look in the splash pools below the rock ledges and in the deep bends.",
+        ],
+        sources: [COPPERSMITH_RIVERS.eastBranchOntonagon, S.blueRibbon, DNR_SOURCES.trails],
+      },
+    ],
     sections: [
       {
         name: "Middle Branch Ontonagon",
@@ -2127,7 +2205,12 @@ const raw: z.input<typeof RiverList> = [
         notes: "Type 2 (last Sat. April - Sep. 30; brook 10 in, brown 12 in).",
       },
       {
-        name: "East Branch Ontonagon",
+        name: "East Branch above Kenton",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+      {
+        name: "East Branch from Kenton down",
         regulation: "general",
         openAllYear: true,
         notes: "Type 3 (open all year; brook/brown 15 in, others 10 in).",
@@ -2141,7 +2224,7 @@ const raw: z.input<typeof RiverList> = [
     gauges: [],
     species: [
       { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "All branches." },
-      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "B", notes: "Middle Branch Blue Ribbon water." },
+      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "B", notes: "Middle Branch Blue Ribbon water, and the East Branch, to 20 inches there per Dan Coppersmith." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Named with brook and brown." },
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4], origin: "wild", confidence: "B", notes: "First few weeks of April; November fall fish; predominantly wild. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Lake-run salmon after mid-August." },
@@ -2158,7 +2241,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.riversNorth],
-    sources: [S.digest2026, S.diyOntonagon, S.tsSuperior, S.trails, S.superiorFlies, S.blueRibbon, S.miller1974],
+    sources: [S.digest2026, S.diyOntonagon, S.tsSuperior, S.trails, S.superiorFlies, S.blueRibbon, S.miller1974, S.dnrRegsLayer, DNR_SOURCES.trails, COPPERSMITH_RIVERS.eastBranchOntonagon],
   },
   {
     id: "carp-mackinac",
@@ -2304,7 +2387,34 @@ const raw: z.input<typeof RiverList> = [
     locale: "Wakefield and the Porcupine Mountains, Gogebic County",
     character:
       "A western U.P. Lake Superior river holding brown, rainbow and lake trout, with coho, pink and king salmon running after mid-August. Wild spring steelhead peak April to early May, with November fall fish. The USGS gauge near Connorville reports water temperature. No hatch chart was located.",
+    notes: [
+      {
+        title: "Above the falls",
+        paragraphs: [
+          "The river forms from branches near the Wisconsin line and runs 42 miles north to Lake Superior. Dan Coppersmith says brook trout live in most of it. The upper river is wide and slow. You can wade most of that, but he thinks you may do better in a canoe. There are springs near Marenisco, and some of the larger brook trout come down there from the East Branch in summer.",
+          "Five miles below Marenisco the river steepens at Yondota Falls, the first of nine named falls. From there the ground is rough and the access is often hard. The brook trout run smaller than average for the region. He fished it on a September 12 and took one on a #14 Henryville Special.",
+        ],
+        sources: [
+          COPPERSMITH_RIVERS.presqueIsle,
+          { title: "U.S. Fish and Wildlife Service: Presque Isle River, Wild and Scenic Rivers", url: "https://www.fws.gov/rivers/river/presque-isle" },
+        ],
+      },
+      {
+        title: "The East Branch",
+        paragraphs: [
+          "Dan Coppersmith says this is the only one of the three branches with trout in it. The DNR also lists the South Branch and part of the West Branch as trout streams. The East Branch starts out warm and then cools enough for brook trout, which average 8 to 10 inches. There are plenty of creek chubs, and they will eat your Woolly Bugger too.",
+          "It runs wild through the Ottawa National Forest. The easiest ways in are Forest Road 7300 and, four miles downstream, Forest Road 6881. Several four-wheel drive roads pass nearby. You are not likely to see many people.",
+        ],
+        sources: [COPPERSMITH_RIVERS.eastBranchPresqueIsle, S.dnrRegsLayer],
+      },
+    ],
     sections: [
+      {
+        name: "Above Manabezho Falls",
+        regulation: "general",
+        openAllYear: false,
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
       {
         name: "Manabezho Falls to Lake Superior",
         regulation: "general",
@@ -2316,7 +2426,7 @@ const raw: z.input<typeof RiverList> = [
     species: [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Per Bluffs Inn fishing page." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Per Bluffs Inn fishing page." },
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Inferred from the western U.P. brook/brown pattern." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "B", notes: "Through most of the river, per Dan Coppersmith. The U.S. Fish and Wildlife Service calls the East Branch population outstanding. The months are inferred." },
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "April to early May and November. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Lake-run fish after mid-August." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Lake-run fish after mid-August." },
@@ -2326,7 +2436,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan, S.miller1974],
+    sources: [S.digest2026, S.bluffsInn, S.tsSuperior, S.usgsMichigan, S.miller1974, S.dnrRegsLayer, COPPERSMITH_RIVERS.presqueIsle, COPPERSMITH_RIVERS.eastBranchPresqueIsle],
   },
   {
     id: "sturgeon-up",
@@ -2340,7 +2450,18 @@ const raw: z.input<typeof RiverList> = [
     locale: "Alston and Baraga, Baraga and Houghton Counties",
     character:
       "A designated Blue Ribbon trout stream and one of the finest steelhead rivers in the U.P. It goes through the Sturgeon River Gorge to Portage Lake and the Keweenaw Waterway. The USGS gauge near Alston reports water temperature. No hatch chart was located.",
+    notes: [
+      {
+        title: "The West Branch",
+        paragraphs: [
+          "The West Branch is a small stream in Houghton County with brook trout, browns and rainbows. Dan Coppersmith puts five miles of Blue Ribbon water between Highway 38 and West Branch Sturgeon Falls. You can get in at the Highway 38 and South Laird Road bridges, or walk in through national forest from South Laird Road. He says the woods are open and easy to hike, and so is the stream once you reach it.",
+          "It has a lot of good spots and few other people. He was there on a June 4 and says early June brings some terrific mayfly hatches. At 6 p.m. he changed to a spinning rod, the fishing got better, and a Woolly Bugger took trout.",
+        ],
+        sources: [COPPERSMITH_RIVERS.westBranchSturgeon],
+      },
+    ],
     sections: [
+      { name: "West Branch, and the main river above US-41", regulation: "general", notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in." },
       {
         name: "US-41 to Prickett Dam",
         regulation: "general",
@@ -2356,14 +2477,15 @@ const raw: z.input<typeof RiverList> = [
     gauges: [G.sturgeonAlston],
     species: [
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "wild", confidence: "B", notes: "One of the finest steelhead rivers in the U.P.; Lake Superior timing (April-early May, November). As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Blue Ribbon trout water; species mix not itemized in sources." },
-      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "Blue Ribbon trout water; species mix not itemized in sources." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "In the West Branch, per Dan Coppersmith. Our other sources call the river Blue Ribbon trout water and do not say which trout. The months are inferred." },
+      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7], origin: "unknown", confidence: "C", notes: "In the West Branch, per Dan Coppersmith. Our other sources call the river Blue Ribbon trout water and do not say which trout. The months are inferred." },
+      { speciesId: "rainbow-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "In the West Branch, per Dan Coppersmith. He does not say whether they are resident fish or young steelhead. Months are the open season." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.digest2026, S.mfgUP, S.tsSuperior, S.usgsMichigan, S.miller1974],
+    sources: [S.digest2026, S.mfgUP, S.tsSuperior, S.usgsMichigan, S.miller1974, S.dnrRegsLayer, COPPERSMITH_RIVERS.westBranchSturgeon],
   },
   {
     id: "st-marys-rapids",
@@ -2419,24 +2541,54 @@ const raw: z.input<typeof RiverList> = [
     locale: "Paradise and Newberry, Luce and Chippewa Counties",
     character:
       "A large, tannin-stained eastern U.P. river flowing to Whitefish Bay over the Tahquamenon Falls. The DNR stocks yearling brown trout at the Upper Falls every year, and they drop down to the stair-step rapids just above the Lower Falls, where groundwater comes in and the current quickens. The DNR says few anglers fish that stretch. Wild brook trout hold in the East Branch. We found no hatch chart for the river.",
+    notes: [
+      {
+        title: "The upper river",
+        paragraphs: [
+          "Dan Coppersmith says the upper river has good brook trout fishing. He caught several on a May 22, with a 7 foot rod and a 3 weight line. The fish were often tight to the wood, and the cast had to be right on it to get a strike. One of them came at the fly about eight times before he hooked it.",
+          "Some of it runs through state forest and some of it is private. Bring a good map that shows the public land. His did not match the roads, and he had a hard time finding the river at all. The roads are rough and sandy, and he says not to try them without four wheel drive and high clearance.",
+          "He saw grass growing on a log in the stream. He took that for a sign that the flow holds steady, which is probably good for trout.",
+        ],
+        sources: [COPPERSMITH_RIVERS.tahquamenon],
+      },
+      {
+        title: "The East Branch",
+        paragraphs: [
+          "Go for the brook trout. Dan Coppersmith says they average 10 to 15 inches here, with a bigger one now and then. The DNR says they are self-sustaining, and that its surveys found averages above 10 inches and fish past 14.",
+          "A good place to start is the park at Eckerman, near the M-123 crossing. There is public land downstream and a good four miles of national forest upstream. The bottom is mostly sand and the water is a bit deep, so Coppersmith fished mostly from the bank. The DNR says private land limits that near its access sites, and most people wade. Don't try to float it. There are too many log jams.",
+          "The wood is the trouble. He took a brook trout on a #10 Woolly Bugger, right by a log. After that the brush and logs beat his fly rod, so he changed to a spinning rod and got another. He came back the next day and found caddis hatching and a few trout eating them, but most of the good spots were behind branches, and in the end he quit. That was late May. When you have had enough, cut through the woods to the old railroad grade. It is an easy walk back to the park.",
+        ],
+        sources: [COPPERSMITH_RIVERS.eastBranchTahquamenon, DNR_SOURCES.trails],
+      },
+    ],
     sections: [
       {
-        name: "Tahquamenon River (Luce and Chippewa Counties)",
+        name: "East Branch, from the top to about 7 miles west of Eckerman",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; fill from the DNR ArcGIS regulation-type layer.",
-        needsVerification: true,
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+      {
+        name: "Main river, from the top to about 8 miles west of Newberry",
+        regulation: "general",
+        notes: "Type 1 on the same map layer, with the same season and sizes.",
+      },
+      {
+        name: "Main river and East Branch below those points, the falls included",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Not classified as trout water on the same map layer, and open all year. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 8 in.",
       },
     ],
     gauges: [],
     species: [
-      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "The DNR describes a self-sustaining population in the East Branch, with fish past 14 inches, and recommends the main river for them in Chippewa County. The months are our estimate." },
+      { speciesId: "brook-trout", months: [5, 6, 7, 8, 9], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "The DNR describes a self-sustaining population in the East Branch, with fish past 14 inches, and recommends the main river for them in Chippewa County. Dan Coppersmith caught them in the upper river in Luce County. The months are our estimate." },
       { speciesId: "brown-trout", months: [5, 6, 7, 8, 9], origin: "stocked", confidence: "B", notes: "Between the Upper and Lower Falls, where anglers report 12 to 15 inch fish, per the DNR. The months are our estimate." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking],
+    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking, S.dnrRegsLayer, COPPERSMITH_RIVERS.eastBranchTahquamenon, COPPERSMITH_RIVERS.tahquamenon],
   },
   {
     id: "anna",
@@ -2513,7 +2665,17 @@ export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRi
 export const stockedStreamRivers: River[] = RiverList.parse(
   (stockedStreams.streams as { river: z.input<typeof River> }[]).map(({ river }) => {
     const more = DNR_ADDITIONS[river.id];
-    return more ? { ...river, species: [...river.species, ...more.species], sources: [...river.sources, ...more.sources], absentEggs: more.absentEggs ?? river.absentEggs } : river;
+    if (!more) return river;
+    return {
+      ...river,
+      character: more.character ?? river.character,
+      sections: [...(more.sections ?? []), ...(river.sections ?? [])],
+      notes: [...(river.notes ?? []), ...(more.notes ?? [])],
+      // An addition for a fish the generated record already lists replaces that entry.
+      species: [...river.species.filter((s) => !more.species.some((m) => m.speciesId === s.speciesId)), ...more.species],
+      sources: [...river.sources, ...more.sources],
+      absentEggs: more.absentEggs ?? river.absentEggs,
+    };
   }),
 );
 

@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { RiverSpecies, Source } from "./schema";
+import type { RiverNote, RiverSection, RiverSpecies, Source } from "./schema";
 
 /**
  * Fish that DNR records put in a generated river page's water, beyond what the
@@ -14,6 +14,7 @@ import type { RiverSpecies, Source } from "./schema";
  */
 const W = (title: string, id: string, year: number) => ({ title: `MDNR weekly fishing report, ${title}`, url: `https://content.govdelivery.com/accounts/MIDNR/bulletins/${id}`, year });
 export const DNR_SOURCES = {
+  regs: { title: "Michigan DNR: Trout and Salmon Inland Stream Regulation Types (map layer)", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/0", year: 2026 },
   trails: { title: "MDNR: Trout Trails access points", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/TroutTrailPointsOpenData/FeatureServer" },
   recommended: { title: "MDNR: Better Fishing Waters", url: "https://www.michigan.gov/dnr/things-to-do/fishing/where/better-fishing-waters", year: 2026 },
   oct28: W("October 28, 2026", "430c1d6", 2026),
@@ -33,15 +34,80 @@ export const DNR_SOURCES = {
 } satisfies Record<string, z.input<typeof Source>>;
 const D = DNR_SOURCES;
 
-export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecies>[]; sources: z.input<typeof Source>[]; absentEggs?: string[] }> = {
+const WHITEFISH_WSR = { title: "National Wild and Scenic Rivers System: Whitefish River", url: "https://www.fws.gov/rivers/river/whitefish" };
+
+/** Dan Coppersmith's river videos. The owner vouches for him as a source on U.P. rivers. */
+export const COPPERSMITH_RIVERS = {
+  ford: { title: "Dan Coppersmith, Fly Fishing the Ford River (video)", url: "https://www.youtube.com/watch?v=bMLNKQRA5bM", year: 2021 },
+  presqueIsle: { title: "Dan Coppersmith, Fishing the Presque Isle River (video)", url: "https://www.youtube.com/watch?v=FvJaPPu-JW4", year: 2021 },
+  iron: { title: "Dan Coppersmith, Fishing the Iron River (video)", url: "https://www.youtube.com/watch?v=PkVsjgFHaMY", year: 2021 },
+  paint: { title: "Dan Coppersmith, Fly Fishing the South Branch Paint River (video)", url: "https://www.youtube.com/watch?v=ry4wnnNfc6Y", year: 2021 },
+  cooksRun: { title: "Dan Coppersmith, Hot Fishing in Cooks Run (video)", url: "https://www.youtube.com/watch?v=gyJJ4z76tmg", year: 2021 },
+  fence: { title: "Dan Coppersmith, Fishing the Fence River (video)", url: "https://www.youtube.com/watch?v=_RJQpwbhQzo", year: 2021 },
+  westBranchSturgeon: { title: "Dan Coppersmith, Fishing the West Branch Sturgeon River (video)", url: "https://www.youtube.com/watch?v=b29IoOCyMeY", year: 2021 },
+  upperBlack: { title: "Dan Coppersmith, Fishing the Upper Black River (video)", url: "https://www.youtube.com/watch?v=_4WuMM4edUQ", year: 2021 },
+  lowerBlack: { title: "Dan Coppersmith, Fishing the Lower Black River (video)", url: "https://www.youtube.com/watch?v=NN05OthdCD0", year: 2021 },
+  powderMill: { title: "Dan Coppersmith, Fishing Powder Mill Creek (video)", url: "https://www.youtube.com/watch?v=wM1On7PaBKg", year: 2021 },
+  eastBranchPresqueIsle: { title: "Dan Coppersmith, Fishing the East Branch Presque Isle River (video)", url: "https://www.youtube.com/watch?v=tjXkZF3HKMY", year: 2021 },
+  eastBranchOntonagon: { title: "Dan Coppersmith, Fishing the East Branch Ontonagon River (video)", url: "https://www.youtube.com/watch?v=Zu0T1l9mDCw", year: 2021 },
+  westBranchOtter: { title: "Dan Coppersmith, Fishing West Branch Otter River (video)", url: "https://www.youtube.com/watch?v=U8Dn6HaZxDM", year: 2021 },
+  middleBranchEscanaba: { title: "Dan Coppersmith, Fishing the Middle Branch Escanaba River (video)", url: "https://www.youtube.com/watch?v=N0R4s4HIHnY", year: 2021 },
+  brule: { title: "Dan Coppersmith, 19 Inch Brule River Brown Trout (video)", url: "https://www.youtube.com/watch?v=VKbp63-cRuE", year: 2016 },
+  northBranchOtter: { title: "Dan Coppersmith, Fishing North Branch Otter River (video)", url: "https://www.youtube.com/watch?v=Ej7IAbVRGiI", year: 2022 },
+  southBranchPaint2: { title: "Dan Coppersmith, Fishing South Branch Paint River, 2nd Try (video)", url: "https://www.youtube.com/watch?v=Q6d2GE2E-pA", year: 2023 },
+  paintMain: { title: "Dan Coppersmith, Fishing the Paint River (video)", url: "https://www.youtube.com/watch?v=Pwq6sH7KO5g", year: 2025 },
+  silverCreek: { title: "Dan Coppersmith, Fishing Silver Creek (video)", url: "https://www.youtube.com/watch?v=96OT4rrfQxI", year: 2026 },
+  eastBranchTahquamenon: { title: "Dan Coppersmith, Fishing the East Branch Tahquamenon River (video)", url: "https://www.youtube.com/watch?v=0bYNPs5CHy8", year: 2022 },
+  manistee: { title: "Dan Coppersmith, Fishing the Manistee River and Hopkins Creek (video)", url: "https://www.youtube.com/watch?v=BAU8QWyJc_0", year: 2022 },
+  indian: { title: "Dan Coppersmith, Fly Fishing the Indian River (video)", url: "https://www.youtube.com/watch?v=B93vDZbn3Qo", year: 2022 },
+  pineChippewa: { title: "Dan Coppersmith, Fishing the Pine River in Michigan U.P. (video)", url: "https://www.youtube.com/watch?v=A8yIDqhP8O4", year: 2023 },
+  northPine: { title: "Dan Coppersmith, Fishing the North Branch Pine River (video)", url: "https://www.youtube.com/watch?v=DYRDxD8H0VA", year: 2023 },
+  auTrain: { title: "Dan Coppersmith, Fishing the Au Train River (video)", url: "https://www.youtube.com/watch?v=ZYjhkSD0DRE", year: 2023 },
+  auSable: { title: "Dan Coppersmith, Fishing the Au Sable River in Michigan (video)", url: "https://www.youtube.com/watch?v=oyVrpWrmEt0", year: 2023 },
+  auSableSouthBranch: { title: "Dan Coppersmith, Fishing the South Branch Au Sable River in Michigan (video)", url: "https://www.youtube.com/watch?v=J66siFf9yKw", year: 2023 },
+  littleIndian: { title: "Dan Coppersmith, Fly Fishing the Little Indian River (video)", url: "https://www.youtube.com/watch?v=EKjmEuOZwP0", year: 2025 },
+  whitefish: { title: "Dan Coppersmith, Fishing the Whitefish River, Michigan U.P. (video)", url: "https://www.youtube.com/watch?v=dPm0-zk_VMw", year: 2026 },
+  rifle: { title: "Dan Coppersmith, Fishing the Rifle River, Michigan (video)", url: "https://www.youtube.com/watch?v=S0FYR24iJQ4", year: 2026 },
+  driggs: { title: "Dan Coppersmith, Fishing the Driggs River, Michigan (video)", url: "https://www.youtube.com/watch?v=tSQBF2VlH60", year: 2026 },
+  tahquamenon: { title: "Dan Coppersmith, Fly Fishing the Tahquamenon River, Michigan (video)", url: "https://www.youtube.com/watch?v=GoqfQwJFVRY", year: 2026 },
+  sturgeonDelta: { title: "Dan Coppersmith, Fishing the Sturgeon River in Michigan U.P. East (video)", url: "https://www.youtube.com/watch?v=v-4rmbf1CXA", year: 2024 },
+} satisfies Record<string, z.input<typeof Source>>;
+const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
+const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
+
+interface DnrAddition {
+  species: z.input<typeof RiverSpecies>[];
+  sources: z.input<typeof Source>[];
+  absentEggs?: string[];
+  /** Replaces the generated description, once somebody has read more than agency records for the stream. */
+  character?: string;
+  /** Gear rules for reaches away from the plant sites, listed first. */
+  sections?: z.input<typeof RiverSection>[];
+  notes?: z.input<typeof RiverNote>[];
+}
+
+export const DNR_ADDITIONS: Record<string, DnrAddition> = {
   "au-train-river": {
+    character:
+      "A brown trout river that comes out of the Cleveland Cliffs Basin, goes over Au Train Falls and runs down to Au Train Lake and Lake Superior. The browns are wild and planted both. The brook trout are wild. The DNR says the water between the basin and the lake is the only part you can wade. We found no hatch chart for it, so the dates here are regional estimates.",
+    notes: [
+      {
+        title: "Below the falls",
+        paragraphs: [
+          "Park at the falls overlook. You can fish downstream from there for a few miles. Most of the river is sent around the falls to a power station, and Dan Coppersmith says the fishing begins where the channel from the station meets the main one. He hooked a nice fish there on a June 3. It swam into the fast current and got off.",
+          "Most of the browns are 10 to 15 inches, and now and then one goes over 20. The brook trout run 7 to 10. The DNR says there is wood through the whole stretch, hard on light tackle, and some deep holes where the big browns hold. There is another way in at a road crossing downstream, but it looked too deep to wade.",
+        ],
+        sources: [COPPERSMITH_RIVERS.auTrain, D.trails],
+      },
+    ],
     species: [
+      { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "mixed", confidence: "A", notes: "The DNR plants yearlings every year to add to the wild ones. Most are 10 to 15 inches, with some over 20. Open all year on part of the river and for the trout season on the rest; see the gear rules." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "wild", confidence: "B", notes: "A wild population of 7 to 10 inch fish, per the DNR." },
       { speciesId: "steelhead", months: [4, 5], origin: "unknown", confidence: "C", notes: "The DNR describes spawning steelhead in spring. The months are our estimate from that." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
       { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
     ],
-    sources: [D.trails, D.recommended],
+    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.auTrain],
   },
   "bear-river": {
     species: [
@@ -52,10 +118,51 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
     sources: [D.sep16, D.sep30, D.oct21, D.oct1y25, D.recommended],
   },
   "black-river-gogebic": {
+    character:
+      "The Black runs 42 miles from the Wisconsin line to Lake Superior, and US-2 cuts it into two rivers. Above the highway there are a lot of small brook trout. Below it there are fewer trout and some very large ones, and then five major waterfalls. The Michigan DNR plants brook trout here: ten state trout plants at two sites since 2022, the latest on May 12, 2026. No hatch chart covers this river, so the hatch calendar is the statewide baseline shifted for latitude.",
+    sections: [
+      {
+        name: "Last stretch before Lake Superior",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Type 3, designated trout stream. Open all year. All tackle allowed, bait included. Minimum size: brook trout 15 in, brown trout 15 in, rainbow trout 10 in.",
+      },
+    ],
+    notes: [
+      {
+        title: "Above US-2",
+        paragraphs: [
+          "Go in spring or fall. Dan Coppersmith says the brook trout average 7 to 10 inches then, and the action is good. In summer the water warms and the trout suffer for it. He says they don't live long enough up here to get big.",
+          "Most of the land is Gogebic County Forest. Three good gravel roads reach the river, and you can catch fish right off the bridges. It is often deep over sand and gravel, but there is usually a shallow place to cross, and you can usually wade along the bank. The tag alders are thick and not hard to walk through.",
+          "Fish the beaver dams. They make the summer water warmer, and they also hold some of the larger trout. He caught his on a Woolly Bugger behind a small spoon.",
+        ],
+        sources: [COPPERSMITH_RIVERS.upperBlack],
+      },
+      {
+        title: "Below US-2",
+        paragraphs: [
+          "The river warms in summer here too, and the trout go looking for cold tributaries. Brook trout also spawn in them. Coppersmith's advice is to find a stretch where the fish can swim into a tributary with no waterfall in the way. He lists Powder Mill, Six Mile, Narrows, Reed, Kirby and Sand Island creeks.",
+          "He came in late May with the gauge at Bessemer reading 450 cubic feet per second, where 150 is normal for the time of year. It was hard to wade, so he fished near the bank. He caught a 13 inch brook trout on his first cast and a brown on his second. It was a bright, sunny day, and he was using a #8 crystal olive Woolly Bugger with a bead head behind a bright yellow spoon.",
+          "He knows of a local angler who took three brook trout of 19 to 20 inches in one evening.",
+        ],
+        sources: [COPPERSMITH_RIVERS.lowerBlack],
+      },
+      {
+        title: "The falls and the harbor",
+        paragraphs: [
+          "The lower 14 miles follow a National Scenic Byway, with trails to the five major waterfalls. Rainbow Falls is the last one. Steelhead and salmon run up to it from Lake Superior, and a trail gets you to the water below it. Black River Harbor is known for northern pike, and Coppersmith says 40 inch fish are not uncommon there.",
+        ],
+        sources: [COPPERSMITH_RIVERS.lowerBlack],
+      },
+    ],
     species: [
+      { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls, per Dan Coppersmith. Run months are copied from the Presque Isle River, the next river east." },
+      { speciesId: "coho", months: [9, 10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls. Dan Coppersmith says salmon run there, and the Bluffs Inn names coho. Run months are copied from the Presque Isle River." },
+      { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls. Dan Coppersmith says salmon run there, and the Bluffs Inn names kings. Run months are copied from the Presque Isle River." },
+      { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "unknown", confidence: "C", notes: "Below Rainbow Falls. Dan Coppersmith says salmon run there, and the Bluffs Inn names pinks. Run months are copied from the Presque Isle River." },
       { speciesId: "brown-trout", months: [4, 5, 6, 7, 8, 9], origin: "mixed", confidence: "B", notes: "The DNR says the river holds both wild and stocked browns. Its last plant was in 2019. Months are the open season." },
     ],
-    sources: [D.trails],
+    sources: [D.trails, COPPERSMITH_RIVERS.upperBlack, COPPERSMITH_RIVERS.lowerBlack, BLUFFS_INN],
   },
   "black-river-south-haven": {
     species: [
@@ -139,10 +246,39 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
     sources: [D.recommended],
   },
   "ford-river": {
+    character:
+      "Two rivers with one name. The upper Ford, in Dickinson County, is brook trout water, and 16 miles of it were on the state's Blue Ribbon list. The lower river, in Delta County, is big and warm, and the Michigan DNR plants steelhead there: seven state trout plants at one site since 2022, the latest on May 11, 2026. No hatch chart covers this river, so the hatch calendar is the statewide baseline shifted for latitude.",
+    sections: [
+      {
+        name: "Headwaters to Northland Truck Trail",
+        regulation: "general",
+        openAllYear: false,
+        notes: "Type 1, designated trout stream. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+    ],
+    notes: [
+      {
+        title: "The upper river, around Ralph",
+        paragraphs: [
+          "Dan Coppersmith calls the upper section strictly brook trout water, with fish to 18 inches possible. At Ralph the river is deep and the banks are brushy, and he says to fish it from a canoe. Turner Road reaches many miles of river above there. So does a railroad grade, which he says only looks abandoned. The bottom is sand and the water is still deep, but you can wade it in places, and he likes it for the larger brook trout.",
+          "Farther up, in the Copper Country State Forest, the river gets shallow and steep and runs over gravel and cobble.",
+          "The Ford gets warm in summer. The brook trout leave for the headwaters and the small tributaries, and you should look for them there.",
+        ],
+        sources: [COPPERSMITH_RIVERS.ford, BLUE_RIBBON],
+      },
+      {
+        title: "One evening in early June",
+        paragraphs: [
+          "Coppersmith fished it on a June 5 and saw nobody. The fish turned on at 6 p.m., to a #14 Copper John and a #14 wet fly fished together. Caddis came off at 7, brook trout started rising, and he changed to a #16 Elk Hair Caddis and took the best fish of the video.",
+        ],
+        sources: [COPPERSMITH_RIVERS.ford],
+      },
+    ],
     species: [
+      { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "B", notes: "In the upper river in Dickinson County, to 18 inches, per Dan Coppersmith. They move to the headwaters and small tributaries when the river warms in summer. Months are the open season." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. The DNR last planted them here in 2014. Run months are estimated from nearby rivers." },
     ],
-    sources: [D.recommended],
+    sources: [D.recommended, COPPERSMITH_RIVERS.ford, BLUE_RIBBON],
   },
   "grand-lansing-lyons": {
     species: [
@@ -157,10 +293,38 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
     sources: [D.recommended],
   },
   "indian-river": {
+    character:
+      "A brown trout river that runs through the Hiawatha National Forest to Indian Lake and the Manistique. It is a Wild and Scenic River and a popular canoe route. The DNR has planted small browns every year since 1979, and some get very big. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "Below the trout water, about where the river reaches Indian Lake",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Not classified as trout water on the DNR's map layer, and open all year. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 8 in.",
+      },
+    ],
+    notes: [
+      {
+        title: "Where the big browns are",
+        paragraphs: [
+          "Dan Coppersmith says the best of it runs from the mouth of the Little Indian down to the County Road 449 bridge. There are springs, deep holes and a lot of wood, and big browns live there. He says some go over 24 inches, and that catching one takes more skill than he has. The DNR says most browns run to 12 inches at the Forest Service campground and the mouth of Delias Run, with some to 20.",
+          "You can wade it, but the depth makes trouble in places. A canoe would cover more water, and parts of the river are cleared regularly for canoes. It is not known for fast fishing. He went on a June 2 and never moved a big one, but he saw a lot of the little planted browns.",
+        ],
+        sources: [COPPERSMITH_RIVERS.indian, D.trails],
+      },
+      {
+        title: "The Little Indian",
+        paragraphs: [
+          "The Little Indian comes in through the national forest. It is mostly brook trout, with a few browns. Coppersmith says most of the brook trout are small, and now and then there is a better one. The water is clean and tannin stained, and it runs over sand with a lot of wood in it.",
+          "The branches in the stream make casting hard, but the woods along it are easy to walk through. He fished it on a June 1 near where it meets the Indian, and he caught a brook trout. The DNR's map makes it a Type 1 trout stream, open from the last Saturday in April through September 30.",
+        ],
+        sources: [COPPERSMITH_RIVERS.littleIndian, D.regs],
+      },
+    ],
     species: [
       { speciesId: "brook-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "B", notes: "The DNR describes them at five access points, up to 11 inches. Months are the open season." },
     ],
-    sources: [D.trails, D.recommended],
+    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.indian, COPPERSMITH_RIVERS.littleIndian],
   },
   "kearsley-creek": {
     species: [
@@ -222,6 +386,22 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
     ],
     sources: [D.oct14, D.sep17, D.recommended],
   },
+  "powder-mill-creek": {
+    character:
+      "A cold creek that joins the Black River near Bessemer, and a place the Black's trout go when their own river gets warm. The Michigan DNR plants brook trout here: eight state trout plants at four sites since 2022, the latest on May 23, 2023. No hatch chart covers this creek, so the hatch calendar is the statewide baseline shifted for latitude.",
+    notes: [
+      {
+        title: "Fish from the Black River",
+        paragraphs: [
+          "Dan Coppersmith says the creek has a good population of brook trout that live there. Larger ones come up from the Black in summer to get out of the warm water, and again in fall to spawn. They can go about a mile and a half, and then a large waterfall stops them. There is a public park at the falls.",
+          "The fishing stays good for several more miles above that. Upstream of US-2 the creek is narrow and hard to cast in. On a May 30 he took brook trout from small deep spots on a little Woolly Bugger and a little Woolly Worm.",
+        ],
+        sources: [COPPERSMITH_RIVERS.powderMill],
+      },
+    ],
+    species: [],
+    sources: [COPPERSMITH_RIVERS.powderMill],
+  },
   "prairie-creek": {
     species: [
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
@@ -243,12 +423,32 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
     sources: [D.recommended],
   },
   "sturgeon-river-delta": {
+    character:
+      "A big, tea-colored stream that runs south through the Hiawatha National Forest to Big Bay de Noc. The DNR describes the middle river as shallow riffles and rapids over bedrock and boulders, about 65 feet wide, with few pools over 4 feet deep. The DNR plants brown trout every year. Steelhead and salmon come up from Lake Michigan. There are several Sturgeon Rivers in Michigan, and this is the Delta County one. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "County Road 442 bridge upstream, about 10 miles",
+        regulation: "general",
+        notes: "Type 1 on the DNR's map layer. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in. The distance is ours, in a straight line.",
+      },
+    ],
+    notes: [
+      {
+        title: "Room to cast",
+        paragraphs: [
+          "Dan Coppersmith says this is a great place to cast a 9 foot 5 weight. The river is big, there are a number of access points, and the fishing pressure is usually low. He was there on a May 31.",
+          "The river gets a bit warm in summer. He thinks the trout go up into the small tributaries to get cool, and there are many of them. Mormon Creek is one, and it is known for brook trout. The DNR says some brook trout hold near Eighteen Mile Creek.",
+          "The DNR says most of the browns run 7 to 10 inches at the Flowing Well campground, with some to 13. Up at County Road 442 a few go 12 to 16.",
+        ],
+        sources: [COPPERSMITH_RIVERS.sturgeonDelta, D.trails],
+      },
+    ],
     species: [
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Adults at two access points, per the DNR. Run months are estimated from nearby rivers." },
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "unknown", confidence: "C", notes: "Some near Eighteen Mile Creek, per the DNR." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
     ],
-    sources: [D.trails, D.recommended],
+    sources: [D.trails, D.recommended, COPPERSMITH_RIVERS.sturgeonDelta],
   },
   "swan-creek": {
     species: [
@@ -277,10 +477,79 @@ export const DNR_ADDITIONS: Record<string, { species: z.input<typeof RiverSpecie
     ],
     sources: [D.sep23, D.oct14, D.oct28, D.recommended],
   },
+  "driggs-river": {
+    character:
+      "A brook trout river that runs from Driggs Lake to the Manistique, a lot of it through state forest. The middle is the part to fish. The DNR plants brook trout every year. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "Below the trout water, from about 8 miles west of Seney to the Manistique",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Not classified as trout water on the DNR's map layer, and open all year. So is the first half mile or so below Driggs Lake. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 8 in. The distance is ours, in a straight line.",
+      },
+    ],
+    notes: [
+      {
+        title: "Fish the middle",
+        paragraphs: [
+          "Dan Coppersmith says the top end gets too warm for trout in summer, and the bottom end has smallmouth. In between there are a lot of miles that hold brook trout consistently. The river gets bigger fast where Ross Creek comes in, and he calls that a good trout stream too.",
+          "He fished it on a May 19. It was 60 degrees when he started and 45 half an hour later. Bring a coat. He caught a brook trout that he was very happy about.",
+        ],
+        sources: [COPPERSMITH_RIVERS.driggs],
+      },
+    ],
+    species: [],
+    sources: [COPPERSMITH_RIVERS.driggs],
+  },
+  "east-branch-whitefish-river": {
+    character:
+      "A brook trout and steelhead stream that starts in cold springs and runs south through remote national forest to meet the West Branch. The DNR plants both fish. Wild Chinook run up the Whitefish in fall. We found no hatch chart for it, so the dates here are regional estimates.",
+    notes: [
+      {
+        title: "Getting to it",
+        paragraphs: [
+          "The East Branch starts in a number of cold springs, and Dan Coppersmith calls the brook trout fishing good. Most of it runs through national forest, with few roads or trails near it. He tried the logging roads on a June 4 and says it was like being lost in a maze. Without four wheel drive he would have been stuck in the mud.",
+          "He caught a rainbow. Steelhead and salmon come up from Lake Michigan into both branches. The DNR says to fish where the riffles drop into the pools at County Road 38.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, D.trails],
+      },
+      {
+        title: "Below the forks",
+        paragraphs: [
+          "The main Whitefish runs about 12 miles from the forks to Lake Michigan. Coppersmith says it holds only a limited number of resident trout, and most of them spend part of their time in the tributaries. The federal page lists smallmouth, pike and walleye in the lower river.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, WHITEFISH_WSR],
+      },
+    ],
+    species: [
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "wild", confidence: "C", notes: "The federal Wild and Scenic Rivers page gives the Whitefish a significant run of wild Chinook, and Dan Coppersmith says salmon run up both branches. Run months are copied from the Escanaba River." },
+    ],
+    sources: [D.trails, WHITEFISH_WSR, COPPERSMITH_RIVERS.whitefish],
+  },
   "west-branch-whitefish-river": {
+    character:
+      "The longer branch of the Whitefish. It is brook trout water with small spring creeks feeding it, and the DNR plants more brook trout every year. Steelhead and wild Chinook come up from Lake Michigan. We found no hatch chart for it, so the dates here are regional estimates.",
+    notes: [
+      {
+        title: "Spring and fall",
+        paragraphs: [
+          "Dan Coppersmith says to fish the West Branch in spring and fall, when the brook trout are in the main stream. In summer they may go up into the small spring-fed tributaries to get cool. Spring and fall are also when there is enough water to float it. The federal Wild and Scenic Rivers page says much of the river is too shallow for a canoe in summer.",
+          "This is remote country. He was there on a June 4.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, WHITEFISH_WSR],
+      },
+      {
+        title: "Below the forks",
+        paragraphs: [
+          "The main Whitefish runs about 12 miles from the forks to Lake Michigan. Coppersmith says it holds only a limited number of resident trout, and most of them spend part of their time in the tributaries. The federal page lists smallmouth, pike and walleye in the lower river.",
+        ],
+        sources: [COPPERSMITH_RIVERS.whitefish, WHITEFISH_WSR],
+      },
+    ],
     species: [
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Adults, and young fish up to about 10 inches, per the DNR. Run months are estimated from nearby rivers." },
+      { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "wild", confidence: "C", notes: "The federal Wild and Scenic Rivers page gives the Whitefish a significant run of wild Chinook, and Dan Coppersmith says salmon run up both branches. Run months are copied from the Escanaba River." },
     ],
-    sources: [D.trails],
+    sources: [D.trails, WHITEFISH_WSR, COPPERSMITH_RIVERS.whitefish],
   },
 };

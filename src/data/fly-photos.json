@@ -2737,6 +2737,217 @@
           "sourceUrl": "https://flymenfishingcompany.com/pages/fly-tying-fishing-tutorials-swimming-iso-nymph"
         }
       ]
+    },
+    "mickey-finn": {
+      "flyId": "mickey-finn",
+      "photos": [
+        {
+          "source": "wikimedia",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/MickeyFinnStreamer.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/MickeyFinnStreamer.jpg/960px-MickeyFinnStreamer.jpg",
+          "width": 1280,
+          "height": 960,
+          "title": "MickeyFinnStreamer",
+          "author": "Mike Cline",
+          "license": "Public domain",
+          "licenseUrl": null,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:MickeyFinnStreamer.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Mickey_Finn_%281936%29_02.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Mickey_Finn_%281936%29_02.jpg/960px-Mickey_Finn_%281936%29_02.jpg",
+          "width": 3061,
+          "height": 1545,
+          "title": "Mickey Finn (1936) 02",
+          "author": "Mike Cline",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mickey_Finn_(1936)_02.jpg"
+        },
+        {
+          "source": "wikimedia",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Mickey_Finn_streamer.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Mickey_Finn_streamer.jpg/960px-Mickey_Finn_streamer.jpg",
+          "width": 2408,
+          "height": 2398,
+          "title": "Mickey Finn streamer",
+          "author": "DeliciousDunder",
+          "license": "CC0",
+          "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mickey_Finn_streamer.jpg"
+        }
+      ]
+    },
+    "woolly-worm": {
+      "flyId": "woolly-worm",
+      "photos": [
+        {
+          "source": "wikimedia",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/ec/GrizzlyAndOliveWoollyWorm.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/GrizzlyAndOliveWoollyWorm.jpg/960px-GrizzlyAndOliveWoollyWorm.jpg",
+          "width": 3072,
+          "height": 2304,
+          "title": "GrizzlyAndOliveWoollyWorm",
+          "author": "Mike Cline",
+          "license": "Public domain",
+          "licenseUrl": null,
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:GrizzlyAndOliveWoollyWorm.jpg"
+        }
+      ]
+    },
+    "prince-nymph": {
+      "flyId": "prince-nymph",
+      "photos": [
+        {
+          "source": "wikimedia",
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bead_Head_Prince_Nymph.jpg",
+          "thumbUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Bead_Head_Prince_Nymph.jpg/960px-Bead_Head_Prince_Nymph.jpg",
+          "width": 1884,
+          "height": 1224,
+          "title": "Bead Head Prince Nymph",
+          "author": "G. Moore",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bead_Head_Prince_Nymph.jpg"
+        }
+      ]
+    },
+    "black-ghost": {
+      "flyId": "black-ghost",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/black-ghost--black-ghost.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Black Ghost",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/black-ghost/"
+        }
+      ]
+    },
+    "black-dace": {
+      "flyId": "black-dace",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/black-dace--black-nose-dace.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Black Nose Dace",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/black-nose-dace/"
+        }
+      ]
+    },
+    "matuka": {
+      "flyId": "matuka",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/matuka--matuka-olive.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Matuka - Olive",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/matuka-olive/"
+        }
+      ]
+    },
+    "hornberg": {
+      "flyId": "hornberg",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/hornberg--hornberg.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Hornberg",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/hornberg/"
+        }
+      ]
+    },
+    "zonker": {
+      "flyId": "zonker",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/zonker--zonker-olive.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Zonker - Olive",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/zonker-olive/"
+        }
+      ]
+    },
+    "copper-john": {
+      "flyId": "copper-john",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/copper-john--copper-john-green.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Copper John - Green",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/copper-john-green/"
+        }
+      ]
+    },
+    "red-squirrel-nymph": {
+      "flyId": "red-squirrel-nymph",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/red-squirrel-nymph--red-squirrel-nymph.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Red Squirrel Nymph",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/red-squirrel-nymph/"
+        }
+      ]
+    },
+    "pink-squirrel": {
+      "flyId": "pink-squirrel",
+      "photos": [
+        {
+          "source": "permission",
+          "url": "/photos/flies/pink-squirrel--pink-squirrel.jpg",
+          "thumbUrl": null,
+          "width": 1200,
+          "height": 1200,
+          "title": "Pink Squirrel",
+          "author": "Fly Deal Flies",
+          "license": "Used with permission",
+          "licenseUrl": null,
+          "sourceUrl": "https://www.flydealflies.com/product/pink-squirrel/"
+        }
+      ]
     }
   }
 }

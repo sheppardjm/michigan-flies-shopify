@@ -100,7 +100,7 @@ const ON_THE_LINE: Term[] = [
   {
     id: "dropper",
     term: "Dropper",
-    definition: "A second fly tied off the first, usually on a short length of tippet from the hook bend. A dry-dropper hangs a nymph under a floating dry, and the dry does the indicator's job.",
+    definition: "A second fly tied off the first, usually on a short length of tippet from the hook bend. A dry-dropper hangs a nymph under a floating dry, and the dry does the indicator's job. A small fly 18 inches behind a big streamer catches the trout that won't eat the big one.",
   },
   {
     id: "tungsten-bead",
@@ -218,6 +218,142 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
           setups in the glossary
         </a>{" "}
         describe each one.
+      </>
+    ),
+  },
+  {
+    q: "Which streamer should I start with?",
+    a: (
+      <>
+        A{" "}
+        <Link href="/flies/woolly-bugger" className={LINK}>
+          Woolly Bugger
+        </Link>{" "}
+        with a bead head and some flash. Olive #8 for browns, black #10 for brook trout, black #8 for rainbows. After that, a{" "}
+        <Link href="/flies/mickey-finn" className={LINK}>
+          Mickey Finn
+        </Link>{" "}
+        for big browns, or a{" "}
+        <Link href="/flies/black-dace" className={LINK}>
+          Black Dace
+        </Link>{" "}
+        when the water is clear or the fish have seen too many people. A{" "}
+        <Link href="/flies/matuka" className={LINK}>
+          Matuka
+        </Link>{" "}
+        is good where brook trout live, #10 for them and #8 for everything else. Fish a{" "}
+        <Link href="/flies/muddler-minnow" className={LINK}>
+          Muddler
+        </Link>{" "}
+        near the bottom where there are sculpins. For large trout, a #6{" "}
+        <Link href="/flies/zonker" className={LINK}>
+          Zonker
+        </Link>{" "}
+        in black or olive.
+      </>
+    ),
+  },
+  {
+    q: "What size streamer should I use?",
+    a: "Size it to the trout. #14 to #10 for fish of 6 to 12 inches, #8 for 10 to 15, #6 for 12 to 18, and #4 for 14 to 20 and up. There are exceptions. Big trout also like a meal they recognize, so if the river is full of small dark baitfish, fish something small and dark.",
+  },
+  {
+    q: "When should I fish a streamer?",
+    a: "When trout are out hunting. That is early morning, late evening, and days of cloud or rain. After a heavy rain the current pushes baitfish into the small eddies along the bank. High water is hard to wade and hard to fish, and it is a good time to catch a large trout.",
+  },
+  {
+    q: "Can I fish streamers on a spinning rod?",
+    a: (
+      <>
+        Yes. Tie the streamer behind a small spinner or spoon and swim it like a minnow. Let the lure take it down, and leave the heavily weighted flies at home. In moderate to fast current you can also drift a Woolly Bugger under a floating crankbait. A spinner is not a fly, so keep that rig off flies-only water, and check the gear rules everywhere else. This and most of our streamer advice comes from{" "}
+        <a href="https://www.youtube.com/watch?v=ELO8-M1fKhg" className={LINK}>
+          Dan Coppersmith&apos;s video on streamers
+        </a>
+        , which is worth your seven minutes.
+      </>
+    ),
+  },
+  {
+    q: "What size nymph should I use?",
+    a: (
+      <>
+        Bigger in spring, smaller in fall. Many nymphs are at their largest in spring, just before they hatch. Then the adults lay their eggs and die, and the river is full of small ones. Fish a{" "}
+        <Link href="/flies/pheasant-tail-nymph" className={LINK}>
+          Pheasant Tail
+        </Link>{" "}
+        in #14 in spring and #18 in fall. Not every bug keeps that schedule, and some stoneflies take two years to grow up. Midges are always small. Start with a #18 and fish it slowly.
+      </>
+    ),
+  },
+  {
+    q: "How do I fish nymphs on a spinning rod?",
+    a: (
+      <>
+        Drift them near the bottom under a floating crankbait. Use two different nymphs with the heavier one first. A{" "}
+        <Link href="/flies/copper-john" className={LINK}>
+          Copper John
+        </Link>{" "}
+        is heavy enough to do a sinker&apos;s work. In slow water it is often better to trail a nymph behind a slow-sinking spoon. You cover more water, and the speed seems to make trout eat. Use a nymph they can see at that speed: a #10{" "}
+        <Link href="/flies/red-squirrel-nymph" className={LINK}>
+          Red Squirrel
+        </Link>
+        , a #12{" "}
+        <Link href="/flies/pink-squirrel" className={LINK}>
+          Pink Squirrel
+        </Link>{" "}
+        or a #12 beadhead{" "}
+        <Link href="/flies/prince-nymph" className={LINK}>
+          Prince
+        </Link>
+        . Copper Johns, Pheasant Tails, Hare&apos;s Ears and midges are too thin for it. A lure is not a fly, so keep these rigs off flies-only water, and check the gear rules everywhere else. This comes from{" "}
+        <a href="https://www.youtube.com/watch?v=j3EfTmh7M74" className={LINK}>
+          Dan Coppersmith&apos;s video on nymphs
+        </a>
+        .
+      </>
+    ),
+  },
+  {
+    q: "Where do I look for trout on a river I don't know?",
+    a: (
+      <>
+        Start with the wood. Fish both above and below every beaver dam, and do the same at a log jam. Brook trout often sit tight to the wood, so put the fly right against it. In rocky rivers, fish the rapids and the water just below them. When you come to a long slow stretch, walk past it to the next rapids. Carry a map that shows the public land, so you know where you can walk. Bridges are easy places to get in, and sometimes you can catch fish without leaving them. In a small creek, look for the one deep spot. If it is brushy, bring a short rod and learn to roll cast. Watercress is a good sign, because it grows where springs come in. For a big brown, find deep water with shade and wood in it and cast to it more than once. Then keep the fish out from under the log. If the river is too high to wade, stay by the bank and fish close to it. On a big river, drift and cast, and when a spot looks good, anchor and wade it. The river advice here and in the next answer comes mostly from Dan Coppersmith&apos;s videos. The{" "}
+        <Link href="/rivers/iron-river" className={LINK}>
+          Iron
+        </Link>
+        ,{" "}
+        <Link href="/rivers/fence-river" className={LINK}>
+          Fence
+        </Link>
+        ,{" "}
+        <Link href="/rivers/otter-river" className={LINK}>
+          Otter
+        </Link>{" "}
+        and{" "}
+        <Link href="/rivers/black-river-gogebic" className={LINK}>
+          Black
+        </Link>{" "}
+        pages link to them.
+      </>
+    ),
+  },
+  {
+    q: "Where do brook trout go in summer?",
+    a: (
+      <>
+        To cold water. When a river warms up, they move into the headwaters and the small tributaries. Look for a tributary they can swim into, with no waterfall in the way. On the{" "}
+        <Link href="/rivers/black-river-gogebic" className={LINK}>
+          Black River
+        </Link>{" "}
+        in Gogebic County that means creeks like{" "}
+        <Link href="/rivers/powder-mill-creek" className={LINK}>
+          Powder Mill
+        </Link>
+        . Fish the warm rivers in spring and fall. In June, stay for the evening. On the{" "}
+        <Link href="/rivers/ford-river" className={LINK}>
+          Ford
+        </Link>{" "}
+        the trout turned on at 6 p.m. and the caddis came at 7.
       </>
     ),
   },

@@ -217,5 +217,5 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
 
 /** Only the fields the client-side pre-order panel needs. */
 function serializeFly(fly: Fly) {
-  return { id: fly.id, name: fly.name, hookSizes: [...fly.hookSizes].sort((a, b) => a - b), colors: fly.colors };
+  return { id: fly.id, name: fly.name, sizes: fly.weights.length ? fly.weights : [...fly.hookSizes].sort((a, b) => a - b).map((s) => `#${s}`), colors: fly.colors };
 }

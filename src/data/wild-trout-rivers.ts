@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { COPPERSMITH_RIVERS, DNR_SOURCES } from "./dnr-additions";
 import type { River, Source } from "./schema";
 
 /**
@@ -51,6 +52,7 @@ const S = {
   rock: trail("TT2016018", "Rock River, Rock River Road bridge"),
   suckerTrail: trail("TT2016020", "Sucker River, Old Seney Road bridge"),
   sucker1975: { title: "Michigan DNR Fisheries Technical Report 75-5: The Sucker River (Trout Streams of Michigan No. 17), William J. Gruhn", url: `${LIB}/TechnicalReports/TR75-5.pdf`, year: 1975 },
+  silver: { title: "Michigan DNR Status of the Fishery Resource Report 0169: Silver Creek, Luce County (James R. Waybrant)", url: "https://www.midnr.com/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0169_2010_SilverCreek.pdf", year: 2010 },
   otterTrail: trail("TT2017055", "West Branch Otter River"),
   otter1973: { title: "Michigan DNR Fisheries Technical Report 73-20: The Otter River (Trout Streams of Michigan No. 8), Raymond P. Juetten", url: `${LIB}/TechnicalReports/TR73-20.pdf`, year: 1973 },
   cedar: { title: "MDNR: Cedars for the Cedar, Gladwin County trout benefit from partnership", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/b9c405", year: 2014 },
@@ -94,6 +96,31 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         sources: [S.paint],
       },
       {
+        title: "Wading the South Branch",
+        paragraphs: [
+          "Dan Coppersmith counts 18 miles of Blue Ribbon water, from the North Branch up to the Forest Highway 149 bridge. There are about a half dozen places to get in, and the wading is generally easy the whole way. He says the lower river holds a steadier level than most U.P. streams and has a good mix of insects. Most of the trout are average, and there are a few very big ones of both kinds.",
+          "By the Highway 16 bridge the stream has lost much of its size. It still has trout.",
+          "Thunderstorms chased him off the first time without a fish. He went back six years later, on a June 16, to the lower half, with a 7 and a half foot 4 weight. He caught a bunch of trout, and he credits a red Copper John. There was a little red stonefly on the water that may explain it. Then the thunderstorms came back.",
+        ],
+        sources: [COPPERSMITH_RIVERS.paint, COPPERSMITH_RIVERS.southBranchPaint2],
+      },
+      {
+        title: "The main river",
+        paragraphs: [
+          "The Paint proper starts where the North and South branches meet and runs 45 miles, mostly through forest. Coppersmith says the top of it is brown trout water, and it turns into warm water with smallmouth, pike and musky. A musky has sometimes been found in the upper part, and trout fishermen worry about how many trout one can eat.",
+          "It is wide and usually shallow enough to wade, though a canoe may be better. He saw stoneflies and small minnows on a June 14 and caught nothing. He thinks the trout may have had too much else to eat.",
+        ],
+        sources: [COPPERSMITH_RIVERS.paintMain],
+      },
+      {
+        title: "Cooks Run",
+        paragraphs: [
+          "Cooks Run feeds the South Branch, and Coppersmith calls it one of the few spring creeks in the U.P. The six miles from US-2 down to the river were Blue Ribbon water. You can reach it from US-2, Highway 16 and Basswood Road. The DNR says its brook and brown trout are all wild, with brook trout to 12 inches and browns past 20.",
+          "The upper part is narrow for a fly rod, and Coppersmith kept hanging his in the trees. The lower part is wider and deeper. Cress bugs, which are sowbugs, crawl on the bottom where you can see them. He says the brook trout are plentiful. On a June 8 he also landed a 16 inch brown there, on a borrowed spinning rod, and let it go.",
+        ],
+        sources: [COPPERSMITH_RIVERS.cooksRun, DNR_SOURCES.trails],
+      },
+      {
         title: "The other branches",
         paragraphs: ["The North Branch gets little groundwater and runs warm in summer. Trout there depend on cold tributaries such as 33 Creek and Golden Creek. The main river below the forks is trout water only in the cool months of spring and fall, though the trout in it tend to be larger. The state planted browns there until 1997."],
         sources: [S.paintRivers, S.stocking],
@@ -102,13 +129,15 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     sections: [
       { name: "South Branch above Cooks Run, and the North Branch", regulation: "general", notes: TYPE1 },
       { name: "South Branch, Cooks Run to the North Branch", regulation: "general", openAllYear: true, notes: "Type 2, with a 7 in minimum for brook trout and 12 in for browns. From October 1 to the last Saturday in April it is artificial flies only, and trout must be released. Children under 12 may keep one of 8 to 12 in." },
+      { name: "Cooks Run above Forest Highway 16", regulation: "general", notes: TYPE1 },
+      { name: "Cooks Run, Forest Highway 16 to the South Branch", regulation: "general", openAllYear: true, notes: "Type 2, with a 7 in minimum for brook trout and 12 in for browns. From October 1 to the last Saturday in April it is artificial flies only, and trout must be released. Children under 12 may keep one of 8 to 12 in." },
       { name: "Main river below the forks", regulation: "general", openAllYear: true, notes: "Type 1 for a short reach at the forks, then not classified as trout water, and open all year." },
     ],
     species: [
       { speciesId: "brook-trout", months: ALL, origin: "wild", confidence: "A", notes: "Throughout the South Branch, reaching about 12 inches. The state last planted them there in 1985." },
       { speciesId: "brown-trout", months: ALL, origin: "wild", confidence: "A", notes: "South Branch below Basswood, and often over 20 inches, per the DNR. A 2017 survey found fewer than in 2011 at one of its two stations." },
     ],
-    sources: [S.paint, S.paintTrail, S.paintRivers, S.stocking, S.regs, S.waters, S.blueRibbon],
+    sources: [S.paint, S.paintTrail, S.paintRivers, S.stocking, S.regs, S.waters, S.blueRibbon, DNR_SOURCES.trails, COPPERSMITH_RIVERS.paint, COPPERSMITH_RIVERS.southBranchPaint2, COPPERSMITH_RIVERS.paintMain, COPPERSMITH_RIVERS.cooksRun],
   },
   {
     ...BLANK,
@@ -128,6 +157,13 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         paragraphs: ["The DNR gives 15 miles from the M-73 bridge to M-189, and another 8 from M-189 to Scott Lake. Expect to drag over rocks in low water. Trees have been dropped into both stretches as cover for adult trout."],
         sources: [S.bruleM73, S.bruleM189],
       },
+      {
+        title: "A 19 inch brown",
+        paragraphs: [
+          "Dan Coppersmith had a slow spring morning here, and then he hooked a 19 inch brown near the bank. He had two flies on. The fish ate the soft hackle and left the Woolly Bugger alone. It ran, it wrapped the line around him and swam between his legs, and he landed it anyway and put it back where he caught it.",
+        ],
+        sources: [COPPERSMITH_RIVERS.brule],
+      },
     ],
     sections: [
       { name: "Brule Lake to US-2", regulation: "general", notes: "Type 1 water under the Michigan-Wisconsin boundary rules, open for trout from the last Saturday in April through September 30. Check the boundary-water pages of the current Michigan digest before you keep a fish." },
@@ -137,7 +173,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "B", notes: "To 14 to 18 inches, per the DNR, and mostly wild. The state planted them in 1979 and 2000. Months are the open season." },
       { speciesId: "brown-trout", months: OPEN, origin: "wild", confidence: "B", notes: "To 20 to 24 inches, per the DNR, and mostly wild. Months are the open season." },
     ],
-    sources: [S.bruleM73, S.bruleM189, S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon],
+    sources: [S.bruleM73, S.bruleM189, S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon, COPPERSMITH_RIVERS.brule],
   },
   {
     ...BLANK,
@@ -157,10 +193,21 @@ export const wildTroutRivers: z.input<typeof River>[] = [
         paragraphs: ["Iron mines around the town pumped acid water into the lower river. In the 1960s the state called the Iron an excellent brook trout stream above that point, and reported mostly mediocre trout fishing in the Brule below its mouth. We found no recent DNR account of the trout in the lower river."],
         sources: [S.bruleIron],
       },
+      {
+        title: "Fishing it",
+        paragraphs: [
+          "Dan Coppersmith calls it a very good brook trout stream. Bridge crossings are common and get you to much of it. Fish both above and below any beaver dam. Leave the South Branch alone, because it has little water and few fish.",
+          "Below town, he says, the brook trout are fewer and larger, and a few brown trout turn up near the Brule. He fished on a windy May 23, left the fly rod behind, and caught brook trout on a spinning rod with a #14 Henryville Special.",
+        ],
+        sources: [COPPERSMITH_RIVERS.iron],
+      },
     ],
     sections: [{ name: "Iron River and its North Branch", regulation: "general", notes: TYPE1 }],
-    species: [{ speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "B", notes: "On the DNR's recommended list, and the main trout in its 1960s collections. We found no state plants since 1979. Months are the open season." }],
-    sources: [S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon],
+    species: [
+      { speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "B", notes: "On the DNR's recommended list, and the main trout in its 1960s collections. We found no state plants since 1979. Months are the open season." },
+      { speciesId: "brown-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "A few near the Brule, per Dan Coppersmith. Months are the open season." },
+    ],
+    sources: [S.bruleIron, S.stocking, S.regs, S.waters, S.blueRibbon, COPPERSMITH_RIVERS.iron],
   },
   {
     ...BLANK,
@@ -174,12 +221,23 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     centroid: { lat: 46.2917, lon: -88.167 },
     locale: "North of Crystal Falls, Iron County",
     character: `A remote brook trout river in the Michigamme drainage, formed by an East and a West Branch. Twelve miles below the East Branch were once on the state's Blue Ribbon list. The DNR's own note on it is "early season," and it also lists pike, walleye and smallmouth, so expect the lower river to warm. We found no survey report on it. ${NO_CHART}`,
+    notes: [
+      {
+        title: "Getting in, and where they are",
+        paragraphs: [
+          "Dan Coppersmith says there are many big brook trout between the forks and the Michigamme Reservoir. It is wild, remote country with a few long dirt roads, and some of them may want four-wheel drive. All of them want more signs. Bring your maps.",
+          "The trout tend to hold in the rapids and just below them. When you come to a long slow stretch, he says to walk past it to the next rapids. Creek chubs live there too, and now and then a smallmouth.",
+          "He and a partner fished it on a September 23. They put one brook trout at 16 inches, bigger than either had ever caught, and he says there are larger ones.",
+        ],
+        sources: [COPPERSMITH_RIVERS.fence],
+      },
+    ],
     sections: [
       { name: "Upper river, the East Branch and the lower West Branch", regulation: "general", notes: TYPE1 },
       { name: "Lowest reach of the main river, and the upper West Branch", regulation: "general", openAllYear: true, notes: "Not classified as trout water, and open all year." },
     ],
-    species: [{ speciesId: "brook-trout", months: ALL, peakMonths: [4, 5, 6], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for the main river and the West Branch, marked \"early season.\" The peak months are our reading of that. The last state plant we found was in 1979." }],
-    sources: [{ title: "MDNR: Fishing waters, Northern Lake Michigan Management Unit", url: "https://www.michigan.gov/-/media/Project/Websites/dnr/Documents/Fisheries/Mgt/FishingWatersNLMMU.pdf" }, S.waters, S.stocking, S.regs, S.blueRibbon],
+    species: [{ speciesId: "brook-trout", months: ALL, peakMonths: [4, 5, 6], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for the main river and the West Branch, marked \"early season.\" The peak months are our reading of that. The last state plant we found was in 1979. Dan Coppersmith also found them in late September, some of them big." }],
+    sources: [{ title: "MDNR: Fishing waters, Northern Lake Michigan Management Unit", url: "https://www.michigan.gov/-/media/Project/Websites/dnr/Documents/Fisheries/Mgt/FishingWatersNLMMU.pdf" }, S.waters, S.stocking, S.regs, S.blueRibbon, COPPERSMITH_RIVERS.fence],
   },
   {
     ...BLANK,
@@ -503,6 +561,23 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       ],
       sources: [S.otter1973],
     },
+    notes: [
+      {
+        title: "Wading the West Branch",
+        paragraphs: [
+          "Dan Coppersmith started near Pike Lake Road. There is room to cast there, but not many holes deep enough to hold fish. He liked it better downstream at Donken-Tapiola Road, where there are plenty of holes and pools. He says it is as easy a stream to wade as you will find.",
+          "On a June 9 he caught several rainbows on a Woolly Bugger. Then he found deep water with shade and wood in it, and he cast to it several times with a Woolly Bugger behind a spinner. A brown came out and took it, went under a log, and broke him off. He guessed it at 15 inches. The West Branch is not known for browns.",
+        ],
+        sources: [COPPERSMITH_RIVERS.westBranchOtter],
+      },
+      {
+        title: "The North Branch",
+        paragraphs: [
+          "Coppersmith calls the North Branch pristine, and good for brook trout, some wild and some planted. The bottom is mostly gravel with some sand and a lot of riffles. On a September 15 he took a brook trout on a little wet fly. Steelhead and brown trout come up from Lake Superior to spawn, so you may hook a small one of either.",
+        ],
+        sources: [COPPERSMITH_RIVERS.northBranchOtter],
+      },
+    ],
     sections: [
       { name: "North and West branches", regulation: "general", notes: TYPE1 },
       { name: "Main river to Otter Lake", regulation: "general", openAllYear: true, notes: "Type 3 (open all year; brook/brown 15 in, others 10 in)." },
@@ -510,9 +585,10 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     species: [
       { speciesId: "brook-trout", months: OPEN, origin: "mixed", confidence: "A", notes: "Wild fish in the North and West branches, with tribal plants through 2025 and state plants until 2010. Months are the open season on the branches." },
       { speciesId: "steelhead", months: [4, 5, 10, 11], origin: "unknown", confidence: "C", notes: "The state described fine spring and fall runs in 1973. We found no recent count. The months are our estimate from that." },
-      { speciesId: "brown-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "A small population in the North Branch in 1973. We found nothing newer. Months are the open season." },
+      { speciesId: "brown-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "A small population in the North Branch in 1973. Dan Coppersmith hooked one of about 15 inches in the West Branch more recently, and says that branch is not known for them. Months are the open season." },
+      { speciesId: "rainbow-trout", months: OPEN, origin: "unknown", confidence: "C", notes: "Dan Coppersmith caught several in the West Branch in June. They may be young steelhead. Months are the open season." },
     ],
-    sources: [S.otter1973, S.otterTrail, S.stocking, S.regs],
+    sources: [S.otter1973, S.otterTrail, S.stocking, S.regs, COPPERSMITH_RIVERS.westBranchOtter, COPPERSMITH_RIVERS.northBranchOtter],
   },
   {
     ...BLANK,
@@ -550,6 +626,24 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     centroid: { lat: 46.2291, lon: -84.8742 },
     locale: "Raco and Rudyard, Chippewa County",
     character: `A wild brook trout river in the national forest south of Raco that grows into a steelhead and salmon river on its way to Lake Huron. The upper water is 15 to 20 feet wide and 2 to 4 feet deep, full of logs and overhanging brush. Walleye and perch take over near the mouth. ${NO_CHART}`,
+    notes: [
+      {
+        title: "Getting to it",
+        paragraphs: [
+          "The upper river is hard to fish. Dan Coppersmith tried it on a May 17, in a late spring, and found steelhead still there, too big for the rod he had. Then the brush closed in and the trail quit. His second spot was no better. He drove farther downstream, found room to cast, and lost a nice brook trout.",
+          "The forest roads out here are deep sand. He says not to try them without four wheel drive.",
+        ],
+        sources: [COPPERSMITH_RIVERS.pineChippewa],
+      },
+      {
+        title: "The North Branch",
+        paragraphs: [
+          "The DNR calls it the North Pine. It is brook trout water in the Hiawatha National Forest, so you can park along a forest road and walk through the woods to it. Coppersmith says the North Branch has a lot of branches in it, and they come from all directions, not just north.",
+          "He carried a 6 and a half foot 3 weight spin-fly rod and used it as a spinning rod, because the brush made that easier to cast. He still snagged a lot and lost some flies. Most of it is too deep to wade. That was a May 21, and nothing bit.",
+        ],
+        sources: [COPPERSMITH_RIVERS.northPine],
+      },
+    ],
     sections: [
       { name: "Upper river and the North Pine", regulation: "general", notes: TYPE1 },
       { name: "Lower river to Lake Huron", regulation: "general", openAllYear: true, notes: TYPE4 },
@@ -560,6 +654,48 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       { speciesId: "steelhead", months: [4, 5], origin: "wild", confidence: "B", notes: "Adults and young fish in the upper river, per the DNR. The months are our estimate from the spring run on nearby rivers." },
       { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list. Run months are estimated from nearby rivers." },
     ],
-    sources: [S.pineTrail, S.trails, S.stocking, S.regs, S.waters],
+    sources: [S.pineTrail, COPPERSMITH_RIVERS.pineChippewa, COPPERSMITH_RIVERS.northPine, S.trails, S.stocking, S.regs, S.waters],
+  },
+  {
+    ...BLANK,
+    id: "silver-creek-luce",
+    name: "Silver Creek (Luce County)",
+    system: "Tahquamenon",
+    region: "upper-peninsula",
+    basin: "lake-superior",
+    thermalClass: "groundwater",
+    offsetDays: 18,
+    centroid: { lat: 46.3917, lon: -85.6309 },
+    locale: "Northwest of Newberry, Luce County",
+    character: `A small brook trout creek that starts at Silver Creek Pond and runs about 6 miles south to the Tahquamenon. It averages 15 feet wide and 1 to 4 feet deep, nearly all of it over sand, with a lot of wood in it. The DNR calls the trout population modest and says about three miles are open to anglers in practice. There are other Silver Creeks in the U.P.; this is the one by Newberry. ${NO_CHART.replace("river", "creek")}`,
+    notes: [
+      {
+        title: "Fishing in the brush",
+        paragraphs: [
+          "Dan Coppersmith says to bring a short rod and expect to roll cast a lot. The brush is a real annoyance. The bugs were thick on the May 21 he was there, and he says they are not much of a problem if you dress for them. A small brook trout came up for his fly and missed.",
+          "He points out the watercress, which is a good sign of spring water. The birding is good here too.",
+        ],
+        sources: [COPPERSMITH_RIVERS.silverCreek],
+      },
+      {
+        title: "Where to get on it",
+        paragraphs: [
+          "Two roads cross the creek. Silver Creek Road is about two and a half miles below the pond, and Camp 6 Road is about a mile below that. Above Silver Creek Road the creek runs through a narrow valley with steep sides. Below it the land goes flat and wet, and the DNR calls the lowest reaches inaccessible.",
+          "The DNR shocked 750 feet of creek above the Silver Creek Road bridge in September 2009. It found 44 brook trout from 2 to 10 inches, 57 percent of them legal at 7, and 76 mottled sculpins. The trout were growing slightly faster than the state average. With that many sculpins around, we would try a small Muddler.",
+        ],
+        sources: [S.silver],
+      },
+      {
+        title: "The ponds",
+        paragraphs: [
+          "Silver Creek Pond is 11 acres and was dammed in the early 1960s where there had been beaver ponds. Brockies Pond, on a small tributary, is 6. In 2010 the DNR said both were planted with brook trout every year and fished well. Silver Creek Pond last got 450 fish averaging 8.9 inches, on May 21, 2025. A third pond, Buckys, was taken out in 2008.",
+          "The creek itself has not been planted since 1964. The DNR thinks few pond trout get down over the dams, which drop 11 to 12 feet.",
+        ],
+        sources: [S.silver, S.stocking],
+      },
+    ],
+    sections: [{ name: "Silver Creek", regulation: "general", notes: `${TYPE1} Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.` }],
+    species: [{ speciesId: "brook-trout", months: OPEN, origin: "wild", confidence: "A", notes: "From 2 to 10 inches in the DNR's 2009 survey. Natural reproduction, possibly with a few strays from the planted ponds upstream. Months are the open season." }],
+    sources: [S.silver, COPPERSMITH_RIVERS.silverCreek, S.regs, S.stocking],
   },
 ];

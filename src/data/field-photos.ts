@@ -30,6 +30,8 @@ export const FieldPhoto = z.object({
   takenOn: z.string().regex(/^\d{4}-\d{2}-[0-3]x$/),
   riverId: z.string(),
   speciesIds: z.array(SpeciesId).default([]),
+  /** The pattern the fish took (fly id), when it has a page. */
+  flyId: z.string().optional(),
   /** "fish" for a clear fish portrait, "scene" for everything else. Fish lead galleries. Required, so every new photograph is decided. */
   subject: z.enum(["fish", "scene"]),
   /** Short caption in the house voice; no claims the photo does not show, and never the day. */
@@ -277,6 +279,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     takenOn: "2026-12-1x",
     riverId: "big-sable-below-hamlin",
     speciesIds: ["steelhead"],
+    flyId: "marabou-jig",
     caption: "A dark winter hen on a marabou jig we tied.",
     alt: "A dark hen steelhead hanging by the jaw from a yellow rope beside wooden pilings and rock riprap at the water's edge",
     roles: ["species", "river"],
@@ -311,6 +314,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     takenOn: "2026-12-1x",
     riverId: "big-sable-below-hamlin",
     speciesIds: ["steelhead"],
+    flyId: "marabou-jig",
     caption: "A young steelhead on a marabou jig we tied.",
     alt: "A small silver steelhead on wet concrete, a pink jig at its mouth, held by the tail in a gloved hand beside a rod",
     roles: ["species", "river"],
@@ -326,6 +330,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     takenOn: "2026-12-1x",
     riverId: "big-sable-below-hamlin",
     speciesIds: ["coho"],
+    flyId: "marabou-jig",
     caption: "A late coho, red along the flank, on a marabou jig we tied.",
     alt: "A coho salmon lying on wet concrete on a yellow stringer, its back olive with small dark spots, its gill cover pink and its flank red, the tail dark and unspotted",
     roles: ["species", "river"],
@@ -338,10 +343,11 @@ const raw: z.input<typeof FieldPhoto>[] = [
 export const fieldPhotos: FieldPhoto[] = z.array(FieldPhoto).parse(raw);
 export const fieldPhotoById = new Map(fieldPhotos.map((p) => [p.id, p]));
 
-export function fieldPhotosFor(opts: { riverId?: string; speciesId?: SpeciesId; role?: FieldPhoto["roles"][number] }): FieldPhoto[] {
+export function fieldPhotosFor(opts: { riverId?: string; flyId?: string; speciesId?: SpeciesId; role?: FieldPhoto["roles"][number] }): FieldPhoto[] {
   return fieldPhotos.filter(
     (p) =>
       (!opts.riverId || p.riverId === opts.riverId) &&
+      (!opts.flyId || p.flyId === opts.flyId) &&
       (!opts.speciesId || p.speciesIds.includes(opts.speciesId)) &&
       (!opts.role || p.roles.includes(opts.role)),
   );
