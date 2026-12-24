@@ -2489,12 +2489,33 @@ const raw: z.input<typeof RiverList> = [
     locale: "Paradise and Newberry, Luce and Chippewa Counties",
     character:
       "A large, tannin-stained eastern U.P. river flowing to Whitefish Bay over the Tahquamenon Falls. The DNR stocks yearling brown trout at the Upper Falls every year, and they drop down to the stair-step rapids just above the Lower Falls, where groundwater comes in and the current quickens. The DNR says few anglers fish that stretch. Wild brook trout hold in the East Branch. We found no hatch chart for the river.",
+    notes: [
+      {
+        title: "The East Branch",
+        paragraphs: [
+          "Go for the brook trout. Dan Coppersmith says they average 10 to 15 inches here, with a bigger one now and then. The DNR says they are self-sustaining, and that its surveys found averages above 10 inches and fish past 14.",
+          "A good place to start is the park at Eckerman, near the M-123 crossing. There is public land downstream and a good four miles of national forest upstream. The bottom is mostly sand and the water is a bit deep, so Coppersmith fished mostly from the bank. The DNR says private land limits that near its access sites, and most people wade. Don't try to float it. There are too many log jams.",
+          "The wood is the trouble. He took a brook trout on a #10 Woolly Bugger, right by a log. After that the brush and logs beat his fly rod, so he changed to a spinning rod and got another. He came back the next day and found caddis hatching and a few trout eating them, but most of the good spots were behind branches, and in the end he quit. That was late May. When you have had enough, cut through the woods to the old railroad grade. It is an easy walk back to the park.",
+        ],
+        sources: [COPPERSMITH_RIVERS.eastBranchTahquamenon, DNR_SOURCES.trails],
+      },
+    ],
     sections: [
       {
-        name: "Tahquamenon River (Luce and Chippewa Counties)",
+        name: "East Branch, from the top to about 7 miles west of Eckerman",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; fill from the DNR ArcGIS regulation-type layer.",
-        needsVerification: true,
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+      {
+        name: "Main river, from the top to about 8 miles west of Newberry",
+        regulation: "general",
+        notes: "Type 1 on the same map layer, with the same season and sizes.",
+      },
+      {
+        name: "Main river and East Branch below those points, the falls included",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Not classified as trout water on the same map layer, and open all year. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 8 in.",
       },
     ],
     gauges: [],
@@ -2506,7 +2527,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking],
+    sources: [S.mdnrBrook, S.digest2026, DNR_SOURCES.trails, DNR_SOURCES.recommended, S.dnrStocking, S.dnrRegsLayer, COPPERSMITH_RIVERS.eastBranchTahquamenon],
   },
   {
     id: "anna",

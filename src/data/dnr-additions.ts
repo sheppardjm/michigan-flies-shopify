@@ -54,6 +54,7 @@ export const COPPERSMITH_RIVERS = {
   southBranchPaint2: { title: "Dan Coppersmith, Fishing South Branch Paint River, 2nd Try (video)", url: "https://www.youtube.com/watch?v=Q6d2GE2E-pA", year: 2023 },
   paintMain: { title: "Dan Coppersmith, Fishing the Paint River (video)", url: "https://www.youtube.com/watch?v=Pwq6sH7KO5g", year: 2025 },
   silverCreek: { title: "Dan Coppersmith, Fishing Silver Creek (video)", url: "https://www.youtube.com/watch?v=96OT4rrfQxI", year: 2026 },
+  eastBranchTahquamenon: { title: "Dan Coppersmith, Fishing the East Branch Tahquamenon River (video)", url: "https://www.youtube.com/watch?v=0bYNPs5CHy8", year: 2022 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
 const BLUE_RIBBON = { title: "Trails to Trout: Blue Ribbon trout streams", url: "https://www.trailstotrout.com/resources/blue-ribbon-trout-streams/" };
