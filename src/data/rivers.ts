@@ -555,8 +555,23 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 44.56, lon: -84.57 },
     locale: "Roscommon, Crawford County",
     character:
-      "Cold, clear and spring-fed year-round, flowing north from Houghton Lake through the Mason Tract. A 50 F reading in late September is cited as typical, which tells you how little the weather gets to it. Brown Drakes and Sulphurs bring the evening rises. Hex arrives in late June, with mousing after dark, and Tricos carry September. The Chase Bridge to Lower High Banks reach is flies-only and no-kill.",
+      "Cold, clear and spring-fed year-round, flowing north from Lake St. Helen through the Mason Tract. A 50 F reading in late September is cited as typical, which tells you how little the weather gets to it. Brown Drakes and Sulphurs bring the evening rises. Hex arrives in late June, with mousing after dark, and Tricos carry September. The Chase Bridge to Lower High Banks reach is flies-only and no-kill.",
+    notes: [
+      {
+        title: "Floating the Mason Tract",
+        paragraphs: [
+          "Dan Coppersmith put a canoe in at Campbell's on a September 13 and fished the middle of the river, through the Mason Tract. You can float it or wade it. The springs along the way keep it cool.",
+          "Browns are the main trout. He says 20 inch fish are not uncommon, and he saw one that looked to be 24. He thinks the best time for the big ones is probably June and July, when the Hex is on. There are some brook trout too, and they go up to 13 inches.",
+        ],
+        sources: [COPPERSMITH_RIVERS.auSableSouthBranch],
+      },
+    ],
     sections: [
+      {
+        name: "Above Chase Bridge to about 7 miles east of Roscommon",
+        regulation: "general",
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in. The distance is ours, in a straight line.",
+      },
       {
         name: "Chase Bridge to Lower High Banks (4.3 mi)",
         regulation: "flies-only",
@@ -580,7 +595,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.gates, SHOP.oldAuSable],
-    sources: [S.digest2026, S.hubSouthBranch, S.oldAuSableRivers],
+    sources: [S.digest2026, S.hubSouthBranch, S.oldAuSableRivers, S.dnrRegsLayer, COPPERSMITH_RIVERS.auSableSouthBranch],
   },
   {
     id: "au-sable-below-mio",

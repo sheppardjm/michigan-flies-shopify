@@ -30,6 +30,7 @@ Read 2026-12-24 from transcripts the owner supplied, with the on-screen titles a
 | North Branch Pine (Chippewa Co.) | https://www.youtube.com/watch?v=DYRDxD8H0VA | 2023-06-07 | May 21, no year |
 | Au Train (Alger Co.) | https://www.youtube.com/watch?v=ZYjhkSD0DRE | 2023-04-05 | June 3, no year |
 | Au Sable, Grayling to the South Branch (Crawford Co.) | https://www.youtube.com/watch?v=oyVrpWrmEt0 | 2023-07-05 | September 15, no year |
+| South Branch Au Sable, Mason Tract (Crawford Co.) | https://www.youtube.com/watch?v=J66siFf9yKw | 2023-08-09 | September 13, no year |
 | Sturgeon (Delta Co.) | https://www.youtube.com/watch?v=v-4rmbf1CXA | 2024-01-08 | May 31, no year |
 
 Caption errors corrected: "healthcare caddis" is Elk Hair Caddis, "whip fly" is wet fly, "yodota" is Yondota, "marinesco" is Marenisco, "copper county state forest" is Copper Country, "bruil" is Brule, "weighted" is waded, "crest bugs" is cress bugs (sowbugs; they show in the video), "michigan reservoir" is Michigamme Reservoir, "dart roads" is dirt roads, "creek jobs" is creek chubs, "tank elders" is tag alders, "adagen" is Ontonagon, "avitable" is wadable, "dunkin tabula road" is Donken-Tapiola Road (checked against Census TIGER roads), "gwynne" is Gwinn, "soft tackle" is soft hackle, "willy worm" is taken to be Woolly Worm. The lower Black tributary list was read off the screen.
@@ -55,6 +56,7 @@ Checked against other sources the same day:
 - Au Train: he spells it "Au Trane." The trout sizes he gives match the DNR Trout Trails points layer, which also gives natural reproduction of browns and the wading limit.
 - Sturgeon (Delta): "Mormon Creek" was read off the screen; the captions dropped it. "Tea-colored" is from the video picture. The regulation layer has the river as Type 4 up to about 46.039 N, which is the County Road 442 access point, Type 1 from there to about 46.180 N, and unclassified above. Widths, sizes and Eighteen Mile Creek are from the DNR Trout Trails points layer.
 - Au Sable: "loved to death" is secondhand, from an angler he met, and he says he can't confirm it. The page says so.
+- South Branch Au Sable: the page had said the river comes from Houghton Lake. The DNR regulation layer starts its line at Lake St. Helen (44.369 N, 84.491 W, against the Census outline of the lake), so the page was corrected. The same layer has the river above Chase Bridge as Type 1 up to about 44.478 N, 84.444 W, and unclassified above that.
 
 General tips in the FAQ: beaver dams above and below (Iron, Black), rapids and not slow water (Fence), cold tributaries without a falls (lower Black), bank fishing in high water (lower Black), several casts to deep shaded wood for a big brown (West Branch Otter), evenings (Ford, West Branch Sturgeon). The log jam line is the owner's, 2026-12-24.
 

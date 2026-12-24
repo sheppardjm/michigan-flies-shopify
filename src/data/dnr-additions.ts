@@ -61,6 +61,7 @@ export const COPPERSMITH_RIVERS = {
   northPine: { title: "Dan Coppersmith, Fishing the North Branch Pine River (video)", url: "https://www.youtube.com/watch?v=DYRDxD8H0VA", year: 2023 },
   auTrain: { title: "Dan Coppersmith, Fishing the Au Train River (video)", url: "https://www.youtube.com/watch?v=ZYjhkSD0DRE", year: 2023 },
   auSable: { title: "Dan Coppersmith, Fishing the Au Sable River in Michigan (video)", url: "https://www.youtube.com/watch?v=oyVrpWrmEt0", year: 2023 },
+  auSableSouthBranch: { title: "Dan Coppersmith, Fishing the South Branch Au Sable River in Michigan (video)", url: "https://www.youtube.com/watch?v=J66siFf9yKw", year: 2023 },
   sturgeonDelta: { title: "Dan Coppersmith, Fishing the Sturgeon River in Michigan U.P. East (video)", url: "https://www.youtube.com/watch?v=v-4rmbf1CXA", year: 2024 },
 } satisfies Record<string, z.input<typeof Source>>;
 const BLUFFS_INN = { title: "The Bluffs Inn: Fishing (Black and Presque Isle)", url: "https://www.thebluffsinn.com/fishing" };
