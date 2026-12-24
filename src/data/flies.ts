@@ -170,6 +170,7 @@ const S = {
   foxValleyGrannom: src("Fox Valley TU, American Grannom", "https://foxvalleytu.org/hatch-chart/bugs-american-grannom/"),
   flyshackEscanaba: src("Fly Shack, Escanaba River hatch chart", "https://www.flyshack.com/HatchChart.aspx?RiverID=1415"),
   outfishAuSable: src("Outfish, Au Sable fishing guide", "https://www.outfish.in/au_sable/fishing-guide"),
+  coppersmith: src("Dan Coppersmith, How to Fly Fish with a Spinning Rod, Part 11: Streamers (video)", "https://www.youtube.com/watch?v=ELO8-M1fKhg"),
   diyHuron: src("DIY Fly Fishing, Huron River", "https://diyflyfishing.com/huron-river-michigan/"),
 } as const;
 
@@ -1738,8 +1739,8 @@ const raw: z.input<typeof FlyList> = [
     priority: 3,
     evidence: "A",
     description:
-      "The most-cited Michigan salmon fly, and it catches everything else too. Black, olive and purple buggers for Chinook and coho, 'essential' on the Pere Marquette, swung or dead-drifted into staged fish from September through October, especially in off-color water. A #8 beadhead in black, olive or pink is the standard pink salmon fly on the St. Marys and Carp in September, and #8 to #12 buggers serve brook trout and small browns all season. Go smaller and slower for trout. Go bigger and add a hot head for salmon.",
-    sources: [S.flylordsSalmon, S.outfittersNorth, S.diyPM, S.miGuideCoho, S.mnPink, S.jsPink, S.caddisShack],
+      "The most-cited Michigan salmon fly, and it catches everything else too. Black, olive and purple buggers for Chinook and coho, 'essential' on the Pere Marquette, swung or dead-drifted into staged fish from September through October, especially in off-color water. A #8 beadhead in black, olive or pink is the standard pink salmon fly on the St. Marys and Carp in September, and #8 to #12 buggers serve brook trout and small browns all season. Go smaller and slower for trout. Go bigger and add a hot head for salmon. For trout, tie on a beadhead with some flash in it: olive #8 for browns, black #10 for brook trout, black #8 for rainbows. Use black in muddy water and olive in bright sun, and make it a brownish olive, not lime. Dan Coppersmith fished buggers behind a 1/16 oz spinner. The plain one took 40 percent of the trout. The beadhead with flash took 85 to 90.",
+    sources: [S.flylordsSalmon, S.outfittersNorth, S.diyPM, S.miGuideCoho, S.mnPink, S.jsPink, S.caddisShack, S.coppersmith],
   },
   {
     id: "chicken-little",
@@ -1804,8 +1805,8 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Current Works strips a Flashtail Clouser on sink tips for fresh Betsie and Manistee salmon, and chartreuse/white and pink Clousers are coho standards. In white and gray it doubles as a smelt or alewife imitation for St. Marys Atlantics in late June and July. Fish it with fast strips in the lowest holding water above the lake.",
-    sources: [S.cwSalmon, S.bigYCoho, S.riversNorthAtl],
+      "Current Works strips a Flashtail Clouser on sink tips for fresh Betsie and Manistee salmon, and chartreuse/white and pink Clousers are coho standards. In white and gray it doubles as a smelt or alewife imitation for St. Marys Atlantics in late June and July. Fish it with fast strips in the lowest holding water above the lake. Leave it home if you are fishing flies behind a lure on a spinning rod. The lure does the sinking there, and a fly without the weight swims better.",
+    sources: [S.cwSalmon, S.bigYCoho, S.riversNorthAtl, S.coppersmith],
   },
   {
     id: "pink-salmon-flash-nymph",
@@ -1856,8 +1857,8 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Perfect Fly lists wet flies among St. Marys Atlantic salmon patterns, and Atlantics feed on caddis and midges from mid July through August. A swung soft hackle covers emerging caddis pupae and Sulphurs on any Michigan river; swing it down and across in riffles at dusk, or hang it below a dry.",
-    sources: [S.perfectStMarys, S.bettsAtlantic, S.fishsens],
+      "Perfect Fly lists wet flies among St. Marys Atlantic salmon patterns, and Atlantics feed on caddis and midges from mid July through August. A swung soft hackle covers emerging caddis pupae and Sulphurs on any Michigan river; swing it down and across in riffles at dusk, or hang it below a dry. A #12 hare's ear soft hackle also goes 18 inches behind a big streamer. Dan Coppersmith has caught more 15 to 20 inch trout on the little one than on the big one in front.",
+    sources: [S.perfectStMarys, S.bettsAtlantic, S.fishsens, S.coppersmith],
   },
   {
     id: "green-machine",
@@ -2619,6 +2620,115 @@ const raw: z.input<typeof FlyList> = [
     description:
       "Feenstra's winter sculpin: purple grizzly hen, dark olive marabou, merlot and avocado Flashabou, a possum and moss-blue dubbing head. His reasoning is that sculpins take on the color of the river bottom, and in late winter the Muskegon's bottom moss runs brown-olive to blue-green, so the fish key on olive with a purple cast. Swing it, or slow-strip and swing it for winter browns; tie it on a hook rather than a shank if you mean to strip it.",
     sources: [S.feenstraGrapeGreen],
+  },
+  /* ---------------------------------------------------------------- */
+  /* Streamers from Dan Coppersmith's video. Where he names no size or  */
+  /* fish, sizes follow his general chart and species are resident trout */
+  /* ---------------------------------------------------------------- */
+  {
+    id: "mickey-finn",
+    name: "Mickey Finn",
+    category: "streamer",
+    forageIds: ["dace"],
+    hookSizes: [4, 6, 8, 10],
+    colors: ["Yellow and red"],
+    species: ["brown-trout", "brook-trout", "rainbow-trout"],
+    techniques: ["streamer"],
+    priority: 1,
+    evidence: "A",
+    description:
+      "Bright yellow with a dash of red. It is not a subtle fly, and big brown trout like it. When the water is clear or the fish see a lot of anglers, change to a Black Dace. Some are tied in tandem, with a second hook in back. That helps when fish bite short, and it makes the fly look less natural.",
+    sources: [S.coppersmith],
+  },
+  {
+    id: "black-dace",
+    name: "Black Dace",
+    category: "streamer",
+    forageIds: ["dace"],
+    hookSizes: [4, 6, 8, 10],
+    colors: ["Black, brown and white with a red tail"],
+    species: ["brown-trout", "brook-trout", "rainbow-trout"],
+    techniques: ["streamer"],
+    priority: 1,
+    evidence: "A",
+    description:
+      "A Mickey Finn with its voice down. The build is similar and the colors are quieter, which makes it the better choice in clear water and on streams that get fished hard.",
+    sources: [S.coppersmith],
+  },
+  {
+    id: "matuka",
+    name: "Matuka",
+    category: "streamer",
+    forageIds: ["salmonid-parr", "dace"],
+    hookSizes: [8, 10],
+    colors: ["Olive"],
+    species: ["brown-trout", "brook-trout", "rainbow-trout"],
+    techniques: ["streamer"],
+    priority: 1,
+    evidence: "A",
+    description:
+      "Dan Coppersmith thinks trout take it for a small brook trout. It does well in streams that hold brook trout, and the browns and rainbows there eat it too. Fish #10 for brook trout and #8 for everything else.",
+    sources: [S.coppersmith],
+  },
+  {
+    id: "hornberg",
+    name: "Hornberg",
+    category: "streamer",
+    forageIds: ["dace"],
+    hookSizes: [4, 6, 8, 10],
+    colors: ["Natural with dull olive and a dash of red"],
+    species: ["brown-trout", "brook-trout", "rainbow-trout"],
+    techniques: ["streamer"],
+    priority: 1,
+    evidence: "A",
+    description:
+      "You can fish it dry or you can fish it as a streamer. Fish it as a streamer. Start with a natural one, dull olive green with a small dash of red.",
+    sources: [S.coppersmith],
+  },
+  {
+    id: "black-ghost",
+    name: "Black Ghost",
+    category: "streamer",
+    forageIds: ["dace"],
+    hookSizes: [2, 4, 6],
+    colors: ["Black body, white wing, yellow throat"],
+    species: ["steelhead", "chinook", "coho", "brown-trout", "rainbow-trout"],
+    techniques: ["streamer"],
+    priority: 1,
+    evidence: "A",
+    description:
+      "A streamer for the large ones: steelhead, salmon and big browns. Rainbows like it too. Tie on a #6 or bigger.",
+    sources: [S.coppersmith],
+  },
+  {
+    id: "zonker",
+    name: "Zonker (Olive or Black)",
+    category: "streamer",
+    forageIds: ["dace"],
+    hookSizes: [4, 6],
+    colors: ["Olive", "Black"],
+    species: ["brown-trout", "rainbow-trout", "steelhead"],
+    techniques: ["streamer"],
+    priority: 1,
+    evidence: "A",
+    description:
+      "A rabbit-strip streamer for big fish of most kinds. Use black or olive, #6 for large trout and #4 for smallmouth bass. The white one, for smelt and shiners in spring, has its own page.",
+    sources: [S.coppersmith],
+  },
+  {
+    id: "woolly-worm",
+    name: "Woolly Worm",
+    category: "wet",
+    forageIds: ["dace"],
+    hookSizes: [10, 12],
+    colors: ["Black", "Olive with red tail"],
+    species: ["brown-trout", "brook-trout", "rainbow-trout"],
+    techniques: ["streamer", "nymph-indicator"],
+    priority: 1,
+    evidence: "A",
+    description:
+      "Close cousin to the Woolly Bugger. It may pass for a small baitfish, or a stonefly nymph, or some other bug. Nobody has asked the trout. It catches pan-sized ones well, #12 in black or #10 in olive, and it drifts well. For larger fish, tie on a bugger.",
+    sources: [S.coppersmith],
   },
 ];
 

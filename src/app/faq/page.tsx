@@ -100,7 +100,7 @@ const ON_THE_LINE: Term[] = [
   {
     id: "dropper",
     term: "Dropper",
-    definition: "A second fly tied off the first, usually on a short length of tippet from the hook bend. A dry-dropper hangs a nymph under a floating dry, and the dry does the indicator's job.",
+    definition: "A second fly tied off the first, usually on a short length of tippet from the hook bend. A dry-dropper hangs a nymph under a floating dry, and the dry does the indicator's job. A small fly 18 inches behind a big streamer catches the trout that won't eat the big one.",
   },
   {
     id: "tungsten-bead",
@@ -218,6 +218,58 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
           setups in the glossary
         </a>{" "}
         describe each one.
+      </>
+    ),
+  },
+  {
+    q: "Which streamer should I start with?",
+    a: (
+      <>
+        A{" "}
+        <Link href="/flies/woolly-bugger" className={LINK}>
+          Woolly Bugger
+        </Link>{" "}
+        with a bead head and some flash. Olive #8 for browns, black #10 for brook trout, black #8 for rainbows. After that, a{" "}
+        <Link href="/flies/mickey-finn" className={LINK}>
+          Mickey Finn
+        </Link>{" "}
+        for big browns, or a{" "}
+        <Link href="/flies/black-dace" className={LINK}>
+          Black Dace
+        </Link>{" "}
+        when the water is clear or the fish have seen too many people. A{" "}
+        <Link href="/flies/matuka" className={LINK}>
+          Matuka
+        </Link>{" "}
+        is good where brook trout live, #10 for them and #8 for everything else. Fish a{" "}
+        <Link href="/flies/muddler-minnow" className={LINK}>
+          Muddler
+        </Link>{" "}
+        near the bottom where there are sculpins. For large trout, a #6{" "}
+        <Link href="/flies/zonker" className={LINK}>
+          Zonker
+        </Link>{" "}
+        in black or olive.
+      </>
+    ),
+  },
+  {
+    q: "What size streamer should I use?",
+    a: "Size it to the trout. #14 to #10 for fish of 6 to 12 inches, #8 for 10 to 15, #6 for 12 to 18, and #4 for 14 to 20 and up. There are exceptions. Big trout also like a meal they recognize, so if the river is full of small dark baitfish, fish something small and dark.",
+  },
+  {
+    q: "When should I fish a streamer?",
+    a: "When trout are out hunting. That is early morning, late evening, and days of cloud or rain. After a heavy rain the current pushes baitfish into the small eddies along the bank. High water is hard to wade and hard to fish, and it is a good time to catch a large trout.",
+  },
+  {
+    q: "Can I fish streamers on a spinning rod?",
+    a: (
+      <>
+        Yes. Tie the streamer behind a small spinner or spoon and swim it like a minnow. Let the lure take it down, and leave the heavily weighted flies at home. In moderate to fast current you can also drift a Woolly Bugger under a floating crankbait. A spinner is not a fly, so keep that rig off flies-only water, and check the gear rules everywhere else. This and most of our streamer advice comes from{" "}
+        <a href="https://www.youtube.com/watch?v=ELO8-M1fKhg" className={LINK}>
+          Dan Coppersmith&apos;s video on streamers
+        </a>
+        , which is worth your seven minutes.
       </>
     ),
   },
