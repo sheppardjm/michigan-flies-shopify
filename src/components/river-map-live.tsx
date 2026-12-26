@@ -5,6 +5,7 @@ import * as maplibregl from "maplibre-gl";
 import { useEffect, useRef } from "react";
 import atlasPlaces from "@/data/atlas-places.json";
 import shores from "@/data/atlas-shores.json";
+import { REACH_CORE_WIDTH, REACH_STYLE, type MapReach } from "@/lib/reach-style";
 import { plateToLatLon, type PlateGround, type PlateWindow } from "@/lib/river-plate";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +37,8 @@ export interface RiverMapLiveProps {
   name: string;
   /** Id of the page's own <path> for the river, so its points are sent once. */
   lineId: string;
+  /** Stretches under their own rules, if we have read them; without any, the river is one plain line. */
+  reaches: MapReach[];
   view: PlateWindow;
   ground: PlateGround;
   dot: readonly [number, number];
@@ -118,6 +121,9 @@ const NUMBER: Expr = [
 /** A back road's name with its number, "33rd Road (442)", or whichever of the two it has. */
 const ROAD_NAME: Expr = ["case", ["all", ["has", "name"], ["has", "ref"]], ["concat", ["get", "name"], " (", ["get", "ref"], ")"], ["coalesce", ["get", "name"], ["get", "ref"], ""]];
 
+const REACH_WIDTH = (scale: number): Expr => ["interpolate", ["linear"], ["zoom"], 13, 5 * scale, 15, 3.5 * scale];
+const REACH_FADE: Expr = ["interpolate", ["linear"], ["zoom"], 13, 1, 15, 0.8];
+
 let ready = false;
 function setUp() {
   if (ready) return;
@@ -136,7 +142,7 @@ function siteColor(name: string): string {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor, dotLabel, ends, onReady, onFail, className }: RiverMapLiveProps) {
+export default function RiverMapLive({ name, lineId, reaches, view, ground, dot, dotColor, dotLabel, ends, onReady, onFail, className }: RiverMapLiveProps) {
   const box = useRef<HTMLDivElement>(null);
   const latest = useRef({ onReady, onFail });
   useEffect(() => {
@@ -160,6 +166,7 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
     const collection = <T,>(features: T[]) => ({ type: "FeatureCollection" as const, features });
 
     const [ink, card, marine, region] = ["--ink", "--paper", "--marine", dotColor].map(siteColor);
+    const riverColor = reaches.length ? siteColor("--ink-2") : marine;
     const lettering = { "text-color": ink, "text-halo-color": card, "text-halo-width": 1.8 };
 
     let map: maplibregl.Map;
@@ -184,6 +191,17 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
             osm: { type: "vector", url: ROADS },
             shores: { type: "geojson", data: collection([...shores.land.map((l) => l.d), shores.isleRoyale].flatMap(trace).map((ring) => ({ type: "Feature" as const, properties: {}, geometry: { type: "Polygon" as const, coordinates: [[...ring, ring[0]]] } }))) },
             river: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: trace(document.getElementById(lineId)?.getAttribute("d") ?? "") } } },
+            reaches: {
+              type: "geojson",
+              data: collection(
+                reaches.map((r, i) => ({
+                  type: "Feature" as const,
+                  properties: { i, status: r.status },
+                  geometry: { type: "MultiLineString" as const, coordinates: trace(document.getElementById(r.lineId)?.getAttribute("d") ?? "") },
+                })),
+              ),
+            },
+            "reach-names": { type: "geojson", data: collection(reaches.filter((r) => r.type !== "Lake").map((r) => point(r.mid, { label: `${r.n}. ${r.type}`, short: r.short }))) },
             towns: { type: "geojson", data: collection(atlasPlaces.towns.map((t) => point(t.p, { name: t.name, pop: t.pop }))) },
             marks: {
               type: "geojson",
@@ -241,7 +259,7 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
             })),
             ...[
               { id: "river-edge", color: card, wide: 9 },
-              { id: "river-line", color: marine, wide: 4.5 },
+              { id: "river-line", color: riverColor, wide: 4.5 },
             ].map(({ id, color, wide }) => ({
               id,
               type: "line" as const,
@@ -249,6 +267,25 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
               layout: { "line-cap": "round" as const, "line-join": "round" as const },
               paint: { "line-color": color, "line-width": wide, "line-opacity": ["interpolate", ["linear"], ["zoom"], 13, 1, 14.5, 0] as maplibregl.ExpressionSpecification },
             })),
+            // The rules stay on when the river line fades, thinner, so the ends of a short closure can be seen.
+            ...(reaches.length
+              ? [
+                  { id: "reach-edge", type: "line" as const, source: "reaches", paint: { "line-color": card, "line-width": REACH_WIDTH(2), "line-opacity": REACH_FADE } },
+                  ...(Object.keys(REACH_STYLE) as (keyof typeof REACH_STYLE)[]).flatMap((status) => {
+                    const { color, dash, core } = REACH_STYLE[status];
+                    const layer = (id: string, line: string, scale: number, dashes?: [number, number]) => ({
+                      id,
+                      type: "line" as const,
+                      source: "reaches",
+                      filter: ["==", ["get", "status"], status] as Expr,
+                      paint: { "line-color": siteColor(line), "line-width": REACH_WIDTH(scale), "line-opacity": REACH_FADE, ...(dashes ? { "line-dasharray": dashes } : {}) },
+                    });
+                    return [layer(`reach-${status}`, color, 1, dash), ...(core ? [layer(`reach-${status}-core`, core.color, REACH_CORE_WIDTH, core.dash)] : [])];
+                  }),
+                  // A finger's width to press on.
+                  { id: "reach-press", type: "line" as const, source: "reaches", paint: { "line-color": card, "line-width": 26, "line-opacity": 0 } },
+                ]
+              : []),
             // Level, not bent along the water: a trout stream turns too sharply for lettering to follow.
             {
               id: "stream-names",
@@ -278,6 +315,14 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
               minzoom: 6,
               filter: ["all", HIGHWAY, ["has", "ref"]],
               layout: { "symbol-placement": "line", "symbol-spacing": 160, "text-rotation-alignment": "viewport", "text-field": NUMBER, "text-font": ["Archivo Bold"], "text-size": 13 },
+              paint: { ...lettering, "text-halo-width": 2.4 },
+            },
+            {
+              id: "reach-names",
+              type: "symbol",
+              source: "reach-names",
+              filter: ["any", ["!", ["get", "short"]], [">=", ["zoom"], 13]],
+              layout: { "text-field": ["get", "label"], "text-font": ["Archivo Bold"], "text-size": 15, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.8, "text-justify": "auto" },
               paint: { ...lettering, "text-halo-width": 2.4 },
             },
             { id: "town-dots", type: "circle", source: "towns", filter: [">=", ["get", "pop"], ["step", ["zoom"], 8000, 8.5, 1500, 10, 0]], paint: { "circle-radius": 3.2, "circle-color": card, "circle-stroke-color": ink, "circle-stroke-width": 1.6 } },
@@ -329,6 +374,34 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     map.addControl(new maplibregl.FullscreenControl(), "top-left");
     map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left");
+    if (reaches.length) {
+      map.on("click", "reach-press", (e) => {
+        const reach = reaches[Number(e.features?.[0]?.properties?.i)];
+        if (!reach) return;
+        const card = document.createElement("div");
+        const line = (tag: string, text: string, className: string) => {
+          const el = document.createElement(tag);
+          el.textContent = text;
+          el.className = className;
+          card.append(el);
+        };
+        card.className = "space-y-1 overflow-y-auto pr-6 text-sm";
+        // Half the map less the card's own edges, so it fits above or below any point.
+        card.style.maxHeight = `${Math.max(190, map.getContainer().clientHeight / 2 - 50)}px`;
+        line("p", `${reach.n}. ${reach.type}: ${reach.name}`, "font-semibold");
+        line("p", reach.today, "font-medium");
+        // A phone's map has no room for the whole rule.
+        for (const t of map.getContainer().clientWidth < 640 ? ["The full rule is in the list under the map."] : reach.details) line("p", t, "text-xs");
+        const popup = new maplibregl.Popup({ maxWidth: "300px" }).setLngLat(e.lngLat).setDOMContent(card).addTo(map);
+        // Slide the map until the whole card is on it.
+        const [frame, at] = [map.getContainer().getBoundingClientRect(), popup.getElement().getBoundingClientRect()];
+        const past = (start: number, end: number, from: number, to: number) => (start < from + 8 ? start - from - 8 : end > to - 8 ? end - to + 8 : 0);
+        const by: [number, number] = [past(at.left, at.right, frame.left, frame.right), past(at.top, at.bottom, frame.top, frame.bottom)];
+        if (by[0] || by[1]) map.panBy(by, { duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250 });
+      });
+      map.on("mouseenter", "reach-press", () => void (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", "reach-press", () => void (map.getCanvas().style.cursor = ""));
+    }
     // The first full drawing, or six seconds of a slow tile server, whichever comes first: a part-drawn map beats a still that ignores you.
     let shown = false;
     const show = () => {
@@ -353,5 +426,5 @@ export default function RiverMapLive({ name, lineId, view, ground, dot, dotColor
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div ref={box} data-slot="river-map-live" className={cn("absolute inset-0 [&_.maplibregl-ctrl-attrib]:text-xs [&_.maplibregl-ctrl-scale]:text-xs", className)} />;
+  return <div ref={box} data-slot="river-map-live" className={cn("absolute inset-0 [&_.maplibregl-popup-content]:bg-card [&_.maplibregl-popup-content]:text-card-foreground [&_.maplibregl-popup-close-button]:size-8 [&_.maplibregl-popup-close-button]:text-xl [&_.maplibregl-ctrl-attrib]:text-xs [&_.maplibregl-ctrl-scale]:text-xs", className)} />;
 }

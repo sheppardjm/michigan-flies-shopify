@@ -1993,10 +1993,15 @@ const raw: z.input<typeof RiverList> = [
       "The premier eastern U.P. steelhead river and a Blue Ribbon brook trout stream (36 miles). Steelhead, Chinook, coho, pinks and stocked rainbows join the brook trout, and there are a very healthy number of sculpins for all of them to eat. Fall Chinook and coho enter from the mouth at Lake Superior in September and October. The adjacent Blind Sucker River carries the same fall mix in the DNR's 1976 survey. Good hatches of Hendricksons, Sulphurs, BWOs, drakes, caddis and stoneflies. The Hex is limited and runs mid-July, two to three weeks behind the Au Sable. Spring steelhead peak mid-May, usually, later than most Michigan streams, and fall fish peak in November.",
     sections: [
       {
-        name: "Two Hearted River (Luce County)",
+        name: "Upstream of High Bridge (County Road 407), West Branch included",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; fill from the DNR ArcGIS regulation-type layer.",
-        needsVerification: true,
+        notes: "Type 1 on the DNR's regulation map layer, read in December 2026. Open from the last Saturday in April through September 30. All tackle allowed, bait included. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+      {
+        name: "High Bridge (County Road 407) to Lake Superior",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Type 4. Possession last Sat. April - Sep. 30 for brook trout, brown trout and Atlantic salmon, all year for other trout and salmon. Minimum size: brook trout 7 in, brown trout 10 in, rainbow trout 10 in.",
       },
     ],
     gauges: [],
@@ -2045,7 +2050,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.superiorFlies, SHOP.riversNorth],
-    sources: [S.diyTwoHearted, S.flyShackTwoHearted, S.hexHub, S.tsSuperior, S.riverReportsSteel, S.superiorFlies, S.blueRibbon, S.blindSucker, S.ownerTwoHearted, S.miller1974],
+    sources: [S.diyTwoHearted, S.flyShackTwoHearted, S.hexHub, S.tsSuperior, S.riverReportsSteel, S.superiorFlies, S.blueRibbon, S.blindSucker, S.ownerTwoHearted, S.miller1974, S.digest2026, S.dnrRegsLayer],
   },
   {
     id: "blind-sucker",
