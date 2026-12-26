@@ -2,17 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { NAV } from "@/lib/nav";
 
-export const NAV = [
-  { href: "/quiz", label: "Fly finder" },
-  { href: "/calendar", label: "Hatch calendar" },
-  { href: "/rivers", label: "Rivers" },
-  { href: "/hatches", label: "Hatches" },
-  { href: "/flies", label: "Flies" },
-  { href: "/species", label: "Fish" },
-  { href: "/shop", label: "Shop" },
-  { href: "/faq", label: "FAQ" },
-] as const;
 
 /** The primary links, marking the section the reader is in. */
 export function SiteNav({ className, label }: { className?: string; label: string }) {

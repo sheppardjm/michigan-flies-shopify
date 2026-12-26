@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
  * (a dashed hairline, a light italic letter). Weight carries it before color.
  */
 const STYLES: Record<Evidence, string> = {
-  S: "border-teal bg-teal font-extrabold text-cream",
+  S: "border-teal bg-teal font-extrabold text-cream in-[.page-head]:border-cream in-[.page-head]:bg-cream in-[.page-head]:text-ink",
   A: "border-teal bg-paper font-normal text-teal",
   I: "border-dashed border-ink-2/70 bg-paper font-light italic text-ink-2",
 };

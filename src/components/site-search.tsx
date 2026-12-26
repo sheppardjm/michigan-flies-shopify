@@ -123,7 +123,7 @@ export function SiteSearch({ className }: { className?: string }) {
           size="icon-sm"
           aria-label="Search the site"
           title="Search (⌘K)"
-          className={cn("text-teal hover:bg-wash hover:text-teal", className)}
+          className={cn("text-cream hover:bg-cream/15 hover:text-cream", className)}
         >
           <Search />
         </Button>

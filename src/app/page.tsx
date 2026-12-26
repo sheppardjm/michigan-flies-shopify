@@ -3,216 +3,175 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { EvidenceBadge } from "@/components/evidence-badge";
 import { InsectThumb } from "@/components/insect-photo";
-import { Skeleton } from "@/components/ui/skeleton";
 import { PlateReveal } from "@/components/wall/plate-reveal";
 import { CounterCard, type CounterRiver } from "@/components/wall/counter-card";
 import { HatchBoard } from "@/components/wall/hatch-board";
-import { MichiganOutlineDefs, RiverCard, REGION_SHORT } from "@/components/wall/river-card";
-import { HeroLockup } from "@/components/brand/hero-lockup";
-import { MichiganMap } from "@/components/wall/michigan-map";
-import { CATEGORY_LABELS, REGION_LABELS, Region, TECHNIQUE_LABELS, Technique, eggSourceById, flies, flyById, forageById, hatchById, rivers, species, speciesById } from "@/data";
+import { OpenStateMap, TodayMark } from "@/components/wall/open-state-map";
+import { OxbowRiver } from "@/components/brand/oxbow";
+import { FlyMark } from "@/components/brand/fly-mark";
+import { CATEGORY_LABELS, FlyCategory, REGION_LABELS, Region, TECHNIQUE_LABELS, Technique, eggSourceById, flies, flyById, forageById, hatchById, rivers, species, speciesById } from "@/data";
 import { collectionById } from "@/data/collections";
 import { fieldPhotoById, fieldPhotosFor } from "@/data/field-photos";
 import { FieldGallery } from "@/components/field-gallery";
 import { FlyPlaceholder } from "@/components/fly-placeholder";
 import { flyPhotoSrc, getFlyReferenceHero } from "@/lib/fly-photos";
 import { getHatchHero } from "@/lib/photos";
+import { RIVER_TODAY_WORDS, riverToday, type RiverToday } from "@/lib/open-today";
 import { formatUsd, priceFor } from "@/lib/pricing";
-import { toIsoDate, toUtcDay } from "@/lib/season";
+import { michiganDay } from "@/lib/river-regs";
+import { formatDate, toIsoDate } from "@/lib/season";
 
 export const revalidate = 1800;
 
-const SHELF_ORDER: Region[] = ["southeast-lp", "southwest-lp", "northeast-lp", "northwest-lp", "upper-peninsula"];
+const REGION_ORDER: Region[] = ["northwest-lp", "northeast-lp", "southwest-lp", "southeast-lp", "upper-peninsula"];
+const WORDS: RiverToday[] = ["open", "part", "closed", "check"];
 
 export default function HomePage() {
-  const today = toUtcDay(new Date());
+  const now = new Date();
+  // The day turns over at midnight in Michigan, not in Greenwich.
+  const rulesDay = michiganDay(now);
   const riverOptions: CounterRiver[] = rivers.map((r) => ({ id: r.id, name: r.name, region: r.region, speciesIds: r.species.map((s) => s.speciesId) }));
   const speciesOptions = species.map((s) => ({ id: s.id, label: s.name.replace(" (resident)", "") }));
   const techniqueOptions = Technique.options.map((t) => ({ id: t, label: TECHNIQUE_LABELS[t] }));
   const batch = collectionById.get("two-hearted-first-batch");
   const popular = (batch?.flies ?? []).slice(0, 8).map((f) => flyById.get(f.flyId)).filter((f): f is NonNullable<typeof f> => Boolean(f));
+  const word = new Map(rivers.map((r) => [r.id, riverToday(r.id, rulesDay)]));
+  const count = (w: RiverToday) => rivers.filter((r) => word.get(r.id) === w).length;
+  const hero = fieldPhotoById.get("steelhead-kyped-buck");
+  const prints = fieldPhotosFor({ role: "home" });
 
   return (
-    <div className="wall">
-      {/* Rear plane: the river valley in the ground grade behind the first viewport, fading to the white page */}
-      {(() => {
-        const ground = fieldPhotoById.get("river-valley");
-        return ground ? (
-          <div className="plane-plate plane-photo grade grade-ground" aria-hidden="true">
-            <Image src={ground.file} alt="" fill sizes="100vw" priority className="plane-photo-image" />
-          </div>
-        ) : null;
-      })()}
-
-      {/* First viewport: the name over the valley, the fly finder's key card, and Plate 1 */}
-      <section className="plane-content mx-auto w-full max-w-6xl px-4 pt-6 pb-16 sm:pt-8">
-        <div className="plane-near">
-          <HeroLockup />
-        </div>
-        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-stretch">
-          <div className="plane-front">
-            <CounterCard rivers={riverOptions} species={speciesOptions} techniques={techniqueOptions} regionLabels={REGION_LABELS} today={toIsoDate(today)}>
-              <div className="border-t border-rule pt-5">
-                <p className="field-label">How much to trust the answer</p>
-                <ul className="mt-2.5 grid gap-x-4 gap-y-2 text-xs text-muted-foreground sm:grid-cols-3">
-                  <li className="flex items-start gap-2">
-                    <EvidenceBadge evidence="S" />
-                    <span>
-                      <span className="font-medium text-ink">Scientific.</span> Papers, DNR, USGS.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <EvidenceBadge evidence="A" />
-                    <span>
-                      <span className="font-medium text-ink">Angler consensus.</span> Shop charts, guides.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <EvidenceBadge evidence="I" />
-                    <span>
-                      <span className="font-medium text-ink">Inferred.</span> Our best guess, marked.
-                    </span>
-                  </li>
-                </ul>
-                <p className="mt-2 text-xs text-muted-foreground">
-                  Every line in the ranked box carries one.{" "}
-                  <Link href="/about-the-data" className="underline underline-offset-4">
-                    About the data
-                  </Link>
-                </p>
-              </div>
-            </CounterCard>
-          </div>
-          <div className="plane-near">
-            <Suspense fallback={<Skeleton className="h-[28rem] rounded-md bg-teal/80" />}>
-              <PlateReveal>
-                <HatchBoard today={today} />
-              </PlateReveal>
-            </Suspense>
+    <>
+      {/* The question, the finder, and a fish */}
+      <section className="hero" aria-labelledby="hero-title">
+        <div className="hero-field">
+          <OxbowRiver className="hero-river" />
+          <div className="hero-copy">
+            <h1 id="hero-title" className="display display-xl">
+              What should be on the end of my line?
+            </h1>
+            <p className="hero-line">Tell us the river and the day. You get a ranked box and the reasons. The fish may see it differently.</p>
+            <CounterCard rivers={riverOptions} species={speciesOptions} techniques={techniqueOptions} regionLabels={REGION_LABELS} today={toIsoDate(rulesDay)} />
           </div>
         </div>
+        {hero ? (
+          <figure className="hero-photo">
+            <Image src={hero.file} alt={hero.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+            <figcaption>{hero.caption} Two Hearted River, on a fly we tied.</figcaption>
+          </figure>
+        ) : null}
       </section>
 
-      {/* Caught on our flies: two hero catches over the run we swing */}
-      {(() => {
-        const heroes = fieldPhotosFor({ role: "hero" });
-        const ground = fieldPhotoById.get("casting");
-        if (heroes.length < 2 || !ground) return null;
-        const links: Record<string, { href: string; label: string }> = {
-          steelhead: { href: "/species/steelhead", label: "Steelhead flies and timing" },
-          chinook: { href: "/species/chinook", label: "Chinook flies and timing" },
-        };
-        return (
-          <section className="catch-band plane-content mb-16 py-14 sm:py-20" aria-labelledby="catch-title">
-            <div className="band-ground grade grade-ground" aria-hidden="true">
-              <Image src={ground.file} alt="" fill sizes="100vw" className="catch-band-photo" />
-            </div>
-            <div className="mx-auto w-full max-w-6xl px-4">
-              <div className="max-w-2xl">
-                <h2 id="catch-title" className="headline text-3xl sm:text-5xl">
-                  Caught on our flies
-                </h2>
-                <p className="mt-3 text-base text-cream/85 sm:text-lg">
-                  Spring steelhead in May. Fall Chinook in September. Both on the Two Hearted, both on patterns tied at our bench. We fish by the same calendar you see here. It doesn&apos;t work every day. Nothing does.
-                </p>
-              </div>
-              <FieldGallery
-                photos={heroes.slice(0, 2)}
-                listClassName="mt-10 grid gap-6 sm:grid-cols-2 sm:gap-8"
-                itemClassName="catch-hero"
-                sizes="(min-width: 1024px) 560px, (min-width: 640px) 50vw, 100vw"
-              />
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-                {heroes.slice(0, 2).map((p) => {
-                  const link = links[p.speciesIds[0] ?? ""];
-                  return link ? (
-                    <li key={p.id}>
-                      <Link href={link.href} className="underline underline-offset-4 hover:text-cream/80">
-                        {link.label}
-                      </Link>
-                    </li>
-                  ) : null;
-                })}
-              </ul>
-            </div>
-          </section>
-        );
-      })()}
-
-      {/* The shelf of river patches */}
-      <section className="shelf-section plane-content mx-auto w-full max-w-6xl px-4 pb-16" aria-labelledby="shelf-title">
-        <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_380px] sm:items-center">
-          <div className="space-y-3">
-            <h2 id="shelf-title" className="headline text-3xl sm:text-4xl">
-              Pick your river
+      {/* What the rules allow today, on the whole state */}
+      <section className="open-band" aria-labelledby="open-title">
+        <div className="band open-grid">
+          <div className="open-map-wrap">
+            <h2 id="open-title" className="display display-lg">
+              What’s open today
             </h2>
-            <p className="max-w-md text-sm text-muted-foreground">
-              {rivers.length} rivers and streams, in the five regions of the DNR weekly fishing report. The U.P. runs about three weeks behind the Au Sable. The southwest runs ten days ahead. Neither one cares when you took your vacation. Every dot on the plate is a river page. The large dots are the {rivers.filter((r) => r.basis === "researched").length}{" "}
-              reaches we profiled by hand. The small ones are streams the DNR plants with trout.
+            <p className="mt-4 max-w-xl text-lg font-medium">
+              {formatDate(rulesDay)}. Of the {rivers.length} rivers and streams on this site, {count("open")} are open on every stretch, {count("part")} are open on some, and {count("closed")} are closed to fishing.
+              {count("check") ? ` For ${count("check")}, check the DNR guide.` : ""}
+            </p>
+            <Link href="/rivers/map" className="mt-6 block" aria-label="Open the river map">
+              <OpenStateMap day={rulesDay} title="Michigan drawn by its trout and salmon rivers, each stretch marked for what the rules allow today" />
+            </Link>
+            <ul className="open-key">
+              <li>
+                <span className="line-key line-key-open" /> Open
+              </li>
+              <li>
+                <span className="line-key line-key-release" /> Open, some fish must go back
+              </li>
+              <li>
+                <span className="line-key line-key-closed" /> Closed to fishing
+              </li>
+            </ul>
+            <p className="mt-3 max-w-xl text-sm">
+              Trout and salmon rules only, from the 2026 Michigan Fishing Regulations. Each river page lists its stretches and limits. Confirm with the DNR guide before you fish.
             </p>
           </div>
-          <div>
-            <MichiganMap
-              className="plate-ink mx-auto w-64 sm:w-full"
-              rivers={rivers.map((r) => ({ id: r.id, name: r.name, lat: r.centroid.lat, lon: r.centroid.lon, region: r.region, minor: r.basis === "dnr-records" }))}
-            />
-            <ul className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[0.75rem] text-muted-foreground sm:justify-end" aria-label="Region key">
-              {SHELF_ORDER.map((region) => (
-                <li key={region} className="flex items-center gap-1.5">
-                  <svg viewBox="0 0 10 10" className="size-2.5" aria-hidden="true" focusable="false">
-                    <circle cx="5" cy="5" r="4" className={`map-dot map-dot-${region}`} />
-                  </svg>
-                  {REGION_SHORT[region]}
+
+          <div className="open-list">
+            <ul className="open-marks" aria-label="Key to the list">
+              {WORDS.filter((w) => count(w)).map((w) => (
+                <li key={w}>
+                  <TodayMark word={w} /> {RIVER_TODAY_WORDS[w]}
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-center text-xs sm:text-right">
-              <Link href="/rivers/map" className="font-medium underline underline-offset-4">
-                Open the river map
-              </Link>
-            </p>
+            {REGION_ORDER.map((region) => {
+              // The reaches profiled by hand; the streams built from DNR records are on the rivers page.
+              const all = rivers.filter((r) => r.region === region);
+              const list = all.filter((r) => r.basis === "researched");
+              return (
+                <section key={region} aria-label={REGION_LABELS[region]}>
+                  {/* Folded on a phone; always laid open on a wide screen (globals.css). */}
+                  <details className="open-region">
+                    <summary>
+                      <h3 className="display display-sm">{REGION_LABELS[region]}</h3>
+                    </summary>
+                    <ul>
+                      {list.map((r) => {
+                        const w = word.get(r.id) ?? "check";
+                        return (
+                          <li key={r.id}>
+                            <Link href={`/rivers/${r.id}`}>
+                              <TodayMark word={w} />
+                              <span>
+                                {r.name}
+                                <span className="sr-only">: {RIVER_TODAY_WORDS[w]}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </details>
+                  {all.length > list.length ? (
+                    <Link href={`/rivers#${region}`} className="open-all">
+                      All {all.length} rivers and streams
+                    </Link>
+                  ) : null}
+                </section>
+              );
+            })}
           </div>
-        </div>
-        <MichiganOutlineDefs />
-        <div className="mt-6 space-y-10">
-          {SHELF_ORDER.map((region) => {
-            // The shelf holds the reaches profiled by hand; the streams built from DNR records are on the rivers page.
-            const all = rivers.filter((r) => r.region === region);
-            const list = all.filter((r) => r.basis === "researched");
-            if (!list.length) return null;
-            return (
-              <div key={region} className="shelf">
-                <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
-                  <h3 className="label-caps basis-full text-sm sm:basis-auto">{REGION_LABELS[region]}</h3>
-                  <span className="whitespace-nowrap rounded-sm bg-wash px-2 py-1 font-mono text-[0.75rem] leading-none text-ink-2">{formatOffset(list.map((r) => r.offsetDays))}</span>
-                  <Link href={`/rivers#${region}`} className={`ml-auto whitespace-nowrap text-xs underline underline-offset-4${all.length > list.length ? "" : " sm:hidden"}`}>
-                    {all.length > list.length ? `All ${all.length} rivers and streams` : `All ${list.length} rivers`}
-                  </Link>
-                </div>
-                <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-4 sm:gap-y-5 sm:overflow-visible sm:px-0 sm:pb-0 md:grid-cols-3 lg:grid-cols-4">
-                  {list.map((r) => (
-                    <li key={r.id} className="w-[14.5rem] shrink-0 snap-start sm:w-auto">
-                      <RiverCard name={badgeName(r.name)} sub={badgeSub(r.name, region)} region={region} href={`/rivers/${r.id}`} lat={r.centroid.lat} lon={r.centroid.lon} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
         </div>
       </section>
 
-      {/* Popular flies with their naturals */}
-      <section className="plane-content mx-auto w-full max-w-6xl px-4 pb-16" aria-labelledby="popular-title">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="popular-title" className="headline text-3xl sm:text-4xl">
-            First off the bench
+      <Suspense fallback={<div className="hatch-band min-h-[44rem]" />}>
+        <PlateReveal>
+          <HatchBoard today={rulesDay} />
+        </PlateReveal>
+      </Suspense>
+
+      {/* Our own fish, edge to edge */}
+      <section className="catch-wall" aria-labelledby="catch-title">
+        <div className="catch-words">
+          <h2 id="catch-title" className="display display-lg">
+            Caught on our flies
           </h2>
-          <p className="max-w-md text-sm text-muted-foreground">
-            These come from the Two Hearted box, our first batch. Each fly is shown with the natural it imitates and a grade for the evidence behind it. The order is ours for now. Once checkout opens, sales will tell us we were wrong.
-          </p>
+          <p>Every fish here came out of the Two Hearted on a pattern tied at our bench. The fish that didn&apos;t are not pictured. It doesn&apos;t work every day. Nothing does.</p>
+          <Link href="/rivers/two-hearted" className="arrow-link">
+            Fish the Two Hearted
+          </Link>
         </div>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <FieldGallery photos={prints.slice(0, 3)} listClassName="catch-prints" sizes="(min-width: 1024px) 25vw, (min-width: 640px) 34vw, 80vw" />
+      </section>
+
+      {/* The first batch */}
+      <section className="py-16 sm:py-24" aria-labelledby="popular-title">
+        <div className="band">
+          <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
+            <h2 id="popular-title" className="display display-lg">
+              First off the bench
+            </h2>
+            <p className="max-w-lg text-muted-foreground">
+              These come from the Two Hearted box, our first batch. Each fly is shown with the natural it imitates and a grade for the evidence behind it. The order is ours for now. Once checkout opens, sales will tell us we were wrong.
+            </p>
+          </div>
+        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:grid-cols-4">
           {popular.map((fly) => {
             const photo = getFlyReferenceHero(fly.id);
             const natural = fly.hatchIds.map((id) => hatchById.get(id)).find(Boolean);
@@ -223,12 +182,12 @@ export default function HomePage() {
               eggSourceById.get(fly.eggSourceIds[0] ?? "")?.name ??
               `${CATEGORY_LABELS[fly.category]}, no single natural`;
             return (
-              <li key={fly.id} className="group relative overflow-hidden rounded-md border border-rule bg-card transition-[border-color,box-shadow] duration-200 hover:border-teal/50 hover:shadow-[0_16px_28px_-18px_oklch(0.2_0.045_206/0.5)]">
+              <li key={fly.id} className="group">
                 <Link href={`/shop/${fly.id}`} className="block">
-                  <div className="relative aspect-[4/3] bg-wash">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-wash">
                     {photo ? (
                       <>
-                        <Image src={flyPhotoSrc(photo, "thumb")} alt={`${fly.name} (reference photo)`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+                        <Image src={flyPhotoSrc(photo, "thumb")} alt={`${fly.name} (reference photo)`} fill sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 motion-reduce:transform-none" />
                         <span className="absolute left-2 top-2 rounded-sm bg-paper/95 px-1.5 py-1 text-[0.75rem] font-medium leading-none text-ink-2">
                           Reference photo, not our tie
                         </span>
@@ -237,9 +196,9 @@ export default function HomePage() {
                       <FlyPlaceholder category={fly.category} name={fly.name} />
                     )}
                   </div>
-                  <div className="p-3 sm:p-4">
+                  <div className="pt-4">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="product-name text-[0.875rem] leading-tight decoration-1 underline-offset-[0.2em] group-hover:underline sm:text-[0.9375rem]">{fly.name}</h3>
+                      <h3 className="display display-xs decoration-2 underline-offset-[0.15em] group-hover:underline">{fly.name}</h3>
                       <EvidenceBadge evidence={fly.evidence} />
                     </div>
                     <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
@@ -265,104 +224,74 @@ export default function HomePage() {
             );
           })}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-4 text-sm">
-          <Link href="/collections/two-hearted-first-batch" className="underline underline-offset-4">
-            The whole Two Hearted box
-          </Link>
-          <Link href="/flies" className="underline underline-offset-4">
-            All {flies.length} patterns
-          </Link>
-        </div>
-      </section>
-
-      {/* From the river: our own photographs, hung over our own water */}
-      {(() => {
-        const prints = fieldPhotosFor({ role: "home" });
-        const ground = fieldPhotoById.get("tannin-bank");
-        if (!prints.length || !ground) return null;
-        return (
-          <section className="river-band plane-content mb-16 py-12 sm:py-16" aria-labelledby="river-title">
-            <div className="band-ground grade grade-ground" aria-hidden="true">
-              <Image src={ground.file} alt="" fill sizes="100vw" className="river-band-photo" />
-            </div>
-            <div className="mx-auto w-full max-w-6xl px-4">
-              <div className="flex flex-wrap items-end justify-between gap-3">
-                <h2 id="river-title" className="headline text-3xl sm:text-4xl">
-                  From the river
-                </h2>
-                <p className="max-w-md text-sm text-cream/85">
-                  We took these on the Two Hearted, 2022 to 2026. Every fish in them took a fly we tied. The fish that didn&apos;t are not pictured. The water behind them is the same river.
-                </p>
-              </div>
-              <FieldGallery
-                photos={prints.slice(0, 5)}
-                listClassName="field-strip -mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 sm:gap-6"
-                itemClassName="w-[16.5rem] shrink-0 snap-start sm:w-[19rem] lg:w-[21rem]"
-                sizes="(min-width: 1024px) 336px, (min-width: 640px) 304px, 264px"
-              />
-              <p className="mt-6 text-sm">
-                <Link href="/rivers/two-hearted" className="underline underline-offset-4 hover:text-cream/80">
-                  More from our trips on the Two Hearted page
-                </Link>
-              </p>
-            </div>
-          </section>
-        );
-      })()}
-
-      {/* How to read the board */}
-      <section className="plane-content mx-auto w-full max-w-6xl px-4 pb-20" aria-labelledby="evidence-title">
-        <div className="rounded-md border border-rule bg-wash p-6 sm:p-8">
-          <h2 id="evidence-title" className="headline text-2xl sm:text-3xl">
-            How much to trust each line
-          </h2>
-          <div className="mt-4 grid gap-6 sm:grid-cols-3">
-            <div className="flex gap-3">
-              <EvidenceBadge evidence="S" className="mt-0.5 shrink-0" />
-              <p className="text-sm">
-                <span className="font-semibold">Scientific or agency.</span> Peer-reviewed papers, Michigan DNR reports and weir counts, university checklists, USGS gauges. For hatches the pile is thin: Hex degree days, Michigan caddis being date-driven, a steelhead movement model, two DNR diet studies.
-              </p>
-            </div>
-            <div className="flex gap-3">
-              <EvidenceBadge evidence="A" className="mt-0.5 shrink-0" />
-              <p className="text-sm">
-                <span className="font-semibold">Angler consensus.</span> Fly shop hatch charts, guides, magazines. Most Michigan-specific dates rest here. We say so and don&apos;t dress it up.
-              </p>
-            </div>
-            <div className="flex gap-3">
-              <EvidenceBadge evidence="I" className="mt-0.5 shrink-0" />
-              <p className="text-sm">
-                <span className="font-semibold">Inferred.</span> No source spoke to Michigan, so we reasoned our way there. It is marked. Weigh it yourself.
-              </p>
-            </div>
-          </div>
-          <p className="mt-5 max-w-prose text-sm text-muted-foreground">
-            Live numbers on the board are USGS provisional readings. The calendar shifts by river region, and within a week of your date the water temperature gets the last word.{" "}
-            <Link href="/about-the-data" className="underline underline-offset-4">
-              About the data
+          <p className="mt-12">
+            <Link href="/collections/two-hearted-first-batch" className="solid-link">
+              See the whole Two Hearted box
             </Link>
-            .
           </p>
         </div>
       </section>
-    </div>
+
+      {/* Every kind of fly */}
+      <section className="kinds-band" aria-labelledby="kinds-title">
+        <div className="band">
+          <div className="band-head">
+            <h2 id="kinds-title" className="display display-lg">
+              {flies.length} patterns
+            </h2>
+            <Link href="/flies" className="arrow-link">
+              See them all
+            </Link>
+          </div>
+          <ul className="kinds">
+            {FlyCategory.options.filter((c) => flies.some((f) => f.category === c)).map((c) => (
+              <li key={c}>
+                <Link href={`/shop#${c}`}>
+                  <FlyMark category={c} />
+                  <span>{CATEGORY_LABELS[c]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* How to read the grades */}
+      <section className="py-16 sm:py-24" aria-labelledby="evidence-title">
+        <div className="band grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div>
+            <h2 id="evidence-title" className="display display-lg">
+              How much to trust each line
+            </h2>
+            <p className="mt-5 max-w-md text-muted-foreground">
+              Water temperatures are USGS provisional readings. The calendar shifts by river region, and within a week of your date the water temperature gets the last word.{" "}
+              <Link href="/about-the-data" className="underline">
+                About the data
+              </Link>
+              .
+            </p>
+          </div>
+          <dl className="trust">
+            <div>
+              <EvidenceBadge evidence="S" />
+              <dt>Scientific or agency</dt>
+              <dd>
+                Peer-reviewed papers, Michigan DNR reports and weir counts, university checklists, USGS gauges. For hatches the pile is thin: Hex degree days, Michigan caddis being date-driven, a steelhead movement model, two DNR diet studies.
+              </dd>
+            </div>
+            <div>
+              <EvidenceBadge evidence="A" />
+              <dt>Angler consensus</dt>
+              <dd>Fly shop hatch charts, guides, magazines. Most Michigan-specific dates rest here. We say so and don&apos;t dress it up.</dd>
+            </div>
+            <div>
+              <EvidenceBadge evidence="I" />
+              <dt>Inferred</dt>
+              <dd>No source spoke to Michigan, so we reasoned our way there. It is marked. Weigh it yourself.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </>
   );
-}
-
-/** The spread of river offsets in a region, against the Au Sable: one number when they agree, a range when they do not. */
-function formatOffset(offsets: number[]): string {
-  const min = Math.min(...offsets);
-  const max = Math.max(...offsets);
-  const word = (d: number) => (d > 0 ? `+${d}` : `${d}`);
-  if (min === max) return min === 0 ? "Au Sable baseline" : `${word(min)} d vs Au Sable`;
-  return `${word(min)} to ${word(max)} d vs Au Sable`;
-}
-
-/** Patch text: the river's short name; the parenthetical detail lives on the river page unless it is short enough to stitch, or names the county that tells two rivers apart. */
-function badgeName(name: string): string {
-  return name.replace(/\s*\(.*\)$/, "").replace(/ River$/, " River");
-}
-function badgeSub(name: string, region: Region): string {
-  const detail = name.match(/\((.*)\)$/)?.[1];
-  return detail && (detail.length <= 12 || /^\w+ County$/.test(detail)) ? detail : REGION_SHORT[region];
 }

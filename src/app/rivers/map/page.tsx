@@ -14,12 +14,12 @@ export default function RiverMapPage() {
   const data = buildAtlasData(STOCKED_STREAMS_META.regulationLayerEdited ? formatIsoDate(STOCKED_STREAMS_META.regulationLayerEdited) : null);
   return (
     <div className="wall">
-      <div className="relative z-[2] mx-auto w-full max-w-6xl space-y-4 px-4 pt-6 pb-16 sm:pt-8">
+      <div className="relative z-[2] mx-auto w-full max-w-7xl space-y-4 px-4 lg:px-8 pt-6 pb-16 sm:pt-8">
         <RiverAtlas
           data={data}
           intro={
             <div className="space-y-2">
-              <h1 className="headline text-3xl sm:text-4xl">River map</h1>
+              <h1 className="display display-lg">River map</h1>
               <p className="max-w-2xl text-sm text-muted-foreground">
                 Every river and stream on the site, {rivers.length} in all. Tap or click a river for its fish by month and its gear rules, or pick a fish
                 and a month to see where it runs.

@@ -60,6 +60,8 @@ export const PHOTOS_FETCHED_AT = data.fetchedAt;
 export const EXCLUDED_PHOTO_IDS = new Set<number>([
   // Fish: murky, blurred, a screenshot, a snake eating the fish, a carcass.
   462422943, 127663785, 444233624, 164248466, 283253888, 283287569, 213971265, 246748752, 569527151, 561309068,
+  // A child holding the fish.
+  109006122,
 ]);
 export const PINNED_HERO: Record<string, number> = {};
 

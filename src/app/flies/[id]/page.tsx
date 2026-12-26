@@ -51,8 +51,8 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
   for (const f of linkedForage) for (const m of f!.months) derivedMonths.add(m);
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
-      <div className="space-y-3">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-gold space-y-3">
         <p className="text-sm text-muted-foreground">
           <Link href="/flies" className="hover:underline">
             Flies
@@ -60,7 +60,7 @@ export default async function FlyPage({ params }: PageProps<"/flies/[id]">) {
           / {CATEGORY_LABELS[fly.category]}
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">{fly.name}</h1>
+          <h1 className="display display-page">{fly.name}</h1>
           <EvidenceBadge evidence={fly.evidence} />
         </div>
         {fly.origin ? <p className="text-sm text-muted-foreground">{fly.origin}</p> : null}

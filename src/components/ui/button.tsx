@@ -8,7 +8,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary font-semibold text-primary-foreground hover:bg-teal-deep",
+        default: "bg-primary font-semibold text-primary-foreground hover:bg-[color-mix(in_oklch,var(--primary),black_14%)]",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
@@ -38,7 +38,7 @@ const buttonVariants = cva(
       {
         variant: "default",
         size: ["default", "lg"],
-        class: "tracking-[0.06em] uppercase shadow-[0_8px_16px_-12px_oklch(0.2_0.045_206/0.7)] [font-stretch:112.5%]",
+        class: "font-bold",
       },
     ],
     defaultVariants: {

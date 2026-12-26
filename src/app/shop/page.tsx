@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { collections } from "@/data/collections";
 import { CATEGORY_LABELS, FlyCategory, flies } from "@/data";
+import { FlyMark } from "@/components/brand/fly-mark";
 import { FlyCard } from "@/components/fly-card";
 import { getProductsByHandles } from "@/lib/shopify/products";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,23 +21,22 @@ export const metadata: Metadata = {
 function CollectionGrid() {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold tracking-tight">Boxes by river</h2>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 className="display display-sm">Boxes by river</h2>
+      <ul className="grid gap-4">
         {collections.map((c) => (
-          <Link key={c.id} href={`/collections/${c.id}`} className="group card-link-wrap">
-            <Card className="h-full transition-colors group-hover:bg-muted/40">
-              <CardHeader>
-                <CardTitle className="text-base">{c.title}</CardTitle>
-                <CardDescription className="line-clamp-3">{c.description}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-wrap gap-1.5">
-                <Badge variant="secondary">{c.flies.length} patterns</Badge>
-                {c.status === "coming-soon" ? <Badge>Coming soon</Badge> : null}
-              </CardContent>
-            </Card>
-          </Link>
+          <li key={c.id}>
+            <Link href={`/collections/${c.id}`} className="box-panel">
+              <span className="display display-lg">{c.title}</span>
+              <span className="box-panel-words">
+                <span className="block">{c.description}</span>
+                <span className="mt-4 block font-bold">
+                  {c.flies.length} patterns{c.status === "coming-soon" ? ", coming soon" : ""}. <span className="underline">See what&apos;s in it</span>
+                </span>
+              </span>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
@@ -50,20 +49,35 @@ async function Catalog() {
   return (
     <section className="space-y-8" aria-labelledby="catalog-title">
       <div className="space-y-1">
-        <h2 id="catalog-title" className="text-xl font-semibold tracking-tight">
+        <h2 id="catalog-title" className="display display-sm">
           Every pattern, by the piece
         </h2>
         <p className="max-w-2xl text-sm text-muted-foreground">
           {flies.length} patterns, each tied to order. Prices are provisional until checkout opens. Reserving costs nothing, and we confirm by email.
         </p>
       </div>
+      <nav aria-label="Kinds of fly">
+        <ul className="fly-index">
+          {CATALOGUE_ORDER.filter((cat) => flies.some((f) => f.category === cat)).map((cat) => (
+            <li key={cat}>
+              <a href={`#${cat}`}>
+                <FlyMark category={cat} />
+                {CATEGORY_LABELS[cat]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {CATALOGUE_ORDER.map((cat) => {
         const list = flies.filter((f) => f.category === cat).sort((a, b) => b.priority - a.priority || a.name.localeCompare(b.name));
         if (!list.length) return null;
         return (
           <div key={cat} id={cat} className="scroll-mt-20 space-y-3">
-            <h3 className="text-base font-semibold">
-              {CATEGORY_LABELS[cat]} <span className="font-normal text-muted-foreground">({list.length})</span>
+            <h3 className="flex items-center gap-3 text-base font-semibold">
+              <FlyMark category={cat} className="h-9 w-auto shrink-0 text-marine" />
+              <span>
+                {CATEGORY_LABELS[cat]} <span className="font-normal text-muted-foreground">({list.length})</span>
+              </span>
             </h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((f) => (
@@ -80,9 +94,9 @@ async function Catalog() {
 export default async function ShopPage() {
   if (!isShopifyConfigured()) {
     return (
-      <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:py-12">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight">Shop</h1>
+      <div className="mx-auto w-full max-w-7xl space-y-10 px-4 lg:px-8 py-8 sm:py-12">
+        <div className="page-head page-head-gold space-y-2">
+          <h1 className="display display-page">Shop</h1>
           <p className="max-w-2xl text-muted-foreground">We tie these flies at the bench for Michigan water. You can reserve any pattern on the site now. Checkout opens with the first batch.</p>
         </div>
         <CollectionGrid />
@@ -102,9 +116,9 @@ export default async function ShopPage() {
   }
   const products = await getProducts(48);
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:py-12">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Shop</h1>
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-gold space-y-2">
+        <h1 className="display display-page">Shop</h1>
         <p className="max-w-2xl text-muted-foreground">We tie these flies at the bench for Michigan water. Sizes and colors follow the patterns in the fly finder.</p>
       </div>
       <CollectionGrid />

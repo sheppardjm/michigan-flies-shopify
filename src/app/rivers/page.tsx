@@ -19,10 +19,10 @@ export default function RiversPage() {
   const profiled = rivers.filter((r) => r.basis === "researched").length;
   const planted = rivers.length - profiled;
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:py-12">
+    <div className="mx-auto w-full max-w-7xl space-y-10 px-4 lg:px-8 py-8 sm:py-12">
       <RiverMapDefs />
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Rivers</h1>
+      <div className="page-head space-y-2">
+        <h1 className="display display-page">Rivers</h1>
         <p className="max-w-2xl text-muted-foreground">
           {rivers.length} rivers and streams, grouped by the region that sets their hatch offset. We profiled {profiled} of them by hand: fish by month, signature
           hatches, live gauges, and the gear rules from the 2026 digest. The other {planted} are every other stream the Michigan DNR has planted with brown,
@@ -37,7 +37,7 @@ export default function RiversPage() {
         <RiverAtlasInline
           intro={
             <div>
-              <h2 className="text-xl font-semibold tracking-tight">River map</h2>
+              <h2 className="display display-sm">River map</h2>
               <p className="text-sm text-muted-foreground">Click a river for its fish and its gear rules. The list is below the map.</p>
             </div>
           }
@@ -51,7 +51,7 @@ export default function RiversPage() {
         const fromRecords = list.filter((r) => r.basis === "dnr-records");
         return (
           <section key={region} id={region} className="scroll-mt-20 space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">{REGION_LABELS[region]}</h2>
+            <h2 className="display display-sm">{REGION_LABELS[region]}</h2>
             <RiverGrid rivers={byHand} first={region === ORDER[0]} />
             {fromRecords.length ? (
               <>
