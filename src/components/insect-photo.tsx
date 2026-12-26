@@ -39,6 +39,21 @@ export function InsectThumb({ photo, alt, className, sizes = "160px" }: { photo:
   );
 }
 
+/** The photo across the top of an index card. The card is one link, so the credit is plain text here and linked on the page it opens. */
+export function CardPhoto({ photo, alt, className, sizes, position }: { photo?: InatPhoto; alt: string; className?: string; sizes: string; /** CSS object-position, for an upright photo. */ position?: string }) {
+  if (!photo) return <div className={cn("aspect-[3/2] bg-muted", className)} aria-hidden />;
+  return (
+    <figure>
+      <div className={cn("relative aspect-[3/2] overflow-hidden bg-muted", className)}>
+        <Image src={photoUrl(photo, "large")} alt={alt} fill sizes={sizes} className="object-cover" style={position ? { objectPosition: position } : undefined} />
+      </div>
+      <figcaption className="px-3 sm:px-4 pt-2 text-[0.75rem] leading-snug text-muted-foreground">
+        {photo.license === "cc0" ? photo.observer : `© ${photo.observer}`} · {LICENSE_LABELS[photo.license].label}
+      </figcaption>
+    </figure>
+  );
+}
+
 /** Lightbox entries for iNaturalist photos: the large file, the alt text as the caption, the credit under it. */
 export function inatLightboxPhotos(photos: InatPhoto[], altFor: (p: InatPhoto) => string) {
   return photos.map((p) => ({
