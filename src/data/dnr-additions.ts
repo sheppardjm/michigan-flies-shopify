@@ -34,6 +34,14 @@ export const DNR_SOURCES = {
 } satisfies Record<string, z.input<typeof Source>>;
 const D = DNR_SOURCES;
 
+/** The Pentwater and its North Branch: the volunteer crossing survey, the marsh restoration design, the city's plan and the printed rules. */
+const PENTWATER = {
+  crossings: { title: "Friends of the Pentwater River Watershed: Road Stream Crossing Inventory, Summary Report", url: "https://static1.squarespace.com/static/5a662e2e29f187d466db3730/t/652d9f5c09badf208cca36b1/1697488734086/Road%2BStream%2BWatershed%2BCrossing%2BInventory.pdf", year: 2023 },
+  restoration: { title: "Coastal States Organization: Pentwater River Drowned River Mouth Habitat Restoration, 60% Basis of Design", url: "https://coastalstates.org/wp-content/uploads/2024/10/PentwaterBODReport60Percent-2023-02-28.pdf", year: 2023 },
+  hartPlan: { title: "City of Hart: 5-Year Park & Recreation Plan 2025-2029", url: "https://www.cityofhart.org/downloads/82578-city-of-hart-recreational-master-plan/download", year: 2025 },
+  digest: { title: "Michigan DNR: 2026 Michigan Fishing Regulations", url: "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf", year: 2026 },
+} satisfies Record<string, z.input<typeof Source>>;
+
 const WHITEFISH_WSR = { title: "National Wild and Scenic Rivers System: Whitefish River", url: "https://www.fws.gov/rivers/river/whitefish" };
 
 /** Dan Coppersmith's river videos. The owner vouches for him as a source on U.P. rivers. */
@@ -360,11 +368,32 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
     sources: [D.trails],
   },
   "north-branch-pentwater-river": {
+    character:
+      "The open branch of the Pentwater. It starts near Woodruff Lake in Mason County and meets the rest of the river in the marsh above Pentwater Lake. A 2023 volunteer survey found nothing blocking fish on the main stem, so a steelhead can keep going. The bottom is sand with some gravel. The DNR calls it a cold stream and has planted steelhead here every spring since 2022. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "Oceana Drive downstream to the main Pentwater",
+        regulation: "general",
+        openAllYear: true,
+        notes: "Type 4 designated trout stream. Possession season for brook trout, brown trout and Atlantic salmon: last Saturday in April to September 30. Other trout and salmon: all year. Minimum size: brook trout 7 in, brown trout 10 in, rainbow trout 10 in. Special artificial lure regulations apply Aug. 1 to Nov. 15.",
+      },
+    ],
+    notes: [
+      {
+        title: "The river and its creeks",
+        paragraphs: [
+          "Volunteers from the Friends of the Pentwater River Watershed looked at the road crossings in spring 2023. At Sippy Road the river was 12 feet wide, a foot deep and 49°F. At Monroe Road it was 30 feet wide, 5 feet deep and 48°F. Those are single readings from one spring. They don't tell you what is there today, and a road crossing is not always a legal place to get in.",
+          "They saw two steelhead spawning in Dumaw Creek at Washington Road. A small beaver dam above there cut off the upper half of the creek. They called Cedar Creek one of the nicest in the watershed. Crystal Creek runs into it, and the Crystal Valley Dam keeps fish out of the upper half of that one. Perched culverts block the upper 30% of Mud Creek and half of Watson Creek.",
+          "If you see fish on gravel, leave them alone and walk around the redds.",
+        ],
+        sources: [PENTWATER.crossings],
+      },
+    ],
     species: [
       { speciesId: "brown-trout", months: [4, 5, 6, 7, 8, 9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. The DNR planted browns here from 1979 to 2000. Months are the open season." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9], origin: "unknown", confidence: "C", notes: "On the DNR's recommended list for this river, with no months given. Run months are estimated from nearby rivers." },
     ],
-    sources: [D.recommended],
+    sources: [D.recommended, PENTWATER.crossings, PENTWATER.digest],
   },
   "ocqueoc-river": {
     species: [
@@ -380,11 +409,39 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
     sources: [D.recommended],
   },
   "pentwater-river": {
+    character:
+      "This is the river from Hart Dam down to Pentwater Lake. The dam stops every fish that comes up from Lake Michigan. The DNR plants steelhead below it and has done so every spring since 2022. It calls the water a warm transitional stream. Some maps and reports call this the South Branch. The North Branch comes in at the marsh and has no dam on its main stem, so the run splits, and not every fish ends up under the dam. We found no hatch chart for it, so the dates here are regional estimates.",
+    sections: [
+      {
+        name: "South Branch, above Hart Lake",
+        regulation: "general",
+        notes: "Above the dam, so no lake-run fish. Type 1 designated trout stream. Fishing season: last Saturday in April to September 30. Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.",
+      },
+    ],
+    notes: [
+      {
+        title: "Hart Dam",
+        paragraphs: [
+          "The dam makes electricity for the city of Hart and holds back Hart Lake, about 240 acres. A 2023 survey by the Friends of the Pentwater River Watershed says it stops all fish migration to the other 90% of the South Branch watershed. That means Russell, Chippewa, Huftile and Donaldson creeks too.",
+          "Fish can pile up below a dam. We don't know how many stop below this one, or how well they bite. We have no report from the water right under it.",
+          "We found no public fishing access listed at the dam. The city's 2025-2029 recreation plan has new access and parking for fishermen at Hydroelectric Park as a thing it wants to build. Check with the city and read the signs before you walk in. Stay away from the spillway and the powerhouse. The dam controls the flow.",
+        ],
+        sources: [PENTWATER.crossings, PENTWATER.restoration, PENTWATER.hartPlan],
+      },
+      {
+        title: "Down to the marsh",
+        paragraphs: [
+          "Lambricks Creek comes in just west of US-31. The 2023 survey called it excellent, except that the crossing at Harrison Road cuts off the upper 40%. Farther down is Big Sandy Bend, a bare bank 30 feet high that drops about 34 tons of sand a year into the river. A 2023 report drew up plans to hold it in place. We don't know if the work was done. The bend and the marsh below it are in the Pentwater State Game Area.",
+          "At Longbridge Road, where the river meets Pentwater Lake, the survey found it 130 feet wide, 8 feet deep and 51°F over sand. That was one reading in spring 2023.",
+        ],
+        sources: [PENTWATER.crossings, PENTWATER.restoration],
+      },
+    ],
     species: [
       { speciesId: "chinook", months: [9, 10], origin: "unknown", confidence: "B", notes: "In the river in October 2026, a mix of dark and fresh fish. In 2025 salmon began to enter in mid-September." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], origin: "stocked", confidence: "C", notes: "On the DNR's recommended list for both branches. It planted browns in the Pentwater channel from 1996 to 2018." },
     ],
-    sources: [D.oct14, D.sep17, D.recommended],
+    sources: [D.oct14, D.sep17, D.recommended, PENTWATER.crossings, PENTWATER.restoration, PENTWATER.hartPlan, PENTWATER.digest],
   },
   "powder-mill-creek": {
     character:

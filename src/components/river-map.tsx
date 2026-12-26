@@ -6,6 +6,9 @@ import atlasPlaces from "@/data/atlas-places.json";
 import riverLines from "@/data/river-lines.json";
 import maps from "@/data/river-maps.json";
 import type { Region } from "@/data";
+import { reachDetails } from "@/components/river-regs";
+import { REACH_CORE_WIDTH, REACH_STYLE, type MapReach } from "@/lib/reach-style";
+import { describeToday, reachToday, type RiverRegs } from "@/lib/river-regs";
 import { CARD_FRAME, PROFILE_FRAME, WIDE_FRAME, describePlace, googleMapsUrl, plateToLatLon, plateWindow, type PlaceRef, type PlateFrame, type PlateWindow } from "@/lib/river-plate";
 import { cn } from "@/lib/utils";
 
@@ -167,6 +170,8 @@ interface PlacedLabel {
   y: number;
   anchor: "start" | "end" | "middle";
   caps: boolean;
+  /** A rule type, set heavier than a town. */
+  strong?: boolean;
 }
 
 /**
@@ -212,8 +217,20 @@ function KeyMark({ kind, region }: { kind: "source" | "mouth" | "dot"; region: R
   );
 }
 
+/** A stretch in its status's color and pattern. */
+function StatusLine({ lineId, status, width }: { lineId: string; status: MapReach["status"]; width: number }) {
+  const { color, dash, core } = REACH_STYLE[status];
+  const inner = width * REACH_CORE_WIDTH;
+  return (
+    <>
+      <use href={`#${lineId}`} stroke={`var(${color})`} strokeWidth={width} strokeLinecap="butt" strokeDasharray={dash?.map((n) => n * width).join(" ")} />
+      {core ? <use href={`#${lineId}`} stroke={`var(${core.color})`} strokeWidth={inner} strokeLinecap="butt" strokeDasharray={core.dash.map((n) => n * inner).join(" ")} /> : null}
+    </>
+  );
+}
+
 /** One drawing of the plate on its sheet, laid over the photograph. `lineId` is the river's path, defined once for both sheets. */
-function PlateDrawing({ river, region, sheet, lineId, className }: { river: RiverShape; region: Region; sheet: Sheet; lineId: string; className: string }) {
+function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { river: RiverShape; region: Region; sheet: Sheet; lineId: string; reaches: MapReach[]; className: string }) {
   const { letter, mark } = sheet;
   const view = plateWindow(river.box, sheet.frame);
   const scale = sheet.w / view.w;
@@ -246,6 +263,12 @@ function PlateDrawing({ river, region, sheet, lineId, className }: { river: Rive
   };
   if (mouth) add(placeLabel(sheet, "mouth", "Ends", mouth, true, 11 * mark, taken, line));
   if (source) add(placeLabel(sheet, "source", "Begins", source, true, 11 * mark, taken, line));
+  // Numbered as in the list under the map. The page's own water is lettered first; a stretch that finds no room is still in the list.
+  const fromDot = (r: MapReach) => Math.hypot(r.mid[0] - river.dot[0], r.mid[1] - river.dot[1]);
+  for (const reach of reaches.filter((r) => !r.short && r.type !== "Lake").sort((a, b) => fromDot(a) - fromDot(b))) {
+    const label = placeLabel(sheet, reach.lineId, `${reach.n}. ${reach.type}`, toSheet(reach.mid), false, 9 * mark, taken, line);
+    if (label) labels.push({ ...label, strong: true });
+  }
   // Towns the key names come first, then the largest. The river's own list stops at the phone's window, so the wide sheet adds the state's.
   const inKey = new Set([river.near?.source?.name, river.near?.mouth?.name, river.near?.dot?.name]);
   const own = river.towns ?? [];
@@ -270,7 +293,14 @@ function PlateDrawing({ river, region, sheet, lineId, className }: { river: Rive
         {river.d ? (
           <g transform={`scale(${scale}) translate(${-view.x} ${-view.y})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
             <use href={`#${lineId}`} className="stroke-card" strokeWidth={8 * mark} />
-            <use href={`#${lineId}`} stroke="var(--marine)" strokeWidth={4 * mark} />
+            {/* With rules to show, river that has none is drawn as unknown. */}
+            {reaches.length ? <StatusLine lineId={lineId} status="check" width={4 * mark} /> : <use href={`#${lineId}`} stroke="var(--marine)" strokeWidth={4 * mark} />}
+            {reaches.map((r) => (
+              <use key={r.lineId} href={`#${r.lineId}`} className="stroke-card" strokeWidth={8 * mark} strokeLinecap="butt" />
+            ))}
+            {reaches.map((r) => (
+              <StatusLine key={r.lineId} lineId={r.lineId} status={r.status} width={4.6 * mark} />
+            ))}
           </g>
         ) : null}
         {shown.map((t) => (
@@ -289,7 +319,7 @@ function PlateDrawing({ river, region, sheet, lineId, className }: { river: Rive
               x={l.x}
               y={l.y}
               textAnchor={l.anchor}
-              style={l.caps ? { fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" } : { fontWeight: 500 }}
+              style={l.caps ? { fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" } : { fontWeight: l.strong ? 700 : 500 }}
             >
               {l.text}
             </text>
@@ -331,7 +361,7 @@ function PlateGround({ riverId }: { riverId: string }) {
  * words, so the drawing itself is hidden from screen readers. Pressing it
  * opens the live map of the same ground.
  */
-export function RiverProfilePlate({ riverId, name, region, dotLabel, className }: { riverId: string; name: string; region: Region; dotLabel: string; className?: string }) {
+export function RiverProfilePlate({ riverId, name, region, dotLabel, regs, day, className }: { riverId: string; name: string; region: Region; dotLabel: string; regs?: RiverRegs; day: Date; className?: string }) {
   const plate = RIVERS[riverId];
   if (!plate) return null;
   // The cards' line is true to about 190 meters, which shows at this size; the page has its own, true to about 20.
@@ -344,6 +374,11 @@ export function RiverProfilePlate({ riverId, name, region, dotLabel, className }
   ];
 
   const view = plateWindow(river.box, WIDE_FRAME);
+  const reaches = (regs?.reaches ?? []).map((reach, i): MapReach & { d: string } => {
+    const today = reachToday(reach, day);
+    return { lineId: `${lineId}-${i}`, n: i + 1, type: reach.type, name: reach.name, status: today.status, today: describeToday(today), details: reachDetails(reach), mid: reach.mid, short: reach.miles < 0.75, d: reach.d };
+  });
+  const mapReaches = reaches.map(({ d: _d, ...r }) => r);
 
   return (
     <figure data-slot="river-plate" className={cn("overflow-hidden rounded-md bg-card text-sm text-card-foreground ring-1 ring-foreground/10", className)}>
@@ -351,14 +386,17 @@ export function RiverProfilePlate({ riverId, name, region, dotLabel, className }
       <svg aria-hidden width="0" height="0" className="absolute">
         <defs>
           <path id={lineId} d={river.d} vectorEffect="non-scaling-stroke" />
+          {reaches.map((r) => (
+            <path key={r.lineId} id={r.lineId} d={r.d} vectorEffect="non-scaling-stroke" />
+          ))}
         </defs>
       </svg>
       <RiverPlateStage
         still={
           <>
             <PlateGround riverId={riverId} />
-            <PlateDrawing river={river} region={region} sheet={PHONE_SHEET} lineId={lineId} className="md:hidden" />
-            <PlateDrawing river={river} region={region} sheet={WIDE_SHEET} lineId={lineId} className="max-md:hidden" />
+            <PlateDrawing river={river} region={region} sheet={PHONE_SHEET} lineId={lineId} reaches={mapReaches} className="md:hidden" />
+            <PlateDrawing river={river} region={region} sheet={WIDE_SHEET} lineId={lineId} reaches={mapReaches} className="max-md:hidden" />
           </>
         }
         legend={
@@ -385,7 +423,7 @@ export function RiverProfilePlate({ riverId, name, region, dotLabel, className }
             </a>
           </Button>
         }
-        map={{ name, lineId, view, ground: { kmPerUnit: maps.kmPerUnit, origin: maps.origin }, dot: river.dot, dotColor: REGION_COLOR[region], dotLabel, ends: river.ends && { source: river.ends.source, mouth: river.ends.mouth } }}
+        map={{ name, lineId, reaches: mapReaches, view, ground: { kmPerUnit: maps.kmPerUnit, origin: maps.origin }, dot: river.dot, dotColor: REGION_COLOR[region], dotLabel, ends: river.ends && { source: river.ends.source, mouth: river.ends.mouth } }}
       />
     </figure>
   );

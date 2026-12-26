@@ -12,6 +12,7 @@ import { MonthGrid } from "@/components/month-grid";
 import { MonthPicker } from "@/components/month-picker";
 import { RiverMapDefs, RiverProfilePlate } from "@/components/river-map";
 import { InsectThumb } from "@/components/insect-photo";
+import { RiverRegsToday } from "@/components/river-regs";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { StatusBadge } from "@/components/status-badge";
@@ -24,6 +25,7 @@ import { getRiverConditions } from "@/lib/conditions";
 import { getRiverTrends } from "@/lib/river-trends";
 import { getHatchHero } from "@/lib/photos";
 import { eggMonthsOn, eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
+import { getRiverRegs, michiganDay } from "@/lib/river-regs";
 import { getRiverStocking, unmodeledStockedSpecies } from "@/lib/stocking";
 import { MONTH_NAMES, formatPeak, formatWindow, isYearRound, monthDayToDate, monthOf, toIsoDate, toUtcDay, windowMonths } from "@/lib/season";
 
@@ -44,6 +46,9 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
   if (!river) notFound();
   const today = toUtcDay(new Date());
   const currentMonth = monthOf(today);
+  // Seasons open and close by Michigan's calendar, not the server's.
+  const michiganToday = michiganDay(new Date());
+  const regs = getRiverRegs(river.id);
   const asked = Number((await searchParams).month);
   const month = Number.isInteger(asked) && asked >= 1 && asked <= 12 ? asked : currentMonth;
   const isCurrent = month === currentMonth;
@@ -114,13 +119,17 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             <LiveConditions river={river} />
           </Suspense>
         </div>
-        <RiverProfilePlate
-          riverId={river.id}
-          name={river.name}
-          region={river.region}
-          dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
-          className="lg:[grid-area:map]"
-        />
+        <div className="space-y-6 lg:[grid-area:map]">
+          <RiverProfilePlate
+            riverId={river.id}
+            name={river.name}
+            region={river.region}
+            dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
+            regs={regs}
+            day={michiganToday}
+          />
+          {regs ? <RiverRegsToday regs={regs} day={michiganToday} /> : null}
+        </div>
         <div className="space-y-8 lg:[grid-area:body]">
           {river.story ? <RiverNoteSection note={river.story} /> : null}
 
