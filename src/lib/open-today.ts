@@ -1,5 +1,5 @@
 import maps from "@/data/river-maps.json";
-import { RIVER_REGS, getRiverRegs, reachToday, type ReachStatus } from "@/lib/river-regs";
+import { RIVER_REGS, getRiverRegs, reachToday, type ReachStatus, type RiverRegs } from "@/lib/river-regs";
 
 /**
  * Today's rules for the whole state at once: every stretch on the river pages,
@@ -30,6 +30,24 @@ export function riverToday(riverId: string, day: Date): RiverToday {
   // Lakes on the line have rules of their own, which this data does not carry.
   const reaches = getRiverRegs(riverId)?.reaches.filter((r) => r.type !== "Lake") ?? [];
   return riverWord(reaches.map((r) => reachToday(r, day).status));
+}
+
+/** How many of a river's stretches can be fished, in words. Stretches nobody could read are counted apart, never as open or closed. */
+export function verdictWords(statuses: ReachStatus[], unread: boolean): string {
+  const total = statuses.length;
+  const fishable = statuses.filter((s) => s === "open" || s === "release").length;
+  const unknown = statuses.filter((s) => s === "check").length;
+  if (!total || unknown === total) return "Check the DNR guide";
+  const rest = unread || unknown ? ". Check the DNR guide for the part we could not read" : "";
+  const known = total - unknown;
+  if (known === 1 && total === 1) return `${fishable ? "Open" : "Closed"}${rest}`;
+  if (fishable === total) return `Open on ${total === 2 ? "both" : `all ${total}`} stretches${rest}`;
+  if (!fishable) return known === total ? `Closed on ${total === 2 ? "both" : `all ${total}`} stretches${rest}` : `Closed on ${known} of ${total} stretches${rest}`;
+  return `Open on ${fishable} of ${total} stretches${rest}`;
+}
+
+export function stretchVerdict(regs: RiverRegs, day: Date): string {
+  return verdictWords(regs.reaches.filter((r) => r.type !== "Lake").map((r) => reachToday(r, day).status), !!regs.bareMiles);
 }
 
 type Point = [number, number];

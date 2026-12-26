@@ -1,5 +1,5 @@
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { RiverSection } from "@/components/river-section";
 import { RowTable } from "@/components/row-table";
 import { FEATURED_DNR_SPECIES, STOCKING_FETCHED_AT, STOCKING_SOURCE, cmToInches, recentYears, speciesLabel, type RiverStocking } from "@/lib/stocking";
 
@@ -15,12 +15,9 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
   const fetched = STOCKING_FETCHED_AT.slice(0, 10);
   if (!stocking || stocking.waters.length === 0) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">DNR stocking</CardTitle>
-          <CardDescription>No Michigan DNR stocking record is mapped to this water; treat the fish here as wild.</CardDescription>
-        </CardHeader>
-      </Card>
+      <RiverSection id="stocking" title="DNR stocking">
+        <p className="max-w-prose">No Michigan DNR stocking record is mapped to this water; treat the fish here as wild.</p>
+      </RiverSection>
     );
   }
   const years = recentYears(stocking, 6);
@@ -33,10 +30,11 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
   const latestPlants = stocking.recentEvents.slice(0, 8);
 
   return (
-    <section className="space-y-3">
-      <div className="space-y-1">
-        <h2 className="display display-sm">DNR stocking</h2>
-        <p className="text-sm text-muted-foreground">
+    <RiverSection
+      id="stocking"
+      title="DNR stocking"
+      lead={
+        <p>
           Michigan DNR Fish Stocking Database records since 1979 for {stocking.waters.map((w) => w.name).join(", ")}
           {stocking.waters.some((w) => w.counties?.length) ? ` (${[...new Set(stocking.waters.flatMap((w) => w.counties ?? []))].join(", ")} County)` : ""}.{" "}
           {fmt.format(stocking.totalEvents)} plants on record. Snapshot {fetched}. DNR &ldquo;rainbow trout&rdquo; of Michigan or Skamania strain are
@@ -46,8 +44,8 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
           </a>
           .
         </p>
-      </div>
-
+      }
+    >
       {active.length ? (
         <RowTable
           titleLabel="Species"
@@ -100,11 +98,7 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
           })}
         />
       ) : (
-        <Card>
-          <CardContent className="py-6 text-sm text-muted-foreground">
-            Nothing stocked in the last five years. The fish in this water are wild, or they dropped down from stocked reaches upstream.
-          </CardContent>
-        </Card>
+        <p className="max-w-prose">Nothing stocked in the last five years. The fish in this water are wild, or they dropped down from stocked reaches upstream.</p>
       )}
 
       {historical.length ? (
@@ -158,7 +152,7 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
           </ul>
         </details>
       ) : null}
-    </section>
+    </RiverSection>
   );
 }
 

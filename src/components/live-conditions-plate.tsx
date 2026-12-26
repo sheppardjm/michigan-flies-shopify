@@ -62,12 +62,12 @@ function Reading({
       <dt className="plate-label">{label}</dt>
       <dd className="mt-2">
         {value !== null ? (
-          <span className="live text-[1.75rem] leading-none">
+          <span className="live water-reading">
             {value}
-            <span className="ml-1 text-[0.8125rem] text-cream-dim">{unit}</span>
+            <span className="ml-2 text-base text-cream-dim">{unit}</span>
           </span>
         ) : (
-          <span className="font-mono text-[1.75rem] leading-none text-cream-dim" aria-label="No reading">
+          <span className="water-reading font-mono text-cream-dim" aria-label="No reading">
             —
           </span>
         )}
@@ -122,9 +122,9 @@ export function LiveConditionsPlate({ conditions, river }: { conditions: RiverCo
   const shared = Boolean(waterTempSource && flowGauge && waterSource.href === flowSource.href && waterSource.when === flowSource.when);
 
   return (
-    <section className="@container plate p-6 sm:p-7" aria-labelledby="live-title">
+    <section className="@container plate" aria-labelledby="live-title">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 id="live-title" className="plate-title text-xl">
+        <h2 id="live-title" className="display display-lg">
           Live conditions
         </h2>
         <time dateTime={dayKey(now)} className="live text-[0.8125rem]">
@@ -136,9 +136,9 @@ export function LiveConditionsPlate({ conditions, river }: { conditions: RiverCo
           })}
         </time>
       </div>
-      <hr className="plate-rule my-4" />
+      <hr className="plate-rule my-6" />
 
-      <div className="grid gap-y-4 @2xl:grid-cols-2 @2xl:gap-x-10">
+      <div className="grid gap-y-4 @2xl:grid-cols-2 @2xl:gap-x-16">
         {gauged ? (
           <div>
             <dl className="grid grid-cols-2 gap-x-5">
@@ -179,7 +179,7 @@ export function LiveConditionsPlate({ conditions, river }: { conditions: RiverCo
                   {gdd?.observedThrough ? shortDay(gdd.observedThrough) : "Observed"}
                 </th>
                 {GDD_BASES_F.map((base) => (
-                  <td key={base} className="text-right font-mono text-[1.0625rem] leading-snug">
+                  <td key={base} className="text-right font-mono text-xl leading-snug">
                     {gdd ? Math.round(gdd.current[base]).toLocaleString("en-US") : "—"}
                   </td>
                 ))}
@@ -204,7 +204,7 @@ export function LiveConditionsPlate({ conditions, river }: { conditions: RiverCo
 
       {gauges.length > 1 ? (
         <>
-          <hr className="plate-rule my-4" />
+          <hr className="plate-rule my-6" />
           <p className="plate-label">Gauges on this river</p>
           <ul className="mt-2.5 grid gap-x-8 gap-y-2.5 @2xl:grid-cols-2">
             {gauges.map((g) => {
@@ -230,7 +230,7 @@ export function LiveConditionsPlate({ conditions, river }: { conditions: RiverCo
         </>
       ) : null}
 
-      <hr className="plate-rule my-4" />
+      <hr className="plate-rule my-6" />
       <p className="text-pretty text-[0.75rem] leading-relaxed text-cream-dim">
         Water and flow from USGS gauges; air degree days from gridMET at the river centroid, with the NWS forecast. Provisional data.
       </p>
@@ -252,11 +252,11 @@ export function LiveConditionsPlate({ conditions, river }: { conditions: RiverCo
 export function LiveConditionsPlateSkeleton() {
   const bar = "rounded-sm bg-cream/10 motion-safe:animate-pulse";
   return (
-    <section className="plate p-6 sm:p-7" aria-busy="true" aria-labelledby="live-title-loading">
-      <h2 id="live-title-loading" className="plate-title text-xl">
+    <section className="plate" aria-busy="true" aria-labelledby="live-title-loading">
+      <h2 id="live-title-loading" className="display display-lg">
         Live conditions
       </h2>
-      <hr className="plate-rule my-4" />
+      <hr className="plate-rule my-6" />
       <div className="grid grid-cols-2 gap-x-5">
         {[0, 1].map((i) => (
           <div key={i} className="space-y-2">
@@ -266,14 +266,14 @@ export function LiveConditionsPlateSkeleton() {
           </div>
         ))}
       </div>
-      <hr className="plate-rule my-4" />
+      <hr className="plate-rule my-6" />
       <div className={`${bar} h-3 w-40`} />
       <div className="mt-3 grid grid-cols-3 gap-x-4">
         {[0, 1, 2].map((i) => (
           <div key={i} className={`${bar} h-5`} />
         ))}
       </div>
-      <hr className="plate-rule my-4" />
+      <hr className="plate-rule my-6" />
       <div className={`${bar} h-3 w-full`} />
     </section>
   );

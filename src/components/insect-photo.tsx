@@ -17,7 +17,7 @@ export function PhotoCredit({ photo, className }: { photo: InatPhoto; className?
       <a href={photo.observationUrl} target="_blank" rel="noreferrer" className="underline-offset-2 hover:underline">
         iNaturalist
       </a>
-      {photo.place ? ` · ${shortPlace(photo.place)}` : ""}
+      {photo.place && shortPlace(photo.place) ? ` · ${shortPlace(photo.place)}` : ""}
       {photo.observedOn ? ` · ${photo.observedOn.slice(0, 4)}` : ""}
     </p>
   );

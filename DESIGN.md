@@ -93,3 +93,7 @@ One authored moment: the river draws itself across the hero on load. Hatch rows 
 - Don't grade, tint or wash the photographs.
 - Don't put gold text on white or white text on gold.
 - Don't bring back rows of identical river tiles.
+
+## River pages
+
+A river page is fields in the order an angler asks: marine names the river and says how many stretches are open, the map runs edge to edge under it, gold lists every stretch with today's rule, teal carries the live readings, and a marine band with the month picker opens the year. Between fields, `RiverSection` puts the title and lead in a 17rem left column and the table or prose in the wide one. Stretch numbers match the map. Unread stretches are never counted as open or closed.

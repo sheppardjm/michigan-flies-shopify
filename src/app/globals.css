@@ -1648,6 +1648,9 @@ a:focus-visible > .map-dot {
   font-size: 1.75rem;
   line-height: 0.95;
 }
+.display-md {
+  font-size: clamp(2rem, 3vw, 2.625rem);
+}
 .display-xs {
   font-size: 1.4rem;
   line-height: 1;
@@ -2435,4 +2438,220 @@ a:focus-visible > .map-dot {
 .prose > ul {
   display: grid;
   gap: 0.6rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* A river's page: map, today's rules, the water, then the year         */
+/* ------------------------------------------------------------------ */
+
+/* The map runs edge to edge. Past the width its photograph holds, marine takes the sides. */
+.river-plate > div:first-of-type {
+  max-width: 130rem;
+  margin-inline: auto;
+}
+.river-plate {
+  position: relative;
+  margin-top: -1px;
+  background: linear-gradient(var(--marine), var(--marine));
+}
+.river-plate figcaption {
+  position: relative;
+  isolation: isolate;
+}
+.river-plate figcaption::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(50% - 50vw);
+  background: var(--card);
+}
+.river-plate > p {
+  background: var(--card);
+}
+
+.rules-band {
+  padding-block: 3.5rem;
+  background: var(--gold);
+  color: var(--ink);
+}
+.rules-band :focus-visible {
+  outline-color: var(--ink);
+}
+.rules-band h2,
+.river-section h2 {
+  scroll-margin-top: 6rem;
+}
+.rules-grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.rules-head {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  max-width: 34rem;
+}
+.rules-list > li {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding-block: 1.1rem;
+  border-top: 2px solid var(--ink);
+}
+.rules-list > li:last-child {
+  border-bottom: 2px solid var(--ink);
+}
+.rules-list > li > :nth-child(3) {
+  grid-column: 2;
+}
+.rules-n {
+  font-size: 2.25rem;
+  line-height: 0.85;
+}
+@media (min-width: 40rem) {
+  .rules-list > li {
+    grid-template-columns: 2.75rem minmax(0, 6fr) minmax(0, 7fr);
+    gap: 0.75rem 1.5rem;
+  }
+  .rules-list > li > :nth-child(3) {
+    grid-column: auto;
+  }
+}
+@media (min-width: 64rem) {
+  .rules-band {
+    padding-block: 5.5rem;
+  }
+  .rules-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 5rem;
+  }
+  /* A long river's list scrolls past the verdict. */
+  .rules-head {
+    position: sticky;
+    top: 6.5rem;
+    align-self: start;
+  }
+}
+
+.water-band {
+  padding-block: 3.5rem;
+  background: var(--teal);
+}
+.water-band .plate {
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.water-reading {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 64rem) {
+  .water-band {
+    padding-block: 5rem;
+  }
+}
+
+.river-sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4rem;
+  padding-block: 4rem;
+}
+.river-sections:empty {
+  display: none;
+}
+.river-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.river-section-head {
+  display: grid;
+  gap: 0.9rem;
+  align-content: start;
+}
+.river-section-lead,
+.river-section-lead p {
+  max-width: 42rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+@media (min-width: 64rem) {
+  .river-sections {
+    gap: 6rem;
+    padding-block: 6rem;
+  }
+  .river-section {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+.trend-gauges {
+  display: grid;
+  gap: 2.5rem;
+}
+@media (min-width: 48rem) {
+  .trend-gauges {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  }
+}
+
+.month-band {
+  padding-block: 3rem;
+  background: var(--marine);
+  color: var(--cream);
+}
+.month-band :focus-visible {
+  outline-color: var(--gold);
+}
+.month-picker a {
+  height: 3rem;
+  border-color: oklch(0.943 0.049 83.4 / 0.45);
+}
+.month-picker a:hover {
+  background: var(--marine-deep);
+}
+.month-picker a > span {
+  background: var(--gold);
+}
+.month-picker a[aria-current] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+.month-picker a[aria-current] > span {
+  background: var(--ink);
+}
+
+.signature-hatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1rem;
+}
+.signature-hatches > li {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+.signature-hatch {
+  display: grid;
+  gap: 1rem;
+}
+.signature-hatch:hover h3 {
+  text-decoration: underline 3px;
+  text-underline-offset: 0.15em;
+}
+@media (min-width: 40rem) {
+  .signature-hatches {
+    gap: 2.5rem 1.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .signature-hatches {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
