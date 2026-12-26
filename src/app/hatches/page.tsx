@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { EvidenceBadge } from "@/components/evidence-badge";
 import { MonthGrid } from "@/components/month-grid";
-import { InsectThumb } from "@/components/insect-photo";
+import { CardPhoto } from "@/components/insect-photo";
 import { InsectOrder, hatches } from "@/data";
 import { getHatchHero } from "@/lib/photos";
 import { formatWindow, windowMonths } from "@/lib/season";
@@ -24,9 +24,9 @@ const ORDER_LABELS: Record<InsectOrder, string> = {
 
 export default function HatchesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:py-12">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Hatches</h1>
+    <div className="mx-auto w-full max-w-7xl space-y-10 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-teal space-y-2">
+        <h1 className="display display-page">Hatches</h1>
         <p className="max-w-2xl text-muted-foreground">
           {hatches.length} insects that matter on Michigan rivers. The windows here are the Au Sable baseline. The calendar and river pages shift them for your water.
         </p>
@@ -36,27 +36,25 @@ export default function HatchesPage() {
         if (!list.length) return null;
         return (
           <section key={order} className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">{ORDER_LABELS[order]}</h2>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 className="display display-sm">{ORDER_LABELS[order]}</h2>
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {list.map((h) => {
                 const hero = getHatchHero(h.id);
                 return (
                 <Link key={h.id} href={`/hatches/${h.id}`} className="group card-link-wrap">
-                  <Card className="h-full transition-colors group-hover:bg-muted/40">
+                  <Card className="h-full pt-0 max-sm:[--card-spacing:--spacing(3)] transition-colors group-hover:bg-muted/40">
+                    <CardPhoto photo={hero ?? undefined} alt="" sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 48vw" />
                     <CardHeader>
-                      <div className="flex items-start gap-3">
-                        {hero ? <InsectThumb photo={hero} alt={h.commonName} className="size-16 shrink-0" sizes="64px" /> : <div className="size-16 shrink-0 rounded-lg bg-muted" aria-hidden />}
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <CardTitle className="text-base">{h.commonName}</CardTitle>
-                            <EvidenceBadge evidence={h.evidence} />
-                          </div>
-                          <CardDescription className="line-clamp-2 italic">{h.scientificName}</CardDescription>
-                        </div>
+                      <div className="flex items-start justify-between gap-2">
+                        <CardTitle className="display display-xs">{h.commonName}</CardTitle>
+                        <EvidenceBadge evidence={h.evidence} />
                       </div>
+                      <CardDescription className="line-clamp-2 italic">{h.scientificName}</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-2">
-                      <MonthGrid active={windowMonths(h.window)} compact />
+                      <div className="max-sm:hidden">
+                        <MonthGrid active={windowMonths(h.window)} compact />
+                      </div>
                       <div className="flex flex-wrap gap-1 text-xs">
                         <Badge variant="outline" className="font-mono">
                           {formatWindow(h.window)}

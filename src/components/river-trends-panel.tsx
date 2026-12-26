@@ -1,4 +1,4 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { RiverSection } from "@/components/river-section";
 import { TrendChart } from "@/components/trend-chart";
 import { STEADY_BAND, TREND_DAYS, type GaugeTrend, type RiverTrends, type SeriesView } from "@/lib/river-trends";
 
@@ -126,18 +126,23 @@ function GaugeBlock({ gauge }: { gauge: GaugeTrend }) {
 export function RiverTrendsPanel({ trends }: { trends: RiverTrends }) {
   const provisional = trends.gauges.some((g) => g.flow?.provisional || g.temp?.provisional);
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">The last {TREND_DAYS} days</CardTitle>
-        <CardDescription>
+    <RiverSection
+      id="last-30-days"
+      title={`The last ${TREND_DAYS} days`}
+      lead={
+        <p>
           Daily means from USGS gauges, {longDate(trends.start)} to {longDate(trends.through)}
           {provisional ? ". Provisional: USGS may still revise them." : "."}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {trends.gauges.map((g) => (
-          <GaugeBlock key={`${g.relation}-${g.siteId}`} gauge={g} />
-        ))}
+        </p>
+      }
+    >
+        {trends.gauges.length ? (
+          <div className="trend-gauges">
+            {trends.gauges.map((g) => (
+              <GaugeBlock key={`${g.relation}-${g.siteId}`} gauge={g} />
+            ))}
+          </div>
+        ) : null}
         {trends.quiet.map((g) => (
           <p key={g.siteId} className="text-pretty text-sm leading-relaxed text-muted-foreground">
             <a href={g.url} target="_blank" rel="noreferrer" className="font-medium text-foreground underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
@@ -148,12 +153,11 @@ export function RiverTrendsPanel({ trends }: { trends: RiverTrends }) {
         ))}
         {trends.errors.length ? <p className="text-xs text-muted-foreground">{trends.errors.join(" ")}</p> : null}
         {trends.gauges.length ? (
-          <p className="border-t border-ink/10 pt-3 text-pretty text-xs leading-relaxed text-muted-foreground">
+          <p className="max-w-prose text-pretty text-xs leading-relaxed text-muted-foreground">
           Rising or falling means flow changed by {STEADY_BAND.flowPct}% or more, or water by {STEADY_BAND.tempF} °F or more, over three days; less reads as
           steady. That is our own reading rule, not a USGS category. Today&apos;s running value is left off until the day is over.
           </p>
         ) : null}
-      </CardContent>
-    </Card>
+    </RiverSection>
   );
 }

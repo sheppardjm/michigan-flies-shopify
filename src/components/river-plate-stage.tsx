@@ -58,7 +58,7 @@ export function RiverPlateStage({
           />
         ) : null}
       </div>
-      <figcaption className="flex flex-col gap-3 border-t border-ink/15 px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-5">
+      <figcaption className="band flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
         {legend}
         <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
           <Button ref={button} type="button" onClick={toggle} aria-busy={phase === "opening"}>
@@ -68,7 +68,7 @@ export function RiverPlateStage({
           {link}
         </div>
       </figcaption>
-      <p role="status" className={phase === "failed" ? "px-4 pb-3 text-sm lg:px-5" : "sr-only"}>
+      <p role="status" className={phase === "failed" ? "band pb-3 text-sm" : "sr-only"}>
         {phase === "failed" ? "The map didn’t load. Try again, or open the spot in Google Maps." : phase === "open" ? "The map is open." : ""}
       </p>
     </>

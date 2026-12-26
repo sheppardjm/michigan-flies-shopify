@@ -23,8 +23,8 @@ export interface CounterOption<T extends string> {
 }
 
 /**
- * The fly finder's key card: river, date, fish, setup, one button.
- * Submits into the existing results page. Fish is multi-select.
+ * The fly finder in the home page's hero: a river, a date and a button. Fish and
+ * setup start at "whatever's biting" and "any setup" and open underneath.
  */
 export function CounterCard({
   rivers,
@@ -32,21 +32,18 @@ export function CounterCard({
   techniques,
   regionLabels,
   today,
-  children,
 }: {
   rivers: CounterRiver[];
   species: CounterOption<SpeciesId>[];
   techniques: CounterOption<Technique>[];
   regionLabels: Record<Region, string>;
   today: string;
-  /** Optional key rendered at the foot of the card, below the button. */
-  children?: React.ReactNode;
 }) {
   const router = useRouter();
   const [riverId, setRiverId] = useState("");
   const [date, setDate] = useState(today);
-  const [fish, setFish] = useState<string[]>([]);
-  const [setup, setSetup] = useState<string[]>([]);
+  const [fish, setFish] = useState<string[]>([ANY_FISH]);
+  const [setup, setSetup] = useState<string[]>([OTHER_SETUP]);
 
   const byRegion = useMemo(() => {
     const order: Region[] = ["southeast-lp", "southwest-lp", "northeast-lp", "northwest-lp", "upper-peninsula"];
@@ -54,14 +51,12 @@ export function CounterCard({
   }, [rivers]);
   const river = rivers.find((r) => r.id === riverId);
   const here = new Set(river?.speciesIds ?? []);
-  const ready = Boolean(riverId) && /^\d{4}-\d{2}-\d{2}$/.test(date) && fish.length > 0 && setup.length > 0;
+  const ready = Boolean(riverId) && /^\d{4}-\d{2}-\d{2}$/.test(date);
   // The button stays live; pressing it early names what is missing and moves to the first gap.
   const [tried, setTried] = useState(false);
   const missing = [
     !riverId && { label: "a river", focus: "#counter-river" },
     !/^\d{4}-\d{2}-\d{2}$/.test(date) && { label: "a date", focus: "#counter-date" },
-    !fish.length && { label: "the fish", focus: "#counter-fish button" },
-    !setup.length && { label: "your setup", focus: "#counter-setup button" },
   ].filter((m): m is { label: string; focus: string } => Boolean(m));
 
   function submit(e: React.FormEvent) {
@@ -75,18 +70,15 @@ export function CounterCard({
     router.push(`/quiz/results?${params}`);
   }
 
-  return (
-    <form onSubmit={submit} className="key-card flex h-full flex-col justify-between p-5 sm:p-8" aria-labelledby="counter-title">
-      <h2 id="counter-title" className="headline text-[1.6rem] sm:text-[2rem]">
-        What should be on the end of my line?
-      </h2>
-      <p className="mt-2.5 max-w-prose text-[0.9375rem] text-muted-foreground">Four questions. You get a ranked box for that river on that date, and the reasons. The fish may see it differently.</p>
+  const fishWords = fish.includes(ANY_FISH) || !fish.length ? "whatever's biting" : listWords(species.filter((x) => fish.includes(x.id)).map((x) => x.label.toLowerCase()));
+  const setupLabels = techniques.filter((t) => setup.includes(t.id)).map((t) => t.label.toLowerCase());
+  const setupWords = setupLabels.length ? listWords(setupLabels) : "any setup";
 
-      <div className="mt-6 grid gap-5">
-        <div className="grid gap-1.5">
-          <label htmlFor="counter-river" className="field-label">
-            River
-          </label>
+  return (
+    <form onSubmit={submit} className="finder" aria-label="Fly finder">
+      <div className="finder-row">
+        <div className="finder-field">
+          <label htmlFor="counter-river">River</label>
           <SearchSelect
             id="counter-river"
             value={riverId}
@@ -94,96 +86,85 @@ export function CounterCard({
             placeholder="Choose a river"
             searchLabel="Type a river"
             emptyText="No river by that name."
-            className="h-11 bg-card"
+            className="h-13 border-0 bg-card text-base text-ink"
             options={byRegion.flatMap(([region, list]) => list.map((r) => ({ value: r.id, label: r.name, group: regionLabels[region] })))}
           />
         </div>
-        <div className="grid gap-1.5 sm:max-w-xs">
-          <label htmlFor="counter-date" className="field-label">
-            Date
-          </label>
-          <Input id="counter-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-11 bg-card font-mono" />
+        <div className="finder-field">
+          <label htmlFor="counter-date">Date</label>
+          <Input id="counter-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} className="h-13 border-0 bg-card font-mono text-ink" />
         </div>
-      </div>
-
-      <fieldset className="mt-5">
-        <legend className="field-label">Fish</legend>
-        <ToggleGroup
-          id="counter-fish"
-          type="multiple"
-          value={fish}
-          onValueChange={(next) => {
-            // "Whatever" stands alone: choosing it clears the fish, choosing a fish clears it.
-            const addedAny = next.includes(ANY_FISH) && !fish.includes(ANY_FISH);
-            setFish(addedAny ? [ANY_FISH] : next.filter((v) => v !== ANY_FISH));
-          }}
-          className="mt-1.5 flex flex-wrap justify-start gap-1.5"
-          aria-label="Target fish"
-        >
-          <ToggleGroupItem
-            value={ANY_FISH}
-            variant="outline"
-            size="sm"
-            className="h-9 rounded-full border-input bg-card px-3.5 text-[0.875rem] font-medium hover:border-teal hover:bg-wash data-[state=on]:border-teal data-[state=on]:bg-teal data-[state=on]:text-cream data-[state=on]:hover:bg-teal-deep"
-            title="Every fish documented in the river on that date"
-          >
-            Whatever&apos;s biting
-          </ToggleGroupItem>
-          {species.map((s) => {
-            const present = !river || here.has(s.id);
-            return (
-              <ToggleGroupItem
-                key={s.id}
-                value={s.id}
-                variant="outline"
-                size="sm"
-                className={cn(
-                  "h-9 rounded-full border-input bg-card px-3.5 text-[0.875rem] font-medium hover:border-teal hover:bg-wash data-[state=on]:border-teal data-[state=on]:bg-teal data-[state=on]:text-cream data-[state=on]:hover:bg-teal-deep",
-                  !present && "opacity-45",
-                )}
-                title={present ? undefined : `Not documented in the ${river?.name}`}
-              >
-                {s.label}
-              </ToggleGroupItem>
-            );
-          })}
-        </ToggleGroup>
-      </fieldset>
-
-      <fieldset className="mt-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <legend className="field-label">Setup</legend>
-          <Link href="/faq#setups" className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground">
-            What do these mean?
-          </Link>
-        </div>
-        <ToggleGroup id="counter-setup" type="multiple" value={setup} onValueChange={setSetup} className="mt-1.5 flex flex-wrap justify-start gap-1.5" aria-label="How you're rigged; pick every rig you're carrying">
-          {[...techniques.map((t) => ({ id: t.id as string, label: t.label })), { id: OTHER_SETUP, label: "Other" }].map((t) => (
-            <ToggleGroupItem
-              key={t.id}
-              value={t.id}
-              variant="outline"
-              size="sm"
-              className="h-9 rounded-full border-input bg-card px-3.5 text-[0.875rem] font-medium hover:border-teal hover:bg-wash data-[state=on]:border-teal data-[state=on]:bg-teal data-[state=on]:text-cream data-[state=on]:hover:bg-teal-deep"
-              title={t.id === OTHER_SETUP ? "Something not listed; ranks by timing alone" : undefined}
-            >
-              {t.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-        <p className="mt-1.5 text-xs text-muted-foreground">Pick every rig you&apos;re carrying. &ldquo;Other&rdquo; ranks by timing alone.</p>
-      </fieldset>
-
-      <div className="mt-5 flex flex-wrap items-center justify-end gap-x-4 gap-y-2">
-        <p role="status" className="text-sm font-medium text-destructive">
-          {tried && missing.length ? `Still needed: ${listWords(missing.map((m) => m.label))}.` : null}
-        </p>
-        <button type="submit" className="key-submit inline-flex items-center justify-center gap-2.5">
+        <button type="submit" className="finder-submit">
           Find my flies
-          <ArrowRight className="size-4" aria-hidden />
+          <ArrowRight className="size-5" aria-hidden />
         </button>
       </div>
-      {children ? <div className="pt-7">{children}</div> : null}
+      <p role="status" className="finder-missing">
+        {tried && missing.length ? `Still needed: ${listWords(missing.map((m) => m.label))}.` : null}
+      </p>
+
+      <details className="finder-more">
+        <summary>
+          <span>
+            For {fishWords}, {setupWords}.
+          </span>{" "}
+          <span className="finder-change">Change</span>
+        </summary>
+        <fieldset>
+          <legend>Fish</legend>
+          <ToggleGroup
+            type="multiple"
+            value={fish}
+            onValueChange={(next) => {
+              // "Whatever" stands alone: choosing it clears the fish, choosing a fish clears it, and clearing the fish brings it back.
+              const addedAny = next.includes(ANY_FISH) && !fish.includes(ANY_FISH);
+              const named = next.filter((v) => v !== ANY_FISH);
+              setFish(addedAny || !named.length ? [ANY_FISH] : named);
+            }}
+            className="finder-chips"
+            aria-label="Target fish"
+          >
+            <ToggleGroupItem value={ANY_FISH} className="finder-chip" title="Every fish documented in the river on that date">
+              Whatever&apos;s biting
+            </ToggleGroupItem>
+            {species.map((s) => {
+              const present = !river || here.has(s.id);
+              return (
+                <ToggleGroupItem key={s.id} value={s.id} className={cn("finder-chip", !present && "finder-chip-absent")} title={present ? undefined : `Not documented in the ${river?.name}`}>
+                  {s.label}
+                </ToggleGroupItem>
+              );
+            })}
+          </ToggleGroup>
+        </fieldset>
+        <fieldset>
+          <legend>Setup</legend>
+          <ToggleGroup
+            type="multiple"
+            value={setup}
+            onValueChange={(next) => {
+              const addedOther = next.includes(OTHER_SETUP) && !setup.includes(OTHER_SETUP);
+              const named = next.filter((v) => v !== OTHER_SETUP);
+              setSetup(addedOther || !named.length ? [OTHER_SETUP] : named);
+            }}
+            className="finder-chips"
+            aria-label="How you're rigged; pick every rig you're carrying"
+          >
+            <ToggleGroupItem value={OTHER_SETUP} className="finder-chip" title="Ranks by timing alone">
+              Any setup
+            </ToggleGroupItem>
+            {techniques.map((t) => (
+              <ToggleGroupItem key={t.id} value={t.id} className="finder-chip">
+                {t.label}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+          <p className="finder-note">
+            Pick every rig you&apos;re carrying. &ldquo;Any setup&rdquo; ranks by timing alone.{" "}
+            <Link href="/faq#setups">What do these mean?</Link>
+          </p>
+        </fieldset>
+      </details>
     </form>
   );
 }

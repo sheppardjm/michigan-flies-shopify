@@ -40,8 +40,8 @@ export default async function QuizPage({ searchParams }: PageProps<"/quiz">) {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-8 sm:py-12">
-      <div className="mb-8 space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Find your flies</h1>
+      <div className="page-head mb-10 space-y-2">
+        <h1 className="display display-page">Find your flies</h1>
         <p className="text-muted-foreground">
           Where, when, what fish, and how you are rigged. We check that against hatch windows, egg drops, and forage for the river, then tighten it with live water temperature and degree days. After that it is between you and the fish.
         </p>

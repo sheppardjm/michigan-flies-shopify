@@ -393,13 +393,13 @@ const QUESTIONS: { q: string; a: React.ReactNode }[] = [
 export default function FaqPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-12 px-4 py-8 sm:py-12">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">FAQ and glossary</h1>
+      <div className="page-head space-y-2">
+        <h1 className="display display-page">FAQ and glossary</h1>
         <p className="max-w-2xl text-muted-foreground">How the site works, and what the words mean. Every fly fisherman had to ask once.</p>
       </div>
 
       <section aria-labelledby="questions" className="space-y-5">
-        <h2 id="questions" className="text-2xl font-semibold tracking-tight">
+        <h2 id="questions" className="display display-sm">
           Questions
         </h2>
         {QUESTIONS.map(({ q, a }) => (
@@ -412,7 +412,7 @@ export default function FaqPage() {
 
       <section aria-labelledby="glossary" className="space-y-8">
         <div className="space-y-3">
-          <h2 id="glossary" className="text-2xl font-semibold tracking-tight">
+          <h2 id="glossary" className="display display-sm">
             Glossary
           </h2>
           <nav aria-label="Glossary sections" className="flex flex-wrap gap-2">

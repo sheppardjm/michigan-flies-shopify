@@ -54,7 +54,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
   const naturals = fly ? fly.hatchIds.map((id) => hatchById.get(id)).filter((h): h is NonNullable<typeof h> => Boolean(h)) : [];
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <div className="space-y-2">
           {hero ? (
@@ -102,7 +102,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
             ) : null}
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="wordmark text-[1.9rem] leading-[1.05] sm:text-[2.4rem]">{product?.title ?? fly!.name}</h1>
+            <h1 className="display display-lg">{product?.title ?? fly!.name}</h1>
             {fly ? <EvidenceBadge evidence={fly.evidence} /> : null}
           </div>
           {fly ? (

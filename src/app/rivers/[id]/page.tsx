@@ -4,15 +4,15 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { LiveConditionsPlate, LiveConditionsPlateSkeleton } from "@/components/live-conditions-plate";
 import { RiverTrendsPanel } from "@/components/river-trends-panel";
 import { MonthGrid } from "@/components/month-grid";
 import { MonthPicker } from "@/components/month-picker";
 import { RiverMapDefs, RiverProfilePlate } from "@/components/river-map";
-import { InsectThumb } from "@/components/insect-photo";
+import { InsectThumb, PhotoCredit } from "@/components/insect-photo";
 import { RiverRegsToday } from "@/components/river-regs";
+import { RiverSection } from "@/components/river-section";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { StatusBadge } from "@/components/status-badge";
@@ -25,6 +25,7 @@ import { getRiverConditions } from "@/lib/conditions";
 import { getRiverTrends } from "@/lib/river-trends";
 import { getHatchHero } from "@/lib/photos";
 import { eggMonthsOn, eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
+import { stretchVerdict } from "@/lib/open-today";
 import { getRiverRegs, michiganDay } from "@/lib/river-regs";
 import { getRiverStocking, unmodeledStockedSpecies } from "@/lib/stocking";
 import { MONTH_NAMES, formatPeak, formatWindow, isYearRound, monthDayToDate, monthOf, toIsoDate, toUtcDay, windowMonths } from "@/lib/season";
@@ -64,25 +65,26 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
     .filter((p) => p.id !== hero?.id)
     .sort((a, b) => Number(b.subject === "fish") - Number(a.subject === "fish"));
 
+  const verdict = regs ? stretchVerdict(regs, michiganToday) : null;
+
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
+    <div className="river-page">
       <RiverMapDefs />
-      {hero ? <FieldBanner photo={hero} /> : null}
-      {/*
-        One grid, in a phone's reading order: the lead, the live conditions plate, the map, the page body, the sidebar.
-        From lg the map comes straight after the lead, the full width, as the page's centerpiece. The live plate lies
-        under it as a strip, so a river with many gauges makes it no taller than it has to be, and the body and sidebar
-        make two columns below.
-      */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:[grid-template-areas:'lead_lead'_'map_map'_'live_live'_'body_side']">
-        <div className="space-y-3 lg:[grid-area:lead]">
+      <div className="band pt-8 sm:pt-12">
+        {hero ? (
+          <div className="river-banner">
+            <FieldBanner photo={hero} />
+          </div>
+        ) : null}
+        <div>
+        <div className="page-head space-y-4">
           <p className="text-sm text-muted-foreground">
             <Link href="/rivers" className="hover:underline">
               Rivers
             </Link>{" "}
             / {REGION_LABELS[river.region]}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight">{river.name}</h1>
+          <h1 className="display display-page">{river.name}</h1>
           <p className="max-w-3xl text-muted-foreground">{river.character}</p>
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="secondary">{river.locale}</Badge>
@@ -100,7 +102,14 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
               {river.offsetDays} d
             </Badge>
           </div>
-          <div className="flex flex-wrap gap-2 pt-1">
+          {verdict ? (
+            <p className="pt-1">
+              <a href="#open-today" className="arrow-link">
+                Trout and salmon today: {verdict.charAt(0).toLowerCase() + verdict.slice(1)}
+              </a>
+            </p>
+          ) : null}
+          <div className="flex flex-wrap items-center gap-2 pt-1">
             <Button asChild>
               <Link href={`/quiz?river=${river.id}&date=${toIsoDate(tripDate)}`}>{isCurrent ? "Find flies for this river" : `Find flies for ${MONTH_NAMES[month - 1]}`}</Link>
             </Button>
@@ -114,29 +123,102 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             ))}
           </div>
         </div>
-        <div className="lg:[grid-area:live]">
+        </div>
+      </div>
+
+      <RiverProfilePlate
+        riverId={river.id}
+        name={river.name}
+        region={river.region}
+        dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
+        regs={regs}
+        day={michiganToday}
+      />
+
+      {regs && verdict ? <RiverRegsToday regs={regs} day={michiganToday} verdict={verdict} /> : null}
+
+      <div className="band river-sections">
+        {river.sections.length ? (
+          <RiverSection
+            id="gear-rules"
+            title="Gear rules"
+            lead={
+              <p className="text-sm text-muted-foreground">
+                {river.basis === "dnr-records"
+                  ? `Read at the plant sites from the DNR's regulation-type map layer${
+                      STOCKED_STREAMS_META.regulationLayerEdited ? `, last edited ${formatIsoDate(STOCKED_STREAMS_META.regulationLayerEdited)}` : ""
+                    }. Other reaches of the stream can carry different rules. Confirm with the DNR before fishing.`
+                  : river.rulesFrom === "dnr-map"
+                    ? "Read in December 2026 from the DNR's regulation-type map layer. Confirm with the DNR before fishing."
+                    : "Transcribed from the 2026 Michigan Fishing Regulations digest. Confirm with the DNR before fishing."}
+              </p>
+            }
+          >
+              <RowTable
+                titleLabel="Reach"
+                factLabels={["Tackle", "Season", "Notes"]}
+                rows={river.sections.map((s) => ({
+                  key: `${s.name}|${s.season ?? ""}`,
+                  title: <span className="font-medium">{s.name}</span>,
+                  facts: [
+                    {
+                      label: "Tackle",
+                      value: (
+                        <>
+                          {REGULATION_LABELS[s.regulation]}
+                          {s.catchAndRelease ? " · C&R" : ""}
+                        </>
+                      ),
+                      cellClassName: "text-xs",
+                    },
+                    { label: "Season", value: s.season ?? (s.openAllYear ? "All year" : "Trout season"), cellClassName: "text-xs" },
+                    {
+                      label: "Notes",
+                      value: (
+                        <span className="text-muted-foreground">
+                          {s.notes}
+                          {s.needsVerification ? <Badge variant="destructive" className="ml-1">verify</Badge> : null}
+                        </span>
+                      ),
+                      cellClassName: "text-xs",
+                    },
+                  ],
+                }))}
+              />
+          </RiverSection>
+        ) : null}
+      </div>
+
+      <div className="water-band">
+        <div className="band">
           <Suspense fallback={<LiveConditionsPlateSkeleton />}>
             <LiveConditions river={river} />
           </Suspense>
         </div>
-        <div className="space-y-6 lg:[grid-area:map]">
-          <RiverProfilePlate
-            riverId={river.id}
-            name={river.name}
-            region={river.region}
-            dotLabel={river.basis === "dnr-records" ? "Main plant site" : "This reach"}
-            regs={regs}
-            day={michiganToday}
-          />
-          {regs ? <RiverRegsToday regs={regs} day={michiganToday} /> : null}
+      </div>
+
+      <div className="band river-sections">
+        {river.gauges.length || river.proxyTempSiteId ? (
+          <Suspense fallback={<Skeleton className="h-80" />}>
+            <RiverHistory river={river} />
+          </Suspense>
+        ) : null}
+
+        {river.story ? <RiverNoteSection note={river.story} id="story" /> : null}
+      </div>
+
+      <div className="month-band">
+        <div className="band space-y-6">
+          <div className="band-head">
+            <h2 className="display display-lg">The river in {MONTH_NAMES[month - 1]}</h2>
+            <p>Pick a month. The fish, hatches and eggs below follow it.</p>
+          </div>
+          <MonthPicker basePath={`/rivers/${river.id}`} selected={month} current={currentMonth} className="month-picker" />
         </div>
-        <div className="space-y-8 lg:[grid-area:body]">
-          {river.story ? <RiverNoteSection note={river.story} /> : null}
+      </div>
 
-          <MonthPicker basePath={`/rivers/${river.id}`} selected={month} current={currentMonth} />
-
-          <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">Fish by month</h2>
+      <div className="band river-sections">
+        <RiverSection id="fish-by-month" title="Fish by month">
             <RowTable
               titleLabel="Species"
               stripLabel="Months"
@@ -172,10 +254,9 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 </p>
               );
             })()}
-          </section>
+        </RiverSection>
 
-          <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">{isCurrent ? "Hatching now" : `Hatching in ${MONTH_NAMES[month - 1]}`}</h2>
+        <RiverSection id="hatching" title={isCurrent ? "Hatching now" : `Hatching in ${MONTH_NAMES[month - 1]}`}>
             {now.length ? (
               <ul className="divide-y divide-border rounded-lg border border-border">
                 {now.map((h) => (
@@ -198,17 +279,21 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 No insect hatches in the calendar {isCurrent ? "today" : `in ${MONTH_NAMES[month - 1]}`}. Fish eggs, streamers, and midges, and dress for it.
               </p>
             )}
-          </section>
+        </RiverSection>
 
-          {eggRows.length ? (
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold tracking-tight">Eggs in the drift</h2>
+        {eggRows.length ? (
+          <RiverSection
+            id="eggs"
+            title="Eggs in the drift"
+            lead={
               <p className="max-w-3xl text-sm text-muted-foreground">
                 {eggLead(eggRows, isCurrent ? "Right now" : `In ${MONTH_NAMES[month - 1]}`)} Fish spawn by water temperature and not by the hatch offset, so these months do not shift.
                 {eggRows.some((r) => r.status && !r.status.spawnerPresent)
                   ? " The spawners have left, but their eggs are still washing out of the redds. They go pale as they age, so rows marked Washing out list the pale colors."
                   : ""}
               </p>
+            }
+          >
               <RowTable
                 titleLabel="Egg source"
                 stripLabel="Months"
@@ -249,126 +334,60 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                   };
                 })}
               />
-            </section>
-          ) : null}
+          </RiverSection>
+        ) : null}
 
-          {river.signatureHatches.length ? (
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold tracking-tight">Signature hatches</h2>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {river.signatureHatches.map((hid) => {
-                  const h = hatchById.get(hid);
-                  if (!h) return null;
-                  const override = river.hatchOverrides.find((o) => o.hatchId === hid);
-                  const hero = getHatchHero(h.id);
-                  return (
-                    <Card key={hid}>
-                      <CardHeader>
-                        <div className="flex items-start gap-3">
-                          {hero ? (
-                            <Link href={`/hatches/${h.id}`} tabIndex={-1} aria-hidden className="shrink-0">
-                              <InsectThumb photo={hero} alt="" className="size-16" sizes="64px" />
-                            </Link>
-                          ) : null}
-                          <div className="min-w-0 flex-1 space-y-1.5">
-                            <CardTitle className="text-base">
-                              <Link href={`/hatches/${h.id}`} className="hover:underline">
-                                {h.commonName}
-                              </Link>
-                            </CardTitle>
-                            <CardDescription className="font-mono text-xs">
-                              {override ? `${formatWindow(override.window)} (local chart)` : formatWindow(h.window, river.offsetDays)}
-                            </CardDescription>
-                          </div>
-                        </div>
-                      </CardHeader>
-                      <CardContent className="text-sm text-muted-foreground">{h.description}</CardContent>
-                    </Card>
-                  );
-                })}
-              </div>
-            </section>
-          ) : null}
+        {river.signatureHatches.length ? (
+          <section className="space-y-8" aria-labelledby="signature-hatches">
+            <h2 id="signature-hatches" className="display display-lg">
+              Signature hatches
+            </h2>
+            <ul className="signature-hatches">
+              {river.signatureHatches.map((hid) => {
+                const h = hatchById.get(hid);
+                if (!h) return null;
+                const override = river.hatchOverrides.find((o) => o.hatchId === hid);
+                const photo = getHatchHero(h.id);
+                return (
+                  <li key={hid}>
+                    <Link href={`/hatches/${h.id}`} className="signature-hatch">
+                      {photo ? <InsectThumb photo={photo} alt="" className="aspect-[4/3] rounded-md" sizes="(min-width: 1024px) 290px, (min-width: 640px) 45vw, 48vw" /> : null}
+                      <h3 className="display display-xs">{h.commonName}</h3>
+                    </Link>
+                    <p className="font-mono text-xs">{override ? `${formatWindow(override.window)} (local chart)` : formatWindow(h.window, river.offsetDays)}</p>
+                    <p className="line-clamp-3 text-sm max-sm:hidden text-muted-foreground">{h.description}</p>
+                    {photo ? <PhotoCredit photo={photo} /> : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
 
-          {prints.length ? (
-            <section className="space-y-3" aria-labelledby="field-title">
-              <h2 id="field-title" className="text-xl font-semibold tracking-tight">
+        {prints.length ? (
+          <section className="space-y-6" aria-labelledby="field-title">
+            <div className="space-y-3">
+              <h2 id="field-title" className="display display-lg">
                 From our trips
               </h2>
               <p className="text-sm text-muted-foreground">
                 Our own photographs on this water, {formatYearSpan(prints.map((p) => p.takenOn))}.{prints.every((p) => p.tookOurFly) ? " Every fish shown took a fly we tied." : ""} Photographs:{" "}
                 {[...new Set(prints.map((p) => p.credit))].join(" and ")}.
               </p>
-              <FieldGallery photos={prints} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3" sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw" />
-            </section>
-          ) : null}
+            </div>
+            <FieldGallery photos={prints} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" sizes="(min-width: 1024px) 290px, (min-width: 640px) 33vw, 50vw" />
+          </section>
+        ) : null}
 
-          <StockingSection stocking={getRiverStocking(river.id)} />
+        <StockingSection stocking={getRiverStocking(river.id)} />
 
-          {river.sections.length ? (
-            <section className="space-y-3">
-              <h2 className="text-xl font-semibold tracking-tight">Gear rules</h2>
-              <p className="text-sm text-muted-foreground">
-                {river.basis === "dnr-records"
-                  ? `Read at the plant sites from the DNR's regulation-type map layer${
-                      STOCKED_STREAMS_META.regulationLayerEdited ? `, last edited ${formatIsoDate(STOCKED_STREAMS_META.regulationLayerEdited)}` : ""
-                    }. Other reaches of the stream can carry different rules. Confirm with the DNR before fishing.`
-                  : river.rulesFrom === "dnr-map"
-                    ? "Read in December 2026 from the DNR's regulation-type map layer. Confirm with the DNR before fishing."
-                    : "Transcribed from the 2026 Michigan Fishing Regulations digest. Confirm with the DNR before fishing."}
-              </p>
-              <RowTable
-                titleLabel="Reach"
-                factLabels={["Tackle", "Season", "Notes"]}
-                rows={river.sections.map((s) => ({
-                  key: `${s.name}|${s.season ?? ""}`,
-                  title: <span className="font-medium">{s.name}</span>,
-                  facts: [
-                    {
-                      label: "Tackle",
-                      value: (
-                        <>
-                          {REGULATION_LABELS[s.regulation]}
-                          {s.catchAndRelease ? " · C&R" : ""}
-                        </>
-                      ),
-                      cellClassName: "text-xs",
-                    },
-                    { label: "Season", value: s.season ?? (s.openAllYear ? "All year" : "Trout season"), cellClassName: "text-xs" },
-                    {
-                      label: "Notes",
-                      value: (
-                        <span className="text-muted-foreground">
-                          {s.notes}
-                          {s.needsVerification ? <Badge variant="destructive" className="ml-1">verify</Badge> : null}
-                        </span>
-                      ),
-                      cellClassName: "text-xs",
-                    },
-                  ],
-                }))}
-              />
-            </section>
-          ) : null}
+        {river.notes.map((n, i) => (
+          <RiverNoteSection key={n.title} note={n} id={`note-${i + 1}`} />
+        ))}
 
-          {river.notes.map((n) => (
-            <RiverNoteSection key={n.title} note={n} />
-          ))}
-        </div>
-
-        <aside className="space-y-4 lg:[grid-area:side]">
-          {river.gauges.length || river.proxyTempSiteId ? (
-            <Suspense fallback={<Skeleton className="h-80" />}>
-              <RiverHistory river={river} />
-            </Suspense>
-          ) : null}
-          {river.localShops.length ? (
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-base">Local shops and guides</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-1 text-sm">
+        {river.localShops.length ? (
+          <RiverSection id="shops" title="Local shops and guides">
+                <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
                   {river.localShops.map((s) => (
                     <li key={s.name}>
                       {s.url ? (
@@ -381,28 +400,30 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
-          ) : null}
-          <SourceList sources={river.sources} />
-        </aside>
+          </RiverSection>
+        ) : null}
+
+        {river.sources.length ? (
+          <RiverSection id="sources" title="Sources">
+            <SourceList sources={river.sources} title="What this page was built from" />
+          </RiverSection>
+        ) : null}
       </div>
     </div>
   );
 }
 
 /** A titled passage about the river, with its own sources under it. */
-function RiverNoteSection({ note }: { note: RiverNote }) {
+function RiverNoteSection({ note, id }: { note: RiverNote; id: string }) {
   return (
-    <section className="space-y-3">
-      <h2 className="text-xl font-semibold tracking-tight">{note.title}</h2>
+    <RiverSection id={id} title={note.title}>
       {note.paragraphs.map((p) => (
         <p key={p} className="max-w-prose">
           {p}
         </p>
       ))}
       <SourceList sources={note.sources} />
-    </section>
+    </RiverSection>
   );
 }
 

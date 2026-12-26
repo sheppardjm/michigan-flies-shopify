@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FlyMark } from "@/components/brand/fly-mark";
 import { FlyCard } from "@/components/fly-card";
 import { MonthGrid } from "@/components/month-grid";
 import { CATEGORY_LABELS, FlyCategory, flyById, riverById, speciesById } from "@/data";
@@ -36,16 +37,15 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   const today = toUtcDay(new Date());
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
-      {river ? (() => { const hero = fieldPhotosFor({ riverId: river.id, role: "collection-hero" })[0]; return hero ? <FieldBanner photo={hero} /> : null; })() : null}
-      <div className="space-y-3">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-gold space-y-3">
         <p className="text-sm text-muted-foreground">
           <Link href="/shop" className="hover:underline">
             Shop
           </Link>{" "}
           / Collection
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">{collection.title}</h1>
+        <h1 className="display display-page">{collection.title}</h1>
         <p className="max-w-3xl text-muted-foreground">{collection.description}</p>
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary">{collection.flies.length} patterns</Badge>
@@ -62,6 +62,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           ) : null}
         </div>
       </div>
+      {river ? (() => { const hero = fieldPhotosFor({ riverId: river.id, role: "collection-hero" })[0]; return hero ? <FieldBanner photo={hero} /> : null; })() : null}
 
       {river ? (
         <Card>
@@ -84,8 +85,11 @@ export default async function CollectionPage({ params }: PageProps<"/collections
 
       {groups.map(({ cat, items }) => (
         <section key={cat} className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight">
-            {CATEGORY_LABELS[cat]} <span className="ml-1 text-sm font-normal text-muted-foreground">{items.length}</span>
+          <h2 className="flex items-center gap-3 text-xl font-semibold tracking-tight">
+            <FlyMark category={cat} className="h-10 w-auto shrink-0 text-marine" />
+            <span>
+              {CATEGORY_LABELS[cat]} <span className="ml-1 text-sm font-normal text-muted-foreground">{items.length}</span>
+            </span>
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => {

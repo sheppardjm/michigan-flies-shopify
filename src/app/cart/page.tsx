@@ -17,7 +17,9 @@ export default async function CartPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">Cart</h1>
+      <div className="page-head">
+        <h1 className="display display-page">Cart</h1>
+      </div>
       {lines.length === 0 ? (
         <Card>
           <CardContent className="space-y-3 py-10 text-center text-muted-foreground">

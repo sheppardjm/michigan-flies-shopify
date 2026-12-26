@@ -34,8 +34,8 @@ export default async function HatchPage({ params }: PageProps<"/hatches/[id]">) 
   const photos = getHatchPhotos(hatch.id);
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
-      <div className="space-y-3">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-teal space-y-3">
         <p className="text-sm text-muted-foreground">
           <Link href="/hatches" className="hover:underline">
             Hatches
@@ -43,7 +43,7 @@ export default async function HatchPage({ params }: PageProps<"/hatches/[id]">) 
           / {hatch.order}
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight">{hatch.commonName}</h1>
+          <h1 className="display display-page">{hatch.commonName}</h1>
           <EvidenceBadge evidence={hatch.evidence} />
         </div>
         <p className="italic text-muted-foreground">{hatch.scientificName}</p>
@@ -80,7 +80,7 @@ export default async function HatchPage({ params }: PageProps<"/hatches/[id]">) 
           ) : null}
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">Timing by region</h2>
+            <h2 className="display display-sm">Timing by region</h2>
             <RowTable
               titleLabel="Region"
               stripLabel="Months"
@@ -121,7 +121,7 @@ export default async function HatchPage({ params }: PageProps<"/hatches/[id]">) 
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">Flies that match</h2>
+            <h2 className="display display-sm">Flies that match</h2>
             {matching.length ? (
               <div className="grid gap-4 sm:grid-cols-2">
                 {matching.map((f) => (

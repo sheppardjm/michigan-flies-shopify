@@ -381,7 +381,7 @@ export function RiverProfilePlate({ riverId, name, region, dotLabel, regs, day, 
   const mapReaches = reaches.map(({ d: _d, ...r }) => r);
 
   return (
-    <figure data-slot="river-plate" className={cn("overflow-hidden rounded-md bg-card text-sm text-card-foreground ring-1 ring-foreground/10", className)}>
+    <figure data-slot="river-plate" className={cn("river-plate overflow-hidden bg-card text-sm text-card-foreground", className)}>
       {/* The river's points, once: both sheets draw them and the live map reads them. */}
       <svg aria-hidden width="0" height="0" className="absolute">
         <defs>

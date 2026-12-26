@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // The Open Graph card reads its fonts and the logo from disk at render time.
   outputFileTracingIncludes: {
-    "/opengraph-image": ["./src/assets/fonts/*.ttf", "./public/photos/logo.svg"],
+    "/opengraph-image": ["./src/assets/fonts/*.ttf", "./public/brand/oxbow-badge.svg"],
   },
   images: {
     remotePatterns: [
