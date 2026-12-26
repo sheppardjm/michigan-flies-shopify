@@ -10,7 +10,7 @@ import { SpeciesId } from "./schema";
  * credit comment; originals stay in the untracked design/photos folder.
  *
  * `subject` is "fish" for a clear portrait of a fish and "scene" for everything
- * else (water, camp, valley, an angler casting). Fish lead a gallery: they are
+ * else (water, camp, valley). Fish lead a gallery: they are
  * the proof, the water is the setting. Scenes are what pages lay lettering over
  * (hero, bands, banners). The grade follows the use, not the subject.
  *
@@ -81,21 +81,6 @@ const raw: z.input<typeof FieldPhoto>[] = [
     focus: "50% 70%",
   },
   {
-    id: "casting",
-
-    subject: "scene",
-    file: "/photos/field/two-hearted/casting.jpg",
-    width: 1200,
-    height: 1600,
-    takenOn: "2025-05-1x",
-    riverId: "two-hearted",
-    caption: "Swinging a run below camp.",
-    alt: "An angler in waders, seen from behind, casting across a wide dark run lined with spruce",
-    // Only the ground of the home page's catch band. Off the river page at the owner's request, December 23, 2026.
-    roles: [],
-    peopleVisible: true,
-  },
-  {
     id: "steelhead-net",
 
     subject: "fish",
@@ -121,7 +106,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     speciesIds: ["steelhead"],
     caption: "A bright hen on a swung fly.",
     alt: "An angler kneeling in the river holding a bright steelhead with a pink lateral band",
-    roles: ["home", "river", "hero"],
+    roles: ["home", "river"],
     peopleVisible: true,
   },
   {
@@ -136,7 +121,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     speciesIds: ["steelhead"],
     caption: "Kyped buck steelhead.",
     alt: "An angler in a wool hat holding a large male steelhead with a hooked jaw over the water",
-    roles: ["species", "river"],
+    roles: ["hero", "species", "river"],
     peopleVisible: true,
   },
   {

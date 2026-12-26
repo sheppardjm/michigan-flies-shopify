@@ -93,20 +93,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Caught on our flies: two hero catches over the run we swing */}
+      {/* Caught on our flies: two hero catches over the river pattern */}
       {(() => {
         const heroes = fieldPhotosFor({ role: "hero" });
-        const ground = fieldPhotoById.get("casting");
-        if (heroes.length < 2 || !ground) return null;
+        if (heroes.length < 2) return null;
         const links: Record<string, { href: string; label: string }> = {
           steelhead: { href: "/species/steelhead", label: "Steelhead flies and timing" },
           chinook: { href: "/species/chinook", label: "Chinook flies and timing" },
         };
         return (
           <section className="catch-band plane-content mb-16 py-14 sm:py-20" aria-labelledby="catch-title">
-            <div className="band-ground grade grade-ground" aria-hidden="true">
-              <Image src={ground.file} alt="" fill sizes="100vw" className="catch-band-photo" />
-            </div>
+            <div className="band-ground catch-band-pattern" aria-hidden="true" />
             <div className="mx-auto w-full max-w-6xl px-4">
               <div className="max-w-2xl">
                 <h2 id="catch-title" className="headline text-3xl sm:text-5xl">

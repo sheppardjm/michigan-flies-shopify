@@ -9,8 +9,8 @@
   The site is the field guide to a Michigan fly box. Answers come back as
   plates: deep-teal fields with cream lettering, a fine inset keyline, and
   hairline leader lines that end in a dot on the field mark. Accounts sit on
-  clean white pages beside them. The palette is the flat rainbow trout logo
-  (public/photos/logo.svg): deep teal, marine blue, olive, coral, cream and
+  clean white pages beside them. The mark is the Oxbow, a river bent
+  into an M (public/brand). The palette came from the earlier trout logo: deep teal, marine blue, olive, coral, cream and
   golden yellow.
   Color jobs, binding: coral marks only what is in season now (peak); olive
   marks the hatching state; gold marks only live readings (today's date,
@@ -364,7 +364,7 @@ body {
 }
 /*
   A teal scrim behind the lettering only; the graded valley shows everywhere
-  else. It centers low, on the name and its line, so the trout keeps the lighter
+  else. It centers low, on the name and its line, so the badge keeps the lighter
   sky above it and the line holds 4.5:1 against the brightest cloud behind it.
 */
 .hero-lockup::before {
@@ -383,13 +383,14 @@ body {
 }
 .hero-lockup-mark {
   display: block;
-  width: clamp(14rem, 34vw, 25rem);
+  width: clamp(6.5rem, 13vw, 9.5rem);
   height: auto;
+  color: var(--cream);
   margin-inline: auto;
   filter: drop-shadow(0 10px 18px oklch(0.2 0.045 206 / 0.45));
 }
 .hero-lockup-name {
-  margin-top: 0.35rem;
+  margin-top: 1.25rem;
   font-size: clamp(2.1rem, 5.6vw, 4.25rem);
   color: var(--paper);
   text-shadow: 0 2px 20px oklch(0.2 0.045 206 / 0.45);
@@ -695,7 +696,7 @@ a.river-card:hover .river-card-name {
   display: block;
   width: 2rem;
   height: 2rem;
-  border-radius: 0.375rem;
+  color: var(--marine);
 }
 .site-brand .wordmark {
   font-size: clamp(0.875rem, 3.7vw, 1.0625rem);
@@ -1348,15 +1349,15 @@ a:focus-visible > .map-dot {
   inset: 0;
   z-index: 0;
 }
-.river-band-photo,
-.catch-band-photo {
+.river-band-photo {
   object-fit: cover;
 }
 .river-band-photo {
   object-position: 50% 100%;
 }
-.catch-band-photo {
-  object-position: 50% 40%;
+/* The Oxbow line, repeated end to end into rivers. */
+.catch-band-pattern {
+  background: url("/brand/river-pattern.svg") 50% 0 / 180px;
 }
 .river-band::after,
 .catch-band::after {

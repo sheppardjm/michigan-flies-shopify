@@ -1,10 +1,10 @@
-import { TroutLogo } from "./trout-logo";
+import { OxbowBadge } from "./oxbow";
 
-/** The name over the valley photograph: the flat trout at hero scale, the name in wide capitals, and the line beneath. */
+/** The name over the valley photograph: the Oxbow badge at hero scale, the name in wide capitals, and the line beneath. */
 export function HeroLockup() {
   return (
     <div className="hero-lockup">
-      <TroutLogo className="hero-lockup-mark" priority />
+      <OxbowBadge className="hero-lockup-mark" />
       <h1 className="wordmark hero-lockup-name">Michigan Flies</h1>
       <p className="hero-lockup-line">Hand-tied for Michigan rivers. The fish have the final say.</p>
     </div>

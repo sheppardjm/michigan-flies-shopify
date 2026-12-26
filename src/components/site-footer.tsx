@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { TroutLogo } from "@/components/brand/trout-logo";
+import { OxbowBadge } from "@/components/brand/oxbow";
 
-/** The deep-teal foot of every page: the trout and the name, how the timing works, and where the numbers come from. */
+/** The deep-teal foot of every page: the badge and the name, how the timing works, and where the numbers come from. */
 export function SiteFooter() {
   return (
     <footer className="site-footer mt-auto">
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 pt-14 pb-12 text-sm md:grid-cols-[240px_minmax(0,1fr)_minmax(0,1fr)]">
         <div className="min-w-0 space-y-4">
-          <TroutLogo className="max-w-[180px]" />
+          <OxbowBadge className="size-16" />
           <p className="wordmark text-[1.35rem]">Michigan Flies</p>
           <p className="max-w-[16rem] leading-snug text-cream-dim">Hand-tied for Michigan rivers. The fish have the final say.</p>
         </div>
