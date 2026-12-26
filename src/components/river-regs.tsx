@@ -35,7 +35,7 @@ export function RiverRegsToday({ regs, day }: { regs: RiverRegs; day: Date }) {
   return (
     <section aria-labelledby="open-today" className="space-y-3">
       <div className="space-y-1">
-        <h2 id="open-today" className="text-xl font-semibold tracking-tight">
+        <h2 id="open-today" className="display display-sm">
           What’s open today
         </h2>
         <p className="max-w-prose text-sm text-muted-foreground">

@@ -94,8 +94,10 @@ export function serializeSetup(setup: Setup): string {
 
 /** Human label for the header line: "Dry fly, streamer and other". */
 export function describeSetup(setup: Setup, labels: Record<Technique, string>): string {
+  // "Other" by itself ranks by timing alone, which the home page calls any setup.
+  if (!setup.techniques.length) return "any setup";
   const parts = [...setup.techniques.map((t) => labels[t]), ...(setup.other ? ["other"] : [])];
-  if (parts.length <= 1) return parts[0] ?? "any setup";
+  if (parts.length === 1) return parts[0];
   return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }
 

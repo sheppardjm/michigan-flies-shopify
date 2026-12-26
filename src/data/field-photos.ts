@@ -106,7 +106,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     speciesIds: ["steelhead"],
     caption: "A bright hen on a swung fly.",
     alt: "An angler kneeling in the river holding a bright steelhead with a pink lateral band",
-    roles: ["home", "river"],
+    roles: ["river"],
     peopleVisible: true,
   },
   {

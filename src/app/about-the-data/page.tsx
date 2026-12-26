@@ -11,10 +11,12 @@ export const metadata: Metadata = {
 export default function AboutDataPage() {
   return (
     <article className="prose prose-neutral mx-auto w-full max-w-3xl px-4 py-8 dark:prose-invert sm:py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">About the data</h1>
+      <div className="page-head not-prose mb-10 space-y-3">
+      <h1 className="display display-page">About the data</h1>
       <p className="lead text-muted-foreground">
         Bugs, eggs, and bait all run on water temperature. So this site models Michigan&apos;s fly calendar as three thermal processes, insect emergence, egg availability, and forage, and doesn&apos;t use one date table. Here is what each rests on. Some of it is solid. Some of it is a man in a fly shop who is usually right.
       </p>
+      </div>
 
       <h2>Evidence tags</h2>
       <ul>

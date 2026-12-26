@@ -38,14 +38,14 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
   const photos = getSpeciesPhotos(s.id);
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
-      <div className="space-y-3">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-teal space-y-3">
         <p className="text-sm text-muted-foreground">
           <Link href="/species" className="hover:underline">
             Fish
           </Link>
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">{s.name}</h1>
+        <h1 className="display display-page">{s.name}</h1>
         <p className="italic text-muted-foreground">{s.scientificName}</p>
         <p className="max-w-3xl">{s.description}</p>
         <div className="flex flex-wrap gap-1.5">
@@ -78,7 +78,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">What they eat in the river</h2>
+            <h2 className="display display-sm">What they eat in the river</h2>
             <p className="text-sm text-muted-foreground">{s.dietSummary}</p>
             <RowTable
               titleLabel="Food"
@@ -94,7 +94,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">Runs and spawn</h2>
+            <h2 className="display display-sm">Runs and spawn</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {s.runs.map((r, i) => (
                 <Card key={i}>
@@ -131,7 +131,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">Staple flies</h2>
+            <h2 className="display display-sm">Staple flies</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {topFlies.map((f) => (
                 <FlyCard key={f.id} fly={f} />

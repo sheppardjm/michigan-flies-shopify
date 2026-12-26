@@ -1,15 +1,24 @@
 import Link from "next/link";
-import { OxbowBadge } from "@/components/brand/oxbow";
+import { NAV } from "@/lib/nav";
+import { OxbowRiver } from "@/components/brand/oxbow";
 
-/** The deep-teal foot of every page: the badge and the name, how the timing works, and where the numbers come from. */
+/** The foot of every page: the river running out, the name from edge to edge, how the timing works, and where the numbers come from. */
 export function SiteFooter() {
   return (
     <footer className="site-footer mt-auto">
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 pt-14 pb-12 text-sm md:grid-cols-[240px_minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-4">
-          <OxbowBadge className="size-16" />
-          <p className="wordmark text-[1.35rem]">Michigan Flies</p>
-          <p className="max-w-[16rem] leading-snug text-cream-dim">Hand-tied for Michigan rivers. The fish have the final say.</p>
+      <OxbowRiver className="footer-river" />
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 lg:px-8 pt-14 pb-12 text-sm md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-6">
+          <p className="display display-sm max-w-[18rem]">Hand-tied for Michigan rivers. The fish have the final say.</p>
+          <nav aria-label="Footer">
+            <ul className="grid max-w-xs grid-cols-2 gap-x-6 gap-y-2 text-base font-medium">
+              {NAV.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
         <div className="min-w-0 space-y-2.5">
           <p className="label-caps">How the timing works</p>
@@ -34,6 +43,13 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
+      <p className="footer-name" aria-hidden="true">
+        <svg viewBox="0 0 1000 78" focusable="false">
+          <text x="500" y="76" textAnchor="middle" textLength="1000" lengthAdjust="spacingAndGlyphs">
+            MICHIGAN FLIES
+          </text>
+        </svg>
+      </p>
     </footer>
   );
 }

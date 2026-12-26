@@ -40,9 +40,9 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
   const eggRows = riverParam ? eggSourcesForRiver(riverParam) : eggSources.filter((e) => !e.regions.length || e.regions.includes(region));
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
-      <div className="space-y-3">
-        <h1 className="text-3xl font-semibold tracking-tight">Hatch calendar</h1>
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-teal space-y-3">
+        <h1 className="display display-page">Hatch calendar</h1>
         <p className="max-w-2xl text-muted-foreground">
           These dates start on the Au Sable and Manistee charts. Your river keeps its own time. Pick it, and we use its own offset and any local chart we have. Or pick its DNR fishing-report region. Live water temperature and degree-day adjustments are on the river pages and in the fly finder.
         </p>
@@ -80,7 +80,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">Insect hatches</h2>
+        <h2 className="display display-sm">Insect hatches</h2>
         <RowTable
           titleLabel="Hatch"
           stripLabel="Months"
@@ -126,7 +126,7 @@ export default async function CalendarPage({ searchParams }: PageProps<"/calenda
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">Eggs in the drift</h2>
+        <h2 className="display display-sm">Eggs in the drift</h2>
         <p className="text-sm text-muted-foreground">Fish spawn when the water temperature suits them, whatever region they are in, so these rows do not shift.</p>
         <RowTable
           titleLabel="Egg source"

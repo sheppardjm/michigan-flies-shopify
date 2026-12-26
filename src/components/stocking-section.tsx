@@ -35,7 +35,7 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
   return (
     <section className="space-y-3">
       <div className="space-y-1">
-        <h2 className="text-xl font-semibold tracking-tight">DNR stocking</h2>
+        <h2 className="display display-sm">DNR stocking</h2>
         <p className="text-sm text-muted-foreground">
           Michigan DNR Fish Stocking Database records since 1979 for {stocking.waters.map((w) => w.name).join(", ")}
           {stocking.waters.some((w) => w.counties?.length) ? ` (${[...new Set(stocking.waters.flatMap((w) => w.counties ?? []))].join(", ")} County)` : ""}.{" "}

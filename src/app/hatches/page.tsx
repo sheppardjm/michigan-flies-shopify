@@ -24,9 +24,9 @@ const ORDER_LABELS: Record<InsectOrder, string> = {
 
 export default function HatchesPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-10 px-4 py-8 sm:py-12">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Hatches</h1>
+    <div className="mx-auto w-full max-w-7xl space-y-10 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-teal space-y-2">
+        <h1 className="display display-page">Hatches</h1>
         <p className="max-w-2xl text-muted-foreground">
           {hatches.length} insects that matter on Michigan rivers. The windows here are the Au Sable baseline. The calendar and river pages shift them for your water.
         </p>
@@ -36,7 +36,7 @@ export default function HatchesPage() {
         if (!list.length) return null;
         return (
           <section key={order} className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">{ORDER_LABELS[order]}</h2>
+            <h2 className="display display-sm">{ORDER_LABELS[order]}</h2>
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((h) => {
                 const hero = getHatchHero(h.id);

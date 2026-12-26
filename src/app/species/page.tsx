@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 
 export default function SpeciesIndexPage() {
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 px-4 py-8 sm:py-12">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-semibold tracking-tight">Fish</h1>
+    <div className="mx-auto w-full max-w-7xl space-y-6 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-teal space-y-2">
+        <h1 className="display display-page">Fish</h1>
         <p className="max-w-2xl text-muted-foreground">
           Eight species, four feeding models. One fish matches the hatch, one hunts sculpins, one keys on eggs, and one is only angry. Which one you are after decides the fly box more than the calendar does.
         </p>

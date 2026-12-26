@@ -65,9 +65,13 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
     .sort((a, b) => Number(b.subject === "fish") - Number(a.subject === "fish"));
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
       <RiverMapDefs />
-      {hero ? <FieldBanner photo={hero} /> : null}
+      {hero ? (
+        <div className="river-banner">
+          <FieldBanner photo={hero} />
+        </div>
+      ) : null}
       {/*
         One grid, in a phone's reading order: the lead, the live conditions plate, the map, the page body, the sidebar.
         From lg the map comes straight after the lead, the full width, as the page's centerpiece. The live plate lies
@@ -75,14 +79,14 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
         make two columns below.
       */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:[grid-template-areas:'lead_lead'_'map_map'_'live_live'_'body_side']">
-        <div className="space-y-3 lg:[grid-area:lead]">
+        <div className="page-head space-y-3 lg:[grid-area:lead]">
           <p className="text-sm text-muted-foreground">
             <Link href="/rivers" className="hover:underline">
               Rivers
             </Link>{" "}
             / {REGION_LABELS[river.region]}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight">{river.name}</h1>
+          <h1 className="display display-page">{river.name}</h1>
           <p className="max-w-3xl text-muted-foreground">{river.character}</p>
           <div className="flex flex-wrap gap-1.5">
             <Badge variant="secondary">{river.locale}</Badge>
@@ -136,7 +140,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           <MonthPicker basePath={`/rivers/${river.id}`} selected={month} current={currentMonth} />
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">Fish by month</h2>
+            <h2 className="display display-sm">Fish by month</h2>
             <RowTable
               titleLabel="Species"
               stripLabel="Months"
@@ -175,7 +179,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-semibold tracking-tight">{isCurrent ? "Hatching now" : `Hatching in ${MONTH_NAMES[month - 1]}`}</h2>
+            <h2 className="display display-sm">{isCurrent ? "Hatching now" : `Hatching in ${MONTH_NAMES[month - 1]}`}</h2>
             {now.length ? (
               <ul className="divide-y divide-border rounded-lg border border-border">
                 {now.map((h) => (
@@ -202,7 +206,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
 
           {eggRows.length ? (
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold tracking-tight">Eggs in the drift</h2>
+              <h2 className="display display-sm">Eggs in the drift</h2>
               <p className="max-w-3xl text-sm text-muted-foreground">
                 {eggLead(eggRows, isCurrent ? "Right now" : `In ${MONTH_NAMES[month - 1]}`)} Fish spawn by water temperature and not by the hatch offset, so these months do not shift.
                 {eggRows.some((r) => r.status && !r.status.spawnerPresent)
@@ -254,7 +258,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
 
           {river.signatureHatches.length ? (
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold tracking-tight">Signature hatches</h2>
+              <h2 className="display display-sm">Signature hatches</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 {river.signatureHatches.map((hid) => {
                   const h = hatchById.get(hid);
@@ -292,7 +296,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
 
           {prints.length ? (
             <section className="space-y-3" aria-labelledby="field-title">
-              <h2 id="field-title" className="text-xl font-semibold tracking-tight">
+              <h2 id="field-title" className="display display-sm">
                 From our trips
               </h2>
               <p className="text-sm text-muted-foreground">
@@ -307,7 +311,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
 
           {river.sections.length ? (
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold tracking-tight">Gear rules</h2>
+              <h2 className="display display-sm">Gear rules</h2>
               <p className="text-sm text-muted-foreground">
                 {river.basis === "dnr-records"
                   ? `Read at the plant sites from the DNR's regulation-type map layer${
@@ -395,7 +399,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
 function RiverNoteSection({ note }: { note: RiverNote }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-semibold tracking-tight">{note.title}</h2>
+      <h2 className="display display-sm">{note.title}</h2>
       {note.paragraphs.map((p) => (
         <p key={p} className="max-w-prose">
           {p}

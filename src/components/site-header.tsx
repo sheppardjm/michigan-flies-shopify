@@ -6,11 +6,11 @@ import { SiteSearch } from "@/components/site-search";
 import { SiteNav } from "@/components/site-nav";
 import { OxbowBadge } from "@/components/brand/oxbow";
 
-/** The slim white header: the Oxbow badge and the name, the sections, search and cart. */
+/** The marine header: the Oxbow badge and the name, the sections, search and cart. */
 export function SiteHeader() {
   return (
     <header className="site-header sticky top-0 z-40">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-4 lg:gap-4">
+      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-4 lg:px-8 lg:gap-4">
         <Link href="/" className="site-brand shrink-0 pr-2" aria-label="Michigan Flies home">
           <OxbowBadge className="site-brand-mark" />
           <span className="wordmark md:max-lg:hidden" aria-hidden="true">
@@ -20,14 +20,14 @@ export function SiteHeader() {
         <SiteNav className="site-nav ml-auto hidden items-center md:flex" label="Primary" />
         <div className="ml-auto flex items-center gap-1 md:ml-0">
           <SiteSearch />
-          <Button asChild variant="ghost" size="icon-sm" aria-label="Cart" className="text-teal hover:bg-wash hover:text-teal">
+          <Button asChild variant="ghost" size="icon-sm" aria-label="Cart" className="text-cream hover:bg-cream/15 hover:text-cream">
             <Link href="/cart">
               <ShoppingBag />
             </Link>
           </Button>
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon-sm" aria-label="Open menu" className="text-teal hover:bg-wash hover:text-teal md:hidden">
+              <Button variant="ghost" size="icon-sm" aria-label="Open menu" className="text-cream hover:bg-cream/15 hover:text-cream md:hidden">
                 <Menu />
               </Button>
             </SheetTrigger>

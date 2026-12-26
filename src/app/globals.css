@@ -5,21 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
-  Michigan Flies visual world: Field Guide Plates.
-  The site is the field guide to a Michigan fly box. Answers come back as
-  plates: deep-teal fields with cream lettering, a fine inset keyline, and
-  hairline leader lines that end in a dot on the field mark. Accounts sit on
-  clean white pages beside them. The mark is the Oxbow, a river bent
-  into an M (public/brand). The palette came from the earlier trout logo: deep teal, marine blue, olive, coral, cream and
-  golden yellow.
-  Color jobs, binding: coral marks only what is in season now (peak); olive
-  marks the hatching state; gold marks only live readings (today's date,
-  gauge temperatures); marine is water and links. A state always reads by
-  weight and scale before color.
-  Type: Archivo throughout, in wide capitals (wdth 125) for the name and
-  primary buttons, wide sentence case for page and section titles, regular
-  width for text and labels; Martian Mono, narrowed, only for measured
-  numbers. Range maps keep the engraved line style in one ink.
+  Michigan Flies visual world: Big Water.
+  The page is built from fields of flat color that run edge to edge, marine and
+  gold first, with the river from the Oxbow mark let out to run across them.
+  Titles are heavy condensed capitals at poster size. Photographs are our own
+  fish in their own color. Reading and forms sit on plain white between fields.
+  Field colors: marine for the home page, the finder and rivers; gold for flies
+  and the shop, and for today's rules; teal for hatches, the calendar and fish.
+  State colors, binding: coral marks only what is in season now (peak); olive
+  marks the hatching state; on teal, gold numerals are live readings.
+  Type: Archivo across its width axis. Condensed (62) for titles, wide (125)
+  for the name alone, regular for everything read; Martian Mono, narrowed, only
+  for measured numbers.
 */
 
 @theme inline {
@@ -104,6 +101,11 @@
   /* Derived. Contrast on white: ink 16:1, ink-2 7.3:1, olive-ink 6.7:1, marine 7.2:1. */
   --ink: oklch(0.24 0.03 205);
   --ink-2: oklch(0.45 0.03 205);
+  --marine-deep: oklch(0.31 0.075 241);
+  /* The river line on a marine field. */
+  --marine-line: oklch(0.51 0.108 241);
+  --gold-line: oklch(0.86 0.135 85);
+  --teal-line: oklch(0.45 0.065 206.5);
   --teal-deep: oklch(0.33 0.055 206);
   --teal-night: oklch(0.255 0.04 206);
   --olive-ink: oklch(0.47 0.07 112);
@@ -124,17 +126,6 @@
   --region-ne: oklch(0.64 0.1 192);
   --region-sw: var(--gold);
   --region-se: var(--coral);
-  /*
-    The photograph grade, after Filson's catalog photography: neutral, matte and
-    cool, in the plate's own teal (hue 206). One family at two strengths, by use:
-    a print (a photograph you look at) keeps its color with its blacks lifted into
-    teal; a ground (a photograph with lettering over it) is the same grade pushed
-    further, most of its color drawn out and laid under teal, so it reads as the
-    setting. Sand stays sand and May stays May: no tone maps a scene to one hue.
-  */
-  --grade-lift-print: oklch(0.25 0.04 206);
-  --grade-lift-ground: oklch(0.28 0.05 206);
-
   /* shadcn tokens mapped onto the world */
   --background: var(--paper);
   --foreground: var(--ink);
@@ -142,7 +133,7 @@
   --card-foreground: var(--ink);
   --popover: var(--paper);
   --popover-foreground: var(--ink);
-  --primary: var(--teal);
+  --primary: var(--marine);
   --primary-foreground: var(--cream);
   --secondary: var(--wash);
   --secondary-foreground: var(--ink);
@@ -231,12 +222,6 @@
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
   }
-  /* Page and section titles are set wide; text and labels stay at regular width. */
-  h1,
-  h2 {
-    font-family: var(--font-heading);
-    font-stretch: 125%;
-  }
   h1,
   h2,
   h3 {
@@ -278,10 +263,10 @@
 /* Section titles: wide, sentence case. */
 .headline {
   font-family: var(--font-display);
-  font-stretch: 125%;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+  font-stretch: 62%;
+  font-weight: 850;
+  text-transform: uppercase;
+  line-height: 0.92;
 }
 /* Small labels over fields, regions and keys. */
 .label-caps {
@@ -323,158 +308,10 @@ body {
   background-color: var(--paper);
   overflow: clip;
 }
-/* The rear plane sits behind the content. */
-.plane-plate {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  z-index: 0;
-  width: max(100%, 1600px);
-  transform: translateX(-50%);
-  pointer-events: none;
-}
 /* Engraved plates (the Michigan map) print in one teal ink. */
 .plate-ink {
   color: var(--teal);
 }
-.plane-content {
-  position: relative;
-  z-index: 2;
-}
-.plane-near {
-  position: relative;
-  z-index: 2;
-}
-.plane-front {
-  position: relative;
-  z-index: 4;
-}
-
-/* ------------------------------------------------------------------ */
-/* The name over the valley                                             */
-/* ------------------------------------------------------------------ */
-
-.hero-lockup {
-  position: relative;
-  margin-inline: auto;
-  max-width: 60rem;
-  padding: clamp(0.5rem, 2vw, 1.25rem) 1rem clamp(0.75rem, 2vw, 1.25rem);
-  text-align: center;
-  color: var(--paper);
-}
-/*
-  A teal scrim behind the lettering only; the graded valley shows everywhere
-  else. It centers low, on the name and its line, so the badge keeps the lighter
-  sky above it and the line holds 4.5:1 against the brightest cloud behind it.
-*/
-.hero-lockup::before {
-  content: "";
-  position: absolute;
-  inset: -14% -20%;
-  z-index: -1;
-  background: radial-gradient(
-    closest-side at 50% 64%,
-    oklch(0.22 0.045 206 / 0.74),
-    oklch(0.22 0.045 206 / 0.56) 58%,
-    oklch(0.22 0.045 206 / 0.2) 84%,
-    transparent
-  );
-  pointer-events: none;
-}
-.hero-lockup-mark {
-  display: block;
-  width: clamp(6.5rem, 13vw, 9.5rem);
-  height: auto;
-  color: var(--cream);
-  margin-inline: auto;
-  filter: drop-shadow(0 10px 18px oklch(0.2 0.045 206 / 0.45));
-}
-.hero-lockup-name {
-  margin-top: 1.25rem;
-  font-size: clamp(2.1rem, 5.6vw, 4.25rem);
-  color: var(--paper);
-  text-shadow: 0 2px 20px oklch(0.2 0.045 206 / 0.45);
-}
-.hero-lockup-line {
-  margin-top: 0.7rem;
-  font-weight: 500;
-  font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
-  letter-spacing: 0.01em;
-  color: var(--cream);
-  text-shadow: 0 1px 12px oklch(0.2 0.045 206 / 0.6);
-  text-wrap: balance;
-}
-
-/* ------------------------------------------------------------------ */
-/* The key card: the fly finder, a white card over the valley           */
-/* ------------------------------------------------------------------ */
-
-.key-card {
-  position: relative;
-  background-color: var(--paper);
-  border: 1px solid color-mix(in oklch, var(--teal) 32%, var(--paper));
-  border-radius: 0.375rem;
-  box-shadow:
-    0 1px 2px oklch(0.2 0.045 206 / 0.08),
-    0 28px 48px -28px oklch(0.2 0.045 206 / 0.55);
-}
-/* iOS Safari gives date inputs an intrinsic width and height that ignore the layout; take the native chrome off so they fill their column like any other field. */
-.key-card input[type="date"] {
-  -webkit-appearance: none;
-  appearance: none;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-  box-sizing: border-box;
-  text-align: left;
-}
-.key-card input[type="date"]::-webkit-date-and-time-value {
-  text-align: left;
-  height: 1.5em;
-  line-height: 1.5em;
-}
-.key-card input[type="date"]::-webkit-calendar-picker-indicator {
-  margin-left: auto;
-  opacity: 0.7;
-}
-.field-label {
-  font-family: var(--font-sans);
-  font-stretch: 112.5%;
-  font-weight: 600;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--teal);
-}
-/* The one primary action on a surface: teal, wide capitals. */
-.key-submit {
-  font-family: var(--font-sans);
-  font-stretch: 112.5%;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-size: 0.9375rem;
-  height: 3.25rem;
-  padding-inline: 1.75rem;
-  background: var(--teal);
-  color: var(--cream);
-  border-radius: 0.375rem;
-  box-shadow: 0 10px 18px -12px oklch(0.2 0.045 206 / 0.7);
-  transition:
-    background-color 160ms,
-    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.key-submit:hover {
-  background: var(--teal-deep);
-  box-shadow: 0 14px 22px -14px oklch(0.2 0.045 206 / 0.75);
-}
-.key-submit:active {
-  transform: translateY(1px);
-  box-shadow: 0 6px 12px -10px oklch(0.2 0.045 206 / 0.6);
-}
-
 /* ------------------------------------------------------------------ */
 /* Plates: deep teal fields with a fine cream keyline                   */
 /* ------------------------------------------------------------------ */
@@ -486,24 +323,16 @@ body {
   border-radius: 0.375rem;
   box-shadow: 0 28px 48px -28px oklch(0.2 0.045 206 / 0.65);
 }
-/* The plate's inset keyline, as on a printed color plate. */
-.plate::after {
-  content: "";
-  position: absolute;
-  inset: 0.4rem;
-  border: 1px solid oklch(0.943 0.049 83.4 / 0.2);
-  border-radius: 0.2rem;
-  pointer-events: none;
-}
 .plate :focus-visible {
   outline-color: var(--gold);
 }
 .plate-title {
   font-family: var(--font-display);
-  font-stretch: 125%;
-  font-weight: 700;
-  letter-spacing: -0.005em;
-  line-height: 1.1;
+  font-stretch: 62%;
+  font-weight: 850;
+  text-transform: uppercase;
+  font-size: 1.75rem !important;
+  line-height: 0.95;
   color: var(--cream);
 }
 .plate-rule {
@@ -610,85 +439,21 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* River cards: a name, a region, and the river's place on a small plate */
-/* ------------------------------------------------------------------ */
-
-.river-card {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  width: 100%;
-  min-height: 4.25rem;
-  padding: 0.65rem 0.9rem 0.65rem 0.7rem;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  border-radius: 0.375rem;
-  color: var(--ink);
-  text-decoration: none;
-  transition:
-    border-color 160ms,
-    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-a.river-card:hover {
-  border-color: color-mix(in oklch, var(--teal) 55%, var(--paper));
-  box-shadow: 0 12px 22px -16px oklch(0.2 0.045 206 / 0.5);
-  transform: translateY(-1px);
-}
-a.river-card:hover .river-card-name {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-.river-card-active {
-  border-color: var(--teal);
-  box-shadow: inset 0 0 0 1px var(--teal);
-}
-.river-card-mark {
-  flex: none;
-  width: 2.9rem;
-  height: auto;
-  color: var(--teal);
-}
-.river-card-text {
-  display: grid;
-  gap: 0.1rem;
-  min-width: 0;
-}
-.river-card-name {
-  font-weight: 600;
-  font-size: 0.9375rem;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-.river-card-sub {
-  font-size: 0.8125rem;
-  line-height: 1.3;
-  color: var(--ink-2);
-}
-@media (prefers-reduced-motion: reduce) {
-  .river-card {
-    transition: none;
-  }
-  a.river-card:hover {
-    transform: none;
-  }
-}
-
-/* ------------------------------------------------------------------ */
 /* Header and footer                                                    */
 /* ------------------------------------------------------------------ */
 
 .site-header {
-  background-color: var(--paper);
-  color: var(--ink);
-  border-bottom: 1px solid var(--rule);
+  background-color: var(--marine);
+  color: var(--cream);
+}
+.site-header :focus-visible {
+  outline-color: var(--gold);
 }
 .site-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  color: var(--teal);
+  color: var(--cream);
   text-decoration: none;
   border-radius: 0.25rem;
 }
@@ -696,7 +461,7 @@ a.river-card:hover .river-card-name {
   display: block;
   width: 2rem;
   height: 2rem;
-  color: var(--marine);
+  color: var(--gold);
 }
 .site-brand .wordmark {
   font-size: clamp(0.875rem, 3.7vw, 1.0625rem);
@@ -716,7 +481,7 @@ a.river-card:hover .river-card-name {
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 0.9375rem;
-  color: var(--ink);
+  color: var(--cream);
   padding: 0.5rem 0.6rem;
   border-radius: 0.25rem;
   text-decoration: none;
@@ -729,20 +494,16 @@ a.river-card:hover .river-card-name {
   right: 0.6rem;
   bottom: 0.2rem;
   height: 2px;
-  background: var(--teal);
+  background: var(--gold);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.site-nav a:hover {
-  color: var(--teal);
 }
 .site-nav a:hover::after,
 .site-nav a[aria-current="page"]::after {
   transform: scaleX(1);
 }
 .site-nav a[aria-current="page"] {
-  color: var(--teal);
   font-weight: 600;
 }
 /* Tablet widths: eight links plus search and cart only just fit. */
@@ -777,7 +538,8 @@ a.river-card:hover .river-card-name {
 }
 
 .site-footer {
-  background-color: var(--teal-night);
+  overflow: hidden;
+  background-color: var(--marine-deep);
   color: var(--cream);
 }
 .site-footer a {
@@ -792,11 +554,6 @@ a.river-card:hover .river-card-name {
 .site-footer .label-caps {
   font-size: 0.75rem;
   color: var(--cream-dim);
-}
-
-/* A row of river cards under a region heading. */
-.shelf {
-  position: relative;
 }
 
 /* Michigan plate river dots, colored by region family */
@@ -1256,57 +1013,13 @@ a:focus-visible > .map-dot {
 }
 
 /*
-  The photograph grade. Two layers over each photograph, inside its own frame
-  (which isolates the blend): a lift that raises the blacks into teal, then a
-  teal layer that cools the frame. Prints take it lightly and keep their color;
-  grounds take it heavily. The frame must already be positioned.
+  Photographs. A print (a photograph shown for itself) is left alone: the fish,
+  the tannin water and the leaves in the color they were. A ground, with
+  lettering over it, is darkened only at its foot, where the words are.
 */
 .grade {
   isolation: isolate;
 }
-.grade::before,
-.grade::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-/* Print: every photograph shown for itself (galleries, prints, the lightbox). Matte and cool; the fish, the tannin and the sand keep their color. */
-.grade-print img {
-  filter: saturate(0.74) contrast(0.93) brightness(1.02);
-}
-.grade-print::before {
-  background: var(--grade-lift-print);
-  mix-blend-mode: screen;
-}
-.grade-print::after {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklch, var(--teal) 30%, transparent),
-    color-mix(in oklch, var(--teal) 15%, transparent) 50%,
-    color-mix(in oklch, var(--teal-night) 60%, transparent)
-  );
-  mix-blend-mode: soft-light;
-}
-/* Ground: a photograph with lettering over it (the home hero and bands, river and collection banners). The same grade, pushed: color drawn mostly out and the frame laid under teal. */
-.grade-ground img {
-  filter: saturate(0.5) contrast(0.9) brightness(0.9);
-}
-.grade-ground::before {
-  background: var(--grade-lift-ground);
-  mix-blend-mode: screen;
-}
-.grade-ground::after {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in oklch, var(--teal) 40%, transparent),
-    color-mix(in oklch, var(--teal) 22%, transparent) 50%,
-    color-mix(in oklch, var(--teal) 45%, transparent)
-  );
-  mix-blend-mode: multiply;
-}
-
 .field-banner {
   position: relative;
   overflow: hidden;
@@ -1330,66 +1043,6 @@ a:focus-visible > .map-dot {
   font-size: 0.8125rem;
   color: var(--cream);
   background: linear-gradient(to top, oklch(0.2 0.045 206 / 0.75), oklch(0.2 0.045 206 / 0));
-}
-
-/*
-  Photograph bands on the home page: the river in the ground grade under a
-  deep-teal wash heavy enough to hold cream lettering, so the band reads as
-  a color plate with the water showing through.
-*/
-.river-band,
-.catch-band {
-  position: relative;
-  isolation: isolate;
-  color: var(--cream);
-  background-color: var(--teal-night);
-}
-.band-ground {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-.river-band-photo {
-  object-fit: cover;
-}
-.river-band-photo {
-  object-position: 50% 100%;
-}
-/* The Oxbow line, repeated end to end into rivers. */
-.catch-band-pattern {
-  background: url("/brand/river-pattern.svg") 50% 0 / 180px;
-}
-.river-band::after,
-.catch-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, oklch(0.24 0.045 206 / 0.88), oklch(0.24 0.045 206 / 0.6) 38%, oklch(0.24 0.045 206 / 0.6) 72%, oklch(0.24 0.045 206 / 0.86));
-}
-.river-band > :not(.band-ground),
-.catch-band > :not(.band-ground) {
-  position: relative;
-  z-index: 2;
-}
-.river-band .field-print-caption .live,
-.catch-band .field-print-caption .live {
-  color: var(--cream-dim);
-}
-.river-band :focus-visible,
-.catch-band :focus-visible {
-  outline-color: var(--gold);
-}
-.catch-band .field-print-caption {
-  font-size: 0.9375rem;
-}
-.catch-band .field-print-caption .live {
-  font-size: 0.8125rem;
-}
-/* Hero photographs crop the tall frames to a wide-ish portrait so two sit side by side without towering. */
-.catch-hero .field-print-image {
-  aspect-ratio: 4 / 4.6 !important;
 }
 
 /* Lightbox for field photographs: a native dialog, the photograph on deep teal with its caption. */
@@ -1569,34 +1222,6 @@ a:focus-visible > .map-dot {
 }
 
 /* ------------------------------------------------------------------ */
-/* The valley behind the home page's first viewport                     */
-/* ------------------------------------------------------------------ */
-/* In the ground grade through the name and the top of the cards, then fading to the white page. */
-.plane-photo {
-  height: 100vh;
-  min-height: 680px;
-  max-height: 1040px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 52%, transparent 100%);
-}
-.plane-photo-image {
-  object-fit: cover;
-  object-position: 50% 58%;
-}
-@media (max-width: 1023px) {
-  .plane-photo {
-    height: 78vh;
-    min-height: 560px;
-  }
-}
-
-/* The shelf's ground: white. The engraved Michigan plate carries the section. */
-.shelf-section {
-  position: relative;
-}
-
-/* ------------------------------------------------------------------ */
 /* Linked cards: the whole card is the target, and it says so           */
 /* ------------------------------------------------------------------ */
 /* A card that is itself a link (wrapped in an anchor) or carries a stretched link. */
@@ -1716,14 +1341,14 @@ a:focus-visible > .map-dot {
   align-content: space-between;
   padding: 1rem 0.875rem 0.75rem;
   border-radius: 0.375rem;
-  background-color: var(--teal);
+  background-color: var(--marine);
   color: var(--cream);
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.25;
 }
 .fly-index a:hover {
-  background-color: var(--teal-deep);
+  background-color: var(--marine-deep);
 }
 
 /* ------------------------------------------------------------------ */
@@ -1971,26 +1596,843 @@ a:focus-visible > .map-dot {
 
 /* A fly's name where it is sold: wide capitals, the name's voice at card size. */
 .product-name {
-  font-family: var(--font-sans);
-  font-stretch: 112.5%;
-  font-weight: 700;
-  letter-spacing: 0.035em;
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: 1.4rem !important;
+  line-height: 1 !important;
   text-transform: uppercase;
 }
 /* The card's buy action: teal outline in wide capitals, filling on hover. */
 .product-action {
-  border-color: var(--teal);
-  color: var(--teal);
-  font-stretch: 112.5%;
+  border-color: var(--marine);
+  color: var(--marine);
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .product-action:hover {
-  background: var(--teal);
+  background: var(--marine);
   color: var(--cream);
 }
 /* Inside a plate the cards stay white, so focus returns to marine there. */
 .plate .card-link :focus-visible {
   outline-color: var(--focus);
+}
+
+/* ------------------------------------------------------------------ */
+/* Big Water: poster titles and fields of color                         */
+/* ------------------------------------------------------------------ */
+
+.display {
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.9;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.display-xl {
+  font-size: clamp(3.5rem, 7.4vw, 7.25rem);
+  line-height: 0.86;
+}
+.display-lg {
+  font-size: clamp(2.75rem, 5.2vw, 4.75rem);
+}
+.display-page {
+  font-size: clamp(3rem, 6.4vw, 6rem);
+  line-height: 0.88;
+}
+.display-sm {
+  font-size: 1.75rem;
+  line-height: 0.95;
+}
+.display-xs {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.band {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 64rem) {
+  .band {
+    padding-inline: 2rem;
+  }
+}
+.band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+.arrow-link,
+.solid-link {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.arrow-link {
+  text-decoration: underline 3px;
+  text-underline-offset: 0.35em;
+}
+.arrow-link:hover {
+  text-decoration-thickness: 5px;
+}
+.solid-link {
+  padding: 1rem 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--marine);
+  color: var(--cream);
+  transition: background-color 160ms;
+}
+.solid-link:hover {
+  background: var(--marine-deep);
+}
+
+/* The field that opens every inside page. It sits in the page's own column and paints out to both edges. */
+.page-head {
+  --field: var(--marine);
+  --field-line: var(--marine-line);
+  --foreground: var(--cream);
+  --muted-foreground: oklch(0.943 0.049 83.4 / 0.88);
+  --ring: var(--gold);
+  --focus: var(--gold);
+  --primary: var(--gold);
+  --primary-foreground: var(--ink);
+  --secondary: oklch(0.943 0.049 83.4 / 0.17);
+  --secondary-foreground: var(--cream);
+  --background: transparent;
+  --muted: oklch(0.943 0.049 83.4 / 0.17);
+  --accent: oklch(0.943 0.049 83.4 / 0.17);
+  --accent-foreground: var(--cream);
+  --border: oklch(0.943 0.049 83.4 / 0.45);
+  --input: oklch(0.943 0.049 83.4 / 0.45);
+  position: relative;
+  isolation: isolate;
+  margin-top: -2rem;
+  padding-block: 2.5rem 2.75rem;
+  color: var(--foreground);
+  background: var(--field);
+  box-shadow: 0 0 0 100vmax var(--field);
+  clip-path: inset(0 -100vmax);
+}
+.page-head-gold {
+  --field: var(--gold);
+  --field-line: var(--gold-line);
+  --foreground: var(--ink);
+  --muted-foreground: oklch(0.3 0.035 205);
+  --ring: var(--ink);
+  --focus: var(--ink);
+  --primary: var(--marine);
+  --primary-foreground: var(--cream);
+  --secondary: oklch(1 0 0 / 0.42);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(1 0 0 / 0.42);
+  --accent: oklch(1 0 0 / 0.42);
+  --accent-foreground: var(--ink);
+  --border: oklch(0.24 0.03 205 / 0.5);
+  --input: oklch(0.24 0.03 205 / 0.5);
+}
+.page-head-teal {
+  --field: var(--teal);
+  --field-line: var(--teal-line);
+}
+/* A white field inside the head goes back to ink. */
+.page-head .bg-card {
+  --muted-foreground: var(--ink-2);
+  color: var(--ink);
+}
+.page-head .bg-card::placeholder {
+  color: var(--ink-2);
+}
+/* The river, one bend tall, from the middle of the window out past its right edge. */
+.page-head::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: 50vw;
+  background: var(--field-line);
+  -webkit-mask: url("/brand/oxbow-line.svg") 0 60% / auto min(118%, 26rem) repeat-x;
+  mask: url("/brand/oxbow-line.svg") 0 60% / auto min(118%, 26rem) repeat-x;
+}
+.page-head p {
+  font-size: 1.0625rem;
+}
+.page-head p.text-sm {
+  font-size: 0.9375rem;
+}
+@media (min-width: 40rem) {
+  .page-head {
+    margin-top: -3rem;
+    padding-block: 4rem 3.75rem;
+  }
+}
+@media (max-width: 63.99rem) {
+  /* Words cross the whole field here, so the river stays faint. */
+  .page-head::after {
+    opacity: 0.45;
+  }
+}
+
+/* Home: the question and the fish, side by side and full height. */
+.hero {
+  display: grid;
+  background: var(--marine);
+  color: var(--cream);
+}
+.hero-field {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+.hero-copy {
+  padding: 2.75rem 1rem 2.5rem;
+}
+.hero-line {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.hero-river {
+  position: absolute;
+  z-index: -1;
+  left: -7%;
+  bottom: -14%;
+  height: 92%;
+  width: auto;
+  max-width: none;
+  color: oklch(0.485 0.104 241);
+}
+.hero-photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+.hero-photo img {
+  object-position: 50% 48%;
+}
+.hero-photo figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 3.5rem 1.25rem 1rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  background: linear-gradient(to top, oklch(0.18 0.05 241 / 0.85), transparent);
+}
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+    min-height: min(calc(100svh - 4rem), 56rem);
+  }
+  .hero-copy {
+    padding: 3rem 3rem 3rem max(2rem, calc((100vw - 76rem) / 2));
+  }
+  .hero-photo {
+    aspect-ratio: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-river path {
+    stroke-dasharray: 1;
+    animation: river-run 700ms linear both;
+    animation-delay: calc(var(--i) * 420ms);
+  }
+}
+@keyframes river-run {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The finder, on the marine field. */
+.finder {
+  margin-top: 2rem;
+  max-width: 46rem;
+}
+.finder :focus-visible {
+  outline-color: var(--gold);
+}
+.finder-row {
+  display: grid;
+  gap: 0.75rem;
+}
+.finder-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.finder label,
+.finder legend {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.finder-field > :not(label) {
+  height: 3.25rem;
+  border-radius: 0.375rem;
+}
+.finder input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+}
+.finder-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  align-self: end;
+  height: 3.25rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.375rem;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 750;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+  transition: background-color 160ms;
+}
+.finder-submit:hover {
+  background: var(--cream);
+}
+.finder-submit svg {
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.finder-submit:hover svg {
+  transform: translateX(4px);
+}
+@media (min-width: 40rem) {
+  .finder-row {
+    grid-template-columns: minmax(0, 1fr) 11rem auto;
+  }
+}
+.finder-missing {
+  font-weight: 600;
+  color: var(--gold);
+}
+.finder-missing:not(:empty) {
+  margin-top: 0.75rem;
+}
+.finder-more {
+  margin-top: 1rem;
+}
+.finder-more summary {
+  cursor: pointer;
+  list-style: none;
+  width: fit-content;
+}
+.finder-more summary::-webkit-details-marker {
+  display: none;
+}
+.finder-change,
+.finder-note a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.finder-more fieldset {
+  margin-top: 1.1rem;
+}
+.finder-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.finder .finder-chip {
+  height: 2.5rem;
+  padding-inline: 0.875rem;
+  border: 1px solid oklch(0.943 0.049 83.4 / 0.5);
+  border-radius: 0.375rem;
+  background: var(--marine);
+  color: var(--cream);
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.finder .finder-chip:hover {
+  background: var(--marine-deep);
+}
+.finder .finder-chip[data-state="on"] {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+.finder .finder-chip-absent {
+  border-style: dashed;
+  color: oklch(0.943 0.049 83.4 / 0.8);
+}
+.finder-note {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+}
+
+/* What's open today: the state on gold. */
+.open-band {
+  background: var(--gold);
+  color: var(--ink);
+  padding-block: 4rem;
+}
+.open-band :focus-visible {
+  outline-color: var(--ink);
+}
+.open-grid {
+  display: grid;
+  gap: 3rem;
+}
+@media (min-width: 64rem) {
+  .open-band {
+    padding-block: 6rem;
+  }
+  .open-grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+    gap: 4rem;
+  }
+  .open-map-wrap {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+  }
+  .open-map {
+    max-height: calc(100svh - 25rem);
+    min-height: 26rem;
+  }
+}
+.open-map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.open-map-land {
+  fill: var(--cream);
+}
+.open-key,
+.open-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.open-key {
+  margin-top: 1.25rem;
+}
+.open-key li,
+.open-marks li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.line-key {
+  width: 2.25rem;
+  height: 0.45rem;
+  background: var(--marine);
+}
+.line-key-release {
+  background: linear-gradient(90deg, var(--gold) 58%, transparent 0) 0 50% / 0.75rem 2px repeat-x, var(--marine);
+}
+.line-key-closed {
+  background: linear-gradient(90deg, var(--danger) 60%, transparent 0) 0 0 / 0.75rem 100%;
+}
+.open-list {
+  display: grid;
+  gap: 2.25rem;
+  align-content: start;
+}
+.open-region summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 3px solid var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.open-region summary::-webkit-details-marker {
+  display: none;
+}
+.open-region summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.25rem;
+  border: solid var(--ink);
+  border-width: 0 3px 3px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.open-region[open] summary::after {
+  transform: rotate(225deg) translate(-2px, -2px);
+}
+.open-all {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-weight: 700;
+  text-decoration: underline;
+}
+@supports selector(::details-content) {
+  @media (min-width: 64rem) {
+    .open-region::details-content {
+      content-visibility: visible;
+      block-size: auto;
+    }
+    .open-region summary {
+      pointer-events: none;
+    }
+    .open-region summary::after {
+      display: none;
+    }
+  }
+}
+.open-list section ul {
+  margin-top: 0.6rem;
+  columns: 2 13rem;
+  column-gap: 1.5rem;
+}
+.open-list section li {
+  break-inside: avoid;
+}
+.open-list section li a {
+  display: flex;
+  gap: 0.6rem;
+  padding-block: 0.35rem;
+  font-weight: 550;
+  line-height: 1.3;
+}
+.open-list section li a:hover {
+  text-decoration: underline 2px;
+}
+.today-mark {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.12rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.today-mark-open {
+  fill: var(--marine);
+  stroke: var(--marine);
+}
+.today-mark-part {
+  stroke: var(--marine);
+}
+.today-mark-half {
+  fill: var(--marine);
+}
+.today-mark-closed {
+  stroke: oklch(0.45 0.17 27);
+}
+
+/* Hatching now: the board, let out of its box. */
+.hatch-band {
+  background: var(--teal);
+  color: var(--cream);
+  padding-block: 4rem;
+}
+@media (min-width: 64rem) {
+  .hatch-band {
+    padding-block: 6rem;
+  }
+}
+.hatch-band :focus-visible {
+  outline-color: var(--gold);
+}
+.hatch-regions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  margin-top: 2.5rem;
+}
+.hatch-regions .state {
+  font-size: 1.125rem;
+}
+.hatch-regions .state-peak {
+  font-size: 1.3rem;
+}
+@media (min-width: 40rem) {
+  .hatch-regions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .hatch-regions {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.hatch-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  margin-top: 2.5rem;
+  font-size: 0.875rem;
+}
+.hatch-key div {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.hatch-key .state {
+  font-size: 0.875rem;
+}
+.hatch-key dd {
+  color: var(--cream-dim);
+}
+.water-today {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 1.5rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--cream);
+}
+.water-today li {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.water-today .live {
+  font-size: 3rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+@media (min-width: 64rem) {
+  .water-today {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+/* Our own fish, edge to edge. */
+.catch-wall {
+  display: grid;
+  background: var(--marine);
+  color: var(--cream);
+}
+.catch-wall :focus-visible {
+  outline-color: var(--gold);
+  outline-offset: -4px;
+}
+.catch-words {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.5rem;
+  padding: 4rem 1rem;
+}
+.catch-words p {
+  max-width: 26rem;
+  font-size: 1.0625rem;
+}
+.catch-prints {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+.catch-prints > li {
+  flex: 0 0 80vw;
+  scroll-snap-align: start;
+}
+.catch-prints .field-print {
+  position: relative;
+}
+.catch-prints .field-print-image {
+  border-radius: 0;
+}
+.catch-prints .field-print-caption {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 3.5rem 1.25rem 1rem;
+  text-align: left;
+  font-size: 0.9375rem;
+  color: var(--cream);
+  background: linear-gradient(to top, oklch(0.18 0.05 241 / 0.88), transparent);
+}
+.catch-prints .field-print-caption .live {
+  color: var(--cream);
+}
+@media (min-width: 40rem) {
+  .catch-prints > li {
+    flex: 1 1 0;
+  }
+}
+@media (min-width: 64rem) {
+  .catch-wall {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 3fr);
+  }
+  .catch-words {
+    padding: 2rem 2rem 2rem max(2rem, calc((100vw - 90rem) / 2));
+  }
+}
+
+/* The kinds of fly, on gold. */
+.kinds-band {
+  background: var(--gold);
+  color: var(--ink);
+  padding-block: 4rem;
+}
+.kinds-band :focus-visible {
+  outline-color: var(--ink);
+}
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.25rem 1.5rem;
+  margin-top: 2.5rem;
+}
+.kinds a {
+  display: grid;
+  gap: 0.75rem;
+  font-weight: 700;
+}
+.kinds svg {
+  width: 100%;
+  max-width: 9rem;
+  height: auto;
+  color: var(--marine);
+  transform-origin: 85% 52%;
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* A tug on the line. */
+.kinds a:hover svg {
+  transform: rotate(-9deg);
+}
+.kinds a:hover span {
+  text-decoration: underline 2px;
+}
+@media (min-width: 40rem) {
+  .kinds {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  .kinds {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.trust > div {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.trust dt {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.trust dd {
+  grid-column: 2;
+}
+
+/* The river leaves the page and the name closes it. */
+.footer-river {
+  width: 100%;
+  min-width: 48rem;
+  height: auto;
+  margin-bottom: -4%;
+  color: var(--marine);
+}
+.footer-name {
+  padding: 0 1rem 1rem;
+}
+.footer-name svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.footer-name text {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 850;
+  font-size: 104px;
+  fill: var(--gold);
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder-submit svg,
+  .kinds svg {
+    transition: none;
+  }
+}
+
+/* A river's own photograph, edge to edge between the header and the field that names it. */
+.river-banner .field-banner {
+  width: 100vw;
+  margin: -2rem calc(50% - 50vw) 0;
+  border-radius: 0;
+  max-height: 30rem;
+}
+.river-banner .field-banner-caption {
+  padding: 3rem max(1rem, calc((100vw - 76rem) / 2)) 1rem;
+}
+@media (min-width: 40rem) {
+  .river-banner .field-banner {
+    margin-top: -3rem;
+  }
+}
+.river-banner ~ * > .page-head {
+  margin-top: -2rem;
+}
+
+/* A river box in the shop: the one thing sold as a set, on its own field. */
+.box-panel {
+  display: grid;
+  gap: 1.25rem 3rem;
+  align-items: end;
+  padding: 1.75rem 1.25rem;
+  border-radius: 0.375rem;
+  color: var(--cream);
+  background: url("/brand/river-pattern.svg") 0 0 / 220px var(--teal);
+  background-blend-mode: soft-light;
+  transition: background-color 160ms;
+}
+.box-panel:hover {
+  background-color: var(--teal-deep);
+}
+.box-panel-words {
+  max-width: 38rem;
+}
+@media (min-width: 64rem) {
+  .box-panel {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    padding: 3.5rem 2.5rem 2.5rem;
+  }
+}
+
+/* The long read on the data. */
+.prose > h2 {
+  margin: 3rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: 1.75rem;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.prose > p + p,
+.prose > ul {
+  margin-top: 1rem;
+}
+.prose > ul {
+  display: grid;
+  gap: 0.6rem;
 }

@@ -19,8 +19,8 @@ export default async function SearchPage({ searchParams }: PageProps<"/search">)
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8 sm:py-12">
-      <div className="space-y-4">
-        <h1 className="text-3xl font-semibold tracking-tight">Search</h1>
+      <div className="page-head space-y-4">
+        <h1 className="display display-page">Search</h1>
         <form role="search" action="/search" className="flex gap-2">
           <input
             name="q"

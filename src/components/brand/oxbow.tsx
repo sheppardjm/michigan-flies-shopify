@@ -13,3 +13,15 @@ export function OxbowBadge({ className }: { className?: string }) {
     </svg>
   );
 }
+
+/** The Oxbow's river let out of its badge, four bends of it, running off both edges of whatever holds it. */
+export function OxbowRiver({ className }: { className?: string }) {
+  const bend = "M0 87H4A13 13 0 0 0 17 74V28.5A13.75 13.75 0 0 1 44.5 28.5V54A5.5 5.5 0 0 0 55.5 54V28.5A13.75 13.75 0 0 1 83 28.5V74A13 13 0 0 0 96 87H100";
+  return (
+    <svg viewBox="0 0 400 100" aria-hidden="true" focusable="false" className={cn("block", className)} fill="none" stroke="currentColor" strokeWidth="11">
+      {[0, 100, 200, 300].map((x, i) => (
+        <path key={x} d={bend} transform={`translate(${x})`} pathLength={1} style={{ "--i": i } as React.CSSProperties} />
+      ))}
+    </svg>
+  );
+}

@@ -37,16 +37,15 @@ export default async function CollectionPage({ params }: PageProps<"/collections
   const today = toUtcDay(new Date());
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-8 px-4 py-8 sm:py-12">
-      {river ? (() => { const hero = fieldPhotosFor({ riverId: river.id, role: "collection-hero" })[0]; return hero ? <FieldBanner photo={hero} /> : null; })() : null}
-      <div className="space-y-3">
+    <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head page-head-gold space-y-3">
         <p className="text-sm text-muted-foreground">
           <Link href="/shop" className="hover:underline">
             Shop
           </Link>{" "}
           / Collection
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight">{collection.title}</h1>
+        <h1 className="display display-page">{collection.title}</h1>
         <p className="max-w-3xl text-muted-foreground">{collection.description}</p>
         <div className="flex flex-wrap gap-2">
           <Badge variant="secondary">{collection.flies.length} patterns</Badge>
@@ -63,6 +62,7 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           ) : null}
         </div>
       </div>
+      {river ? (() => { const hero = fieldPhotosFor({ riverId: river.id, role: "collection-hero" })[0]; return hero ? <FieldBanner photo={hero} /> : null; })() : null}
 
       {river ? (
         <Card>

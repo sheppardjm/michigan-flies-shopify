@@ -83,8 +83,8 @@ const FLOAT_RIG: { part: string; spec: string; who: React.ReactNode }[] = [
 export default function SpawnPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-12 px-4 py-8 sm:py-12">
-      <header className="space-y-3">
-        <h1 className="text-3xl font-semibold tracking-tight">Spawn sacs and skein</h1>
+      <header className="page-head space-y-3">
+        <h1 className="display display-page">Spawn sacs and skein</h1>
         <p className="max-w-3xl text-muted-foreground">
           Real salmon and trout eggs are the most common steelhead bait in Michigan. We sell flies, not bait, so there is nothing in this for us. The page is here because anglers ask: how spawn is fished, where it is legal, where it will get you a ticket, and how to tie a sac. On flies-only water the answer is always an{" "}
           <Link href="/flies?category=egg" className={LINK}>
@@ -98,7 +98,7 @@ export default function SpawnPage() {
       </header>
 
       <section aria-labelledby="fished" className="space-y-4">
-        <h2 id="fished" className="text-xl font-semibold tracking-tight">
+        <h2 id="fished" className="display display-sm">
           How spawn is fished
         </h2>
         <p className="max-w-3xl leading-relaxed">
@@ -281,7 +281,7 @@ export default function SpawnPage() {
       </section>
 
       <section aria-labelledby="tie" className="space-y-4">
-        <h2 id="tie" className="text-xl font-semibold tracking-tight">
+        <h2 id="tie" className="display display-sm">
           How to tie a spawn sac
         </h2>
         <p className="max-w-3xl leading-relaxed">
@@ -291,7 +291,7 @@ export default function SpawnPage() {
       </section>
 
       <section aria-labelledby="sources" className="space-y-4">
-        <h2 id="sources" className="text-xl font-semibold tracking-tight">
+        <h2 id="sources" className="display display-sm">
           Sources
         </h2>
         <p className="max-w-3xl text-sm text-muted-foreground">

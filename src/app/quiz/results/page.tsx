@@ -47,9 +47,9 @@ export default async function ResultsPage({ searchParams }: PageProps<"/quiz/res
   const editHref = `/quiz?${new URLSearchParams({ river: river.id, date: date.toISOString().slice(0, 10), species: any ? ANY_FISH : speciesIds.join(","), setup: serializeSetup(setup) })}`;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-2">
+    <div className="mx-auto w-full max-w-7xl px-4 lg:px-8 py-8 sm:py-12">
+      <div className="page-head mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl space-y-3">
           <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
             <Link href="/quiz" className="hover:underline">
               Fly finder
@@ -57,8 +57,12 @@ export default async function ResultsPage({ searchParams }: PageProps<"/quiz/res
             {" / "}
             <span aria-current="page">Results</span>
           </nav>
-          <h1 className="text-3xl font-semibold tracking-tight">
-            {any ? "Whatever's in" : joinNames(speciesNames)} · {river.name}
+          <h1 className="display display-page">
+            <span className="block">
+              {any ? "Whatever’s in" : joinNames(speciesNames)}
+              <span className="sr-only">, </span>
+            </span>
+            <span className="block">{river.name}</span>
           </h1>
           <p className="text-muted-foreground">
             {formatDate(date)} · {describeSetup(setup, TECHNIQUE_LABELS)} · {REGION_LABELS[river.region]}
@@ -143,7 +147,7 @@ async function Results({
         </section>
 
         <section className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight">What is happening on the river</h2>
+          <h2 className="display display-sm">What is happening on the river</h2>
           <Card>
             <CardHeader>
               <CardTitle className="text-base">Hatches</CardTitle>
