@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { collections } from "@/data/collections";
 import { CATEGORY_LABELS, FlyCategory, flies } from "@/data";
+import { FlyMark } from "@/components/brand/fly-mark";
 import { FlyCard } from "@/components/fly-card";
 import { getProductsByHandles } from "@/lib/shopify/products";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -57,13 +58,28 @@ async function Catalog() {
           {flies.length} patterns, each tied to order. Prices are provisional until checkout opens. Reserving costs nothing, and we confirm by email.
         </p>
       </div>
+      <nav aria-label="Kinds of fly">
+        <ul className="fly-index">
+          {CATALOGUE_ORDER.filter((cat) => flies.some((f) => f.category === cat)).map((cat) => (
+            <li key={cat}>
+              <a href={`#${cat}`}>
+                <FlyMark category={cat} />
+                {CATEGORY_LABELS[cat]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {CATALOGUE_ORDER.map((cat) => {
         const list = flies.filter((f) => f.category === cat).sort((a, b) => b.priority - a.priority || a.name.localeCompare(b.name));
         if (!list.length) return null;
         return (
           <div key={cat} id={cat} className="scroll-mt-20 space-y-3">
-            <h3 className="text-base font-semibold">
-              {CATEGORY_LABELS[cat]} <span className="font-normal text-muted-foreground">({list.length})</span>
+            <h3 className="flex items-center gap-3 text-base font-semibold">
+              <FlyMark category={cat} className="h-9 w-auto shrink-0 text-marine" />
+              <span>
+                {CATEGORY_LABELS[cat]} <span className="font-normal text-muted-foreground">({list.length})</span>
+              </span>
             </h3>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((f) => (

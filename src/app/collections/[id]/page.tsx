@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { FlyMark } from "@/components/brand/fly-mark";
 import { FlyCard } from "@/components/fly-card";
 import { MonthGrid } from "@/components/month-grid";
 import { CATEGORY_LABELS, FlyCategory, flyById, riverById, speciesById } from "@/data";
@@ -84,8 +85,11 @@ export default async function CollectionPage({ params }: PageProps<"/collections
 
       {groups.map(({ cat, items }) => (
         <section key={cat} className="space-y-3">
-          <h2 className="text-xl font-semibold tracking-tight">
-            {CATEGORY_LABELS[cat]} <span className="ml-1 text-sm font-normal text-muted-foreground">{items.length}</span>
+          <h2 className="flex items-center gap-3 text-xl font-semibold tracking-tight">
+            <FlyMark category={cat} className="h-10 w-auto shrink-0 text-marine" />
+            <span>
+              {CATEGORY_LABELS[cat]} <span className="ml-1 text-sm font-normal text-muted-foreground">{items.length}</span>
+            </span>
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((item) => {
