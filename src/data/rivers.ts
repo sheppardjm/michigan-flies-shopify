@@ -1604,8 +1604,7 @@ const raw: z.input<typeof RiverList> = [
       {
         name: "Big Sable River above Hamlin Lake (Mason and Lake Counties)",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; check the DNR regulation-type map for the reach you fish.",
-        needsVerification: true,
+        notes: "Type 1 at the top. Type 4 from the bridge in T19N, R15W, section 3 down to Hamlin Lake (2026 Guide, Mason County). The map on this page shows where one stops and the other starts.",
       },
     ],
     gauges: [],
@@ -1624,7 +1623,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.dnrStocking, S.digest2026],
+    sources: [S.dnrStocking, S.digest2026, S.dnrRegsLayer],
   },
   {
     id: "big-sable-below-hamlin",
@@ -2068,8 +2067,7 @@ const raw: z.input<typeof RiverList> = [
       {
         name: "Blind Sucker River (Luce County)",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; fill from the DNR ArcGIS regulation-type layer.",
-        needsVerification: true,
+        notes: "Type 4 from the Blind Sucker Flooding Dam to Lake Superior (2026 Guide, Luce County). No type upstream of the dam, where the general stream rules apply.",
       },
     ],
     gauges: [],
@@ -2084,7 +2082,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.blindSucker, S.miller1974],
+    sources: [S.blindSucker, S.miller1974, S.digest2026, S.dnrRegsLayer],
   },
   {
     id: "fox",
@@ -2264,7 +2262,7 @@ const raw: z.input<typeof RiverList> = [
       {
         name: "Carp River (Mackinac County)",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest; steelhead limit 1 fish Mar. 15 - May 15.",
+        notes: "Type 4 (2026 Guide, Mackinac County); steelhead limit 1 fish Mar. 15 - May 15.",
         needsVerification: true,
       },
     ],
@@ -2281,7 +2279,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [],
-    sources: [S.bridgeBag, S.mdnrPink, S.michiganOrgSalmon, S.rr1893, S.trails, DNR_SOURCES.trails, S.dnrStocking],
+    sources: [S.bridgeBag, S.mdnrPink, S.michiganOrgSalmon, S.rr1893, S.trails, DNR_SOURCES.trails, S.dnrStocking, S.digest2026, S.dnrRegsLayer],
   },
   {
     id: "chocolay",
@@ -2611,8 +2609,7 @@ const raw: z.input<typeof RiverList> = [
       {
         name: "Anna River (Alger County)",
         regulation: "general",
-        notes: "Trout stream Type not captured from the 2026 digest.",
-        needsVerification: true,
+        notes: "Type 1 upstream of the railroad bridge in T46N, R19W, section 14. Type 4 from there to Lake Superior (2026 Guide, Alger County).",
       },
     ],
     gauges: [],
@@ -2625,7 +2622,7 @@ const raw: z.input<typeof RiverList> = [
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrCoho, S.rr1759, S.digest2026, S.miller1974],
+    sources: [S.mdnrCoho, S.rr1759, S.digest2026, S.miller1974, S.dnrRegsLayer],
   },
   {
     id: "salmon-trout",

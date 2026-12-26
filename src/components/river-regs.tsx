@@ -53,7 +53,7 @@ export function RiverRegsToday({ regs, day }: { regs: RiverRegs; day: Date }) {
                   <span className="font-semibold">
                     {i + 1}. {reach.type}:
                   </span>{" "}
-                  <span className="font-medium">{reach.name}</span> <span className="text-muted-foreground">({miles(reach.miles)})</span>
+                  <span className="font-medium">{reach.name}</span> {reach.miles ? <span className="text-muted-foreground">({miles(reach.miles)})</span> : null}
                 </p>
                 <p>{describeToday(today)}</p>
                 {reach.type === "Lake" ? (
@@ -80,7 +80,7 @@ export function RiverRegsToday({ regs, day }: { regs: RiverRegs; day: Date }) {
             <p className="min-w-0 flex-1">
               <span className="font-medium">The rest of the line</span> <span className="text-muted-foreground">({miles(regs.bareMiles)})</span>
               <br />
-              We found no rule for it under this river’s name. {STATUS_WORDS.check}.
+              {regs.bareNote ?? "We could not tie a rule to it."} {STATUS_WORDS.check}.
             </p>
           </li>
         ) : null}

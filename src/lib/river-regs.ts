@@ -43,6 +43,8 @@ export interface RegReach {
 export interface RiverRegs {
   /** Miles of the drawn line the DNR layer has nothing on: a headwater under another name. */
   bareMiles: number;
+  /** Why, when we know. */
+  bareNote?: string;
   /** In order down the river. */
   reaches: RegReach[];
 }
@@ -62,6 +64,8 @@ interface RegsFile {
   layerEdited: string | null;
   validFrom: string;
   validThrough: string;
+  /** Pages that draw the same river as another, and share its stretches. */
+  sameLine: Record<string, string>;
   rivers: Record<string, RiverRegs>;
 }
 export const RIVER_REGS = regs as unknown as RegsFile;
@@ -150,5 +154,5 @@ export const STATUS_WORDS: Record<ReachStatus, string> = {
 };
 
 export function getRiverRegs(riverId: string): RiverRegs | undefined {
-  return RIVER_REGS.rivers[riverId];
+  return RIVER_REGS.rivers[RIVER_REGS.sameLine[riverId] ?? riverId];
 }
