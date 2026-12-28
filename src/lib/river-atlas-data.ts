@@ -1,8 +1,11 @@
 import maps from "@/data/river-maps.json";
+import lakeMaps from "@/data/lake-maps.json";
 import shores from "@/data/atlas-shores.json";
 import places from "@/data/atlas-places.json";
-import { REGION_LABELS, rivers, speciesById, type RegulationType, type Region, type SpeciesId } from "@/data";
+import { REGION_LABELS, lakes, rivers, speciesById, type RegulationType, type Region } from "@/data";
 import { REGION_SHORT } from "@/components/wall/river-card";
+import type { LakeMap } from "./lake-map";
+import { plantYears } from "./plant-sites";
 import { encodeRelative, parsePath, unionBox, type Box, type Pt } from "./atlas-geometry";
 
 /** Path data is written on a grid of 1/50 map unit (about 125 m), finer than the 0.03-unit simplification the lines were built with. */
@@ -20,7 +23,8 @@ export const ATLAS_GRID = 50;
  */
 
 export interface AtlasFish {
-  species: SpeciesId;
+  /** A site species, or on the lake map any fish the DNR planted, by slug. */
+  species: string;
   months: number;
   peak: number;
   confidence: "A" | "B" | "C";
@@ -35,6 +39,16 @@ export interface AtlasRule {
   verify: boolean;
 }
 
+/** What a lake's card shows in place of fish by month and gear rules. */
+export interface AtlasLake {
+  /** "About 510 acres, at least 152 ft deep" */
+  size: string;
+  /** Everything planted, the latest first. */
+  plants: { fish: string; years: string; recent: boolean }[];
+  launches: number;
+}
+
+/** One water on the map: a river, or on the lake map a lake. */
 export interface AtlasRiver {
   id: string;
   name: string;
@@ -48,6 +62,7 @@ export interface AtlasRiver {
   box: Box;
   fish: AtlasFish[];
   rules: AtlasRule[];
+  lake?: AtlasLake;
 }
 
 export interface AtlasTown {
@@ -71,6 +86,11 @@ export interface AtlasLabel {
 }
 
 export interface AtlasData {
+  water: "rivers" | "lakes";
+  /** Set when the waters' own paths are on a finer grid than the state's: a pond is a few hundred meters across. */
+  shapeGrid?: number;
+  /** On the lake map, the first year of the plants its fish buttons show. */
+  recentFrom?: number;
   /** Path data is on a grid of 1/grid map units. */
   grid: number;
   width: number;
@@ -100,9 +120,9 @@ export interface AtlasData {
   regionBoxes: Record<Region, Box>;
   regionLabels: Record<Region, string>;
   regionShort: Record<Region, string>;
-  speciesNames: Record<SpeciesId, string>;
+  speciesNames: Record<string, string>;
   /** Every fish on at least one river, in the site's species order, for the filter. */
-  speciesOrder: SpeciesId[];
+  speciesOrder: string[];
   /** When the DNR regulation-type layer the generated streams' rules came from was last edited, written out ("May 2, 2026"). */
   regulationLayerEdited: string | null;
   source: string;
@@ -112,6 +132,64 @@ type RiverShape = { d: string; dot: Pt; box: Box };
 const SHAPES = maps.rivers as unknown as Record<string, RiverShape>;
 
 const mask = (months: number[]) => months.reduce((m, month) => m | (1 << (month - 1)), 0);
+
+/** Lake shores are written on a grid of 1/400 map unit, about 16 m. */
+const LAKE_GRID = 400;
+
+/** The same map with the lakes on it. A fish counts for the filter if the state planted it since `recentFrom`; the card lists the rest too. */
+export function buildLakeAtlasData(): AtlasData {
+  const recentFrom = lakeMaps.recentFrom;
+  const shapes = lakeMaps.lakes as unknown as Record<string, LakeMap>;
+  const names: Record<string, string> = {};
+  const slug = (fish: string) => fish.toLowerCase().replace(/[^a-z]+/g, "-");
+  const count = new Map<string, number>();
+  const list = lakes.flatMap((l): AtlasRiver[] => {
+    const shape = shapes[l.id];
+    if (!shape) return [];
+    const plants = l.plantings
+      .filter((p) => Object.keys(p.byYear).length)
+      .map((p) => {
+        const years = Object.keys(p.byYear).map(Number);
+        return { fish: p.species, first: Math.min(...years), last: Math.max(...years) };
+      })
+      .sort((a, b) => b.last - a.last || a.fish.localeCompare(b.fish));
+    const recent = plants.filter((p) => p.last >= recentFrom);
+    for (const { fish } of recent) {
+      names[slug(fish)] = fish;
+      count.set(slug(fish), (count.get(slug(fish)) ?? 0) + 1);
+    }
+    return [
+      {
+        id: l.id,
+        name: l.name,
+        region: l.region,
+        locale: l.locale,
+        basis: l.basis,
+        d: encodeRelative(parsePath(shape.d), LAKE_GRID, true),
+        dot: shape.label,
+        box: shape.box,
+        fish: recent.map((p) => ({ species: slug(p.fish), months: 0xfff, peak: 0, confidence: "A" as const })),
+        rules: [],
+        lake: {
+          size: [l.acres ? `About ${new Intl.NumberFormat("en-US").format(l.acres)} acres` : null, l.maxDepthFt ? `${l.depthIsFloor ? "at least " : ""}${l.maxDepthFt} ft deep` : null].filter(Boolean).join(", "),
+          plants: plants.map((p) => ({ fish: p.fish, years: plantYears(p), recent: p.last >= recentFrom })),
+          launches: shape.launches.length,
+        },
+      },
+    ];
+  });
+  const trout = (id: string) => /trout|salmon|splake|grayling/.test(id);
+  return {
+    ...stateData(list),
+    water: "lakes",
+    shapeGrid: LAKE_GRID,
+    recentFrom,
+    speciesNames: names,
+    // Trout and salmon first, the most widely planted first.
+    speciesOrder: [...count.keys()].sort((a, b) => Number(trout(b)) - Number(trout(a)) || count.get(b)! - count.get(a)! || a.localeCompare(b)),
+    regulationLayerEdited: null,
+  };
+}
 
 export function buildAtlasData(regulationLayerEdited: string | null): AtlasData {
   const list: AtlasRiver[] = [];
@@ -139,16 +217,19 @@ export function buildAtlasData(regulationLayerEdited: string | null): AtlasData 
     });
   }
 
+  const speciesNames: Record<string, string> = {};
+  for (const [id, s] of speciesById) speciesNames[id] = s.name;
+  const present = new Set(list.flatMap((r) => r.fish.map((f) => f.species)));
+  return { ...stateData(list), water: "rivers", speciesNames, speciesOrder: [...speciesById.keys()].filter((id) => present.has(id)), regulationLayerEdited };
+}
+
+/** Michigan, its neighbors, towns and counties, and the waters given: what both maps share. */
+function stateData(list: AtlasRiver[]): Omit<AtlasData, "water" | "speciesNames" | "speciesOrder" | "regulationLayerEdited"> {
   const regionBoxes = {} as Record<Region, Box>;
   for (const region of Object.keys(REGION_LABELS) as Region[]) {
     const box = unionBox(list.filter((r) => r.region === region).map((r) => r.box));
     if (box) regionBoxes[region] = box;
   }
-
-  const speciesNames = {} as Record<SpeciesId, string>;
-  for (const [id, s] of speciesById) speciesNames[id] = s.name;
-  const present = new Set(list.flatMap((r) => r.fish.map((f) => f.species)));
-  const speciesOrder = [...speciesById.keys()].filter((id) => present.has(id));
 
   return {
     grid: ATLAS_GRID,
@@ -172,9 +253,6 @@ export function buildAtlasData(regulationLayerEdited: string | null): AtlasData 
     regionBoxes,
     regionLabels: REGION_LABELS,
     regionShort: REGION_SHORT,
-    speciesNames,
-    speciesOrder,
-    regulationLayerEdited,
     source: `${maps.source} ${shores.source} ${places.source}`,
   };
 }

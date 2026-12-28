@@ -20,8 +20,8 @@ import { SearchSelect } from "@/components/ui/search-select";
 import { filterParams, isFiltered, matches, monthCounts, NO_FILTER, readFilter, type AtlasFilter } from "@/lib/atlas-filter";
 import { buildHitShape, centerIn, fitBox, hitTest, NO_INSETS, toMap, toScreen, unionBox, zoomAround, type Box, type Insets, type Pt, type View } from "@/lib/atlas-geometry";
 import { MONTH_NAMES } from "@/lib/season";
-import type { AtlasData, AtlasLabel, AtlasRiver } from "@/lib/river-atlas-data";
-import { REGULATION_LABELS, type Region, type RegulationType, type SpeciesId } from "@/data/schema";
+import type { AtlasData, AtlasLabel, AtlasLake, AtlasRiver } from "@/lib/river-atlas-data";
+import { REGULATION_LABELS, type Region, type RegulationType } from "@/data/schema";
 
 /**
  * The statewide river map: Michigan engraved in the plates' ink-2, the
@@ -33,6 +33,10 @@ import { REGULATION_LABELS, type Region, type RegulationType, type SpeciesId } f
  * month buttons above the map leave only the rivers that hold that fish (in
  * that month) drawn in full. The river list above the map is the keyboard
  * and screen-reader way in to the same cards.
+ *
+ * With `data.water` set to "lakes" it is the lake map (/lakes/map): the waters
+ * are filled shores, the fish buttons mean planted lately, there is no month
+ * strip, and the card tells what went in.
  *
  * The view is a center and a scale (screen pixels per map unit); the SVG's
  * viewBox follows it. Lines and dots are drawn with non-scaling strokes, so
@@ -64,6 +68,8 @@ const CONFIDENCE: Record<"A" | "B" | "C", string> = {
 const MAX_ZOOM = 22.4;
 /** How far in a framed river may pull the view; a reader already deeper keeps their zoom. */
 const FRAME_ZOOM = 8;
+/** A lake is small and stands alone, so it may be framed closer. */
+const LAKE_FRAME_ZOOM = 14;
 /** Pixels a press may wander before it becomes a drag. */
 const TAP_SLOP = 7;
 /** How close, in screen pixels, a tap or a pointer must come to a river to pick it. */
@@ -132,8 +138,12 @@ const sameRects = (a: Rect[], b: Rect[]) => a.length === b.length && a.every((r,
 /** `embedded`: the map sits in a longer page, so a plain scroll moves the page and only a pinch, or the wheel with Ctrl or Command held, zooms. */
 export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData; intro: React.ReactNode; embedded?: boolean }) {
   const q = data.grid;
+  const lakes = data.water === "lakes";
+  const [one, many] = lakes ? ["lake", "lakes"] : ["river", "rivers"];
+  /** The waters' own paths can be on a finer grid than the state's. */
+  const sq = data.shapeGrid ?? q;
   const byId = useMemo(() => new Map(data.rivers.map((r) => [r.id, r])), [data.rivers]);
-  const shapes = useMemo(() => data.rivers.map((r) => buildHitShape(r.id, r.d, r.dot, r.basis === "researched", q)), [data.rivers, q]);
+  const shapes = useMemo(() => data.rivers.map((r) => buildHitShape(r.id, r.d, r.dot, r.basis === "researched", sq, lakes)), [data.rivers, sq, lakes]);
   /** All of Michigan, Isle Royale included. */
   const stateBox = data.stateBox;
   /** The water and far shores drawn in full: inside it the view never meets the fade at the cut edge of the land. */
@@ -274,10 +284,10 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
       if (!v || !sz) return;
       const sMin = minScaleRef.current;
       const fit = fitBox(box, sz.W, sz.H, insets, 36);
-      const s = Math.max(Math.min(fit.s, Math.max(sMin * FRAME_ZOOM, v.s)), sMin * 1.15);
+      const s = Math.max(Math.min(fit.s, Math.max(sMin * (lakes ? LAKE_FRAME_ZOOM : FRAME_ZOOM), v.s)), sMin * 1.15);
       glideTo(centerIn([(box[0] + box[2]) / 2, (box[1] + box[3]) / 2], s, sz.W, sz.H, insets));
     },
-    [glideTo],
+    [glideTo, lakes],
   );
 
   /* ---------------- the address bar: ?river=, ?fish= and ?month= ---------------- */
@@ -310,9 +320,10 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
       if (!linkRead.current) {
         linkRead.current = true;
         const params = new URLSearchParams(window.location.search);
-        const linked = readFilter(params, knownSpecies);
+        const read = readFilter(params, knownSpecies);
+        const linked = lakes ? { ...read, month: null } : read;
         if (isFiltered(linked)) setFilter(linked);
-        const wanted = params.get("river");
+        const wanted = params.get(one);
         if (wanted && byId.has(wanted)) {
           pendingFrame.current = true;
           setSelectedId(wanted);
@@ -322,23 +333,23 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [byId, knownSpecies]);
+  }, [byId, knownSpecies, lakes, one]);
 
   /* ---------------- selection ---------------- */
   const select = useCallback((id: string, near: string[] = []) => {
     pendingFrame.current = true;
     setSelectedId(id);
     setNearby(near);
-    writeParams({ river: id });
-  }, []);
+    writeParams({ [one]: id });
+  }, [one]);
 
   const close = useCallback(() => {
     const hadFocus = cardRef.current?.contains(document.activeElement);
     setSelectedId(null);
     setNearby([]);
-    writeParams({ river: null });
+    writeParams({ [one]: null });
     if (hadFocus) surfaceRef.current?.focus({ preventScroll: true });
-  }, []);
+  }, [one]);
 
   /**
    * Scroll the page the least it takes to bring the whole plate on screen, so
@@ -603,7 +614,7 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
   const zoomedOut = shown ? shown.s <= minScale * 1.01 : false;
   const atMost = shown ? shown.s >= minScale * MAX_ZOOM * 0.98 : false;
 
-  const fishName = (id: SpeciesId) => data.speciesNames[id].replace(" (resident)", "");
+  const fishName = (id: string) => data.speciesNames[id].replace(" (resident)", "");
   /*
    * A river's months for a fish are the months it is there to be fished for:
    * its run on the river, or the open season at the plant sites. "In season"
@@ -614,7 +625,8 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
     const n = data.rivers.length;
     const c = active?.size ?? n;
     const month = filter.month ? MONTH_NAMES[filter.month - 1] : null;
-    if (!filter.fish && !month) return `Showing all ${n} rivers.`;
+    if (!filter.fish && !month) return `Showing all ${n} ${many}.`;
+    if (lakes) return `${c} of ${n} lakes ${c === 1 ? "has" : "have"} been planted with ${fishWord} since ${data.recentFrom}.`;
     if (!month) return `${c} of ${n} rivers have ${fishWord}.`;
     if (c === 0) return `None of the ${n} rivers has ${fishWord} in season in ${month} on our records.`;
     return `${c} of ${n} rivers have ${fishWord} in season in ${month}.`;
@@ -651,15 +663,15 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
 
   const picker = (
     <SearchSelect
-      aria-label="Find a river on the map"
+      aria-label={`Find a ${one} on the map`}
       value={selectedId ?? ""}
       onValueChange={(id) => {
         focusCard.current = true;
         select(id);
       }}
-      placeholder={active ? (active.size ? `Find one of ${active.size} rivers` : "No river matches") : "Find a river"}
-      searchLabel="Type a river"
-      emptyText={active ? "No river by that name with the fish and month you picked." : "No river by that name."}
+      placeholder={active ? (active.size ? `Find one of ${active.size} ${many}` : `No ${one} matches`) : `Find a ${one}`}
+      searchLabel={`Type a ${one}`}
+      emptyText={active ? `No ${one} by that name with the fish${lakes ? "" : " and month"} you picked.` : `No ${one} by that name.`}
       className="h-11 shrink-0 border-ink/60 bg-card lg:w-80"
       options={NORTH_TO_SOUTH.flatMap((region) => listed(region).map((r) => ({ value: r.id, label: r.name, group: data.regionLabels[region] })))}
     />
@@ -687,7 +699,7 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
           </span>
           <div
             role="toolbar"
-            aria-label="Show the rivers that hold one fish"
+            aria-label={lakes ? "Show the lakes planted with one fish lately" : "Show the rivers that hold one fish"}
             onKeyDown={rovingKeys}
             // Set a little closer from 1024 to 1279 pixels, so every fish fits one line beside the label.
             className="-mx-4 flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-1 xl:gap-1.5"
@@ -717,6 +729,7 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
         </div>
 
         <div className="flex flex-col gap-1.5 lg:flex-row lg:items-center lg:gap-4">
+          {lakes ? null : (
           <div className="flex items-center gap-2">
             <span className="field-label atlas-filter-label hidden sm:flex" aria-hidden="true">
               Month
@@ -758,11 +771,12 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
               })}
             </div>
           </div>
+          )}
           <p className="min-h-[2.5em] text-pretty text-xs leading-snug text-muted-foreground lg:min-h-0">
-            <span aria-live="polite">{status}</span> {legend ? <span aria-hidden="true">{legend}</span> : null}{" "}
+            <span aria-live="polite">{status}</span> {legend && !lakes ? <span aria-hidden="true">{legend}</span> : null}{" "}
             {isFiltered(filter) ? (
               <button type="button" onClick={() => applyFilter(NO_FILTER)} className="cursor-pointer font-medium text-ink underline decoration-ink/40 underline-offset-[3px] hover:decoration-ink">
-                Show every river
+                Show every {one}
               </button>
             ) : null}
           </p>
@@ -773,7 +787,7 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
         <div
           ref={surfaceRef}
           role="region"
-          aria-label="Map of Michigan's rivers"
+          aria-label={`Map of Michigan's ${many}`}
           aria-describedby="atlas-help"
           tabIndex={0}
           className="atlas-surface absolute inset-0 touch-none select-none outline-offset-[-4px]"
@@ -805,16 +819,16 @@ export function RiverAtlas({ data, intro, embedded = false }: { data: AtlasData;
             <Land outline={data.outline} isleRoyale={data.shores.isleRoyale} q={q} />
             <Channels d={data.shores.channels} q={q} />
             {shown && shown.s >= COUNTY_SCALE ? <CountyLines d={data.counties.lines} q={q} /> : null}
-            <RiverLines rivers={data.rivers} q={q} active={active} />
-            {hovered ? <Highlight river={hovered} q={q} kind="hover" /> : null}
-            {selected ? <Highlight river={selected} q={q} kind="selected" /> : null}
+            {lakes ? <LakeShapes lakes={data.rivers} q={sq} active={active} /> : <RiverLines rivers={data.rivers} q={sq} active={active} />}
+            {hovered ? <Highlight river={hovered} q={sq} kind="hover" /> : null}
+            {selected ? <Highlight river={selected} q={sq} kind="selected" /> : null}
             <Dots rivers={data.rivers} q={q} small={(size?.W ?? 1000) < 640} active={active} />
             {selected ? <SelectedDot river={selected} q={q} /> : null}
           </svg>
           {lettering && size ? <Lettering placed={lettering} W={size.W} H={size.H} /> : null}
           <p id="atlas-help" className="sr-only">
-            Choose a river from the list above the map to open its card; the fish and month buttons narrow the list and the map to the rivers with that fish in
-            season. With the map focused, the plus and minus keys zoom, the arrow keys pan, and zero shows the whole state.
+            Choose a {one} from the list above the map to open its card;{" "}
+            {lakes ? "the fish buttons narrow the list and the map to the lakes planted with that fish lately." : "the fish and month buttons narrow the list and the map to the rivers with that fish in season."} With the map focused, the plus and minus keys zoom, the arrow keys pan, and zero shows the whole state.
           </p>
         </div>
 
@@ -1003,8 +1017,27 @@ const RiverLines = memo(function RiverLines({ rivers, q, active }: { rivers: Atl
   );
 });
 
+/** Lakes as filled shores, islands left open, the ones a filter drops faded to a ghost. */
+const LakeShapes = memo(function LakeShapes({ lakes, q, active }: { lakes: AtlasRiver[]; q: number; active: Set<string> | null }) {
+  const on = (r: AtlasRiver) => !active || active.has(r.id);
+  return (
+    <g transform={`scale(${1 / q})`} fill="var(--marine)" fillRule="evenodd" stroke="var(--marine)" strokeWidth={0.8} strokeLinejoin="round">
+      <path d={lakes.filter((r) => !on(r)).map((r) => r.d).join("")} opacity={0.3} vectorEffect="non-scaling-stroke" />
+      <path d={lakes.filter(on).map((r) => r.d).join("")} opacity={0.85} vectorEffect="non-scaling-stroke" />
+    </g>
+  );
+});
+
 function Highlight({ river, q, kind }: { river: AtlasRiver; q: number; kind: "hover" | "selected" }) {
   if (!river.d) return null;
+  if (river.lake) {
+    return (
+      <g transform={`scale(${1 / q})`} fillRule="evenodd" strokeLinejoin="round">
+        <path d={river.d} fill="none" stroke="var(--card)" strokeWidth={kind === "selected" ? 6.5 : 5} vectorEffect="non-scaling-stroke" />
+        <path d={river.d} fill="var(--marine)" stroke="var(--ink)" strokeWidth={kind === "selected" ? 2.6 : 1.6} vectorEffect="non-scaling-stroke" />
+      </g>
+    );
+  }
   const [halo, line] = kind === "selected" ? [9, 4.4] : [6.5, 2.8];
   return (
     <g transform={`scale(${1 / q})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -1264,7 +1297,7 @@ function RiverCard({
   ringed?: number;
   ringedIsFilter: boolean;
   /** The fish the map is filtered to, listed first. */
-  fish: SpeciesId | null;
+  fish: string | null;
   nearby: AtlasRiver[];
   onPick: (id: string) => void;
   onClose: () => void;
@@ -1283,16 +1316,17 @@ function RiverCard({
               <circle cx="5" cy="5" r="4" className={`map-dot map-dot-${river.region}`} style={{ strokeWidth: 0.8 }} />
             </svg>
             {data.regionLabels[river.region]} · {river.locale}
+            {river.lake?.size ? ` · ${river.lake.size}` : ""}
           </p>
         </div>
-        <button type="button" onClick={onClose} className="atlas-zoom -mr-1 -mt-1 shrink-0" aria-label="Close river card">
+        <button type="button" onClick={onClose} className="atlas-zoom -mr-1 -mt-1 shrink-0" aria-label={`Close ${river.lake ? "lake" : "river"} card`}>
           <X className="size-4" aria-hidden="true" />
         </button>
       </div>
 
       <p className="mt-2.5">
         <span className="inline-block rounded-[2px] border border-ink/45 bg-card px-1.5 py-0.5 text-[0.75rem] font-medium leading-tight text-ink">
-          {fromRecords ? "Built from DNR records" : "Profiled by hand"}
+          {fromRecords ? "Built from DNR records" : river.lake ? "Written up by hand" : "Profiled by hand"}
         </span>
       </p>
 
@@ -1310,6 +1344,10 @@ function RiverCard({
         </p>
       ) : null}
 
+      {river.lake ? (
+        <LakeCardBody lake={river.lake} name={river.name} id={river.id} fish={fish ? data.speciesNames[fish] : null} recentFrom={data.recentFrom} />
+      ) : (
+      <>
       <section aria-labelledby="atlas-fish" className="mt-4 border-t border-ink/15 pt-3">
         <h3 id="atlas-fish" className="label-caps text-[0.76rem]">
           Fish by month
@@ -1376,6 +1414,50 @@ function RiverCard({
           River page
         </Link>
       </div>
+      </>
+      )}
     </section>
+  );
+}
+
+/** What went into a lake and when, whether there is a launch, and the way to its page. */
+function LakeCardBody({ lake, name, id, fish, recentFrom }: { lake: AtlasLake; name: string; id: string; fish: string | null; recentFrom?: number }) {
+  const plants = [...lake.plants].sort((a, b) => Number(b.fish === fish) - Number(a.fish === fish));
+  return (
+    <>
+      <section aria-labelledby="atlas-plants" className="mt-4 border-t border-ink/15 pt-3">
+        <h3 id="atlas-plants" className="label-caps text-[0.76rem]">
+          What went in
+        </h3>
+        {plants.length ? (
+          <>
+            <ul className="mt-2.5 space-y-1.5">
+              {plants.map((p) => (
+                <li key={p.fish} className="flex items-baseline justify-between gap-3 text-[0.8125rem] leading-tight">
+                  <span className={p.fish === fish ? "font-semibold" : p.recent ? "font-medium" : "text-muted-foreground"}>{p.fish}</span>
+                  <span className={p.recent ? "tabular-nums" : "tabular-nums text-muted-foreground"}>{p.years}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2.5 text-pretty text-[0.75rem] leading-snug text-muted-foreground">
+              First and last year on file, not every year between. Gray means none since {recentFrom}. Planted is not the same as there now.
+            </p>
+          </>
+        ) : (
+          <p className="mt-2 text-sm text-muted-foreground">We found no plants for this lake.</p>
+        )}
+      </section>
+      <section aria-labelledby="atlas-launch" className="mt-4 border-t border-ink/15 pt-3">
+        <h3 id="atlas-launch" className="label-caps text-[0.76rem]">
+          Boat launches
+        </h3>
+        <p className="mt-2 text-sm">{lake.launches ? `${lake.launches} on the DNR's map.` : "None on the DNR's map."}</p>
+      </section>
+      <div className="atlas-card-foot">
+        <Link href={`/lakes/${id}`} className="atlas-action atlas-action-primary" aria-label={`Lake page for ${name}`}>
+          Map and rules
+        </Link>
+      </div>
+    </>
   );
 }

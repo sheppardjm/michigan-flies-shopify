@@ -32,6 +32,11 @@ export default function RiverMapPage() {
           <Link href="/rivers" className="font-medium text-ink underline underline-offset-4">
             All {rivers.length} rivers as a list
           </Link>
+          .{" "}
+          <Link href="/lakes/map" className="font-medium text-ink underline underline-offset-4">
+            The lake map
+          </Link>
+          .
         </RiverAtlasKey>
       </div>
     </div>

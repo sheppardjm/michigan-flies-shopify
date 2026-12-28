@@ -41,6 +41,7 @@ const ORDER_LABELS = { mayfly: "Mayfly", caddis: "Caddis", stonefly: "Stonefly",
 const PAGES: { title: string; subtitle: string; href: string; keywords: string[] }[] = [
   { title: "Fly finder", subtitle: "Pick a river, month and fish; get a box", href: "/quiz", keywords: ["quiz", "recommend", "what fly", "wizard"] },
   { title: "River map", subtitle: "Every river on one map of Michigan", href: "/rivers/map", keywords: ["map", "atlas", "where", "locate", "near", "streams"] },
+  { title: "Lake map", subtitle: "Every lake on one map of Michigan, by what was planted", href: "/lakes/map", keywords: ["map", "atlas", "where", "near", "lakes", "splake", "planted"] },
   { title: "Lakes", subtitle: "Michigan lakes: what the DNR planted, and the rules", href: "/lakes", keywords: ["lake", "lakes", "inland", "stillwater", "chain"] },
   { title: "Hatch calendar", subtitle: "What is hatching now, by river", href: "/calendar", keywords: ["calendar", "emergence", "degree days", "gdd", "timing", "when"] },
   { title: "Shop", subtitle: "Hand-tied flies for Michigan water", href: "/shop", keywords: ["buy", "store", "order", "products"] },

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Map as MapIcon } from "lucide-react";
 import { LakeOutlinePlate } from "@/components/lake-outline";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,10 @@ export default function LakesPage() {
           Outside the Elk River Chain, a lake is here because the state has put trout or salmon in it since {lakeMaps.recentFrom}. Plenty of others got fish once and none lately. Those aren&apos;t here.
         </p>
         <p className="max-w-2xl text-muted-foreground">We are river people. The fly finder and the hatch calendar don&apos;t cover lakes, and we won&apos;t pretend they do.</p>
+        <Link href="/lakes/map" className="atlas-action mt-2">
+          <MapIcon className="mr-2 size-4" aria-hidden="true" />
+          See them all on the lake map
+        </Link>
         <nav aria-label="Lakes by region" className="flex flex-wrap gap-2 pt-2">
           {Region.options.map((region) => {
             const n = lakes.filter((l) => l.region === region).length;
