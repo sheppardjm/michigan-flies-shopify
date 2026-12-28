@@ -244,6 +244,21 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
               }))}
             />
             {(() => {
+              const lakers = riverMasterCatches(river.id).filter((c) => c.fish === "Lake trout");
+              if (!lakers.length) return null;
+              const months = [...new Set(lakers.map((c) => Number(c.date.slice(5, 7))))].sort((a, b) => a - b).map((m) => MONTH_NAMES[m - 1]);
+              return (
+                <p className="text-xs text-muted-foreground">
+                  Lake trout have been caught here too, {lakers.length === 1 ? "one" : lakers.length} on the DNR&apos;s Master Angler list, in {joinAnd(months)}. We keep no lake trout page yet, so they have no row
+                  above. The catches are under{" "}
+                  <a href="#master-angler" className="underline underline-offset-4">
+                    Big fish on record
+                  </a>
+                  .
+                </p>
+              );
+            })()}
+            {(() => {
               const extra = unmodeledStockedSpecies(getRiverStocking(river.id));
               if (!extra.length) return null;
               const year = new Date().getUTCFullYear();

@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import data from "@/data/master-angler.json";
-import { lakeById, riverById } from "@/data";
+import { lakeById, riverById, rivers } from "@/data";
+import { eggSourcesForRiver } from "./recommend";
 import { lakeMasterCatches, masterByFish, riverMasterCatches } from "./master-angler";
 
 const all = [...Object.values(data.rivers), ...Object.values(data.lakes)].flat();
@@ -31,4 +32,14 @@ it("puts a catch on the right reach", () => {
 it("sums up each fish", () => {
   const c = (date: string, inches: number, how = "Trolling") => ({ date, inches, how, fish: "Splake" });
   expect(masterByFish([c("2023-01-01", 26, "Fly fishing"), c("2024-01-01", 25)])).toMatchObject([{ count: 2, onFly: 1, longest: { inches: 26 }, latest: { inches: 25 } }]);
+});
+
+it("lists every fish caught on a river's chart, lake trout aside", () => {
+  const ids: Record<string, string[]> = { "Brown trout": ["brown-trout"], "Brook trout": ["brook-trout"], "Rainbow trout or steelhead": ["steelhead", "rainbow-trout"], "Chinook salmon": ["chinook"], "Coho salmon": ["coho"], "Pink salmon": ["pink-salmon"], "Atlantic salmon": ["atlantic-salmon"], "Lake trout": [] };
+  const missing = rivers.flatMap((r) => masterByFish(riverMasterCatches(r.id)).filter((f) => ids[f.fish].length && !r.species.some((s) => ids[f.fish].includes(s.speciesId))).map((f) => `${r.id}: ${f.fish}`));
+  expect(missing).toEqual([]);
+});
+
+it("does not take one big fish for a spawning run", () => {
+  expect(eggSourcesForRiver(riverById.get("huron-se")!).map((e) => e.speciesId)).not.toContain("chinook");
 });

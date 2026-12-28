@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { River, RiverList } from "./schema";
 import { COPPERSMITH_RIVERS, DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
+import { withMasterAnglerFish } from "./master-angler-fish";
 import stockedStreams from "./stocked-streams.json";
 import { FISH_BALDWIN_COHO, SANBORN_CREEK, wildTroutRivers } from "./wild-trout-rivers";
 
@@ -2657,7 +2658,7 @@ const raw: z.input<typeof RiverList> = [
 ];
 
 /** The rivers above, researched by hand. */
-export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRivers]);
+export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRivers]).map(withMasterAnglerFish);
 
 /**
  * Streams the Michigan DNR plants with trout that have no hand-written record,
@@ -2679,7 +2680,7 @@ export const stockedStreamRivers: River[] = RiverList.parse(
       absentEggs: more.absentEggs ?? river.absentEggs,
     };
   }),
-);
+).map(withMasterAnglerFish);
 
 /** When the generated streams were built, the plant window that qualified them, and how fresh the DNR regulation layer was. */
 export const STOCKED_STREAMS_META = {
