@@ -444,7 +444,7 @@ export const RiverSpecies = z.object({
   months: z.array(Month),
   peakMonths: z.array(Month).default([]),
   origin: z.enum(["wild", "stocked", "mixed", "unknown"]).default("unknown"),
-  /** A = strong (DNR weir/stocking data), B = good (multiple angler sources), C = inferred. */
+  /** A = strong (DNR weir/stocking data), B = good (multiple angler sources, or our own photographed catches), C = inferred. */
   confidence: z.enum(["A", "B", "C"]),
   notes: z.string().optional(),
 });
@@ -533,6 +533,74 @@ export const RegionOffset = z.object({
   sources: z.array(Source),
 });
 export type RegionOffset = z.infer<typeof RegionOffset>;
+
+/* ------------------------------------------------------------------ */
+/* Lakes                                                               */
+/* ------------------------------------------------------------------ */
+
+/** Fish of one species planted in a lake, by year. Years a source lists without a count go in `uncounted`. */
+export const LakePlanting = z.object({
+  species: z.string(),
+  byYear: z.record(z.string().regex(/^\d{4}$/), z.number().int().positive()),
+  uncounted: z.string().optional(),
+});
+export type LakePlanting = z.infer<typeof LakePlanting>;
+
+/**
+ * What the record shows for one fish. A plant proves only that fish were put
+ * in; `lastSeen` is the newest catch or survey we could open, and `today`
+ * says plainly what that does and does not tell a reader about now.
+ */
+export const LakeFish = z.object({
+  name: z.string(),
+  speciesId: SpeciesId.optional(),
+  planted: z.string(),
+  lastSeen: z.string(),
+  today: z.string(),
+});
+export type LakeFish = z.infer<typeof LakeFish>;
+
+/** A lake's shoreline as an SVG path in its own box, north up. */
+export const LakeOutline = z.object({ d: z.string(), width: z.number().positive(), height: z.number().positive() });
+export type LakeOutline = z.infer<typeof LakeOutline>;
+
+/** An inland lake. Lakes sit outside the quiz, the hatch calendar and the river map, which are all built on moving water. */
+export const Lake = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string(),
+  aliases: z.array(z.string()).default([]),
+  /** "researched" was written by hand in lakes.ts; "dnr-records" was compiled by scripts/build-lakes.ts. */
+  basis: z.enum(["researched", "dnr-records"]).default("researched"),
+  region: Region,
+  locale: z.string(),
+  /** The chain or watershed the lake belongs to, from lake-manifest.json. */
+  system: z.object({ id: z.string(), name: z.string() }).optional(),
+  acres: z.number().positive().optional(),
+  maxDepthFt: z.number().positive().optional(),
+  /** True when the depth is only the deepest contour on the DNR's map, so the lake is at least that deep. */
+  depthIsFloor: z.boolean().default(false),
+  outline: LakeOutline.optional(),
+  character: z.string(),
+  facts: z.array(z.object({ label: z.string(), value: z.string() })),
+  coldwaterFish: z.array(LakeFish).default([]),
+  plantings: z.array(LakePlanting),
+  plantingsNote: z.string(),
+  notes: z.array(RiverNote).default([]),
+  /** Rules in the digest's own terms, with the season they were read for. */
+  rules: z.object({ validThrough: z.string(), items: z.array(z.string()).min(1), sources: z.array(Source).min(1) }),
+  /** The state's Eat Safe Fish guidelines, in its own terms. */
+  eating: z.object({ items: z.array(z.string()).min(1), sources: z.array(Source).min(1) }).optional(),
+  /** Patterns worth trying, with `note` saying what the pick rests on. Left out where no source supports one. */
+  flies: z.object({ note: z.string(), flyIds: z.array(z.string()).min(1) }).optional(),
+  access: z.string(),
+  /** Pages on this site for connected water, by river id. */
+  riverIds: z.array(z.string()).default([]),
+  /** Connected lakes with a page, by lake id. */
+  lakeIds: z.array(z.string()).default([]),
+  sources: z.array(Source).min(1),
+});
+export type Lake = z.infer<typeof Lake>;
+export const LakeList = z.array(Lake);
 
 /* ------------------------------------------------------------------ */
 /* Collections                                                         */

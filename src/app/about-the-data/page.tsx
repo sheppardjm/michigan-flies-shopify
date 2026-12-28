@@ -69,7 +69,7 @@ export default function AboutDataPage() {
 
       <h2>Fish presence</h2>
       <p>
-        Species-by-river-by-month tables rest on DNR weir counts and stocking records and carry a confidence letter: A for weir or stocking data, B for multiple angler sources, C for inference. Runs shift with the year&apos;s weather. Use the months as a guide, and don&apos;t bet the vacation on one of them.
+        Species-by-river-by-month tables rest on DNR weir counts and stocking records and say what each row&apos;s evidence is. DNR data means weir or stocking records. Angler reports means several angler sources, or fish we caught there and photographed ourselves. Inferred means nobody has written it down and we worked it out. It grades the record, not your odds today. The river map uses letters for the same three: A, B and C. Runs shift with the year&apos;s weather. Use the months as a guide, and don&apos;t bet the vacation on one of them.
       </p>
 
       <h2>Stocking</h2>
@@ -92,8 +92,16 @@ export default function AboutDataPage() {
       <p>
         Three things on those pages are our inference, not data. The hatch offset follows latitude bands fitted to the hand-profiled rivers.
         The months shown for steelhead and salmon are the months that at least two thirds of the profiled rivers in the same region and on
-        the same Great Lake share, and they carry confidence C. And the hatch calendar is the statewide baseline, because nobody has read a
+        the same Great Lake share, and they are marked Inferred. And the hatch calendar is the statewide baseline, because nobody has read a
         local chart or guide report for these streams. The fish table lists only what the DNR plants there; wild trout may be present too.
+      </p>
+
+      <h2>Lakes</h2>
+      <p>
+        Most lake pages are compiled from state records, and each one says so. Size, outline and trout rules come from the Michigan DNR&apos;s inland lake
+        regulation layer, plants from its stocking database since 1979, and launches from its boat launch map. Private plants under permit are left out of
+        the counts. Depth comes from the source named on the page. Where all we have is the deepest line on the DNR&apos;s lake map, we say
+        &ldquo;at least,&rdquo; because the lake can be a good deal deeper than its deepest line.
       </p>
 
       <h2>River maps</h2>

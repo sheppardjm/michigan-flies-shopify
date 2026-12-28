@@ -2,7 +2,9 @@
  * Validates every seed table against the Zod schema and checks cross-references.
  * Run with `pnpm validate-data`.
  */
-import { eggSourceById, flies, flyById, forageById, hatchById, rivers, speciesById, eggSources, forage, hatches, species, stockedStreamRivers, tyingSheets } from "../src/data";
+import { eggSourceById, flies, flyById, forageById, hatchById, rivers, speciesById, eggSources, forage, hatches, lakes, species, stockedStreamRivers, tyingSheets } from "../src/data";
+import dnrLakes from "../src/data/dnr-lakes.json";
+import lakeManifest from "../src/data/lake-manifest.json";
 import riverMaps from "../src/data/river-maps.json";
 import { HAND_STOCKING_WATERS, STOCKING_WATERS } from "../src/data/stocking-waters";
 import stocking from "../src/data/stocking.json";
@@ -21,8 +23,12 @@ for (const river of rivers) {
   for (const id of river.absentEggs) if (!eggSourceById.has(id)) problems.push(`river ${river.id}: unknown absent egg source ${id}`);
   for (const s of river.species) if (!speciesById.has(s.speciesId)) problems.push(`river ${river.id}: unknown species ${s.speciesId}`);
 }
+const riverIds = new Set(rivers.map((r) => r.id));
+for (const lake of lakes) for (const id of lake.riverIds) if (!riverIds.has(id)) problems.push(`lake ${lake.id}: unknown river ${id}`);
+for (const l of lakeManifest.lakes) if (!dnrLakes.lakes.some((d) => d.id === l.id)) problems.push(`lake ${l.id}: in the manifest but not compiled; run pnpm build-lakes`);
+for (const d of dnrLakes.lakes) if (!lakeManifest.lakes.some((l) => l.id === d.id)) problems.push(`lake ${d.id}: compiled but not in the manifest; run pnpm build-lakes`);
 const dupes = (ids: string[]) => ids.filter((id, i) => ids.indexOf(id) !== i);
-for (const [name, list] of Object.entries({ flies, rivers, hatches, eggSources, forage, species })) {
+for (const [name, list] of Object.entries({ flies, rivers, lakes, hatches, eggSources, forage, species })) {
   for (const d of dupes(list.map((x) => x.id))) problems.push(`${name}: duplicate id ${d}`);
 }
 
@@ -48,7 +54,7 @@ for (const [name, list] of Object.entries({ flies, rivers, hatches, eggSources, 
   for (const id of Object.keys(snapshot)) if (!rivers.some((r) => r.id === id)) problems.push(`stocking.json: ${id} is not a river; run pnpm fetch-stocking`);
 }
 
-console.log(`hatches ${hatches.length}, species ${species.length}, eggSources ${eggSources.length}, forage ${forage.length}, flies ${flies.length}, rivers ${rivers.length} (${stockedStreamRivers.length} from DNR records)`);
+console.log(`hatches ${hatches.length}, species ${species.length}, eggSources ${eggSources.length}, forage ${forage.length}, flies ${flies.length}, rivers ${rivers.length} (${stockedStreamRivers.length} from DNR records), lakes ${lakes.length}`);
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);

@@ -1,6 +1,8 @@
+import { PlantSiteList } from "@/components/plant-site-list";
 import { Badge } from "@/components/ui/badge";
 import { RiverSection } from "@/components/river-section";
 import { RowTable } from "@/components/row-table";
+import type { PlantSites } from "@/lib/plant-sites";
 import { FEATURED_DNR_SPECIES, STOCKING_FETCHED_AT, STOCKING_SOURCE, cmToInches, recentYears, speciesLabel, type RiverStocking } from "@/lib/stocking";
 
 const fmt = new Intl.NumberFormat("en-US");
@@ -11,7 +13,7 @@ function fmtDate(iso: string): string {
 }
 
 /** DNR stocking history for one river: species-by-year table plus the latest plants. */
-export function StockingSection({ stocking }: { stocking: RiverStocking | null }) {
+export function StockingSection({ stocking, plants }: { stocking: RiverStocking | null; plants: PlantSites }) {
   const fetched = STOCKING_FETCHED_AT.slice(0, 10);
   if (!stocking || stocking.waters.length === 0) {
     return (
@@ -152,6 +154,7 @@ export function StockingSection({ stocking }: { stocking: RiverStocking | null }
           </ul>
         </details>
       ) : null}
+      <PlantSiteList plants={plants} />
     </RiverSection>
   );
 }

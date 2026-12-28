@@ -3231,6 +3231,48 @@ const raw: z.input<typeof TyingSheetList> = [
     transcriptionNote: "Our adaptation, not the original dressing: the hinge follows Aileen Lane's articulated Pheasant Tail, the Hare's Ear materials follow Charlie Craven, and the hackle legs were read from the photo. Gink & Gasoline shows the fly but does not publish its recipe or name its tier.",
     evidence: "I",
   },
+  {
+    flyId: "big-sable-marabou",
+    title: "Big Sable Marabou (first version)",
+    summary: "A sparse black marabou jig for slow drifts under a float. A starting recipe, not yet fished.",
+    materials: [
+      { part: "Jig head", material: "Painted round jig head, 1/16 oz, with a strong #2 hook", note: "Black for the black jig. A 60 degree eye if you can get it. A different eye or hook will hang differently." },
+      { part: "Thread", material: "140 denier, black", note: "White or brown to match those colors." },
+      { part: "Body and tail", material: "Black strung blood quill marabou", note: "White or brown for the other colors." },
+      { part: "Flash", material: "2 or 3 fine strands of silver Flashabou", note: "Folded in half, so 4 to 6 ends trail. Leave it out for the no-flash version.", optional: true },
+      { part: "Finish", material: "Head cement" },
+    ],
+    steps: [
+      "Clamp the hook in the vise. Check the point and the bend, and clear any paint out of the eye.",
+      "Start the thread right behind the head and lay a thin base. Keep it short so the hook gap stays open.",
+      "Take a small pinch of marabou and line up the natural tips. Set it so the tips trail about one shank length past the bend.",
+      "Tie it down with a few firm wraps. Add small pinches around the shank if it needs them, and keep it sparse.",
+      "Tie in the flash at its middle, fold it back and tie it down again. Trim it so it doesn't take over.",
+      "Build a small thread collar behind the head and whip finish. Add a drop of cement and let it cure as the label says.",
+      "Check that the eye is clear, the hook gap is open and the point is sharp. Hold the hook safely and give the feathers a light tug.",
+      "Wet the jig and look at it before you tie the next one. If it is too thick, use less marabou.",
+    ],
+    comments: [
+      "Tie two or three and fish them before you tie twenty.",
+      "Change one thing at a time. The no-flash version is there so you can tell whether the flash matters.",
+      "Buy finished heads. Don't melt lead at home for this. Lead-free heads are worth trying, though they may sink and hang differently.",
+      "A chewed-up jig can be tied again if the head is tight and the hook is sound. Throw out a bent, cracked or rusted hook.",
+    ],
+    bill: [
+      { item: "Painted round jig head", kind: "hook", quantity: "1", variant: "1/16 oz, #2 hook, black, white or brown", usedFor: ["Jig head"] },
+      { item: "Tying thread", kind: "thread", quantity: "1 spool", variant: "140 denier, to match the head", usedFor: ["Thread"] },
+      { item: "Strung blood quill marabou", kind: "feather", quantity: "A few small pinches", variant: "Black, white or brown", usedFor: ["Body and tail"] },
+      { item: "Flashabou", kind: "flash", quantity: "2 or 3 strands", variant: "Silver", usedFor: ["Flash"], optional: true },
+      { item: "Head cement", kind: "adhesive", quantity: "1 drop", usedFor: ["Finish"] },
+    ],
+    source: { title: "How to Tie a Simple Marabou Steelhead Jig", url: "https://riptidefish.com/how-to-tie-a-simple-marabou-steelhead-jig/", author: "Michigan Flies, using the basic method from Andrew Moravec, Riptidefish", year: 2020 },
+    moreSources: [
+      { title: "DM Marabou Jig", url: "https://www.rapala.com/us_en/dm-marabou-jig", author: "VMC, for head weight, hook size and eye angle" },
+    ],
+    license: "own",
+    transcriptionNote: "Our own starting recipe, not a copy of a factory jig. Moravec ties his on a 1/8 oz head with 6/0 thread. The feather length, the amount of flash and the lighter head are our guesses until we fish it.",
+    evidence: "I",
+  },
 ];
 
 export const tyingSheets: TyingSheet[] = TyingSheetList.parse(raw);

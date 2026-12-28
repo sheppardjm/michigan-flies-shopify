@@ -9,7 +9,7 @@ import { LiveConditionsPlate, LiveConditionsPlateSkeleton } from "@/components/l
 import { RiverTrendsPanel } from "@/components/river-trends-panel";
 import { MonthGrid } from "@/components/month-grid";
 import { MonthPicker } from "@/components/month-picker";
-import { RiverMapDefs, RiverProfilePlate } from "@/components/river-map";
+import { RiverMapDefs, RiverProfilePlate, riverPlants } from "@/components/river-map";
 import { InsectThumb, PhotoCredit } from "@/components/insect-photo";
 import { RiverRegsToday } from "@/components/river-regs";
 import { RiverSection } from "@/components/river-section";
@@ -27,6 +27,7 @@ import { getHatchHero } from "@/lib/photos";
 import { eggMonthsOn, eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
 import { stretchVerdict } from "@/lib/open-today";
 import { getRiverRegs, michiganDay } from "@/lib/river-regs";
+import { PRESENCE_EVIDENCE } from "@/lib/presence-evidence";
 import { getRiverStocking, unmodeledStockedSpecies } from "@/lib/stocking";
 import { MONTH_NAMES, formatPeak, formatWindow, isYearRound, monthDayToDate, monthOf, toIsoDate, toUtcDay, windowMonths } from "@/lib/season";
 
@@ -222,7 +223,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             <RowTable
               titleLabel="Species"
               stripLabel="Months"
-              factLabels={["Origin", "Confidence"]}
+              factLabels={["Origin", "Evidence"]}
               rows={river.species.map((s) => ({
                 key: s.speciesId,
                 title: (
@@ -236,7 +237,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 strip: <MonthGrid active={s.months} peak={s.peakMonths} highlight={month} compact />,
                 facts: [
                   { label: "Origin", value: <span className="capitalize">{s.origin}</span>, cellClassName: "text-xs" },
-                  { label: "Confidence", value: s.confidence, cellClassName: "font-mono text-xs" },
+                  { label: "Evidence", value: PRESENCE_EVIDENCE[s.confidence], cellClassName: "text-xs" },
                 ],
               }))}
             />
@@ -379,7 +380,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           </section>
         ) : null}
 
-        <StockingSection stocking={getRiverStocking(river.id)} />
+        <StockingSection stocking={getRiverStocking(river.id)} plants={riverPlants(river.id)} />
 
         {river.notes.map((n, i) => (
           <RiverNoteSection key={n.title} note={n} id={`note-${i + 1}`} />

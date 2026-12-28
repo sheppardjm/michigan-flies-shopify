@@ -56,7 +56,7 @@ const TACKLE: Record<RegulationType, string> = REGULATION_LABELS;
 
 const CONFIDENCE: Record<"A" | "B" | "C", string> = {
   A: "A: DNR weir or stocking data",
-  B: "B: several angler sources",
+  B: "B: several angler sources, or our own photographed catches",
   C: "C: inferred",
 };
 
@@ -1321,7 +1321,7 @@ function RiverCard({
                 <div className={`flex items-baseline gap-1.5 text-[0.8125rem] leading-tight ${f.species === fish ? "font-semibold" : "font-medium"}`}>
                   <span className="min-w-0">{data.speciesNames[f.species] ?? f.species}</span>
                   <span title={CONFIDENCE[f.confidence]} className="shrink-0 rounded-[2px] border border-ink/40 px-1 text-[0.75rem] font-medium leading-snug text-muted-foreground">
-                    <span className="sr-only">Confidence </span>
+                    <span className="sr-only">Evidence </span>
                     {f.confidence}
                   </span>
                 </div>
@@ -1333,7 +1333,7 @@ function RiverCard({
           <p className="mt-2 text-sm text-muted-foreground">We have no fish recorded for this water yet.</p>
         )}
         <p className="mt-2.5 text-pretty text-[0.75rem] leading-snug text-muted-foreground">
-          Solid months are the peak; the ringed month is {ringedIsFilter && ringed ? MONTH_NAMES[ringed - 1] : "this one"}. Confidence: {CONFIDENCE.A};{" "}
+          Solid months are the peak; the ringed month is {ringedIsFilter && ringed ? MONTH_NAMES[ringed - 1] : "this one"}. The letter is the evidence, not your odds today. {CONFIDENCE.A};{" "}
           {CONFIDENCE.B.slice(3)} (B); {CONFIDENCE.C.slice(3)} (C).
         </p>
       </section>

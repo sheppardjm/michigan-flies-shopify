@@ -17,6 +17,7 @@ Hatch calendar, fly finder, and storefront for hand-tied flies built for Michiga
 | `src/data/schema.ts` | Zod schema for hatches, species, egg sources, forage, flies, rivers, region offsets |
 | `src/data/*.ts` | Seed data (34 hatches, 8 species, 11 egg sources, 29 forage items, 130 flies, 44 river reaches profiled by hand) |
 | `src/data/stocked-streams.json` | River records generated for every other stream the DNR plants with trout (`pnpm build-stocked-streams`); merged into `rivers` with `basis: "dnr-records"` |
+| `src/data/lake-manifest.json` | The lakes on the site, by DNR id. `src/data/dnr-lakes.json` is compiled from it; a record in `src/data/lakes.ts` with the same id takes over |
 | `src/lib/season.ts` | Window math: baseline "MM-DD" windows shifted by river/region offsets, wrap-around aware |
 | `src/lib/gdd.ts` | gridMET point fetch + GDD accumulation at bases 32/42/50 °F |
 | `src/lib/nws.ts` | api.weather.gov 7-day tmax/tmin to extend the GDD series |
@@ -42,6 +43,8 @@ pnpm build-stocked-streams   # regenerate the DNR-planted stream pages from DNR 
 pnpm fetch-stocking          #   refresh the stocking snapshot for every river
 pnpm exec tsx scripts/build-river-maps.ts <new ids>   #   and draw map plates for any new streams
 pnpm exec tsx scripts/build-river-maps.ts --context   # redo every plate's ends and towns without redrawing lines
+pnpm add-lake "Higgins Lake, Roscommon"   # find a lake in the DNR's records, add it to src/data/lake-manifest.json, build its page
+pnpm build-lakes             # recompile every lake in the manifest into src/data/dnr-lakes.json
 pnpm exec tsx scripts/try-recommend.ts          # print recommendations for sample scenarios
 pnpm exec tsx scripts/try-conditions.mts <river> # hit gridMET/NWS/USGS for one river
 ```

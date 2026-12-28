@@ -13,11 +13,12 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { STOCKING_WATERS } from "../src/data/stocking-waters";
+import { queryStocking, stockingWhere } from "./stocking-query";
 
 const TABLE =
-  "https://utility.arcgis.com/usrsvcs/servers/fc7739be5f5247e7bf7f2c6bc9471140/rest/services/DNR/FishStockingReportGISAGO/MapServer/0/query";
+  "https://utility.arcgis.com/usrsvcs/servers/fc7739be5f5247e7bf7f2c6bc9471140/rest/services/DNR/FishStockingReportGISAGO/MapServer/0";
 const RECENT_FROM = new Date().getUTCFullYear() - 4; // keep five seasons of raw events
-const PAGE = 2000;
+const FIELDS = "County_Name,Water_Body_Name,waters_id,SPEC_COMM_Alt,str_comm,stocking_date,Number_Fish_Stocked,Average_Length,Operation,Marking_Group,sitename";
 
 interface RawRow {
   County_Name: string;
@@ -72,33 +73,6 @@ export interface StockingSnapshot {
   source: { name: string; url: string; table: string };
   recentFromYear: number;
   rivers: Record<string, RiverStocking>;
-}
-
-async function query(where: string, offset: number): Promise<RawRow[]> {
-  const params = new URLSearchParams({
-    f: "json",
-    where,
-    outFields: "County_Name,Water_Body_Name,waters_id,SPEC_COMM_Alt,str_comm,stocking_date,Number_Fish_Stocked,Average_Length,Operation,Marking_Group,sitename",
-    orderByFields: "stocking_date ASC,ObjectID ASC",
-    resultOffset: String(offset),
-    resultRecordCount: String(PAGE),
-    returnGeometry: "false",
-  });
-  const res = await fetch(`${TABLE}?${params}`, { headers: { "User-Agent": "michiganflies.com stocking snapshot" } });
-  if (!res.ok) throw new Error(`DNR query failed ${res.status}`);
-  const json = (await res.json()) as { features?: { attributes: RawRow }[]; error?: { message: string }; exceededTransferLimit?: boolean };
-  if (json.error) throw new Error(`DNR query error: ${json.error.message} (${where})`);
-  return (json.features ?? []).map((f) => f.attributes);
-}
-
-async function queryAll(where: string): Promise<RawRow[]> {
-  const out: RawRow[] = [];
-  for (let offset = 0; ; offset += PAGE) {
-    const rows = await query(where, offset);
-    out.push(...rows);
-    if (rows.length < PAGE) break;
-  }
-  return out;
 }
 
 const clean = (s: string | null | undefined) => (s ?? "").trim() || null;
@@ -159,7 +133,7 @@ async function main() {
     source: {
       name: "Michigan DNR Fish Stocking Database",
       url: "https://www.michigandnr.com/fishstock/",
-      table: TABLE.replace("/query", ""),
+      table: TABLE,
     },
     recentFromYear: RECENT_FROM,
     rivers: {},
@@ -170,14 +144,7 @@ async function main() {
       snapshot.rivers[riverId] = { riverId, waters: [], species: [], recentEvents: [], totalEvents: 0 };
       continue;
     }
-    const esc = (s: string) => s.replace(/'/g, "''").toUpperCase();
-    const clauses = waters.map((w) => {
-      const county = w.counties?.length ? ` AND County_Name IN (${w.counties.map((c) => `'${c.replace(/'/g, "''")}'`).join(",")})` : "";
-      const inc = w.siteIncludes?.length ? ` AND (${w.siteIncludes.map((s) => `UPPER(sitename) LIKE '%${esc(s)}%'`).join(" OR ")})` : "";
-      const exc = w.siteExcludes?.length ? w.siteExcludes.map((s) => ` AND (sitename IS NULL OR UPPER(sitename) NOT LIKE '%${esc(s)}%')`).join("") : "";
-      return `(waters_id = ${w.watersId}${county}${inc}${exc})`;
-    });
-    const rows = await queryAll(clauses.join(" OR "));
+    const rows = await queryStocking<RawRow>(TABLE, stockingWhere(waters), FIELDS);
     const events = rows.map(toEvent).sort((a, b) => a.date.localeCompare(b.date));
     snapshot.rivers[riverId] = summarize(riverId, waters, events);
     const s = snapshot.rivers[riverId];

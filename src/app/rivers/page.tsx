@@ -64,6 +64,16 @@ export default function RiversPage() {
           </section>
         );
       })}
+      <section id="lakes" className="scroll-mt-20 space-y-2">
+        <h2 className="display display-sm">Lakes</h2>
+        <p className="max-w-2xl text-muted-foreground">
+          Lakes have{" "}
+          <Link href="/lakes" className="font-medium text-ink underline underline-offset-4">
+            a page of their own
+          </Link>
+          .
+        </p>
+      </section>
     </div>
   );
 }

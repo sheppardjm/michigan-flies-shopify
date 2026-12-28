@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import atlasPlaces from "@/data/atlas-places.json";
 import shores from "@/data/atlas-shores.json";
 import { REACH_CORE_WIDTH, REACH_STYLE, type MapReach } from "@/lib/reach-style";
+import { fishList } from "@/lib/plant-sites";
 import { plateToLatLon, type PlateGround, type PlateWindow } from "@/lib/river-plate";
 import { cn } from "@/lib/utils";
 
@@ -41,10 +42,15 @@ export interface RiverMapLiveProps {
   reaches: MapReach[];
   view: PlateWindow;
   ground: PlateGround;
-  dot: readonly [number, number];
+  /** The page's own spot on a river. A lake has none. */
+  dot?: readonly [number, number];
   /** CSS custom property holding the region's color. */
   dotColor: string;
-  dotLabel: string;
+  dotLabel?: string;
+  /** The line is a lake's shore: drawn finer, with the lakes named. */
+  lake?: boolean;
+  plants: { name: string; p: readonly [number, number]; years: string; fish: string[]; recent: boolean }[];
+  launches?: { name: string; carryDown: boolean; p: readonly [number, number] }[];
   ends?: { source: readonly [number, number]; mouth: readonly [number, number] };
   onReady: () => void;
   onFail: () => void;
@@ -124,6 +130,26 @@ const ROAD_NAME: Expr = ["case", ["all", ["has", "name"], ["has", "ref"]], ["con
 const REACH_WIDTH = (scale: number): Expr => ["interpolate", ["linear"], ["zoom"], 13, 5 * scale, 15, 3.5 * scale];
 const REACH_FADE: Expr = ["interpolate", ["linear"], ["zoom"], 13, 1, 15, 0.8];
 
+/** The plate's own marks, twice size for sharp screens: a diamond for a plant site, a square for a launch. */
+function drawMark(fill: string, line: string, halo: string, square: boolean): ImageData {
+  const size = 44;
+  const ctx = new OffscreenCanvas(size, size).getContext("2d")!;
+  const [c, r] = [size / 2, square ? 11 : 15];
+  ctx.beginPath();
+  if (square) ctx.rect(c - r, c - r, 2 * r, 2 * r);
+  else for (const [x, y] of [[c, c - r], [c + r, c], [c, c + r], [c - r, c]]) ctx.lineTo(x, y);
+  ctx.closePath();
+  ctx.lineJoin = "round";
+  for (const [style, width] of [[halo, 11], [line, 4]] as const) {
+    ctx.strokeStyle = style;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+  ctx.fillStyle = fill;
+  ctx.fill();
+  return ctx.getImageData(0, 0, size, size);
+}
+
 let ready = false;
 function setUp() {
   if (ready) return;
@@ -142,7 +168,7 @@ function siteColor(name: string): string {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-export default function RiverMapLive({ name, lineId, reaches, view, ground, dot, dotColor, dotLabel, ends, onReady, onFail, className }: RiverMapLiveProps) {
+export default function RiverMapLive({ name, lineId, reaches, view, ground, dot, dotColor, dotLabel, lake, plants, launches = [], ends, onReady, onFail, className }: RiverMapLiveProps) {
   const box = useRef<HTMLDivElement>(null);
   const latest = useRef({ onReady, onFail });
   useEffect(() => {
@@ -166,6 +192,8 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
     const collection = <T,>(features: T[]) => ({ type: "FeatureCollection" as const, features });
 
     const [ink, card, marine, region] = ["--ink", "--paper", "--marine", dotColor].map(siteColor);
+    const gold = siteColor("--gold");
+    const stacked = (p: readonly [number, number]) => launches.some((l) => Math.hypot(l.p[0] - p[0], l.p[1] - p[1]) < 0.01);
     const riverColor = reaches.length ? siteColor("--ink-2") : marine;
     const lettering = { "text-color": ink, "text-halo-color": card, "text-halo-width": 1.8 };
 
@@ -207,9 +235,12 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
               type: "geojson",
               data: collection([
                 ...(ends ? [point(ends.source, { kind: "source", label: "BEGINS" }), point(ends.mouth, { kind: "mouth", label: "ENDS" })] : []),
-                point(dot, { kind: "dot", label: dotLabel }),
+                ...(dot ? [point(dot, { kind: "dot", label: dotLabel })] : []),
               ]),
             },
+            launches: { type: "geojson", data: collection(launches.map((l, i) => point(l.p, { i, label: l.name }))) },
+            // Sites still in use last, so they lie on top.
+            plants: { type: "geojson", data: collection(plants.map((s, i) => point(s.p, { i, label: s.name, recent: s.recent, stacked: stacked(s.p) })).sort((a, b) => Number(a.properties.recent) - Number(b.properties.recent))) },
           },
           layers: [
             { id: "lake", type: "background", paint: { "background-color": `rgb(${LAKE.join(", ")})` } },
@@ -258,8 +289,8 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
               },
             })),
             ...[
-              { id: "river-edge", color: card, wide: 9 },
-              { id: "river-line", color: riverColor, wide: 4.5 },
+              { id: "river-edge", color: card, wide: lake ? 5 : 9 },
+              { id: "river-line", color: riverColor, wide: lake ? 2.2 : 4.5 },
             ].map(({ id, color, wide }) => ({
               id,
               type: "line" as const,
@@ -297,6 +328,21 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
               layout: { "symbol-placement": "line", "symbol-spacing": 130, "text-rotation-alignment": "viewport", "text-max-angle": 360, "text-field": ["get", "name"], "text-font": ["Archivo Medium"], "text-size": 13.5, "text-letter-spacing": 0.03, "text-max-width": 9 },
               paint: { "text-color": marine, "text-halo-color": card, "text-halo-width": 1.8 },
             },
+            ...(lake
+              ? // A long lake's name is filed along its middle, a round one's at a point.
+                ([
+                  ["line", "LineString"],
+                  ["point", "Point"],
+                ] as const).map(([placement, shape]) => ({
+                  id: `lake-names-${placement}`,
+                  type: "symbol" as const,
+                  source: "osm",
+                  "source-layer": "water_name",
+                  filter: ["all", ["has", "name"], ["==", ["geometry-type"], shape]] as Expr,
+                  layout: { "symbol-placement": placement, "text-field": ["get", "name"] as Expr, "text-font": ["Archivo Bold"], "text-size": 15, "text-max-width": 7 },
+                  paint: { "text-color": marine, "text-halo-color": card, "text-halo-width": 1.8 },
+                }))
+              : []),
             {
               id: "road-names",
               type: "symbol",
@@ -342,6 +388,23 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
               },
               paint: lettering,
             },
+            // Pictures and names apart, so a name with no room never takes its mark with it.
+            { id: "launches", type: "symbol", source: "launches", layout: { "icon-image": "launch", "icon-allow-overlap": true, "icon-ignore-placement": true } },
+            {
+              id: "plants",
+              type: "symbol",
+              source: "plants",
+              layout: {
+                "icon-image": ["case", ["get", "recent"], "planted", "planted-earlier"],
+                // A river can have thirty old sites on a line that also carries its rules, so they stay small until there is room.
+                "icon-size": lake ? 1 : ["interpolate", ["linear"], ["zoom"], 9, ["case", ["get", "recent"], 1, 0.65], 11.5, 1],
+                "icon-allow-overlap": true,
+                "icon-ignore-placement": true,
+                "symbol-z-order": "source",
+                // Fish go in at the ramp: the diamond stands above the square, not over it.
+                "icon-offset": ["case", ["get", "stacked"], ["literal", [0, -19]], ["literal", [0, 0]]],
+              },
+            },
             {
               id: "marks",
               type: "circle",
@@ -361,8 +424,23 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
               layout: { "text-field": ["get", "label"], "text-font": ["Archivo Bold"], "text-size": 14, "text-letter-spacing": 0.08, "text-variable-anchor": ["left", "right", "top", "bottom"], "text-radial-offset": 0.85, "text-justify": "auto" },
               paint: lettering,
             },
+            ...(["launches", "plants"] as const).map((source) => ({
+              id: `${source}-names`,
+              type: "symbol" as const,
+              source,
+              minzoom: 11,
+              filter: ["!", ["to-boolean", ["get", "stacked"]]] as Expr,
+              layout: { "text-field": ["get", "label"] as Expr, "text-font": ["Archivo Medium"], "text-size": 14, "text-variable-anchor": ["left" as const, "right" as const, "top" as const, "bottom" as const], "text-radial-offset": 0.95, "text-justify": "auto" as const },
+              paint: lettering,
+            })),
           ],
         },
+      });
+      // Before any tile asks for them, or the first tiles draw without.
+      map.once("style.load", () => {
+        map.addImage("launch", drawMark(ink, ink, card, true), { pixelRatio: 2 });
+        map.addImage("planted", drawMark(gold, ink, card, false), { pixelRatio: 2 });
+        map.addImage("planted-earlier", drawMark(card, ink, card, false), { pixelRatio: 2 });
       });
     } catch {
       // No WebGL, or it is switched off.
@@ -374,33 +452,46 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
     map.addControl(new maplibregl.FullscreenControl(), "top-left");
     map.addControl(new maplibregl.ScaleControl({ unit: "imperial" }), "bottom-left");
-    if (reaches.length) {
-      map.on("click", "reach-press", (e) => {
-        const reach = reaches[Number(e.features?.[0]?.properties?.i)];
-        if (!reach) return;
-        const card = document.createElement("div");
-        const line = (tag: string, text: string, className: string) => {
-          const el = document.createElement(tag);
-          el.textContent = text;
-          el.className = className;
-          card.append(el);
-        };
-        card.className = "space-y-1 overflow-y-auto pr-6 text-sm";
-        // Half the map less the card's own edges, so it fits above or below any point.
-        card.style.maxHeight = `${Math.max(190, map.getContainer().clientHeight / 2 - 50)}px`;
-        line("p", `${reach.n}. ${reach.type}: ${reach.name}`, "font-semibold");
-        line("p", reach.today, "font-medium");
-        // A phone's map has no room for the whole rule.
-        for (const t of map.getContainer().clientWidth < 640 ? ["The full rule is in the list under the map."] : reach.details) line("p", t, "text-xs");
-        const popup = new maplibregl.Popup({ maxWidth: "300px" }).setLngLat(e.lngLat).setDOMContent(card).addTo(map);
-        // Slide the map until the whole card is on it.
-        const [frame, at] = [map.getContainer().getBoundingClientRect(), popup.getElement().getBoundingClientRect()];
-        const past = (start: number, end: number, from: number, to: number) => (start < from + 8 ? start - from - 8 : end > to - 8 ? end - to + 8 : 0);
-        const by: [number, number] = [past(at.left, at.right, frame.left, frame.right), past(at.top, at.bottom, frame.top, frame.bottom)];
-        if (by[0] || by[1]) map.panBy(by, { duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250 });
-      });
-      map.on("mouseenter", "reach-press", () => void (map.getCanvas().style.cursor = "pointer"));
-      map.on("mouseleave", "reach-press", () => void (map.getCanvas().style.cursor = ""));
+    /** A card of facts on the map: a heading, the line that matters, and the rest small. */
+    const openCard = (lngLat: maplibregl.LngLatLike, title: string, main: string, rest: string[]) => {
+      const card = document.createElement("div");
+      const line = (text: string, className: string) => {
+        const el = document.createElement("p");
+        el.textContent = text;
+        el.className = className;
+        card.append(el);
+      };
+      card.className = "space-y-1 overflow-y-auto pr-6 text-sm";
+      // Half the map less the card's own edges, so it fits above or below any point.
+      card.style.maxHeight = `${Math.max(190, map.getContainer().clientHeight / 2 - 50)}px`;
+      line(title, "font-semibold");
+      line(main, "font-medium");
+      for (const t of rest) line(t, "text-xs");
+      const popup = new maplibregl.Popup({ maxWidth: "300px" }).setLngLat(lngLat).setDOMContent(card).addTo(map);
+      // Slide the map until the whole card is on it.
+      const [frame, at] = [map.getContainer().getBoundingClientRect(), popup.getElement().getBoundingClientRect()];
+      const past = (start: number, end: number, from: number, to: number) => (start < from + 8 ? start - from - 8 : end > to - 8 ? end - to + 8 : 0);
+      const by: [number, number] = [past(at.left, at.right, frame.left, frame.right), past(at.top, at.bottom, frame.top, frame.bottom)];
+      if (by[0] || by[1]) map.panBy(by, { duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250 });
+    };
+    // One press, one card: a plant site is a small mark on a river that can be pressed all along, so it goes first.
+    map.on("click", (e) => {
+      const { x, y } = e.point;
+      const hit = (layer: string, slack: number) => {
+        const found = map.getLayer(layer) ? map.queryRenderedFeatures([[x - slack, y - slack], [x + slack, y + slack]], { layers: [layer] })[0] : undefined;
+        return found ? Number(found.properties.i) : -1;
+      };
+      const site = plants[hit("plants", 6)];
+      if (site) return openCard(at(site.p), site.name, `Planted ${site.years}`, [fishList(site.fish), "Good to about a mile. The DNR files plants by survey section."]);
+      const launch = launches[hit("launches", 6)];
+      if (launch) return openCard(at(launch.p), launch.name, launch.carryDown ? "Boat launch, carry-down" : "Boat launch", []);
+      const reach = reaches[hit("reach-press", 0)];
+      // A phone's map has no room for the whole rule.
+      if (reach) openCard(e.lngLat, `${reach.n}. ${reach.type}: ${reach.name}`, reach.today, map.getContainer().clientWidth < 640 ? ["The full rule is in the list under the map."] : reach.details);
+    });
+    for (const layer of ["plants", "launches", ...(reaches.length ? ["reach-press"] : [])]) {
+      map.on("mouseenter", layer, () => void (map.getCanvas().style.cursor = "pointer"));
+      map.on("mouseleave", layer, () => void (map.getCanvas().style.cursor = ""));
     }
     // The first full drawing, or six seconds of a slow tile server, whichever comes first: a part-drawn map beats a still that ignores you.
     let shown = false;

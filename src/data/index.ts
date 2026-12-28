@@ -6,6 +6,7 @@ export { spawnSacSheet, spawnWaters, spawnSources, type SpawnWater } from "./spa
 export { forage, forageById } from "./forage";
 export { flies, flyById } from "./flies";
 export { rivers, riverById, researchedRivers, stockedStreamRivers, STOCKED_STREAMS_META } from "./rivers";
+export { lakes, lakeById } from "./lakes";
 export { regionOffsets, regionOffsetByRegion } from "./region-offsets";
 export { tyingSheets, tyingByFlyId } from "./tying";
 

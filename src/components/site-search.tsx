@@ -16,6 +16,7 @@ const STARTERS: SearchResult[] = [
   { kind: "page", title: "Hatch calendar", subtitle: "What is hatching now, by river", href: "/calendar" },
   { kind: "page", title: "Fly finder", subtitle: "Pick a river, month and fish; get a box", href: "/quiz" },
   { kind: "page", title: "All rivers", subtitle: "Every river we cover, by region", href: "/rivers" },
+  { kind: "page", title: "All lakes", subtitle: "Size, depth, plants and rules", href: "/lakes" },
   { kind: "page", title: "Shop", subtitle: "Hand-tied flies for Michigan water", href: "/shop" },
 ];
 

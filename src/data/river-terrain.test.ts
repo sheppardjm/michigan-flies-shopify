@@ -1,5 +1,8 @@
 import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
+import lakeMaps from "./lake-maps.json";
+import manifest from "./lake-manifest.json";
+import plants from "./plant-sites.json";
 import lines from "./river-lines.json";
 import maps from "./river-maps.json";
 
@@ -14,4 +17,21 @@ it("has a terrain photograph for every river's card and page plate (run scripts/
 it("has a full-detail line for every river its card draws (run scripts/build-river-maps.ts --lines)", () => {
   const drawn = Object.entries(maps.rivers).filter(([, r]) => r.d);
   expect(drawn.filter(([id]) => !(id in lines.lines)).map(([id]) => id)).toEqual([]);
+});
+
+it("has a map and both photographs for every lake (run pnpm build-lakes, then scripts/build-river-terrain.ts)", () => {
+  const ids = manifest.lakes.map((l) => l.id);
+  expect(Object.keys(lakeMaps.lakes).sort()).toEqual([...ids].sort());
+  expect(ids.filter((id) => ["", "-phone"].some((size) => !existsSync(`public/photos/terrain/lakes/${id}${size}.avif`)))).toEqual([]);
+});
+
+it("puts plant sites only on rivers and lakes with a map, in order of last plant", () => {
+  const sets = [...Object.entries(plants.rivers), ...Object.entries(lakeMaps.lakes).map(([id, l]) => [id, l.plants] as const)];
+  expect(Object.keys(plants.rivers).filter((id) => !(id in maps.rivers))).toEqual([]);
+  for (const [id, sites] of sets)
+    for (const [i, s] of sites.entries()) {
+      expect(s.first, `${id}: ${s.name}`).toBeLessThanOrEqual(s.last);
+      expect(s.fish.length, `${id}: ${s.name}`).toBeGreaterThan(0);
+      if (i) expect(s.last, id).toBeLessThanOrEqual(sites[i - 1].last);
+    }
 });
