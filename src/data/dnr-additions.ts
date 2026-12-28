@@ -96,6 +96,9 @@ interface DnrAddition {
   notes?: z.input<typeof RiverNote>[];
 }
 
+const FISH_ATLAS = { title: "Michigan DNR Fish Atlas (dated survey records)", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesDataOPENDATA/FeatureServer/0" };
+const STOCKING_FILE = { title: "Michigan DNR Fish Stocking Database (plants 1979 to present)", url: "https://www.michigandnr.com/fishstock/", year: 2026 };
+
 export const DNR_ADDITIONS: Record<string, DnrAddition> = {
   "au-train-river": {
     character:
@@ -612,5 +615,17 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "wild", confidence: "C", notes: "The federal Wild and Scenic Rivers page gives the Whitefish a significant run of wild Chinook, and Dan Coppersmith says salmon run up both branches. Run months are copied from the Escanaba River." },
     ],
     sources: [D.trails, WHITEFISH_WSR, COPPERSMITH_RIVERS.whitefish],
+  },
+  "pine-river-isabella": {
+    notes: [{
+      title: "Pony Creek",
+      paragraphs: [
+        "Pony Creek comes in from the north, less than a mile from the Blanchard Road plant site and upstream of it. The lowest three miles or so are designated trout water, Type 1, under the same rules as the Pine here. Above that the DNR does not designate it as trout water.",
+        "The proof is thin and old. The only trout we found on record in the creek are brook trout collected in 1927. In 1992 brook and brown trout turned up in the Pine about a third of a mile below its mouth. The state's stocking file, which starts in 1979, shows no plants in the creek. There may be wild brook trout in it still. We found no recent survey that says so, and no public access, so ask before you cross anybody's land.",
+      ],
+      sources: [D.regs, FISH_ATLAS, STOCKING_FILE],
+    }],
+    species: [],
+    sources: [FISH_ATLAS],
   },
 };
