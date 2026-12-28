@@ -17,6 +17,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { RegReach, RegWindow, RiverRegs } from "../src/lib/river-regs";
+import { withLocalRules } from "./local-regs";
 import { NAMES, SAME_LINE } from "./river-reg-names";
 
 const SERVICE = "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer";
@@ -628,7 +629,7 @@ async function main() {
           const { steps, main: name, typedPonds } = await walk(id);
           if (typedPonds.length) out.push(`  typed stream through a DNR lake: ${typedPonds.join(", ")}`);
           const built = build(id, steps, name, (s) => out.push(s));
-          if (built) file.rivers[id] = built;
+          if (built) file.rivers[id] = withLocalRules(id, built);
           else refused++;
         } catch (e) {
           refused++;

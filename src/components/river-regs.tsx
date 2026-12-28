@@ -10,7 +10,7 @@ const GUIDE = "https://www.michigan.gov/dnr/managing-resources/laws/regulations/
 export function reachDetails(reach: RegReach): string[] {
   if (reach.type === "Lake") return ["Lakes and ponds have their own rules. This map covers the river."];
   const season = reach.closureText ? reach.season.replace("Open to fishing all year.", "Open to fishing all year, except for the closure below.") : reach.season;
-  return [season, reach.closureText, reach.sizes && `${reach.sizes}.`, reach.limit && `Daily limit: ${reach.limit}`, reach.tackle && `Tackle: ${reach.tackle}`].filter((t): t is string => !!t).map((t) => t.replace(/\.\.$/, "."));
+  return [reach.local, season, reach.closureText, reach.sizes && `${reach.sizes}.`, reach.limit && `Daily limit: ${reach.limit}`, reach.tackle && `Tackle: ${reach.tackle}`].filter((t): t is string => !!t).map((t) => t.replace(/\.\.$/, "."));
 }
 
 /** A piece of the line as the map draws it. */

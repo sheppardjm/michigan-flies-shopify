@@ -126,6 +126,16 @@ describe("the data", () => {
     for (const [id, { reaches }] of Object.entries(RIVER_REGS.rivers)) for (const r of reaches) expect(r.name.length > 2 && !/undefined|null/.test(`${r.name} ${r.sizes} ${r.limit} ${r.tackle}`), `${id}: ${r.name}`).toBe(true);
   });
   // Weirs that go in and out, boundary water where the layer and the digest differ, and a river that is not an inland stream.
+  it("keeps the county's part of Finch Creek for the people it names", () => {
+    const [above, all, some] = RIVER_REGS.rivers["finch-creek"].reaches;
+    const [june, april] = ["2026-06-15", "2026-04-10"].map((d) => new Date(`${d}T00:00:00Z`));
+    expect([above, all, some].map((r) => reachToday(r, june).status)).toEqual(["open", "open", "check"]);
+    expect(describeToday(reachToday(some, june))).toMatch(/^Open only to children 10 and under/);
+    expect(describeToday(reachToday(some, april))).toBe("Closed to fishing. Opens, to some people only, on April 25.");
+    // "Approximately 2000 feet" in the ordinance.
+    expect(all.miles * 5280).toBeGreaterThan(1700);
+    expect(all.miles * 5280).toBeLessThan(2300);
+  });
   it("leaves only these stretches off the calendar, each with its own words", () => {
     const unread = Object.entries(RIVER_REGS.rivers).flatMap(([id, { reaches }]) => reaches.filter((r) => r.type !== "Lake" && !(r.fishing && r.keep && r.closures)).map((r) => (expect(r.todayNote, id).toBeTruthy(), `${id}: ${r.name}`)));
     expect(unread).toEqual([
