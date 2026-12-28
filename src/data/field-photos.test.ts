@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { rivers } from "@/data";
 import { fieldPhotos } from "./field-photos";
 
 describe("field photographs", () => {
@@ -11,5 +12,9 @@ describe("field photographs", () => {
   });
   it("has a file behind every record", () => {
     for (const p of fieldPhotos) expect(existsSync(`public${p.file}`), p.file).toBe(true);
+  });
+  it("keeps the day out of what the river pages say about our photographs", () => {
+    const text = JSON.stringify(rivers);
+    expect(text).not.toMatch(/\b[Oo]ur [A-Z][a-z]+ \d{1,2}(, \d{4})? photograph/);
   });
 });

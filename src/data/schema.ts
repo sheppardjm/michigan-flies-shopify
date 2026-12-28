@@ -444,7 +444,7 @@ export const RiverSpecies = z.object({
   months: z.array(Month),
   peakMonths: z.array(Month).default([]),
   origin: z.enum(["wild", "stocked", "mixed", "unknown"]).default("unknown"),
-  /** A = strong (DNR weir/stocking data), B = good (multiple angler sources), C = inferred. */
+  /** A = strong (DNR weir/stocking data), B = good (multiple angler sources, or our own photographed catches), C = inferred. */
   confidence: z.enum(["A", "B", "C"]),
   notes: z.string().optional(),
 });

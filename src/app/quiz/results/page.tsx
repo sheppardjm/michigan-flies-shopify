@@ -17,6 +17,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { getHatchHero } from "@/lib/photos";
 import { REGION_LABELS, REGULATION_LABELS, SpeciesId, TECHNIQUE_LABELS, riverById, speciesById, type River } from "@/data";
 import { getRiverConditions } from "@/lib/conditions";
+import { PRESENCE_EVIDENCE } from "@/lib/presence-evidence";
 import { ANY_FISH, describeSetup, parseSetup, recommendMulti, resolveSpecies, serializeSetup, type Setup } from "@/lib/recommend";
 import { formatDate, formatPeak, formatWindow, parseIsoDate, toUtcDay } from "@/lib/season";
 import { getProductsByHandles } from "@/lib/shopify/products";
@@ -257,7 +258,7 @@ async function Results({
             <CardContent className="space-y-2 text-sm">
               <p>
                 {r.speciesPresence.present ? (r.speciesPresence.peak ? "Peak month for this river." : "Present this month.") : "Not typical this month."}
-                {r.speciesPresence.confidence ? <span className="ml-1 text-xs text-muted-foreground">Confidence {r.speciesPresence.confidence}</span> : null}
+                {r.speciesPresence.confidence ? <span className="ml-1 text-xs text-muted-foreground">Evidence: {PRESENCE_EVIDENCE[r.speciesPresence.confidence].replace(/^[AI]/, (c) => c.toLowerCase())}</span> : null}
               </p>
               {r.speciesPresence.note ? <p className="text-muted-foreground">{r.speciesPresence.note}</p> : null}
               <Separator />
