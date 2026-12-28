@@ -24,7 +24,7 @@ export default function LakesPage() {
         <h1 className="display display-page">Lakes</h1>
         <p className="max-w-2xl text-muted-foreground">
           {lakes.length} lakes. We wrote up {byHand} by hand. The rest come from state records: what was planted, how deep they are, where to launch, and the rules.
-          Outside the Elk River Chain, a lake is here because the state has put trout or salmon in it since {lakeMaps.recentFrom}. Plenty of others got fish once and none lately. Those aren&apos;t here.
+          Every one has had trout or salmon put in it by the state, nearly all of them since {lakeMaps.recentFrom}. Plenty of others got fish once and none lately. Those aren&apos;t here.
         </p>
         <p className="max-w-2xl text-muted-foreground">We are river people. The fly finder and the hatch calendar don&apos;t cover lakes, and we won&apos;t pretend they do.</p>
         <Link href="/lakes/map" className="atlas-action mt-2">

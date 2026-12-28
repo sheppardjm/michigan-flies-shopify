@@ -10,6 +10,9 @@
  * lakes under a chain listed in the manifest. Nothing is written if any lake
  * cannot be found or could be more than one water.
  *
+ * Only lakes with a plant of trout, salmon, splake or grayling belong on the
+ * site; src/data/lakes.test.ts fails on any other.
+ *
  * What each field is read from:
  *
  *   size, outline, trout rules   DNR Trout and Salmon Inland Lake Regulations

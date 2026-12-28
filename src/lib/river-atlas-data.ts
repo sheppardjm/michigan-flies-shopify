@@ -4,6 +4,7 @@ import shores from "@/data/atlas-shores.json";
 import places from "@/data/atlas-places.json";
 import { REGION_LABELS, lakes, rivers, speciesById, type RegulationType, type Region } from "@/data";
 import { REGION_SHORT } from "@/components/wall/river-card";
+import { SALMONID } from "./lakes";
 import type { LakeMap } from "./lake-map";
 import { plantYears } from "./plant-sites";
 import { encodeRelative, parsePath, unionBox, type Box, type Pt } from "./atlas-geometry";
@@ -136,7 +137,7 @@ const mask = (months: number[]) => months.reduce((m, month) => m | (1 << (month 
 /** Lake shores are written on a grid of 1/400 map unit, about 16 m. */
 const LAKE_GRID = 400;
 
-/** The same map with the lakes on it. A fish counts for the filter if the state planted it since `recentFrom`; the card lists the rest too. */
+/** The same map with the lakes on it. A trout or salmon counts for the filter if the state planted it since `recentFrom`; the card lists the rest too. */
 export function buildLakeAtlasData(): AtlasData {
   const recentFrom = lakeMaps.recentFrom;
   const shapes = lakeMaps.lakes as unknown as Record<string, LakeMap>;
@@ -153,7 +154,7 @@ export function buildLakeAtlasData(): AtlasData {
         return { fish: p.species, first: Math.min(...years), last: Math.max(...years) };
       })
       .sort((a, b) => b.last - a.last || a.fish.localeCompare(b.fish));
-    const recent = plants.filter((p) => p.last >= recentFrom);
+    const recent = plants.filter((p) => p.last >= recentFrom && SALMONID.test(p.fish));
     for (const { fish } of recent) {
       names[slug(fish)] = fish;
       count.set(slug(fish), (count.get(slug(fish)) ?? 0) + 1);
@@ -178,15 +179,14 @@ export function buildLakeAtlasData(): AtlasData {
       },
     ];
   });
-  const trout = (id: string) => /trout|salmon|splake|grayling/.test(id);
   return {
     ...stateData(list),
     water: "lakes",
     shapeGrid: LAKE_GRID,
     recentFrom,
     speciesNames: names,
-    // Trout and salmon first, the most widely planted first.
-    speciesOrder: [...count.keys()].sort((a, b) => Number(trout(b)) - Number(trout(a)) || count.get(b)! - count.get(a)! || a.localeCompare(b)),
+    // The most widely planted first.
+    speciesOrder: [...count.keys()].sort((a, b) => count.get(b)! - count.get(a)! || a.localeCompare(b)),
     regulationLayerEdited: null,
   };
 }

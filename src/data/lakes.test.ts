@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { flyById, riverById } from "@/data";
+import { troutPlants } from "@/lib/lakes";
 import { searchSite } from "@/lib/search";
 import dnrLakes from "./dnr-lakes.json";
 import manifest from "./lake-manifest.json";
@@ -42,6 +43,9 @@ describe("lakes", () => {
     expect(searchSite("lake bellaire")[0].href).toBe("/lakes/lake-bellaire");
     expect(searchSite("torch lake")[0].href).toBe("/lakes/torch-lake");
     expect(searchSite("elk lake")[0].href).toBe("/lakes/elk-lake");
+  });
+  it("lists only lakes that were planted with trout or salmon, as the owner asked", () => {
+    expect(lakes.filter((l) => !troutPlants(l).length).map((l) => l.id)).toEqual([]);
   });
   it("has a page for every lake in the manifest, once", () => {
     expect(dnrLakes.lakes.map((l) => l.id)).toEqual(manifest.lakes.map((l) => l.id));

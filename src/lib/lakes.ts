@@ -1,13 +1,14 @@
 import type { Lake, LakePlanting } from "@/data";
 
-const TROUT = /trout|salmon|splake/i;
+/** Fish of the trout family by the DNR's names: what puts a lake on the site. */
+export const SALMONID = /trout|salmon|splake|grayling/i;
 
 export const lastPlanted = (p: LakePlanting) => Math.max(...Object.keys(p.byYear).map(Number));
 
 /** Trout and salmon plants, newest first. */
 export function troutPlants(lake: Lake): { species: string; last: number }[] {
   return lake.plantings
-    .filter((p) => TROUT.test(p.species) && Object.keys(p.byYear).length)
+    .filter((p) => SALMONID.test(p.species) && Object.keys(p.byYear).length)
     .map((p) => ({ species: p.species, last: lastPlanted(p) }))
     .sort((a, b) => b.last - a.last);
 }
