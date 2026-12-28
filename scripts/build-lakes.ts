@@ -2,6 +2,7 @@
  * Compile the lake pages from Michigan DNR records.
  *
  *   pnpm add-lake "Higgins Lake, Roscommon" ["Crystal Lake, Benzie" ...]
+ *   pnpm add-stocked-lakes               # every lake the state planted with trout or salmon in the last five seasons
  *   pnpm build-lakes                     # refresh every lake in the manifest
  *
  * `add-lake` finds each lake by name and county, writes its DNR ids into
@@ -40,7 +41,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import type { z } from "zod";
 import { Lake, type LakePlanting, type Region } from "../src/data/schema";
 import type { LakeMap } from "../src/lib/lake-map";
-import { RECENT_FROM, fetchSections, nearest, sectionId, toPlate, toSites, type SiteRow } from "./plant-sites";
+import { RECENT_FROM, STOCKING, fetchSections, nearest, sectionId, toPlate, toSites, type SiteRow } from "./plant-sites";
+import { queryStocking } from "./stocking-query";
 
 const MANIFEST = "src/data/lake-manifest.json";
 const OUT = "src/data/dnr-lakes.json";
@@ -82,6 +84,8 @@ interface ManifestLake {
   stockingIds: number[];
   system?: string;
   extraRules?: string[];
+  /** Launches (SiteName) the DNR files under another spelling, or under no lake. */
+  launches?: string[];
   depth?: { ft: number; source: { title: string; url: string } };
 }
 interface Manifest {
@@ -284,7 +288,7 @@ const TACKLE: Record<string, string> = {
 const season = (a: string, b: string) => {
   if (/closed/i.test(a)) return "closed";
   if (a === "January 1st" && b === "December 31st") return "open all year";
-  const day = (s: string) => s.replace(/(\d)(st|nd|rd|th)\b/g, "$1").replace(/^Last /, "last ");
+  const day = (s: string) => s.replace("Apil", "April").replace(/(\d)(st|nd|rd|th)\b/g, "$1").replace(/^Last /, "last ");
   return `${day(a)} to ${day(b)}`;
 };
 const SIZES: [string, string][] = [
@@ -315,7 +319,7 @@ function troutRules(a: LakeRow): string[] {
     [
       `Trout and salmon: ${end(fishing === keep ? fishing : `fishing ${fishing}, keeping fish ${keep}`)}`,
       ...(bySize.size ? [end(sizes)] : []),
-      end(LIMITS[a.DPL.trim()] ?? a.DPL.trim()),
+      end(LIMITS[a.DPL.trim()] ?? a.DPL.trim().replace(/15“/g, "15 in").replace("Artic ", "Arctic ")),
       end(TACKLE[a.Tackle.trim()] ?? a.Tackle.trim()),
     ].join(" "),
     ...(a.SpawningClosure?.trim() ? [end(a.SpawningClosure.trim())] : []),
@@ -379,7 +383,7 @@ async function compile(m: ManifestLake, manifest: Manifest, zones: Zone[], today
   const [counties, deep, launches, plants] = await Promise.all([
     countiesOf(rings),
     inBox<{ MaxDepth: number }>(URLS.depths, box, "MaxDepth"),
-    inBox<{ SiteName: string; WaterBody: string; CarryDown: string | null }>(URLS.launches, box, "SiteName,WaterBody,CarryDown", { orderByFields: "SiteName" }),
+    inBox<{ SiteName: string; WaterBody: string | null; CarryDown: string | null }>(URLS.launches, box, "SiteName,WaterBody,CarryDown", { orderByFields: "SiteName" }),
     m.stockingIds.length
       ? arc<PlantRow>(URLS.stocking, {
           where: `waters_id IN (${m.stockingIds.join(",")})`,
@@ -403,7 +407,7 @@ async function compile(m: ManifestLake, manifest: Manifest, zones: Zone[], today
 
   const names = new Set([m.name, a.DNRName, ...(m.aliases ?? [])].map(key));
   const close = launches.filter((l) => kmToLake([l.geometry!.x!, l.geometry!.y!], rings) <= LAUNCH_KM);
-  const ours = close.filter((l) => names.has(key(l.attributes.WaterBody)));
+  const ours = close.filter((l) => names.has(key(l.attributes.WaterBody ?? "")) || m.launches?.includes(l.attributes.SiteName));
   const notOurs = close.filter((l) => !ours.includes(l)).map((l) => `${l.attributes.SiteName} (${l.attributes.WaterBody})`);
   const sites = ours.map((l) => `${l.attributes.SiteName}${l.attributes.CarryDown === "Yes" ? " (carry-down)" : ""}`);
 
@@ -540,6 +544,95 @@ async function find(arg: string, manifest: Manifest, system?: string): Promise<M
   };
 }
 
+/** Waters in the stocking file that are no lake to write up, by waters_id. */
+const NOT_A_LAKE: Record<number, string> = {
+  9596: "St Joseph of the Maumee is a river",
+  7584: "Muskegon Lake Outlet is the channel, not the lake",
+  6556: "Sportsmen Club Rearing Pond is a club's own",
+  9888: "Big Spring is not in the DNR lake layer",
+  15017182: "Manistique Quarry Lake is not in the DNR lake layer",
+  10523: "Alberta Pond is not in the DNR lake layer",
+  10131: "Twin Lake, Luce: the only Twin in its section is West Twin, and nothing says they are the same",
+  9751: "Twin Lake #1, Cheboygan: two Twin Lakes lie in its section",
+};
+/** Read by a person: the lake in the rules layer, where the two files spell it differently, and the name to show. */
+const BY_HAND: Record<number, { waterId?: number; name?: string; aliases?: string[] }> = {
+  6358: { waterId: 129883 },
+  6434: { waterId: 141253 },
+  9442: { waterId: 112750 },
+  10052: { waterId: 107409, name: "Nineteen Lake", aliases: ["Bear Lake", "Bear (19) Lake"] },
+  147892513: { waterId: 138900 },
+  10190: { waterId: 138424 },
+  10296: { waterId: 121251 },
+  10233: { waterId: 129593, name: "Addis Lake", aliases: ["Addis Lakes", "Addis Ponds"] },
+  10506: { waterId: 121189 },
+  9540: { waterId: 141837, name: "Big Twin Lake", aliases: ["Twin Lake"] },
+  9500: { name: "Sand Lake No. 1", aliases: ["Sand Lake #1", "Titus Lake"] },
+  9487: { name: "Bright Lake", aliases: ["Alexander Lakes"] },
+  8856: { name: "Thumb Lake", aliases: ["Lake Louise"] },
+  10171: { name: "Bass Lake", aliases: ["West Bass Lake"] },
+  10072: { name: "Violet Lake", aliases: ["Grants Lake"] },
+  9969: { name: "Spring Lake" },
+};
+const STREAM = /river|creek|stream|brook$|branch|drain|\bcr\b|run$|^lake (michigan|huron|superior|erie|st)|^grid/i;
+
+/** Lakes with a state plant of trout or salmon since RECENT_FROM that are not in the manifest: the rule the stream pages follow. Found by name inside the survey section of their own plants. */
+async function findStocked(manifest: Manifest): Promise<ManifestLake[]> {
+  const rows = await queryStocking<SiteRow & { waters_id: number; Water_Body_Name: string }>(
+    STOCKING,
+    `stocking_date >= DATE '${RECENT_FROM}-01-01' AND Operation = 'State Plant' AND (${["TROUT", "SALMON", "SPLAKE", "GRAYLING"].map((f) => `UPPER(SPEC_COMM_Alt) LIKE '%${f}%'`).join(" OR ")})`,
+    "waters_id,Water_Body_Name,town,range,sec",
+  );
+  const known = new Set(manifest.lakes.flatMap((l) => l.stockingIds));
+  const waters = new Map<number, { name: string; sections: Set<string> }>();
+  for (const r of rows) {
+    const name = r.Water_Body_Name.trim();
+    if (STREAM.test(name) || known.has(r.waters_id) || r.waters_id in NOT_A_LAKE) continue;
+    const w = waters.get(r.waters_id) ?? { name, sections: new Set() };
+    w.sections.add(sectionId(r));
+    waters.set(r.waters_id, w);
+  }
+  const sections = await fetchSections([...new Set([...waters.values()].flatMap((w) => [...w.sections]))]);
+  const found: { stockingId: number; name: string; aliases: string[]; waterId: number; county: string }[] = [];
+  const unmatched: string[] = [];
+  const queue = [...waters];
+  const look = async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const [id, w] = job;
+      const hand = BY_HAND[id] ?? {};
+      const plain = w.name.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+      const names = new Set([w.name, plain, ...[...w.name.matchAll(/\(([^)]*)\)/g)].map((m) => m[1])].map(key).filter(Boolean));
+      const near = new Map<number, Feature<LakeRow>>();
+      for (const s of w.sections) {
+        const rings = sections.get(s)?.rings;
+        if (!rings) continue;
+        for (const f of await inBox<LakeRow>(URLS.lakes, bounds(rings), "DNRName,WaterID")) if (f.geometry?.rings?.flat().some((p) => inRings(p, rings)) || rings.flat().some((p) => inRings(p, f.geometry?.rings ?? []))) near.set(f.attributes.WaterID, f);
+      }
+      const hits = [...near.values()].filter((f) => (hand.waterId ? f.attributes.WaterID === hand.waterId : names.has(key(f.attributes.DNRName ?? ""))));
+      if (hits.length !== 1) {
+        unmatched.push(`${w.name} (${id}): ${hits.length} lakes by that name where it was planted; there: ${[...near.values()].map((f) => `${f.attributes.DNRName} ${f.attributes.WaterID}`).join(", ") || "none"}`);
+        continue;
+      }
+      const [county] = await countiesOf(hits[0].geometry!.rings!);
+      found.push({ stockingId: id, name: hand.name ?? plain, aliases: hand.aliases ?? [], waterId: hits[0].attributes.WaterID, county });
+    }
+  };
+  await Promise.all([look(), look(), look(), look()]);
+  if (unmatched.length) throw new Error(`Put each of these in BY_HAND or NOT_A_LAKE:\n  ${unmatched.join("\n  ")}`);
+  const count = (name: string) => found.filter((f) => f.name === name).length + manifest.lakes.filter((l) => l.name === name || l.id === slug(name)).length;
+  return found
+    .sort((a, b) => a.name.localeCompare(b.name) || a.county.localeCompare(b.county))
+    .filter((f) => {
+      const have = manifest.lakes.find((l) => l.waterId === f.waterId);
+      if (have) console.log(`${f.name} is already in the manifest as ${have.id}, without stocking id ${f.stockingId}. Add it by hand.`);
+      return !have;
+    })
+    .map((f) => {
+      const shared = count(f.name) > 1;
+      return { id: shared ? slug(`${f.name} ${f.county}`) : slug(f.name), name: shared ? `${f.name} (${f.county} County)` : f.name, ...(f.aliases.length ? { aliases: f.aliases } : {}), waterId: f.waterId, stockingIds: [f.stockingId] };
+    });
+}
+
 async function main() {
   const [mode, ...args] = process.argv.slice(2);
   const manifest = JSON.parse(readFileSync(MANIFEST, "utf8")) as Manifest;
@@ -547,7 +640,12 @@ async function main() {
   let targets = manifest.lakes;
   let previous: Lake[] = [];
   let mapped: Record<string, LakeMap> = {};
-  if (mode === "add") {
+  const adding = mode === "add" || mode === "stocked";
+  if (mode === "stocked") {
+    targets = await findStocked(manifest);
+    manifest.lakes.push(...targets);
+    console.log(`${targets.length} lakes to add.`);
+  } else if (mode === "add") {
     const flag = args.indexOf("--system");
     const system = flag >= 0 ? args.splice(flag, 2)[1] : undefined;
     if (flag >= 0 && !(system && manifest.systems[system])) throw new Error(`--system must be one of: ${Object.keys(manifest.systems).join(", ")}`);
@@ -558,9 +656,11 @@ async function main() {
       manifest.lakes.push(lake);
       targets.push(lake);
     }
+  } else if (mode !== "build") throw new Error("Usage: build-lakes.ts build | add <lakes> | stocked");
+  if (adding) {
     previous = (JSON.parse(readFileSync(OUT, "utf8")) as { lakes: Lake[] }).lakes;
     mapped = (JSON.parse(readFileSync(MAPS, "utf8")) as { lakes: Record<string, LakeMap> }).lakes;
-  } else if (mode !== "build") throw new Error("Usage: build-lakes.ts build | add <lakes>");
+  }
 
   const zones = (await arc<{ FishingReportArea: string }>(URLS.zones, { outFields: "FishingReportArea", maxAllowableOffset: "0.002" })).flatMap((z): Zone[] => {
     const region = ZONE_REGION[z.attributes.FishingReportArea];
@@ -568,13 +668,13 @@ async function main() {
   });
   const built: Lake[] = [...previous];
   // A few at a time: quick, and easy on the DNR's servers. The order stays the manifest's.
-  for (let i = 0; i < targets.length; i += 4)
-    for (const { lake, map } of await Promise.all(targets.slice(i, i + 4).map((m) => compile(m, manifest, zones, today)))) {
+  for (let i = 0; i < targets.length; i += 6)
+    for (const { lake, map } of await Promise.all(targets.slice(i, i + 6).map((m) => compile(m, manifest, zones, today)))) {
       built.push(lake);
       mapped[lake.id] = map;
     }
 
-  if (mode === "add") writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
+  if (adding) writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
   writeFileSync(OUT, JSON.stringify({ lakes: built }, null, 1) + "\n");
   writeFileSync(MAPS, JSON.stringify({ recentFrom: RECENT_FROM, lakes: mapped }) + "\n");
   console.log(`\nWrote ${built.length} lakes to ${OUT} and ${MAPS}.`);

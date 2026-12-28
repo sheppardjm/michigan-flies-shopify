@@ -13,6 +13,7 @@
     "build-stocked-streams": "tsx scripts/build-stocked-streams.ts",
     "build-river-regs": "tsx scripts/build-river-regs.ts",
     "add-lake": "tsx scripts/build-lakes.ts add",
+    "add-stocked-lakes": "tsx scripts/build-lakes.ts stocked",
     "build-lakes": "tsx scripts/build-lakes.ts build",
     "build-plant-sites": "tsx scripts/build-plant-sites.ts",
     "fetch-stocking": "tsx scripts/fetch-stocking.ts",
