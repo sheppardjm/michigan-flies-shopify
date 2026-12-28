@@ -19,6 +19,10 @@ import { ForageList, type Forage } from "./schema";
 const ALL_YEAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 const SRC = {
+  mdnrWkJun619: {
+    title: "MDNR weekly fishing report, June 6, 2019",
+    url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/24936b2",
+  },
   mdnrLakeTrout: {
     title: "MDNR: Lake trout",
     url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/lake-trout",
@@ -338,11 +342,11 @@ const raw: z.input<typeof ForageList> = [
     name: "Rainbow smelt",
     kind: "baitfish",
     months: [4, 5, 6, 7],
-    eatenBy: ["atlantic-salmon", "brown-trout", "steelhead", "lake-trout"],
+    eatenBy: ["atlantic-salmon", "brown-trout", "steelhead", "lake-trout", "splake"],
     description:
       "Smelt are a lake staple for steelhead, Chinook, coho and Atlantic salmon, and they are the first thing St. Marys Atlantics encounter when they arrive in late June, when stripping large baitfish patterns on sink tips produces exciting strikes until the baitfish schools leave and the mid-July Hex hatch turns the fish to insects. Michigan TU also recommends casting an alevin or smelt pattern in spring on rivers that had a fall salmon run, and Torch Lake Atlantics grow on a smelt and cisco prey base. Imitate with 3-to-5-inch white and silver Clousers or Deceivers; no Michigan-specific smelt pattern was sourced.",
     evidence: "A",
-    sources: [SRC.mdnrLakeTrout, SRC.riversNorthAtlantic, SRC.fishSens, SRC.bettsAtlantic, SRC.michiganTU, SRC.fr017, SRC.mdnrSteelhead],
+    sources: [SRC.mdnrWkJun619, SRC.mdnrLakeTrout, SRC.riversNorthAtlantic, SRC.fishSens, SRC.bettsAtlantic, SRC.michiganTU, SRC.fr017, SRC.mdnrSteelhead],
   },
   {
     id: "round-goby",

@@ -66,6 +66,7 @@ export const DNR_SPECIES_TO_SITE: Record<string, SpeciesId | undefined> = {
   "Coho salmon": "coho",
   "Atlantic salmon": "atlantic-salmon",
   "Lake trout": "lake-trout",
+  Splake: "splake",
 };
 
 /** Salmonids and other species anglers on this site care about, in display order. */

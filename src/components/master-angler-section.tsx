@@ -1,14 +1,9 @@
 import { RiverSection } from "@/components/river-section";
 import { RowTable } from "@/components/row-table";
-import { MASTER_SOURCE, MASTER_YEARS, masterByFish, type MasterCatch } from "@/lib/master-angler";
+import { MASTER_SOURCE, MASTER_YEARS, masterByFish, masterDay, type MasterCatch } from "@/lib/master-angler";
 
 /** The big rivers have a hundred or more; the table counts them all and the list stops here. */
 const LISTED = 20;
-
-const day = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-};
 
 /** Trout and salmon from this water big enough for the DNR's Master Angler list. Nothing is drawn where there are none. */
 export function MasterAnglerSection({ catches }: { catches: MasterCatch[] }) {
@@ -40,8 +35,8 @@ export function MasterAnglerSection({ catches }: { catches: MasterCatch[] }) {
           facts: [
             { label: "On the list", value: f.count, cellClassName: fact },
             { label: "On a fly", value: f.onFly, cellClassName: fact },
-            { label: "Longest", value: `${f.longest.inches} in, ${day(f.longest.date)}`, cellClassName: fact },
-            { label: "Latest", value: `${f.latest.inches} in, ${day(f.latest.date)}`, cellClassName: fact },
+            { label: "Longest", value: `${f.longest.inches} in, ${masterDay(f.longest.date)}`, cellClassName: fact },
+            { label: "Latest", value: `${f.latest.inches} in, ${masterDay(f.latest.date)}`, cellClassName: fact },
           ],
         }))}
       />
@@ -55,7 +50,7 @@ export function MasterAnglerSection({ catches }: { catches: MasterCatch[] }) {
                   <span className="font-medium">{c.fish}</span>, {c.inches} in{c.at ? <span className="text-muted-foreground"> · {c.at}</span> : null}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {c.how} · <span className="font-mono">{day(c.date)}</span>
+                  {c.how} · <span className="font-mono">{masterDay(c.date)}</span>
                 </span>
               </li>
             ))}

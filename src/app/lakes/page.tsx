@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Map as MapIcon } from "lucide-react";
 import { LakeOutlinePlate } from "@/components/lake-outline";
+import { MasterAnglerBadges } from "@/components/master-angler-badges";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { REGION_LABELS, Region, lakes, type Lake } from "@/data";
 import lakeMaps from "@/data/lake-maps.json";
 import { lakeGroups, troutPlants } from "@/lib/lakes";
+import { lakeMasterCatches } from "@/lib/master-angler";
 
 export const metadata: Metadata = {
   title: "Lakes",
@@ -91,17 +93,20 @@ function LakeCard({ lake }: { lake: Lake }) {
               .join(" · ")}
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-1.5 text-sm">
-          <p className="text-muted-foreground">{plants.length ? "Trout and salmon, last planted" : "No trout or salmon plants found"}</p>
-          {plants.length ? (
-            <div className="flex flex-wrap gap-1">
-              {plants.map((p) => (
-                <Badge key={p.species} variant="secondary" className="text-[0.75rem]">
-                  {p.species} {p.last}
-                </Badge>
-              ))}
-            </div>
-          ) : null}
+        <CardContent className="space-y-3 text-sm">
+          <div className="space-y-1.5">
+            <p className="text-muted-foreground">{plants.length ? "Trout and salmon, last planted" : "No trout or salmon plants found"}</p>
+            {plants.length ? (
+              <div className="flex flex-wrap gap-1">
+                {plants.map((p) => (
+                  <Badge key={p.species} variant="secondary" className="text-[0.75rem]">
+                    {p.species} {p.last}
+                  </Badge>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <MasterAnglerBadges catches={lakeMasterCatches(lake.id)} />
         </CardContent>
       </Card>
     </Link>

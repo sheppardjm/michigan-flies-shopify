@@ -3,7 +3,7 @@ import data from "@/data/master-angler.json";
 import { lakeById, lakes, riverById, rivers } from "@/data";
 import { lakesHolding } from "./lakes";
 import { eggSourcesForRiver, recommend } from "./recommend";
-import { lakeMasterCatches, masterByFish, riverMasterCatches } from "./master-angler";
+import { MASTER_FISH, lakeMasterCatches, masterByFish, masterLongest, masterState, masterWaters, riverMasterCatches } from "./master-angler";
 
 const all = [...Object.values(data.rivers), ...Object.values(data.lakes)].flat();
 
@@ -36,7 +36,7 @@ it("sums up each fish", () => {
 });
 
 it("lists every fish caught on a river's chart", () => {
-  const ids: Record<string, string[]> = { "Brown trout": ["brown-trout"], "Brook trout": ["brook-trout"], "Rainbow trout or steelhead": ["steelhead", "rainbow-trout"], "Chinook salmon": ["chinook"], "Coho salmon": ["coho"], "Pink salmon": ["pink-salmon"], "Atlantic salmon": ["atlantic-salmon"], "Lake trout": ["lake-trout"] };
+  const ids: Record<string, string[]> = { "Brown trout": ["brown-trout"], "Brook trout": ["brook-trout"], "Rainbow trout or steelhead": ["steelhead", "rainbow-trout"], "Chinook salmon": ["chinook"], "Coho salmon": ["coho"], "Pink salmon": ["pink-salmon"], "Atlantic salmon": ["atlantic-salmon"], "Lake trout": ["lake-trout"], Splake: ["splake"] };
   const missing = rivers.flatMap((r) => masterByFish(riverMasterCatches(r.id)).filter((f) => ids[f.fish].length && !r.species.some((s) => ids[f.fish].includes(s.speciesId))).map((f) => `${r.id}: ${f.fish}`));
   expect(missing).toEqual([]);
 });
@@ -56,4 +56,18 @@ it("lists lakes with lake trout now, not the ones that lost them", () => {
   const ids = lakesHolding(lakes, "Lake trout", 2022).map((l) => l.id);
   expect(ids).toEqual(expect.arrayContaining(["elk-lake", "torch-lake", "higgins-lake"]));
   expect(ids).not.toContain("lake-bellaire");
+  const splake = lakesHolding(lakes, "Splake", 2022).map((l) => l.id);
+  expect(splake).toContain("avalon-lake");
+  expect(splake).not.toContain("lake-bellaire");
+});
+
+it("counts each catch once on its fish's page, and no more than the state has", () => {
+  for (const fish of new Set(Object.values(MASTER_FISH))) {
+    const onPages = [...rivers.map((r) => riverMasterCatches(r.id)), ...lakes.map((l) => lakeMasterCatches(l.id))].flat().filter((c) => c.fish === fish);
+    const waters = masterWaters(fish);
+    expect(waters.reduce((n, w) => n + w.count, 0)).toBe(onPages.length);
+    expect(masterState(fish)!.count).toBeGreaterThanOrEqual(onPages.length);
+    expect(masterLongest(fish, 1)[0].inches).toBe(Math.max(...onPages.map((c) => c.inches)));
+    expect(masterState(fish)!.longest.inches).toBeGreaterThanOrEqual(masterLongest(fish, 1)[0].inches);
+  }
 });

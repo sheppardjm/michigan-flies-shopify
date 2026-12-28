@@ -123,11 +123,11 @@ function siteSpecies(species: string, strain: string | null): SpeciesId | null {
   if (species === "Chinook salmon") return "chinook";
   if (species === "Coho salmon") return "coho";
   if (species === "Atlantic salmon") return "atlantic-salmon";
-  // Lake trout are left out: most are planted at a river mouth for the big lake. dnr-additions.ts lists them where one was caught.
+  // Lake trout and splake are left out: most are planted at a river mouth for the big lake. dnr-additions.ts lists them where one was caught.
   return null;
 }
 const RESIDENT: SpeciesId[] = ["brown-trout", "brook-trout", "rainbow-trout"];
-const SPECIES_ORDER: SpeciesId[] = ["brown-trout", "rainbow-trout", "brook-trout", "steelhead", "chinook", "coho", "atlantic-salmon", "pink-salmon", "lake-trout"];
+const SPECIES_ORDER: SpeciesId[] = ["brown-trout", "rainbow-trout", "brook-trout", "steelhead", "chinook", "coho", "atlantic-salmon", "pink-salmon", "lake-trout", "splake"];
 const SPECIES_WORDS: Record<SpeciesId, string> = {
   "brown-trout": "brown trout",
   "brook-trout": "brook trout",
@@ -138,6 +138,7 @@ const SPECIES_WORDS: Record<SpeciesId, string> = {
   "atlantic-salmon": "Atlantic salmon",
   "pink-salmon": "pink salmon",
   "lake-trout": "lake trout",
+  splake: "splake",
 };
 
 /**

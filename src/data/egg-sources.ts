@@ -276,7 +276,7 @@ const raw: z.input<typeof EggSourceList> = [
     freshColors: ["Steelhead Orange", "Sockeye", "Salmon Egg", "Egg"],
     deadColors: ["Oregon Cheese", "Apricot Supreme", "Pink Lady", "Cream/Dead Egg"],
     hookSizes: [6, 8, 10, 12],
-    eatenBy: ["steelhead", "brown-trout", "rainbow-trout", "coho"],
+    eatenBy: ["steelhead", "brown-trout", "rainbow-trout", "coho", "splake"],
     regions: [],
     evidence: "S",
     notes:
@@ -372,7 +372,7 @@ const raw: z.input<typeof EggSourceList> = [
     freshColors: ["Apricot", "Peach", "Pale Yellow", "Oregon Cheese", "Light Pink"],
     deadColors: ["Cream/Dead Egg", "Light Pink"],
     hookSizes: [10, 12, 14],
-    eatenBy: ["steelhead", "rainbow-trout", "brown-trout", "lake-trout"],
+    eatenBy: ["steelhead", "rainbow-trout", "brown-trout", "lake-trout", "splake"],
     regions: [],
     evidence: "S",
     notes:

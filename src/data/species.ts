@@ -61,6 +61,38 @@ const SRC = {
     title: "Michigan DNR: Pink salmon",
     url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/pink-salmon",
   },
+  feringaSplake: {
+    title: "Feringa and others 2016: Evidence for splake in brook trout and lake trout spawning habitats",
+    url: "https://dnr.wisconsin.gov/sites/default/files/topic/Fishing/LS_Feringa2016Splake.pdf",
+  },
+  palletteSplake: {
+    title: "Brynildson and Kempinger 1970: The Food and Growth of Splake (Wisconsin DNR)",
+    url: "https://digital.library.wisc.edu/1711.dl/H4HB6WRABK6S38P",
+  },
+  lakelandSplake: {
+    title: "Dave Mull, Lakeland Boating: Get to Know Splake",
+    url: "https://lakelandboating.com/get-to-know-splake/",
+  },
+  mdnrWkOct2826: {
+    title: "MDNR weekly fishing report, October 28, 2026",
+    url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/430c1d6",
+  },
+  mdnrWkOct825: {
+    title: "MDNR weekly fishing report, October 8, 2025",
+    url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3f6328e",
+  },
+  mdnrWkOct2324: {
+    title: "MDNR weekly fishing report, October 23, 2024",
+    url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3bdcabd",
+  },
+  mdnrWkMay1122: {
+    title: "MDNR weekly fishing report, May 11, 2022",
+    url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3176352",
+  },
+  mdnrWkJun619: {
+    title: "MDNR weekly fishing report, June 6, 2019",
+    url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/24936b2",
+  },
   mdnrLakeTrout: {
     title: "MDNR: Lake trout",
     url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/lake-trout",
@@ -999,6 +1031,51 @@ const raw: z.input<typeof SpeciesList> = [
     description:
       "The biggest trout in the Great Lakes, and the only big one that was here before us. They want water between 40 and 55 degrees, so in summer they go down 100 feet or more and you can forget them. In fall they come in shallow to spawn, and some go up the rivers. The DNR says steelhead fishermen often catch them there without meaning to. Overfishing and the sea lamprey nearly finished them by the 1960s. They average 9 or 10 pounds, and the state record is 61 pounds 8 ounces. The Elk River, below the dam in Elk Rapids, is the surest place we know to find one in moving water. One of 38 inches came out of it on a fly in November 2025.",
     sources: [SRC.mdnrLakeTrout, SRC.usgsLakeTroutDiet, SRC.eschmeyerLakeTrout, SRC.ijcDogRiver, SRC.streamsideLakeTrout, SRC.streamsideHuronFall, SRC.strawLakeTrout, SRC.masterAngler, SRC.digest2026LakeTrout],
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Splake                                                           */
+  /* ---------------------------------------------------------------- */
+  {
+    id: "splake",
+    name: "Splake",
+    scientificName: "Salvelinus namaycush × fontinalis",
+    feedingModel: "piscivore",
+    dietSummary:
+      "Bugs first, then fish. In a Wisconsin lake study published in 1970, splake 1 to 4 years old ate mostly insects and plankton. The ones 5 and older, 15 to 23 inches long, ate almost nothing but fish. We found no Michigan stomach study with enough splake in it to use. The DNR reports have them caught on spawn, spoons and spinners, and on frozen smelt at Hessel. We found no report of one on a fly.",
+    diet: [
+      { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], items: ["aquatic and land insects, plankton (ages 1 to 4, in a Wisconsin lake)"], evidence: "S" },
+      { months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], items: ["other fish, nearly 100 percent of the food (age 5 and up, in the same lake)"], evidence: "S" },
+      { months: [5, 6, 9, 10], items: ["spawn, spoons and spinners (what they were caught on at the Anna River mouth)"], evidence: "A" },
+    ],
+    spawn: {
+      months: [10, 11],
+      evidence: "S",
+      notes:
+        "They are not sterile, or not all of them. On the lake trout reefs near Copper Harbor, 56 percent of the splake caught in fall sampling were mature, and some were ripe or spent. Whether anything comes of it is another matter, and that study did not show that it does. The months here are the lake trout's. The fishery runs on hatchery trucks.",
+    },
+    runs: [
+      {
+        type: "fall",
+        months: [9, 10],
+        peakMonths: [],
+        notes:
+          "They come in close to shore. The DNR has them off the mouth of the Anna River in Munising, in the marina at Hessel, and from shore on Keweenaw and Huron Bays. A few go up rivers. Four fish from the Salmon Trout and the Pilgrim, in brook trout spawning water, were proven hybrids by their genes in 2012 and 2013.",
+        evidence: "S",
+      },
+      {
+        type: "spring",
+        months: [5, 6],
+        peakMonths: [],
+        notes: "Off the Anna River mouth in May and June, in the DNR's 2025 and 2026 reports, and off the pier at Hessel in May 2022.",
+        evidence: "A",
+      },
+    ],
+    regulationsNote:
+      "In the Great Lakes the rules count splake and lake trout as one fish, with one limit between them and a 15 inch minimum. The season closes after September 30 at Hessel and the rest of northern Lake Huron, and in northern Lake Michigan. Lake Superior is open all year. On Type 1 to 4 trout streams the minimum is 10 inches. On inland trout lakes it runs from 8 to 15 inches by the lake's type. Read the digest for your water before you keep one.",
+    description:
+      "Half lake trout, half brook trout, and all hatchery. They take lake trout eggs and brook trout milt, and the name was made the same way. Look at the tail to tell one. A brook trout's is square, a lake trout's is deeply forked, and a splake's is in between. They grow faster than either parent and stay closer to shore than lake trout do, so a person without a big boat has a chance. The state record is 17.5 pounds. Hessel, Munising and Copper Harbor are the places people talk about. Inland, the DNR still plants them in a handful of cold lakes.",
+    sources: [SRC.feringaSplake, SRC.palletteSplake, SRC.lakelandSplake, SRC.mdnrLakeTrout, SRC.mdnrWkOct2826, SRC.mdnrWkOct825, SRC.mdnrWkOct2324, SRC.mdnrWkMay1122, SRC.mdnrWkJun619, SRC.masterAngler, SRC.digest2026LakeTrout],
   },
 ];
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -9,6 +10,7 @@ import { FishPhotos } from "@/components/fish-photos";
 import { FieldGallery } from "@/components/field-gallery";
 import { fieldPhotosFor } from "@/data/field-photos";
 import { FlyCard } from "@/components/fly-card";
+import { MasterAnglerFish } from "@/components/master-angler-fish";
 import { MonthGrid } from "@/components/month-grid";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
@@ -17,6 +19,21 @@ import { lakesHolding } from "@/lib/lakes";
 import { STOCKING_RECENT_FROM } from "@/lib/stocking";
 import { getSpeciesPhotos } from "@/lib/photos";
 import { monthName } from "@/lib/recommend";
+
+/** Fish of the lakes that turn up in rivers. What is said of their food and flies is hedged, and their lakes are listed. */
+const LAKE_FISH: Partial<Record<SpeciesId, { flies: ReactNode }>> = {
+  "lake-trout": {
+    flies: (
+      <>
+        Clousers and Deceivers are what a <cite>Fly Fisherman</cite> writer and a Lake Huron guide throw at them, mostly in lakes and harbors. The other baitfish are our pick, for what the fish eat. So are the egg flies, because so many river fish
+        come on spawn and beads.
+      </>
+    ),
+  },
+  splake: {
+    flies: "All of these are our guess. Nobody we read says what fly to throw. The baitfish are for the smelt and spoons they get caught on, the egg flies are for the spawn, and a Woolly Bugger has fooled dumber and smarter fish than this.",
+  },
+};
 
 export function generateStaticParams() {
   return species.map((s) => ({ id: s.id }));
@@ -38,7 +55,8 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
   const where = rivers.filter((r) => r.species.some((x) => x.speciesId === s.id));
   const eggsEaten = eggSources.filter((e) => e.eatenBy.includes(s.id));
   const photos = getSpeciesPhotos(s.id);
-  const inLakes = s.id === "lake-trout" ? lakesHolding(lakes, "Lake trout", STOCKING_RECENT_FROM) : [];
+  const lakeFish = LAKE_FISH[s.id];
+  const inLakes = lakeFish ? lakesHolding(lakes, s.name, STOCKING_RECENT_FROM) : [];
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
@@ -81,7 +99,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
           </section>
 
           <section className="space-y-3">
-            <h2 className="display display-sm">{s.id === "lake-trout" ? "What they eat, and what they take" : "What they eat in the river"}</h2>
+            <h2 className="display display-sm">{lakeFish ? "What they eat, and what they take" : "What they eat in the river"}</h2>
             <p className="text-sm text-muted-foreground">{s.dietSummary}</p>
             <RowTable
               titleLabel="Food"
@@ -133,14 +151,11 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
             {s.regulationsNote ? <p className="text-sm text-muted-foreground">{s.regulationsNote}</p> : null}
           </section>
 
+          <MasterAnglerFish species={s} />
+
           <section className="space-y-3">
-            <h2 className="display display-sm">{s.id === "lake-trout" ? "Flies to try" : "Staple flies"}</h2>
-            {s.id === "lake-trout" ? (
-              <p className="text-sm text-muted-foreground">
-                Clousers and Deceivers are what a <cite>Fly Fisherman</cite> writer and a Lake Huron guide throw at them, mostly in lakes and harbors. The other baitfish are our pick, for what the fish eat. So are the egg flies, because so many
-                river fish come on spawn and beads.
-              </p>
-            ) : null}
+            <h2 className="display display-sm">{lakeFish ? "Flies to try" : "Staple flies"}</h2>
+            {lakeFish ? <p className="text-sm text-muted-foreground">{lakeFish.flies}</p> : null}
             <div className="grid gap-4 sm:grid-cols-2">
               {topFlies.map((f) => (
                 <FlyCard key={f.id} fly={f} />
@@ -173,7 +188,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
             <Card>
               <CardHeader>
                 <CardTitle className="text-base">Inland lakes that have them</CardTitle>
-                <CardDescription>Planted or caught since {STOCKING_RECENT_FROM}, or wild.</CardDescription>
+                <CardDescription>Planted or caught since {STOCKING_RECENT_FROM}{s.id === "splake" ? "" : ", or wild"}.</CardDescription>
               </CardHeader>
               <CardContent>
                 <ul className="columns-2 space-y-1 text-sm">
@@ -191,7 +206,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
           {eggsEaten.length ? (
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">{s.id === "lake-trout" ? "Eggs they may take" : "Eggs they key on"}</CardTitle>
+                <CardTitle className="text-base">{lakeFish ? "Eggs they may take" : "Eggs they key on"}</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">

@@ -243,19 +243,20 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 ],
               }))}
             />
-            {(() => {
-              const plants = getRiverStocking(river.id)?.species.find((p) => p.species === "Lake trout");
-              if (!plants || river.species.some((x) => x.speciesId === "lake-trout")) return null;
+            {(["lake-trout", "splake"] as const).map((id) => {
+              const fish = id === "splake" ? "splake" : "lake trout";
+              const plants = getRiverStocking(river.id)?.species.find((p) => p.species.toLowerCase() === fish);
+              if (!plants || river.species.some((x) => x.speciesId === id)) return null;
               return (
-                <p className="text-xs text-muted-foreground">
-                  The DNR lists lake trout plants here ({plants.firstYear === plants.lastYear ? plants.lastYear : `${plants.firstYear}–${plants.lastYear}`}). We found no record of one caught in the river, so{" "}
-                  <Link href="/species/lake-trout" className="underline underline-offset-4">
-                    lake trout
+                <p key={id} className="text-xs text-muted-foreground">
+                  The DNR lists {fish} plants here ({plants.firstYear === plants.lastYear ? plants.lastYear : `${plants.firstYear}–${plants.lastYear}`}). We found no record of one caught in the river, so{" "}
+                  <Link href={`/species/${id}`} className="underline underline-offset-4">
+                    {fish}
                   </Link>{" "}
                   have no row above.
                 </p>
               );
-            })()}
+            })}
             {(() => {
               const extra = unmodeledStockedSpecies(getRiverStocking(river.id));
               if (!extra.length) return null;

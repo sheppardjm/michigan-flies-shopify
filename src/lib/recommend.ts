@@ -247,7 +247,7 @@ function feedingWeight(species: Species, fly: Fly): { factor: number; reason?: s
   const isSub = fly.category === "nymph" || fly.category === "larva" || fly.category === "wet";
   switch (primary) {
     case "piscivore":
-      if (fly.category === "streamer" || fly.category === "mouse") return { factor: 1.35, reason: `${species.name} over 12 inches are mostly fish eaters` };
+      if (fly.category === "streamer" || fly.category === "mouse") return { factor: 1.35, reason: `${species.name} over ${species.id === "splake" ? 15 : 12} inches are mostly fish eaters` };
       if (isDryish && models.includes("hatch-matcher")) return { factor: 1.0 };
       return { factor: 0.9 };
     case "hatch-matcher":

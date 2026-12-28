@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-28T14:11:32.835Z",
+ "fetchedAt": "2026-12-28T14:58:53.108Z",
  "species": {
   "brown-trout": {
    "speciesId": "brown-trout",
@@ -965,6 +965,65 @@
      "height": 2048
     }
    ]
+  },
+  "splake": {
+   "speciesId": "splake",
+   "taxonName": "Salvelinus namaycush × fontinalis",
+   "taxonId": 415468,
+   "adults": [
+    {
+     "photoId": 179667642,
+     "observationId": 106890969,
+     "observationUrl": "https://www.inaturalist.org/observations/106890969",
+     "baseUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/179667642/",
+     "ext": "jpeg",
+     "license": "cc0",
+     "attribution": "no rights reserved",
+     "observer": "Carter Dorscht",
+     "observedOn": "2016-01-15",
+     "place": "Macdonald, Meredith and Aberdeen Additional, ON, Canada",
+     "taxonName": "Salvelinus namaycush × fontinalis",
+     "lifeStage": null,
+     "tier": 3,
+     "width": 1080,
+     "height": 713
+    },
+    {
+     "photoId": 30756215,
+     "observationId": 19936090,
+     "observationUrl": "https://www.inaturalist.org/observations/19936090",
+     "baseUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/30756215/",
+     "ext": "jpg",
+     "license": "cc0",
+     "attribution": "no rights reserved",
+     "observer": "Carter Dorscht",
+     "observedOn": "2015-03-29",
+     "place": "2290 Reid Rd, Hilton Beach, ON P0R 1G0, Canada",
+     "taxonName": "Salvelinus namaycush × fontinalis",
+     "lifeStage": null,
+     "tier": 3,
+     "width": 972,
+     "height": 434
+    },
+    {
+     "photoId": 13520046,
+     "observationId": 9867161,
+     "observationUrl": "https://www.inaturalist.org/observations/9867161",
+     "baseUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/13520046/",
+     "ext": "jpeg",
+     "license": "cc-by",
+     "attribution": "(c) Charlie Pavlisich, some rights reserved (CC BY)",
+     "observer": "Charlie Pavlisich",
+     "observedOn": "2018-01-20",
+     "place": "9041 Cramer Rd, Finland, MN 55603, USA",
+     "taxonName": "Salvelinus namaycush × fontinalis",
+     "lifeStage": "adult",
+     "tier": 3,
+     "width": 1536,
+     "height": 2048
+    }
+   ],
+   "juveniles": []
   }
  }
 }

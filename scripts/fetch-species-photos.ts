@@ -29,14 +29,16 @@ const TAXA: Record<string, { taxon: string; extra?: Record<string, string>; avoi
   "pink-salmon": { taxon: "Oncorhynchus gorbuscha" },
   "atlantic-salmon": { taxon: "Salmo salar" },
   "lake-trout": { taxon: "Salvelinus namaycush" },
+  splake: { taxon: "Salvelinus namaycush × fontinalis" },
 };
 
-/** Chosen by eye, [observation, photo], where the search turned up dead fish on a beach. */
+/** Chosen by eye, [observation, photo], where the search turned up dead fish on a beach or nothing tagged by age. */
 const CHOSEN: Record<string, { adults: [number, number][]; juveniles: [number, number][] }> = {
   "lake-trout": {
     adults: [[124932067, 211810775], [376396832, 688191839], [56243818, 89615862]],
     juveniles: [[185003567, 323028436]],
   },
+  splake: { adults: [[106890969, 179667642], [19936090, 30756215], [9867161, 13520046]], juveniles: [] },
 };
 
 type Entry = { speciesId: string; taxonName: string; taxonId: number; adults: Photo[]; juveniles: Photo[] };

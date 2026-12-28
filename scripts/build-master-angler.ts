@@ -13,7 +13,7 @@
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { lakes, rivers } from "../src/data";
-import type { MasterCatch } from "../src/lib/master-angler";
+import type { MasterCatch, MasterState } from "../src/lib/master-angler";
 import { nearest, pathLines, toPlate, type Pt } from "./plant-sites";
 
 const LAYER = "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Master_Angler_20220328/FeatureServer/0";
@@ -131,6 +131,8 @@ const titled = (s: string) => s.trim().replace(/(^|\s)([a-z])/g, (_, a: string, 
 async function main() {
   const { list, km, at } = waters();
   const out = { rivers: {} as Record<string, MasterCatch[]>, lakes: {} as Record<string, MasterCatch[]> };
+  /** Every entry by fish, the Great Lakes and all. */
+  const state: Record<string, MasterState> = {};
   const loose: string[] = [];
   const missed = new Map<string, number>();
   let bad = 0;
@@ -142,6 +144,9 @@ async function main() {
     }
     const date = new Date(e.DateCaught).toISOString().slice(0, 10);
     through = Math.max(through, Number(date.slice(0, 4)));
+    const s = (state[fishName(e.SpeciesCaught)] ??= { count: 0, longest: { date, inches: 0, water: "" } });
+    s.count++;
+    if (e.FishLength > s.longest.inches) s.longest = { date, inches: e.FishLength, water: titled(e.Waterbody_Name) };
     const p = at([e.Longitude, e.Latitude]);
     const away = (w: Water) => (w.kind === "lakes" && inside(p, w.lines) ? 0 : Math.min(nearest(p, w.lines).off, Math.hypot(p[0] - w.dot[0], p[1] - w.dot[1])) * km);
     const county = (e.County ?? "").trim();
@@ -183,10 +188,11 @@ async function main() {
   }
   for (const kind of [out.rivers, out.lakes]) for (const c of Object.values(kind)) c.sort((a, b) => b.date.localeCompare(a.date) || b.inches - a.inches);
   const sorted = (o: Record<string, MasterCatch[]>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
-  writeFileSync("src/data/master-angler.json", JSON.stringify({ source: LAYER, builtAt: new Date().toISOString().slice(0, 10), from: FROM, through, rivers: sorted(out.rivers), lakes: sorted(out.lakes) }) + "\n");
+  writeFileSync("src/data/master-angler.json", JSON.stringify({ source: LAYER, builtAt: new Date().toISOString().slice(0, 10), from: FROM, through, state, rivers: sorted(out.rivers), lakes: sorted(out.lakes) }) + "\n");
 
   const count = (o: Record<string, MasterCatch[]>) => `${Object.values(o).flat().length} on ${Object.keys(o).length}`;
   console.log(`rivers: ${count(out.rivers)}; lakes: ${count(out.lakes)}; no date, length or water: ${bad}`);
+  console.log(state);
   console.log(`\nPlaced by name and county, pin loose:\n${loose.join("\n")}`);
   console.log(`\nNot placed:\n${[...missed].sort((a, b) => a[0].localeCompare(b[0])).map(([k, n]) => `${k} ${n}`).join("; ")}`);
 }
