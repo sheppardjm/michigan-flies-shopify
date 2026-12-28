@@ -53,7 +53,7 @@ export async function fetchSections(ids: string[]): Promise<Map<string, Section>
 }
 
 /** One site per section, under the name the DNR used last. `place` puts its section on the water, in map units. */
-export function toSites(rows: SiteRow[], sections: Map<string, Section>, place: (section: Section, name: string) => Pt): { sites: PlantSite[]; unplaced: string[] } {
+export function toSites(rows: SiteRow[], sections: Map<string, Section>, place: (section: Section, name: string) => Pt | null): { sites: PlantSite[]; unplaced: string[] } {
   const bySection = new Map<string, SiteRow[]>();
   for (const r of rows) if (r.Number_Fish_Stocked) bySection.set(sectionId(r), [...(bySection.get(sectionId(r)) ?? []), r]);
   const sites: PlantSite[] = [];
@@ -70,7 +70,7 @@ export function toSites(rows: SiteRow[], sections: Map<string, Section>, place: 
     const at = place(section, raw);
     sites.push({
       name: siteName(raw) || "Unnamed site",
-      p: [Number(at[0].toFixed(3)), Number(at[1].toFixed(3))],
+      ...(at ? { p: [Number(at[0].toFixed(3)), Number(at[1].toFixed(3))] as Pt } : {}),
       first: years[years.length - 1],
       last: years[0],
       fish: [...new Set(latest.map((r) => r.SPEC_COMM_Alt.trim()))],

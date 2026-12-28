@@ -3,6 +3,7 @@ import { expect, it } from "vitest";
 import lakeMaps from "./lake-maps.json";
 import manifest from "./lake-manifest.json";
 import plants from "./plant-sites.json";
+import { nearest, pathLines } from "../../scripts/plant-sites";
 import lines from "./river-lines.json";
 import maps from "./river-maps.json";
 
@@ -34,4 +35,13 @@ it("puts plant sites only on rivers and lakes with a map, in order of last plant
       expect(s.fish.length, `${id}: ${s.name}`).toBeGreaterThan(0);
       if (i) expect(s.last, id).toBeLessThanOrEqual(sites[i - 1].last);
     }
+});
+
+it("marks a river's plants only on water the map draws", () => {
+  const km = maps.kmPerUnit;
+  const off = Object.entries(plants.rivers).flatMap(([id, sites]) => {
+    const drawn = [(lines.lines as Record<string, string>)[id] ?? (maps.rivers as Record<string, { d: string }>)[id].d, ...((plants.branches as Record<string, { d: string }[]>)[id] ?? []).map((b) => b.d)].flatMap(pathLines);
+    return sites.filter((s) => "p" in s && s.p && nearest(s.p as [number, number], drawn).off * km > 0.05).map((s) => `${id}: ${s.name}`);
+  });
+  expect(off).toEqual([]);
 });
