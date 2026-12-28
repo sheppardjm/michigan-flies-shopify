@@ -14,8 +14,6 @@ import { FlyList, type Fly, type Source } from "./schema";
 const src = (title: string, url: string): Source => ({ title, url });
 
 const S = {
-  vmcMarabou: src("VMC DM Marabou Jig: weights, hook sizes and eye angle", "https://www.rapala.com/us_en/dm-marabou-jig"),
-  riptideJig: src("Riptidefish: How to Tie a Simple Marabou Steelhead Jig", "https://riptidefish.com/how-to-tie-a-simple-marabou-steelhead-jig/"),
   ttt: src("Trails to Trout Michigan Hatch Chart", "https://www.trailstotrout.com/resources/michigan-hatch-chart/"),
   tttSalmon: src("Trails to Trout salmon fishing tips", "https://www.trailstotrout.com/resources/salmon-fishing-tips/"),
   superior: src("Superior Flies U.P. Hatch Chart", "https://www.superior-flies.com/hatch-chart/"),
@@ -2820,24 +2818,6 @@ const raw: z.input<typeof FlyList> = [
     description:
       "Marabou on a small jig head, hung under a float. The current moves the feathers and you mostly stand there. Ours have taken steelhead and a late coho on the Big Sable. Winter steelhead won't go far for a meal, so drift it slowly, right at them, and now and then twitch the rod tip. Matt Straw fishes 1/32 to 1/16 oz jigs on large rivers and had a day on the Big Manistee when the fish took pink jigs and refused yellow, green, black and purple. Great Lakes Angler says marabou jigs work with bait or without. Tip one with a waxworm or a spawn bag and it is bait, so do that only where bait is legal.",
     sources: [S.glaRigs, S.gfWintering, S.gfFloatRigs, S.ifJets],
-  },
-  {
-    id: "big-sable-marabou",
-    name: "Big Sable Marabou",
-    category: "attractor",
-    hookSizes: [],
-    weights: ["1/16 oz"],
-    colors: ["Black and silver", "White and silver", "Brown and silver", "Black, no flash"],
-    species: ["steelhead", "coho"],
-    techniques: ["nymph-indicator"],
-    months: [11, 12, 1, 2, 3, 4],
-    origin: "Our own pattern, first version. Not yet fished.",
-    // A prototype: below the plain marabou jig until it has caught something.
-    priority: 1,
-    evidence: "I",
-    description:
-      "A sparse marabou jig for slow current, tied on a 1/16 oz round head with a #2 hook and a few strands of flash. Hang it under a float and let the river move it. This is our first try at the recipe and it hasn't caught a fish yet, so we can't tell you it works. The season is borrowed from the plain Marabou Jig. Tip it with a waxworm and it is bait, so do that only where bait is legal.",
-    sources: [S.glaRigs, S.gfFloatRigs, S.vmcMarabou, S.riptideJig],
   },
 ];
 

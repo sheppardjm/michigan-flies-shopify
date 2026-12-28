@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Dropped December 2026: the same jig as the plain marabou jig.
+      { source: "/flies/big-sable-marabou", destination: "/flies/marabou-jig", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "michiganflys.com" }],
