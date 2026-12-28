@@ -1,6 +1,6 @@
 /** Shapes and helpers shared by the search API, the /search page, and the header dialog. Safe to import on the client. */
 
-export type SearchKind = "page" | "river" | "hatch" | "fly" | "species" | "collection" | "product";
+export type SearchKind = "page" | "river" | "lake" | "hatch" | "fly" | "species" | "collection" | "product";
 
 export interface SearchResult {
   kind: SearchKind;
@@ -18,6 +18,7 @@ export interface SearchResponse {
 
 export const KIND_LABELS: Record<SearchKind, string> = {
   river: "Rivers",
+  lake: "Lakes",
   hatch: "Hatches",
   fly: "Flies",
   species: "Fish",

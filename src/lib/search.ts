@@ -7,6 +7,7 @@ import {
   forageById,
   hatchById,
   hatches,
+  lakes,
   rivers,
   species,
   speciesById,
@@ -40,6 +41,7 @@ const ORDER_LABELS = { mayfly: "Mayfly", caddis: "Caddis", stonefly: "Stonefly",
 const PAGES: { title: string; subtitle: string; href: string; keywords: string[] }[] = [
   { title: "Fly finder", subtitle: "Pick a river, month and fish; get a box", href: "/quiz", keywords: ["quiz", "recommend", "what fly", "wizard"] },
   { title: "River map", subtitle: "Every river on one map of Michigan", href: "/rivers/map", keywords: ["map", "atlas", "where", "locate", "near", "streams"] },
+  { title: "Lakes", subtitle: "Michigan lakes: what the DNR planted, and the rules", href: "/lakes", keywords: ["lake", "lakes", "inland", "stillwater", "chain"] },
   { title: "Hatch calendar", subtitle: "What is hatching now, by river", href: "/calendar", keywords: ["calendar", "emergence", "degree days", "gdd", "timing", "when"] },
   { title: "Shop", subtitle: "Hand-tied flies for Michigan water", href: "/shop", keywords: ["buy", "store", "order", "products"] },
   { title: "FAQ and glossary", subtitle: "Setups, rigging, water, bugs and fish", href: "/faq", keywords: ["questions", "help", "glossary", "terms", "rigging"] },
@@ -99,6 +101,20 @@ function buildIndex(): Entry[] {
         ],
         // A hand-profiled river edges out a namesake stream built from DNR records.
         boost: r.basis === "dnr-records" ? 2.5 : 3,
+      }),
+    );
+  }
+
+  for (const l of lakes) {
+    out.push(
+      entry({
+        kind: "lake",
+        title: l.name,
+        subtitle: `${l.locale} · ${REGION_LABELS[l.region]}`,
+        href: `/lakes/${l.id}`,
+        aliases: l.aliases,
+        keywords: ["lake", l.locale, REGION_LABELS[l.region], ...l.coldwaterFish.map((f) => f.name), ...l.plantings.map((p) => p.species)],
+        boost: 3,
       }),
     );
   }

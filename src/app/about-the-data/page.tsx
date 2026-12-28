@@ -96,6 +96,14 @@ export default function AboutDataPage() {
         local chart or guide report for these streams. The fish table lists only what the DNR plants there; wild trout may be present too.
       </p>
 
+      <h2>Lakes</h2>
+      <p>
+        Most lake pages are compiled from state records, and each one says so. Size, outline and trout rules come from the Michigan DNR&apos;s inland lake
+        regulation layer, plants from its stocking database since 1979, and launches from its boat launch map. Private plants under permit are left out of
+        the counts. Depth comes from the source named on the page. Where all we have is the deepest line on the DNR&apos;s lake map, we say
+        &ldquo;at least,&rdquo; because the lake can be a good deal deeper than its deepest line.
+      </p>
+
       <h2>River maps</h2>
       <p>
         The plate on each river page is drawn from public data: the state outline from the Census Bureau, river lines from the USGS National

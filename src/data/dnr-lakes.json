@@ -1,0 +1,1540 @@
+{
+ "lakes": [
+  {
+   "id": "beals-lake",
+   "name": "Beals Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 40,
+   "maxDepthFt": 16,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M140.7 125.5L133.4 132.2L129.3 145.3L125.3 177.4L122.5 188.3L119.1 197.8L106.1 200L95.4 190.9L77.6 171L63.3 159.2L38.9 144.2L19.9 115.7L12.1 101.9L4.2 79.1L0.9 67.6L0 54.7L3.8 36.3L8.3 23.3L6.9 12.9L0 0L9.3 5.8L28.4 33.9L39.3 41.9L55.2 48.1L103.2 79.3L143.2 106.3L148.6 114Z",
+    "width": 148.6,
+    "height": 200
+   },
+   "character": "About 40 acres in Antrim County, 16 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 40 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "16 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "We found no boat launch for this lake on the DNR's map.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Beals Lake",
+     "url": "https://watershedcouncil.org/waterbody/beals-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "scotts-lake",
+   "name": "Scotts Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 66,
+   "maxDepthFt": 35,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M199.6 183.2L196.1 185.4L193.1 185L191.5 185.4L187.2 192.4L182.5 198.6L175.7 200L165.3 198.3L157 194L149.9 191.8L137.4 191.5L128.4 189.8L124.7 176.2L125 171.5L115.5 164.9L104.7 158.6L90.1 153.5L80.7 148.1L61.4 122.7L53.5 107.7L48.6 90.1L43.9 76.2L31.1 69.2L15.3 56.1L11.1 45.4L0 1.5L4.1 0L6 4L14.5 17.2L22.9 24.9L35.9 34.6L46.2 33.4L57.3 34.8L67.9 38.9L79.3 36.9L90.8 37.9L102.6 45.4L102.6 53.5L106.3 67.6L110.5 74.1L112.1 80.4L120.8 98.2L133.5 102L153.4 120.6L161 123.2L167.5 132.6L183.5 150.4L189.4 159.4L194.5 163.3L194.6 167L192.3 167.7L191.6 171.6L192.9 174.6L198.3 180.6Z",
+    "width": 199.6,
+    "height": 200
+   },
+   "character": "About 66 acres in Antrim County, 35 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 66 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "35 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "We found no boat launch for this lake on the DNR's map.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Scotts Lake",
+     "url": "https://watershedcouncil.org/waterbody/scotts-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "six-mile-lake",
+   "name": "Six Mile Lake",
+   "aliases": [
+    "Sixmile Lake",
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Charlevoix and Antrim Counties",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 370,
+   "maxDepthFt": 31,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M42.6 157.5L44.1 159.4L45.5 163.8L48.1 176.9L48 179.4L48.8 180L49.3 182.4L48.5 185.2L50.5 192L50.5 193.9L48.8 195L46.8 193.3L43.2 196.2L43.1 196.9L44.8 197.4L43.9 200L42.4 199.8L39.2 196.2L37.5 190.7L36.4 185.1L37 184.3L36 181.3L36.3 178.8L35.2 176.7L35.2 173L36.3 168.6L35.1 167.4L34.6 162.1L33.2 158.9L28.7 155.9L27.9 154.5L25.8 141.3L25.7 139.4L26.6 137.1L25.5 136.2L25.5 135.5L25.9 129.6L27.4 127.7L26.2 126L27.1 122.7L25.3 119.7L24.9 114.7L24.2 112.2L25.9 109.5L24.3 104.8L22.1 102.1L21.2 99.1L21.2 98L22.6 95.5L22.9 91.8L21.4 89.8L21.4 88L19.4 85.5L18.9 83.7L19.1 81.1L13.8 75.3L12.5 72.9L11.6 70.3L11.8 67.3L9 60.9L8.3 54.7L5.3 51.1L4.3 48.7L5.3 45.4L2.6 39.2L3.1 37.2L4.5 35L4.4 34L1.2 28.6L0 23L1.5 20.9L2.6 16.4L4.1 0.4L5.5 0L5.1 3.3L6.9 11.1L6.4 13.7L7.1 16.5L6.4 20.3L8.9 34L7.6 38.8L7.3 41.9L11.2 50.2L12.4 54.5L13.5 55.4L13.9 59.5L15.5 61.3L17.2 69.8L17.2 72.5L20.2 76.5L22.3 82.4L28.6 87.2L29.2 88.2L28.8 90.5L31.5 95.1L31.9 96.5L31.5 97.2L29.9 97.7L30.7 100.5L30.5 103.2L32.8 107.4L32.8 110.1L33.9 112.4L33.6 117.5L34.8 118.7L35.6 121.2L35.2 124.1L35.5 129.7L37.5 132.4L38.1 136.8L39.6 141L38.1 144.4L37.8 147.2L37.7 150.4L38.9 151.5L39 153.5L38.5 154.9L39.8 157.1Z",
+    "width": 50.5,
+    "height": 200
+   },
+   "character": "About 370 acres in Charlevoix and Antrim Counties, 31 feet at the deepest. The state's stocking file shows walleye here, and no trout or salmon since it starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 370 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "31 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [
+    {
+     "species": "Walleye",
+     "byYear": {
+      "1979": 200,
+      "1985": 5000,
+      "1986": 1000,
+      "1988": 1000,
+      "1989": 200,
+      "1990": 2000,
+      "1991": 25,
+      "1992": 10000,
+      "1993": 1000,
+      "1995": 13625,
+      "1996": 6000,
+      "1998": 16000,
+      "2002": 11760,
+      "2006": 39970,
+      "2011": 11042,
+      "2014": 11845,
+      "2016": 11368,
+      "2018": 10319,
+      "2021": 1006,
+      "2022": 10188,
+      "2023": 1019,
+      "2024": 13086,
+      "2026": 9665
+     }
+    }
+   ],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived. Left out of the table, planted under private permits: 2,100 walleye (1985).",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists a boat launch at Six Mile Lake.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Six Mile Lake",
+     "url": "https://watershedcouncil.org/waterbody/six-mile-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "st-clair-lake",
+   "name": "St. Clair Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim and Charlevoix Counties",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 60,
+   "maxDepthFt": 32,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M200 98.5L198.5 102.3L190.8 105.1L189.5 104.4L178.7 101.7L172.4 102.2L161.7 101.3L151.8 98.8L143.9 95.3L137.6 91L135.2 89.9L126.8 87.5L119 84.3L116.7 82.3L114.5 76.2L112.9 74.2L107.4 71.4L97.6 68.1L96 66.7L93.4 63L84.6 53L79.8 49.5L68.5 39.3L60.6 34.2L55.6 32.3L50.2 28.1L46.2 26.1L32.4 29.9L22.1 35.6L18.7 38.2L15.3 33.2L15.1 31.5L9.4 30.8L7.3 29.5L3.7 21.6L0 15.9L1 10.7L2.5 6.8L3.7 5.3L9.3 3.3L18.1 1.9L22.6 0.5L30.9 0L35.4 0.9L41.9 4.2L51.4 11.4L52.5 13.9L56.9 19.6L63.8 19.7L66.4 20.1L69.1 21.4L86.1 33.8L90.5 37.3L92.3 42.6L97.2 45.7L99.9 49.5L105.5 55.2L109.8 57.5L113.7 58.5L130.4 68.5L146.3 76.9L154.2 80.2L156.4 82.3L157.2 85.9L157.9 85.8L160 83.6L163.5 83.6L165.2 84.4L167.8 84.3L179.6 87.8L182 89.4L184.6 92.2L185.7 93.7L185.5 94.6L190.9 100.9Z",
+    "width": 200,
+    "height": 105.1
+   },
+   "character": "About 60 acres in Antrim and Charlevoix Counties, 32 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 60 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "32 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists a boat launch at St. Clair Lake.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: St. Clair Lake",
+     "url": "https://watershedcouncil.org/waterbody/st-clair-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "ellsworth-lake",
+   "name": "Ellsworth Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 110,
+   "maxDepthFt": 42,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M5.4 199.9L1.7 200L1.4 196.6L1.3 191.5L2.4 179.1L0 172L0.8 158.1L2.1 153L1.8 142.8L0.3 129.9L0.4 125.3L2.5 119.9L6.5 113.7L6.5 103.3L7.8 100.3L9.5 98.2L11.6 93.2L12.8 87.3L15.7 81.6L16.2 79.7L15.6 76L20.1 63.3L20.6 49.5L19.7 42.4L17.6 35.2L17.7 34.2L20.6 32.3L25.8 22.7L30.1 17L35.8 12.5L38 12L38 10.7L36.8 8.6L36.1 1.8L34.2 0.7L36.1 0L37.3 0.6L38.2 2.4L38 6.4L38.7 9.4L39.8 9.1L41.1 10.3L42.7 14.5L45.7 17.1L45.8 20.6L44.1 26.4L42.5 29L40.6 43.3L38.6 47.1L34.2 51.9L32.6 52.8L31.5 55.5L30.1 61.5L29.9 67.8L29.2 70.4L28.3 73.3L26.4 75.7L26.9 77.9L26.6 80.4L24 88.7L21.8 92.9L22.6 96.4L21.7 101.6L19.2 110.3L16.1 114.7L15 117.2L14.4 124.5L15 131.3L14.6 142.9L13.5 148.9L10.4 156.9L11.4 165.8L8.8 175.5L11.3 179.8L11.4 188.6L12.8 189.7L10.8 190.6L10.4 194.1L10.7 194.5L12.6 194.4L13.7 195L13 195.9L10.5 196.6L8.6 198.5L6.1 199.1Z",
+    "width": 46,
+    "height": 200
+   },
+   "character": "About 110 acres in Antrim County, 42 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 110 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "42 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists a boat launch at Ellsworth Lake.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Ellsworth Lake",
+     "url": "https://watershedcouncil.org/waterbody/ellsworth-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "wilson-lake",
+   "name": "Wilson Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 89,
+   "maxDepthFt": 48,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M3.6 197.3L0 196.2L1.1 193.9L11.4 183.7L15.1 177.8L18 171.8L22.8 165.2L22.1 162.8L22 158.8L24.1 150.5L25.3 142.1L28.2 129L28 121.8L29.1 116.3L33.6 108.7L34.6 105.5L33.9 102.7L35.4 98L40.3 88.3L49.1 67.6L50.8 64.5L53.1 62.7L53.7 61.1L52.7 56.7L50 50.4L50.7 48.5L51.6 34.3L47 27.6L46.6 25.2L46.8 18.9L53.3 8.3L53.8 5L52.6 1.3L55.3 0L56.3 2.3L58.8 5.5L60.5 6.6L62.6 6.6L65.8 5.1L70.1 5.6L70.6 6L70.4 9L67.6 10.4L66.5 16.9L64 24.5L59.3 29.9L58.4 32.2L59.4 34.5L60.3 38.9L63.4 40.2L68.3 47.3L69.4 52.3L68.7 52.5L68.9 54.4L64.9 61.7L64.9 63L62.9 64.4L60.9 67.2L60.9 72.8L57.2 84.8L51.3 92.3L50.9 93.4L52 100.3L50 104.1L49.1 108.1L47.9 110.3L45.9 111.4L44.8 111L42.9 112.2L40.1 115.3L38.6 120.1L37.6 133.3L38.5 135.6L38.8 144.6L37.7 154.1L36.4 157.6L37.1 161.6L36 166.5L33.9 172.1L30.9 178L28.1 181.1L24.3 182.9L20.2 185.7L17.8 188.4L10.2 200Z",
+    "width": 70.6,
+    "height": 200
+   },
+   "character": "About 89 acres in Antrim County, 48 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 89 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "48 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists a boat launch at Wilson Lake.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Wilson Lake",
+     "url": "https://watershedcouncil.org/waterbody/wilson-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "benway-lake",
+   "name": "Benway Lake",
+   "aliases": [
+    "Ben-way Lake",
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 130,
+   "maxDepthFt": 42,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M27.7 199.3L25.4 198.6L27.7 196.5L27.9 193.5L26.6 186.8L26.2 179.8L23.9 178.2L21.6 179.1L20.6 181L14.9 185.5L4.7 179.3L1.6 178.4L0.2 176.6L0.6 170.5L3.3 158.5L5.7 156.4L8 149.2L10.4 146.1L11.3 142.2L13.3 136.5L17.8 119.3L21.8 97.8L23.8 90.4L24.2 84.8L26.7 73L26.9 63.2L25.8 53L25.5 37.5L31.7 20.6L33.9 18.1L32.6 13.1L31.2 12L25.5 9.7L26.6 7.7L34.2 7.3L37.2 3.1L56.6 0L62 2.1L62.8 17.1L60.9 24.3L60.6 32.9L61.2 45.4L59.2 47.7L56 47.1L50.9 47.2L47.3 49.1L46.7 52.5L44.8 53.4L45.2 55.4L43.5 58.3L45.6 61L48 62.6L48.3 67.8L47.4 70.9L45.3 72.1L45.1 73.7L48.6 76.5L52.7 82.7L55.8 92.3L56.5 99.8L59.9 103.4L62.4 112.1L61.9 121.7L60 124L54.4 128.1L54.7 133.4L52.1 141.8L47.7 151.9L46.9 168.2L46.2 172.8L46.8 175.3L45.4 180.4L42.8 184.2L41.1 189.8L29.8 200Z",
+    "width": 62.8,
+    "height": 200
+   },
+   "character": "About 130 acres in Antrim County, 42 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 130 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "42 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "We found no boat launch for this lake on the DNR's map.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Benway Lake",
+     "url": "https://watershedcouncil.org/waterbody/ben-way-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "hanley-lake",
+   "name": "Hanley Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 91,
+   "maxDepthFt": 27,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M36.5 123.7L38.8 127.5L39.1 147.7L38.1 178.8L37.4 185.6L34.2 189.3L32.2 189.7L29.6 189.1L27.6 189.8L28.2 193L32.5 196.2L30 200L23.2 196.2L17.3 195.9L14.9 194.1L15.9 190.7L15.6 187.8L16.2 185.2L16.9 174.7L18.2 173.2L21.4 171.7L22.5 172.4L26.3 168.2L28.8 167.3L30.2 163.7L30.3 161.2L32.9 158.7L34.7 155.9L34.5 153L31.9 148.2L25.4 141.1L19.4 137.5L16.3 133.6L15.7 129.7L9.5 122.1L8.1 118.3L8 114.8L8.8 112.9L7.7 107L8.3 104.5L10.6 104L12.4 102.1L12.4 99.9L11.9 97L6.4 92L5.5 81.7L5.6 65.4L4.4 60.4L1.9 56L2.2 45.8L0 41.8L0.8 30.5L1.8 25.1L1.4 13L2 7.2L3.5 1.9L5.7 0L8.7 0.8L10.6 2.7L10.4 9.8L13.1 22.1L12.9 29.4L14 38.2L17 39.1L17.2 39.5L15 42.4L16 46L16.7 53L19.9 65.1L20.2 68.9L17 80.5L16.4 85.3L17.4 98.6L20 105.4L21.4 112.2L23.3 116L27.6 116.5L31.5 121.9L35.9 123.1Z",
+    "width": 39.1,
+    "height": 200
+   },
+   "character": "About 91 acres in Antrim County, 27 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 91 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "27 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "We found no boat launch for this lake on the DNR's map.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Hanley Lake",
+     "url": "https://watershedcouncil.org/waterbody/hanley-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "intermediate-lake",
+   "name": "Intermediate Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 1600,
+   "maxDepthFt": 69,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M15 70.6L12.5 62.6L10.5 61.4L8 58L4.7 56.7L4.1 54.3L5 50L4.9 48.8L4 47.4L3.9 43.2L5.2 41.5L5.9 39.1L9.3 35.5L5.7 29.2L2 18.9L0.9 17.2L0.4 14.3L0.3 6.4L1.5 3.5L1 1.8L1.2 1.2L3.4 0L5.8 0.2L7.8 4.8L10.5 13.1L11.2 17.7L11 19.9L11.9 22L10.7 27.4L11.6 29.1L14.7 30.9L15.2 33L14.9 37.9L14 40.1L15.3 41.9L15.4 46.1L15.2 47.4L13.5 49.8L16 56.4L18.3 59.5L20.2 60.2L21.8 62.4L21.3 65.5L23 68.5L22.8 69.6L31.3 79L32.3 80.9L33 84.3L39.7 87.3L41.1 88.6L42.3 91.9L44.9 94.6L51.8 96.3L53.4 98.2L55 102.3L61.9 103.9L65.3 106.8L70 108.5L71 109.5L73.9 114.7L77 117.3L82.9 119.2L84.4 120.2L86.5 119.2L89.1 118.8L98.7 121.6L101 123.1L103 125.9L108.3 128.7L108.7 131.1L107.1 137.4L108.1 139.6L107.9 141.9L111.5 146.9L114.9 153.7L117.2 164L120 172.1L119.8 180.4L119.2 183.8L120.6 194.2L120.3 195.9L118.5 197.1L114.7 198.3L112.7 199.9L109.9 199.9L108.9 192.6L107.6 191.1L105.5 185.3L103.6 181.7L96.1 181.4L96.4 180.8L103.2 180.8L103.3 180.3L100.8 172.5L98.4 167.5L97 166.5L96.4 165.3L95.6 161.7L95.9 154.6L95.4 153.5L96.5 142.7L97 141.9L95.8 134.9L98.9 132.5L93.5 132.3L90.8 130.9L89 130.6L87.1 133.9L83.7 135.5L82.1 135.6L80.6 134.7L78.1 135.8L76.3 135.7L74.4 134.7L69.6 134.2L59.2 135.2L58.1 135.1L52.6 130.2L49.2 129.4L47.5 129.6L41.2 126.7L38.2 124L35.4 119.2L34.9 115.8L36 110L33.9 107.8L31.9 107.1L28.8 105L22.4 103.7L19.6 99.3L19.3 95.9L18.6 94.2L16 91.1L14 90L13.7 87.7L15.6 80.8L15.8 75.7Z",
+    "width": 120.6,
+    "height": 200
+   },
+   "character": "About 1,600 acres in Antrim County, 69 feet at the deepest. The state's stocking file shows muskellunge and walleye here, and no trout or salmon since it starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 1,600 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "69 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [
+    {
+     "species": "Muskellunge",
+     "byYear": {
+      "2026": 1518
+     }
+    },
+    {
+     "species": "Walleye",
+     "byYear": {
+      "1979": 300,
+      "1989": 25000,
+      "1992": 45000,
+      "1995": 45300,
+      "1997": 70050,
+      "2002": 47411,
+      "2006": 66870,
+      "2011": 74664,
+      "2014": 81275,
+      "2016": 77066,
+      "2018": 66475,
+      "2021": 2339,
+      "2022": 64735,
+      "2023": 50866,
+      "2025": 75940
+     }
+    }
+   ],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 46 in minimum on this lake and its tributaries.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists boat launches at Central Lake, Deep Water Point (carry-down) and Openo Park.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Intermediate Lake",
+     "url": "https://watershedcouncil.org/waterbody/intermediate-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "lake-bellaire",
+   "name": "Lake Bellaire",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 1800,
+   "maxDepthFt": 95,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M116.6 147.2L113 150.6L111.5 153.4L111.9 155.4L110.6 157.5L110.3 160.8L106.8 165.9L105.6 166.9L104.9 169.8L105 172.9L104 176.1L105.2 179.3L108.8 183.7L108.5 192.3L108.9 194.9L108.3 197.3L107.7 198.2L105.4 199.8L101.5 199.5L99.3 197L96.5 191.1L88.4 182L88.1 179.2L86.6 175.9L86.9 169.8L86.4 168.3L82.3 163.9L78.9 157.7L77.1 152.6L73.3 149.3L67.8 141L64.5 133.3L62.8 126.7L61.6 124.4L60.9 120.1L61.9 106.4L61.3 102.3L61.6 99.2L62.9 95.1L62.9 85.1L63.3 81.1L64.1 80L62.7 78L61.6 70.9L62.7 66.1L62.3 61.9L57 58.2L54.2 53.8L51.8 52.8L52.3 51L52 50.3L44.2 46.8L43.2 45.7L42 46.1L41 45.7L37.9 50.6L34.9 50.4L28.2 48.3L27.6 47.3L26.8 47.4L22.1 45.3L16.9 40.8L16.1 38.7L13 36L11 32.5L7.5 21.4L4.2 21.7L4 20.8L6.9 20.3L4.9 17.5L1.9 10.2L0 4.2L0.9 2.8L3.8 1.6L5.6 0.2L7.1 0L15.3 1.7L16.4 3.9L17.3 10.5L18.9 13.6L19 16.8L21.5 24.9L23.5 26.3L24.3 28L27 29.9L28.6 32.5L32.5 35.2L39.4 37.5L43.1 35.3L49.3 35L56.6 31.8L63.6 31.8L67.4 33.8L68.2 35.9L70 37.4L72.2 41.8L75.5 45.3L74.9 47.3L75.4 48.2L79.7 49.6L83.1 52.6L89.7 56.2L91.3 59.1L95.1 61.9L95.7 63.1L98.9 64.4L103.7 69.9L109.1 71.6L110.8 74.3L110.6 76.1L112.9 74.9L113.1 76.4L116.6 78.1L117.6 76.4L119.1 76.3L122.4 74.9L124.3 73.3L128.1 73.8L131.2 75.3L132.9 76.9L136.4 82.3L136.7 84L136.5 86.8L135.7 88.6L135.5 92.4L134.1 96.9L134.2 100.8L132.6 109.4L132.4 115.9L128 126.6L128.6 129L128 131.3L124.8 137.5L122.6 139.9L122.1 141.3L119.9 144.2ZM87.3 60.3L87.8 61.1L90.7 62.8L94.4 67.8L96.3 67.1L97.4 67.5L98.2 68.6L97.5 70.2L100.6 73.4L105.1 74.6L107.7 73.9L109.6 74.2L108.8 72.6L102.4 69.8L100.6 67.4L98.2 65.4L97.3 65.6L94.5 64.6L91.3 63.1L89.9 60.7L87.4 60Z",
+    "width": 136.7,
+    "height": 200
+   },
+   "character": "About 1,800 acres in Antrim County, 95 feet at the deepest. Trout or salmon were planted here once. The last plant was in 1993.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 1,800 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "95 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [
+    {
+     "species": "Splake",
+     "byYear": {
+      "1981": 30028,
+      "1982": 31729,
+      "1983": 20070,
+      "1984": 28000,
+      "1985": 22190,
+      "1986": 27400,
+      "1987": 30000,
+      "1988": 26900,
+      "1990": 49200,
+      "1991": 15000,
+      "1992": 29020,
+      "1993": 25900
+     }
+    },
+    {
+     "species": "Brown trout",
+     "byYear": {
+      "1979": 15000,
+      "1980": 15000,
+      "1989": 30041,
+      "1991": 15000
+     }
+    },
+    {
+     "species": "Walleye",
+     "byYear": {
+      "1992": 68000,
+      "1995": 50300,
+      "1997": 50100,
+      "1999": 66000,
+      "2002": 46392,
+      "2006": 70250,
+      "2011": 77096,
+      "2014": 88429,
+      "2016": 91306,
+      "2018": 82875,
+      "2022": 81507,
+      "2023": 88550,
+      "2026": 83021
+     }
+    },
+    {
+     "species": "Muskellunge",
+     "byYear": {
+      "2023": 2660
+     }
+    }
+   ],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists boat launches at Fisherman's Paradise, Noteware Landing and Steiner Road.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Lake Bellaire",
+     "url": "https://watershedcouncil.org/waterbody/lake-bellaire/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "clam-lake",
+   "name": "Clam Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim County",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 430,
+   "maxDepthFt": 27,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M1 2.3L1.8 0L5.2 1L5 1.8L9.4 6.8L9.9 5.8L9.4 4.9L9.8 4L10.9 4.5L10.6 5.7L11.9 7.1L18.4 13.1L21.4 19.7L26.7 26L27.9 26.3L29.6 24.5L31 24.3L39.2 27.8L51.6 31.2L54 31.4L55.9 29.8L55.7 31.5L66.6 32.7L73.4 35.1L78.3 37.4L78.9 38.3L81.6 37.6L93.8 40.6L105 47L107.5 46.5L109.2 46.9L117.1 56L121.7 56.9L122.7 58.5L128.5 64L129.9 64.3L130.9 66.1L131.8 71.5L134.8 71.3L136.6 73.4L138.2 73.9L141.5 78.8L148.6 82.6L153.1 87.3L153.5 89.2L155.7 92.6L158.5 94L160.5 96.7L163.2 97.2L164.4 98.5L165.2 97.7L166.4 97.6L171 100.7L179.8 104.9L181.7 105.2L183.7 107.1L187.7 108.3L188.1 109.1L189.6 109.6L191.7 111.5L196.9 111L197.4 112.1L194.1 113L193.8 115L191.5 115.3L190.1 114.1L189.5 114.6L190.7 116.3L192 117.1L193 119.7L195.5 121.4L197 123.6L199.4 123.3L200 124.1L199.7 124.6L197.6 124.1L195.3 125.2L194.7 123L190.7 120.5L191.3 119.8L190.9 118.6L188.9 117.2L186.3 113.6L184.8 110.1L178.8 107.9L177.3 108.5L177.9 109.9L179.4 110.7L182.9 110.7L183.8 111.5L183.8 112.7L181.6 113.7L180.9 115.1L181.9 116.2L185.8 116.9L186.6 117.7L187.9 120.9L187.8 122.4L185.1 120.7L184.7 121.4L183.9 121.2L178.7 118.8L177.2 119.2L177.6 121L172.4 119.9L169.4 120.3L166.4 121.5L164.7 120.8L163.2 121.3L159 118.1L156.6 117.7L146 107.2L142.2 105.6L141.4 106.9L141.9 107.9L147.1 114.8L146.4 116.6L143.8 116.8L135.2 111.1L133.4 104.7L134.1 101.7L133.8 97L133.2 95.6L129.4 91.9L125 84.7L124.9 80.4L123.6 75.6L121.9 72.6L116 69.9L111.8 65.5L101.3 57.5L98.7 56.1L98.5 54.1L93.9 54.5L84 50.8L81.4 50.4L78.1 48.3L60 45.2L54.1 43.3L53.2 42.1L45.3 41.6L35.1 38L32.6 38.7L24.4 35.1L19.5 31.1L16.8 29.9L12.2 28.9L6.3 24.1L6.2 22.2L5 20.4L4.2 11.6L3.2 7.8L2.6 7L0 7.2L2.4 4.4ZM187.3 110.8L187.5 113L188.1 113.4L187.9 111.7Z",
+    "width": 200,
+    "height": 125.2
+   },
+   "character": "About 430 acres in Antrim County, 27 feet at the deepest. We found no plants for this lake in the state's stocking file, which starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 430 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "27 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 50 in minimum on this lake and its tributaries.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists a boat launch at Clam Lake.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Clam Lake",
+     "url": "https://watershedcouncil.org/waterbody/clam-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "torch-lake",
+   "name": "Torch Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim and Kalkaska Counties",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 18700,
+   "maxDepthFt": 302,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M39.9 127.8L39.5 128.5L36.6 129.9L37.4 133L36 136.1L34.8 137.1L37.1 138.8L38.3 144.5L37.8 146.8L40.1 154.9L39.9 157L40.9 158.8L41 162.2L45.2 170.6L44.8 174.3L43.5 176.1L43.4 178L41.7 181.7L42.1 185.8L41.2 187.3L41 189.2L38.8 191.5L36.4 192.7L31.8 194.2L25.8 197.1L18.3 198.9L15.7 200L14.7 197.7L15.6 193.3L15.5 189.3L18.2 181.9L20.4 181.2L19.5 180L19.2 175.1L17.6 168L17.7 165.3L16.8 162.6L17 159.7L16.4 158.2L16.9 154.8L18.5 152.6L20.6 150.9L19.6 149.4L18.5 137.9L20.6 129.7L19.7 129L18.9 124.1L19.3 121.8L19 116.4L18.3 114L18.9 109.9L18.4 102.1L18.8 100.6L21.6 96.6L20.7 96L19.3 91.8L19.3 90.1L20 88.8L18.1 84.4L17.7 82.1L18.1 80.5L17 77.7L15.1 75.4L14.4 72.5L14.2 69.3L14.7 64.9L16.9 62.1L15.3 61.7L14.5 60.9L13.8 55.1L9.2 48L8.1 43L6.2 41L5.7 39.7L5.5 32.7L0.7 28.4L1 22.4L3.7 19.7L3 18.1L2.9 14.4L0.2 10.2L0 8.7L0.5 4.7L1.8 3.6L2 1.4L3.3 0.6L6.1 0L8.1 0.5L9.2 3.3L11.2 4.8L15.2 10.1L17.3 12L17.7 15.6L18.7 17.1L18.5 21.3L19.2 23.5L18.2 28.7L18.8 31.2L18.8 37.2L19.9 41.5L18.6 43.2L20.1 43.5L20.9 44.7L24 46.1L27.5 49L30.5 53.5L32.3 57.8L32.1 64.5L34.1 68.4L34.8 71.4L34.6 72.9L32.8 75L34.2 79L33.7 80.9L32.4 82.6L34.9 83.5L38.3 90.1L39.1 94.1L39 96.5L37.5 99.5L41.1 105L41.8 107.2L42.2 120.5L40.8 123.7L41.4 124.1L41.7 125.7Z",
+    "width": 45.3,
+    "height": 200
+   },
+   "character": "About 18,700 acres in Antrim and Kalkaska Counties, 302 feet at the deepest. The state's stocking file shows recent plants of Atlantic salmon (last in 2026).",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 18,700 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "302 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Type E"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [
+    {
+     "species": "Atlantic salmon",
+     "byYear": {
+      "1986": 14760,
+      "1990": 12490,
+      "1991": 39735,
+      "1992": 40000,
+      "1994": 5799,
+      "1997": 13164,
+      "1998": 52802,
+      "1999": 63147,
+      "2000": 30567,
+      "2001": 31304,
+      "2002": 54957,
+      "2003": 46143,
+      "2004": 24150,
+      "2005": 39133,
+      "2006": 34075,
+      "2007": 19011,
+      "2008": 22620,
+      "2011": 22747,
+      "2012": 54411,
+      "2013": 49852,
+      "2014": 53029,
+      "2015": 37863,
+      "2016": 41973,
+      "2018": 86401,
+      "2019": 75655,
+      "2020": 32126,
+      "2022": 64715,
+      "2024": 17198,
+      "2025": 35175,
+      "2026": 25494
+     }
+    },
+    {
+     "species": "Rainbow trout",
+     "byYear": {
+      "1992": 267046,
+      "1993": 29599,
+      "1994": 29985,
+      "2005": 22837
+     }
+    },
+    {
+     "species": "Brown trout",
+     "byYear": {
+      "1987": 65030,
+      "1988": 75000,
+      "1989": 74908,
+      "1990": 74999,
+      "1991": 78099,
+      "1992": 71999,
+      "1995": 50366,
+      "1996": 45108
+     }
+    },
+    {
+     "species": "Brook trout",
+     "byYear": {
+      "1987": 21880
+     }
+    },
+    {
+     "species": "Lake trout",
+     "byYear": {
+      "1979": 70000,
+      "1980": 50000,
+      "1981": 50000,
+      "1982": 70000,
+      "1983": 65000,
+      "1985": 40000,
+      "1986": 50000
+     }
+    }
+   ],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived. Left out of the table, planted under private permits: 25 rainbow trout (1991).",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. Minimum size: Chinook, coho and pink salmon 10 in; brook trout, brown trout, rainbow trout, splake, lake trout and Atlantic salmon 15 in. 3 trout and Atlantic salmon a day, combined. Lures and natural bait are allowed.",
+     "Muskellunge: 50 in minimum on this lake and its tributaries.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists boat launches at Eastport, Forest Home Township Park (carry-down), Helena Township, Torch Lake and Torch River Bridge.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Torch Lake",
+     "url": "https://watershedcouncil.org/waterbody/torch-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "lake-skegemog",
+   "name": "Lake Skegemog",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Kalkaska, Antrim and Grand Traverse Counties",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 2800,
+   "maxDepthFt": 29,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M86.8 177.4L81.7 171.5L77.7 169.8L67.6 159L60.1 151.9L58.2 149.3L53.3 144.7L43.3 137.7L39.7 133.8L34.9 129.7L29.7 122.9L27.5 118.6L18.9 108.9L13.4 103.8L10.3 98.7L9.6 93.8L9.6 85.2L10.7 79L10.7 72.5L9.5 69.7L8.7 50.1L9 47.7L10.6 44.9L9.3 45.2L2.9 28.8L3.1 28L0.6 27.3L0 24.6L0.6 18.3L2.3 16.4L2.6 14.4L5.3 10.6L6.2 8.3L12.9 2.2L15.2 1.2L17.3 0.4L21.9 0.1L30.4 2.7L34.2 5.3L36.5 7.7L39.8 16L46.6 24.7L54.4 32.8L57.5 36.8L62 41L63.3 43.4L71 50.3L74.9 63.2L75.3 72.8L76.8 74.7L79.2 74.8L85.1 70.6L92.8 66.4L95.4 58.7L104.3 56L106.5 55.1L107.7 54L113.6 52.1L114.5 53L115.8 56L115.8 59L115.1 60.8L116.4 62L118.9 61.5L118.5 63L115 66L115.4 67.8L114 69.2L113.6 71.5L113.8 75.4L116 84.6L116.9 86.6L116.3 87.8L118.5 89.6L118.4 92L119.2 92.7L118.3 94.2L116.3 93.6L115.3 93.9L117 100L118 100.2L121.9 97.2L125.8 96.7L131.7 98.6L136.5 101L136.9 102.7L139.3 103.7L145.4 110.6L148.3 112.5L151.2 118.3L154.3 121.3L155.5 123.7L161.5 128.6L164.4 133.1L168.8 135.2L171.8 139.8L173.4 145L175.6 147.8L178.7 149.9L181.4 150.5L185.5 154L188.2 153L191.5 153.7L194.9 153.3L194 156.9L189.8 158.7L191.5 163.2L190.5 167L192.6 168.9L193.3 170.5L192.7 171.3L189.1 171.4L188.8 173L189.3 176.1L188.1 177.5L187 176.9L187.8 170.5L185.5 169.6L183.5 170.3L181.8 171.9L180.9 176L179.7 177.3L176.4 176.1L171.6 176.4L169.5 176.1L162.3 170.9L159.6 169.9L158.6 170.7L157.5 174.4L155.8 176.2L155.7 177.4L157.7 178.8L167.3 181.8L172 185.2L175.8 186.7L174.4 190L175 191.8L177.6 194.4L174.8 192.9L172.9 189.8L171.7 189.3L170.5 189.6L168 187.6L166.3 187.1L164.5 187.4L163.1 188.4L162 196.4L161 197.5L159.3 197.7L157.7 194.3L159.5 187.1L158.7 183.3L154 180.5L149.5 179.4L147 181.7L143.9 182.2L143.3 182.9L143.5 184.4L142.2 187.8L142.4 189.3L143.1 189.3L143.2 187.9L144.7 186.2L145.6 185.8L146.3 186.3L145.1 189.1L145.2 192.4L144.6 193.3L142.7 194.1L140.1 193.7L140 192.8L141.8 190.6L141.4 190.2L139.6 190.7L138.6 192L139.4 194.8L142.4 196.8L142.6 199.3L141.5 200L140.9 199.4L140.8 197.3L137.5 197L137.3 196.6L138 195.3L137.8 191.6L140.6 188.5L142 185.2L142.1 183.2L140.4 183.4L136.8 186.8L133.1 188.8L132.5 190L132.8 193.1L130.6 190.6L131.5 189.3L126.4 186.9L123.8 186.7L121.9 185.5L116.9 185.5L114.3 184.4L108.9 186.6L103.6 187L97.7 181.4L95.5 180.7L92.3 180.7ZM92 79.5L94.9 78.3L95.5 76.8L91.9 77.3L91 78.1L91.1 79.2ZM97.3 86.1L98.8 84.3L98.1 83.5L96.9 85.3ZM183.5 158.9L179.9 157.8L178.9 154.9L177.9 154.5L176.1 156.1L172.4 161.4L172.3 162.7L172.9 163.8L175.3 164.5L175.4 162.2L174 161.4L173.9 160.7L176.1 160L176.8 160.9L176.1 162.4L176.8 164.3L180.8 161.9L183.7 162.5L187.9 165L189 164.3L189.9 161.8L189.1 159.3L187.5 158.8ZM165.4 186.3L168 186.5L168.8 185.1L167.8 184.5L162.6 184.1L163.1 186.2Z",
+    "width": 194.9,
+    "height": 200
+   },
+   "character": "About 2,800 acres in Kalkaska, Antrim and Grand Traverse Counties, 29 feet at the deepest. The state's stocking file shows muskellunge here, and no trout or salmon since it starts in 1979.",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 2,800 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "29 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Not classified"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [
+    {
+     "species": "Muskellunge",
+     "byYear": {
+      "1990": 150,
+      "1994": 4280,
+      "2023": 2499,
+      "2026": 2449
+     }
+    }
+   ],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived.",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. 8 in minimum. 5 fish a day, with no more than 3 trout that are 15 in or longer. Lures and natural bait are allowed.",
+     "Muskellunge: 50 in minimum on this lake and its tributaries.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists a boat launch at Lake Skegemog.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Lake Skegemog",
+     "url": "https://watershedcouncil.org/waterbody/skegemog-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  },
+  {
+   "id": "elk-lake",
+   "name": "Elk Lake",
+   "aliases": [
+    "Elk River Chain of Lakes"
+   ],
+   "basis": "dnr-records",
+   "region": "northwest-lp",
+   "locale": "Antrim and Grand Traverse Counties",
+   "system": {
+    "id": "elk-river-chain",
+    "name": "Elk River Chain of Lakes"
+   },
+   "acres": 8200,
+   "maxDepthFt": 195,
+   "depthIsFloor": false,
+   "outline": {
+    "d": "M64.8 150.4L67 156.2L59.7 164.6L62 170.5L62 173.7L59.4 180.4L55.1 185L57.1 191L56.6 193.4L53.3 195.9L48.7 198.3L48 199L48.4 199.5L51.2 197.5L50.3 199.5L48.8 200L47.9 199.7L47.4 198.3L40.7 199.2L34.9 197.6L34.5 198.2L34.6 197.5L32.8 194.8L31.9 191.3L31.1 190.4L29.9 184L27.9 179.9L27.2 180L26.7 179.2L26.6 177.5L27.6 175.7L28.9 174.6L30.7 174.4L30.1 172.4L30.5 171.2L29.6 167.7L27.2 163L26.9 160.9L24.2 157L24.5 154.7L22.9 151.4L23.9 138.3L23.3 134.5L24.1 130.8L20.4 122.7L21.5 115.1L20.9 111.1L18.3 102.1L19.1 96.1L18.7 90.8L16.5 79.5L15 75.4L14 75L11.6 75.9L9.3 75.9L6.3 74.3L5.4 72.8L4.9 70.1L7.2 64.9L7.3 61.4L5.6 57.9L5.8 56.5L6.9 55.1L5.4 54.3L4.2 51.7L4.3 47.1L5.6 47.4L4.3 46.3L4.2 44.2L2.9 45.1L2.3 44L0.3 44.4L0 43.8L0.9 43.5L1 42.5L3.5 42.9L3.7 43.8L5.1 42.9L9 50.2L10.4 50.2L10.6 53.7L11.9 58L12.1 64L18 64.6L21 63.5L22.6 60.4L24 60L25 58.5L25.1 43.9L26.9 37.9L26.7 34.4L27.4 33L28.7 32.2L34 30.8L34.4 29.6L34 28.7L34.3 26.3L36.4 23.3L36.7 20.8L36.2 19.6L35.1 20.1L33.8 19.2L33.1 17.4L33.3 15.6L35 12.9L38 9.8L40.6 7.4L42.9 6.3L42.7 2.4L44.5 0.1L49.4 0.4L53.7 2.8L54.9 3L55.7 2L56.2 2.2L55.7 3.5L55 3.4L54 4.8L55.2 8L54.5 10.8L55.4 13.6L52.8 12.8L52.4 10.3L50.9 8L51.2 6.9L50.3 6.8L49.8 9.8L50 14.7L51.4 18L56.5 20.5L60.2 23.6L63.7 31.3L63.4 33.3L67 49.4L65.7 53.9L62.9 57.2L54.8 62L50.4 66L47.7 69.6L46.4 75.5L44.2 78.8L43.6 81.4L46.1 94.9L45.6 98L46.6 101.6L47.2 110.6L48.7 114.3L49.2 118.8L50.8 125.3L53 130.3L53.7 136.1L52.9 139.1L59.3 144.1L62.6 149.9Z",
+    "width": 67,
+    "height": 200
+   },
+   "character": "About 8,200 acres in Antrim and Grand Traverse Counties, 195 feet at the deepest. The state's stocking file shows recent plants of brown trout (last in 2026).",
+   "facts": [
+    {
+     "label": "Size",
+     "value": "About 8,200 acres"
+    },
+    {
+     "label": "Deepest",
+     "value": "195 ft"
+    },
+    {
+     "label": "Trout type",
+     "value": "Type E"
+    }
+   ],
+   "coldwaterFish": [],
+   "plantings": [
+    {
+     "species": "Brown trout",
+     "byYear": {
+      "1985": 30000,
+      "1986": 30000,
+      "1987": 29947,
+      "1988": 30000,
+      "1989": 30000,
+      "1990": 30000,
+      "1991": 30000,
+      "1992": 29300,
+      "1993": 30728,
+      "1994": 30725,
+      "1995": 38923,
+      "1996": 28822,
+      "1997": 36093,
+      "2000": 21263,
+      "2018": 40000,
+      "2019": 39989,
+      "2020": 52993,
+      "2021": 39585,
+      "2022": 39035,
+      "2023": 35999,
+      "2024": 37200,
+      "2025": 40000,
+      "2026": 37595
+     }
+    },
+    {
+     "species": "Rainbow trout",
+     "byYear": {
+      "1980": 45000,
+      "1981": 30000,
+      "1982": 30000,
+      "1983": 30000,
+      "1984": 29100,
+      "1985": 30000,
+      "1986": 30000,
+      "1987": 30000,
+      "1988": 28000,
+      "1989": 30000,
+      "1990": 30000,
+      "1991": 24210,
+      "1992": 30000,
+      "1993": 24896,
+      "1994": 35395,
+      "1995": 33298,
+      "1996": 36093,
+      "1997": 32100,
+      "1998": 29310,
+      "1999": 29400,
+      "2000": 38700,
+      "2001": 31000,
+      "2002": 43000,
+      "2003": 34560,
+      "2004": 42972,
+      "2005": 43000,
+      "2006": 33592,
+      "2007": 37418,
+      "2008": 41999,
+      "2018": 7700
+     }
+    },
+    {
+     "species": "Lake trout",
+     "byYear": {
+      "1979": 20000,
+      "1980": 30000,
+      "1981": 30000,
+      "1982": 30000,
+      "1983": 30000
+     }
+    }
+   ],
+   "plantingsNote": "From the DNR's stocking file, which starts in 1979, read December 27, 2026. Counts are fish put in, not fish that lived. Left out of the table, planted under private permits: 214 brown trout (2012 to 2013).",
+   "notes": [],
+   "rules": {
+    "validThrough": "March 31, 2027",
+    "items": [
+     "Trout and salmon: open all year. Minimum size: Chinook, coho and pink salmon 10 in; brook trout, brown trout, rainbow trout, splake, lake trout and Atlantic salmon 15 in. 3 trout and Atlantic salmon a day, combined. Lures and natural bait are allowed.",
+     "Muskellunge: 50 in minimum on this lake and its tributaries.",
+     "Other fish, and streams that run in or out, have their own rules. They are in the digest."
+    ],
+    "sources": [
+     {
+      "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+      "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+     },
+     {
+      "title": "2026 Michigan Fishing Regulations",
+      "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+      "year": 2026
+     }
+    ]
+   },
+   "access": "The DNR's map lists boat launches at Elk Lake, Elk Rapids Village Park and Whitewater Township Park.",
+   "riverIds": [
+    "elk-river",
+    "rapid-river-kalkaska",
+    "cedar-river-antrim"
+   ],
+   "lakeIds": [],
+   "sources": [
+    {
+     "title": "Michigan DNR: Trout and Salmon Inland Lake Regulations (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesTroutRegsOPENDATA/FeatureServer/2"
+    },
+    {
+     "title": "2026 Michigan Fishing Regulations",
+     "url": "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf",
+     "year": 2026
+    },
+    {
+     "title": "Michigan DNR Fish Stocking Database",
+     "url": "https://www.michigandnr.com/fishstock/"
+    },
+    {
+     "title": "Tip of the Mitt Watershed Council: Elk Lake",
+     "url": "https://watershedcouncil.org/waterbody/elk-lake/"
+    },
+    {
+     "title": "Michigan DNR: Boat Launches (map layer)",
+     "url": "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/Boat_Launches/FeatureServer/0"
+    }
+   ]
+  }
+ ]
+}
