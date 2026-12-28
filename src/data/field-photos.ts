@@ -125,6 +125,166 @@ const raw: z.input<typeof FieldPhoto>[] = [
     peopleVisible: true,
   },
   {
+    id: "steelhead-silver-evening",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-silver-evening.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2023-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "A silver steelhead in the evening light.",
+    alt: "An angler in a yellow cap and sunglasses standing in dark water, holding a long silver steelhead with a pink cheek",
+    roles: ["species", "river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-red-stripe",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-red-stripe.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "A steelhead with a red stripe you could see from the bank.",
+    alt: "An angler in a navy knit cap and sunglasses waist deep in the river, holding a steelhead with a bright red stripe along its side",
+    roles: ["species", "river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-dark-shouldered",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-dark-shouldered.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2025-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "A dark steelhead, heavy in the shoulders.",
+    alt: "A bearded angler in a yellow shirt and sunglasses standing in the river, tilting a large dark steelhead up toward the camera with its mouth open",
+    roles: ["species", "river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-pale",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-pale.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2026-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "A pale one, with a violet cheek.",
+    alt: "An angler in a yellow cap and sunglasses holding a slim, pale silver steelhead with a violet gill cover over black water",
+    roles: ["river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-red-flank",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-red-flank.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2023-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "Red down the side and grass on the glove.",
+    alt: "An angler in a yellow cap and sunglasses holding a dark steelhead with a deep red side above brown water",
+    roles: ["river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-last-light",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-last-light.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2025-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "The sun was on the treetops and nowhere else.",
+    alt: "An angler in a yellow cap and sunglasses looking down at a spotted steelhead in shaded water, with sunlit treetops behind",
+    roles: ["river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-dark",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-dark.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2025-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "A dark steelhead with its mouth open.",
+    alt: "An angler in a camouflage cap and sunglasses holding a nearly black steelhead, its mouth open, over rippled dark water",
+    roles: ["river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-on-the-bank",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-on-the-bank.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2025-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "A steelhead at dusk, up on the bank.",
+    alt: "An angler kneeling on a muddy bank in a tan vest, sunglasses pushed up on his cap, holding a large steelhead with a red gill cover",
+    roles: ["river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-morning-foam",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-morning-foam.jpg",
+    width: 960,
+    height: 1280,
+    takenOn: "2025-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "Morning, foam on the water, and a dark steelhead.",
+    alt: "An angler in a hooded shirt, tan vest and sunglasses kneeling in foamy water, holding a dark steelhead with an open mouth",
+    roles: ["river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "steelhead-headlamp",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/steelhead-headlamp.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2022-05-1x",
+    riverId: "two-hearted",
+    speciesIds: ["steelhead"],
+    caption: "Headlamp on, steelhead in hand.",
+    alt: "An angler in a hood, headlamp and sunglasses kneeling in brown water beside a grassy bank, holding a spotted silver steelhead",
+    roles: ["river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
     id: "chinook-lower-river",
 
     subject: "fish",
@@ -138,6 +298,38 @@ const raw: z.input<typeof FieldPhoto>[] = [
     alt: "An angler crouched among streamside brush holding a dark fall Chinook salmon",
     roles: ["home", "species", "river", "hero"],
     peopleVisible: true,
+  },
+  {
+    id: "chinook-gold",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/chinook-gold.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2025-09-2x",
+    riverId: "two-hearted",
+    speciesIds: ["chinook"],
+    caption: "A Chinook gone gold, and most of an armful.",
+    alt: "An angler in a dark cap and sunglasses crouched in the river, holding a very large gold and olive Chinook salmon toward the camera",
+    roles: ["species", "river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
+  },
+  {
+    id: "chinook-spotted",
+
+    subject: "fish",
+    file: "/photos/field/two-hearted/chinook-spotted.jpg",
+    width: 1200,
+    height: 1600,
+    takenOn: "2025-09-2x",
+    riverId: "two-hearted",
+    speciesIds: ["chinook"],
+    caption: "A Chinook with spots enough for two.",
+    alt: "A laughing angler in a gray cap and sunglasses kneeling in brown water, holding a heavily spotted dark olive Chinook salmon",
+    roles: ["species", "river"],
+    peopleVisible: true,
+    // Took a fly we tied, as the owner says of all our Two Hearted fish.
   },
   {
     id: "chinook-brimmed-hat",
