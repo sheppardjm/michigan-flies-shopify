@@ -12,7 +12,7 @@ import {
   species,
   speciesById,
 } from "@/data";
-import { collections } from "@/data/collections";
+import { boxCount, collections } from "@/data/collections";
 import { formatMoney } from "./shopify/types";
 import { searchProducts } from "./shopify/products";
 import { normalize } from "./normalize";
@@ -179,7 +179,7 @@ function buildIndex(): Entry[] {
       entry({
         kind: "collection",
         title: c.title,
-        subtitle: `${c.flies.length} patterns${c.status === "coming-soon" ? " · coming soon" : ""}`,
+        subtitle: `${boxCount(c)}${c.status === "coming-soon" ? " · coming soon" : ""}`,
         href: `/collections/${c.id}`,
         keywords: ["box", "shop", "collection", c.riverId ? (rivers.find((r) => r.id === c.riverId)?.name ?? "") : ""],
         boost: 2,

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { collections } from "@/data/collections";
+import { boxCount, collections } from "@/data/collections";
 import { CATEGORY_LABELS, FlyCategory, flies } from "@/data";
 import { FlyMark } from "@/components/brand/fly-mark";
 import { FlyCard } from "@/components/fly-card";
@@ -30,7 +30,7 @@ function CollectionGrid() {
               <span className="box-panel-words">
                 <span className="block">{c.description}</span>
                 <span className="mt-4 block font-bold">
-                  {c.flies.length} patterns{c.status === "coming-soon" ? ", coming soon" : ""}. <span className="underline">See what&apos;s in it</span>
+                  {boxCount(c)}{c.status === "coming-soon" ? ", coming soon" : ""}. <span className="underline">See what&apos;s in it</span>
                 </span>
               </span>
             </Link>
