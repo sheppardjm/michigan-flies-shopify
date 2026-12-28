@@ -12,8 +12,9 @@ import { EggSourceList, type EggSource } from "./schema";
  * non-viable, and unfertilized eggs go milky with patches of color (USGS),
  * which is the basis for veiled Nuke Eggs and cream "dead egg" yarns.
  *
- * Lake trout are left out on purpose: they spawn on lake shoals and reefs and
- * enter rivers only incidentally, so their eggs are not a river food source.
+ * Lake trout eggs are left out on purpose: most spawn on lake shoals and reefs.
+ * Some run up rivers in fall, but no study found has them spawning in a
+ * Michigan river.
  *
  * `months` = when eggs are actually drifting and available to fish, so fall
  * salmon eggs run past the spawn as aging eggs wash out of redds.
@@ -258,7 +259,7 @@ const raw: z.input<typeof EggSourceList> = [
     freshColors: ["Steelhead Orange", "Sockeye", "Salmon Egg", "Flame"],
     deadColors: ["Oregon Cheese", "Apricot Supreme", "Pink Lady", "Cream/Dead Egg"],
     hookSizes: [6, 8, 10],
-    eatenBy: ["steelhead", "brown-trout", "rainbow-trout", "chinook", "coho"],
+    eatenBy: ["steelhead", "brown-trout", "rainbow-trout", "chinook", "coho", "lake-trout"],
     regions: [],
     evidence: "S",
     notes:
@@ -275,7 +276,7 @@ const raw: z.input<typeof EggSourceList> = [
     freshColors: ["Steelhead Orange", "Sockeye", "Salmon Egg", "Egg"],
     deadColors: ["Oregon Cheese", "Apricot Supreme", "Pink Lady", "Cream/Dead Egg"],
     hookSizes: [6, 8, 10, 12],
-    eatenBy: ["steelhead", "brown-trout", "rainbow-trout", "coho"],
+    eatenBy: ["steelhead", "brown-trout", "rainbow-trout", "coho", "splake"],
     regions: [],
     evidence: "S",
     notes:
@@ -371,7 +372,7 @@ const raw: z.input<typeof EggSourceList> = [
     freshColors: ["Apricot", "Peach", "Pale Yellow", "Oregon Cheese", "Light Pink"],
     deadColors: ["Cream/Dead Egg", "Light Pink"],
     hookSizes: [10, 12, 14],
-    eatenBy: ["steelhead", "rainbow-trout", "brown-trout"],
+    eatenBy: ["steelhead", "rainbow-trout", "brown-trout", "lake-trout", "splake"],
     regions: [],
     evidence: "S",
     notes:

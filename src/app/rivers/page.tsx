@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Map as MapIcon } from "lucide-react";
+import { MasterAnglerBadges } from "@/components/master-angler-badges";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { RiverAtlasInline } from "@/components/river-atlas-inline";
 import { RiverAtlasKey } from "@/components/river-atlas-key";
 import { RiverMap, RiverMapDefs } from "@/components/river-map";
 import { REGION_LABELS, Region, STOCKED_STREAMS_META, rivers, speciesById, type River } from "@/data";
+import { riverMasterCatches } from "@/lib/master-angler";
 
 export const metadata: Metadata = {
   title: "Rivers",
@@ -94,12 +96,15 @@ function RiverGrid({ rivers: list, first = false }: { rivers: River[]; first?: b
                   .join(" · ")}
               </CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-wrap gap-1">
-              {r.species.map((s) => (
-                <Badge key={s.speciesId} variant="secondary" className="text-[0.75rem]">
-                  {speciesById.get(s.speciesId)?.name ?? s.speciesId}
-                </Badge>
-              ))}
+            <CardContent className="space-y-3">
+              <div className="flex flex-wrap gap-1">
+                {r.species.map((s) => (
+                  <Badge key={s.speciesId} variant="secondary" className="text-[0.75rem]">
+                    {speciesById.get(s.speciesId)?.name ?? s.speciesId}
+                  </Badge>
+                ))}
+              </div>
+              <MasterAnglerBadges catches={riverMasterCatches(r.id)} />
             </CardContent>
           </Card>
         </Link>

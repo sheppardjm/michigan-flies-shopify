@@ -38,6 +38,8 @@ export interface RiverMapLiveProps {
   name: string;
   /** Id of the page's own <path> for the river, so its points are sent once. */
   lineId: string;
+  /** The same for streams its plants went into that the river's line leaves out. */
+  branchIds?: string[];
   /** Stretches under their own rules, if we have read them; without any, the river is one plain line. */
   reaches: MapReach[];
   view: PlateWindow;
@@ -168,7 +170,7 @@ function siteColor(name: string): string {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-export default function RiverMapLive({ name, lineId, reaches, view, ground, dot, dotColor, dotLabel, lake, plants, launches = [], ends, onReady, onFail, className }: RiverMapLiveProps) {
+export default function RiverMapLive({ name, lineId, branchIds = [], reaches, view, ground, dot, dotColor, dotLabel, lake, plants, launches = [], ends, onReady, onFail, className }: RiverMapLiveProps) {
   const box = useRef<HTMLDivElement>(null);
   const latest = useRef({ onReady, onFail });
   useEffect(() => {
@@ -219,6 +221,7 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
             osm: { type: "vector", url: ROADS },
             shores: { type: "geojson", data: collection([...shores.land.map((l) => l.d), shores.isleRoyale].flatMap(trace).map((ring) => ({ type: "Feature" as const, properties: {}, geometry: { type: "Polygon" as const, coordinates: [[...ring, ring[0]]] } }))) },
             river: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: trace(document.getElementById(lineId)?.getAttribute("d") ?? "") } } },
+            branches: { type: "geojson", data: { type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: branchIds.flatMap((id) => trace(document.getElementById(id)?.getAttribute("d") ?? "")) } } },
             reaches: {
               type: "geojson",
               data: collection(
@@ -287,6 +290,16 @@ export default function RiverMapLive({ name, lineId, reaches, view, ground, dot,
                 "line-opacity": 0.85,
                 "line-width": ["interpolate", ["linear"], ["zoom"], 7, ["case", HIGHWAY, 1 + more, 0.4 + more / 2], 12, ["case", HIGHWAY, 2.4 + more, 1.4 + more], 17, ["case", HIGHWAY, 6 + more, 4 + more]] as Expr,
               },
+            })),
+            ...[
+              { id: "branch-edge", color: card, wide: 6 },
+              { id: "branch-line", color: marine, wide: 2.8 },
+            ].map(({ id, color, wide }) => ({
+              id,
+              type: "line" as const,
+              source: "branches",
+              layout: { "line-cap": "round" as const, "line-join": "round" as const },
+              paint: { "line-color": color, "line-width": wide, "line-opacity": ["interpolate", ["linear"], ["zoom"], 13, 1, 14.5, 0] as maplibregl.ExpressionSpecification },
             })),
             ...[
               { id: "river-edge", color: card, wide: lake ? 5 : 9 },

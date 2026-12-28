@@ -6,8 +6,8 @@
  */
 export interface PlantSite {
   name: string;
-  /** In the plates' map units (`river-maps.json`). */
-  p: [number, number];
+  /** In the plates' map units (`river-maps.json`). None where the site is on no water we draw: it is listed, not marked. */
+  p?: [number, number];
   /** Years of the first and last plant on file. */
   first: number;
   last: number;
@@ -20,6 +20,9 @@ export interface PlantSites {
   recentFrom: number;
   sites: PlantSite[];
 }
+
+export type MarkedSite = PlantSite & { p: [number, number] };
+export const markedSites = (sites: PlantSite[]): MarkedSite[] => sites.filter((s): s is MarkedSite => Boolean(s.p));
 
 export const plantYears = ({ first, last }: Pick<PlantSite, "first" | "last">) => (first === last ? String(first) : `${first} to ${last}`);
 

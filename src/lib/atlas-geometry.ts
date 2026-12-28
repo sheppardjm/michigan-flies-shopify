@@ -101,10 +101,12 @@ export interface HitShape {
   bbox: Box;
   /** Drawn heavier on the map (a reach profiled by hand), so it wins a near tie. */
   major: boolean;
+  /** The lines are a lake's shores, islands included: anywhere on the water is on it. */
+  area?: boolean;
 }
 
 /** `d` is path data on the 1/q grid of `encodeRelative`. */
-export function buildHitShape(id: string, d: string, dot: Pt, major: boolean, q = 1): HitShape {
+export function buildHitShape(id: string, d: string, dot: Pt, major: boolean, q = 1, area = false): HitShape {
   const lines = parsePath(d, 1 / q).map((l) => Float64Array.from(l.flat()));
   let [x0, y0, x1, y1] = [dot[0], dot[1], dot[0], dot[1]];
   for (const l of lines) {
@@ -115,13 +117,22 @@ export function buildHitShape(id: string, d: string, dot: Pt, major: boolean, q 
       y1 = Math.max(y1, l[i + 1]);
     }
   }
-  return { id, lines, dot, bbox: [x0, y0, x1, y1], major };
+  return { id, lines, dot, bbox: [x0, y0, x1, y1], major, ...(area ? { area } : {}) };
 }
 
 export interface Hit {
   id: string;
   /** Distance in map units from the point to the river's line or its dot, whichever is nearer. */
   dist: number;
+}
+
+/** Whether p is on the water: inside a shore and not on an island, by the even-odd rule. */
+function onWater([px, py]: Pt, lines: Float64Array[]): boolean {
+  let inside = false;
+  for (const l of lines)
+    for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2)
+      if (l[i + 1] > py !== l[j + 1] > py && px < ((l[j] - l[i]) * (py - l[i + 1])) / (l[j + 1] - l[i + 1]) + l[i]) inside = !inside;
+  return inside;
 }
 
 /**
@@ -151,6 +162,7 @@ export function hitTest(shapes: HitShape[], p: Pt, tol: number, dotTol = 0): Hit
         if (d2 < best) best = d2;
       }
     }
+    if (s.area && best > 0 && onWater(p, s.lines)) best = 0;
     if (best <= tol2) hits.push({ id: s.id, dist: Math.sqrt(best), major: s.major, dotDist: Math.sqrt(dot2) });
   }
   const slack = tol * 0.2;

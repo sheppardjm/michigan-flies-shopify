@@ -26,6 +26,7 @@ const S = {
   tipBellaire: src("Tip of the Mitt Watershed Council: Lake Bellaire", "https://watershedcouncil.org/waterbody/lake-bellaire/"),
   creel2009: src("Michigan DNR: Survey Report for Lake Bellaire, Summer 2009", "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/Fisheries/Creel-Archive/LakeBellaire-2009.pdf", 2009),
   master2024: src("Michigan DNR: 2024 Master Angler Awards", "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/Fisheries/Archive/Master-Angler/MA-Annual-Awards-Report_2024.pdf", 2024),
+  masterAngler: src("Michigan DNR: Master Angler entries, map data behind the program's viewer", "https://www.michigan.gov/dnr/things-to-do/fishing/master-angler"),
   muskie2012: src("Michigan DNR: New state record Great Lakes muskellunge caught on Lake Bellaire", "https://content.govdelivery.com/accounts/MIDNR/bulletins/57c49f", 2012),
   stocking: src("Michigan DNR Fish Stocking Database", "https://www.michigandnr.com/fishstock/"),
   digest2026: src("2026 Michigan Fishing Regulations", "https://www.michigan.gov/dnr/-/media/Project/Websites/dnr/Documents/LED/digests/2026-Michigan-Fishing-Regulations_web_accessible.pdf", 2026),
@@ -194,14 +195,14 @@ const byHand: z.input<typeof LakeList> = [
       {
         name: "Lake trout",
         planted: "Mostly 1925 to 1986",
-        lastSeen: "Fish to 38 inches in the DNR's 1997 survey. The DNR lists the lake for them now.",
+        lastSeen: "A 40 inch fish on August 24, 2022, in the DNR's Master Angler list. The DNR's 1997 survey had them to 38. The DNR lists the lake for them now.",
         today: "Here and wild. They keep themselves going without the state's help.",
       },
       {
         name: "Brown trout",
         speciesId: "brown-trout",
         planted: "1987 to 1996",
-        lastSeen: "A 26 inch fish on July 20, 2024, in the DNR's Master Angler list.",
+        lastSeen: "A 28 inch fish on September 2, 2025, in the DNR's Master Angler list.",
         today: "Here, in unknown numbers. Some may come up from Elk Lake, where the DNR still plants them.",
       },
       {
@@ -283,7 +284,7 @@ const byHand: z.input<typeof LakeList> = [
       "The DNR's map lists public boat launches on the lake at Eastport, Torch River Bridge, Torch Lake and Helena Township, and a carry-down launch at Forest Home Township Park.",
     riverIds: ["rapid-river-kalkaska", "elk-river"],
     lakeIds: ["lake-bellaire", "elk-lake"],
-    sources: [S.johnson2017, S.greeley1931, S.fuller2001, S.elkSkegemog, S.tipTorch, S.betterWaters, S.master2024, S.stocking, S.digest2026, S.lakeRegs, S.eatSafe, S.launches, S.woodsWater2023],
+    sources: [S.johnson2017, S.greeley1931, S.fuller2001, S.elkSkegemog, S.tipTorch, S.betterWaters, S.masterAngler, S.stocking, S.digest2026, S.lakeRegs, S.eatSafe, S.launches, S.woodsWater2023],
   },
   {
     id: "elk-lake",
@@ -310,7 +311,7 @@ const byHand: z.input<typeof LakeList> = [
       {
         name: "Lake trout",
         planted: "1894 to 1965, and 1976 to 1983",
-        lastSeen: "The DNR's 2017 report has them breeding on their own. It lists the lake for them now.",
+        lastSeen: "A 34 inch fish on March 11, 2022, in the DNR's Master Angler list. The DNR's 2017 report has them breeding on their own. It lists the lake for them now.",
         today: "Here and wild.",
       },
       {
@@ -377,7 +378,7 @@ const byHand: z.input<typeof LakeList> = [
     access: "The DNR's map lists boat launches at Elk Lake, Elk Rapids Village Park and Whitewater Township Park.",
     riverIds: ["rapid-river-kalkaska", "elk-river"],
     lakeIds: ["torch-lake", "lake-bellaire"],
-    sources: [S.elkSkegemog, S.caroffino2014, S.fuller2001, S.betterWaters, S.stocking, S.digest2026, S.lakeRegs, S.eatSafe, S.launches],
+    sources: [S.elkSkegemog, S.caroffino2014, S.fuller2001, S.betterWaters, S.masterAngler, S.stocking, S.digest2026, S.lakeRegs, S.eatSafe, S.launches],
   },
 ];
 

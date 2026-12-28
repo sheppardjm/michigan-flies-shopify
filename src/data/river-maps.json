@@ -1,6 +1,6 @@
 {
  "source": "US Census Bureau cartographic boundary (1:500k), TIGERweb places and 2020 census populations; USGS NHDPlus medium-resolution flowlines and 3DEP elevation; Michigan DNR Reference Hydro and trout regulation lines for the streams built from DNR records. Public domain and unrestricted public records.",
- "builtAt": "2026-12-24T17:53:23.072Z",
+ "builtAt": "2026-12-28T17:31:41.120Z",
  "width": 100,
  "height": 103,
  "kmPerUnit": 6.2941,
@@ -14647,6 +14647,223 @@
       19.9
      ],
      "pop": 1446
+    }
+   ]
+  },
+  "finch-creek": {
+   "d": "M64.91 45.28L64.96 45.31L65.01 45.54L65.05 45.55L65.12 46.13",
+   "dot": [
+    65.05,
+    45.55
+   ],
+   "box": [
+    64.91,
+    45.28,
+    65.12,
+    46.13
+   ],
+   "ends": {
+    "source": [
+     65.12,
+     46.13
+    ],
+    "mouth": [
+     64.91,
+     45.28
+    ],
+    "dropM": 64
+   },
+   "near": {
+    "source": {
+     "name": "Alden",
+     "mi": 3.4,
+     "dir": "E"
+    },
+    "mouth": {
+     "name": "Alden",
+     "mi": 3.6,
+     "dir": "NE"
+    },
+    "dot": {
+     "name": "Alden",
+     "mi": 3.4,
+     "dir": "NE"
+    }
+   },
+   "towns": [
+    {
+     "name": "Rapid City",
+     "p": [
+      64.04,
+      46.66
+     ],
+     "pop": 1357
+    },
+    {
+     "name": "Mancelona",
+     "p": [
+      66.92,
+      45.54
+     ],
+     "pop": 1344
+    },
+    {
+     "name": "Bellaire",
+     "p": [
+      65.16,
+      44.32
+     ],
+     "pop": 1053
+    },
+    {
+     "name": "Alden",
+     "p": [
+      64.28,
+      45.95
+     ],
+     "pop": 123
+    }
+   ]
+  },
+  "cold-creek-antrim": {
+   "d": "M65.31 45.67L65.17 45.61L65.15 45.55L65.14 45.37L65.20 45.16L65.15 45.12L65.08 45.14",
+   "dot": [
+    65.14,
+    45.37
+   ],
+   "box": [
+    65.08,
+    45.12,
+    65.31,
+    45.67
+   ],
+   "ends": {
+    "source": [
+     65.31,
+     45.67
+    ],
+    "mouth": [
+     65.08,
+     45.14
+    ],
+    "dropM": 18
+   },
+   "near": {
+    "source": {
+     "name": "Alden",
+     "mi": 4.2,
+     "dir": "E"
+    },
+    "mouth": {
+     "name": "Bellaire",
+     "mi": 3.2,
+     "dir": "S"
+    },
+    "dot": {
+     "name": "Alden",
+     "mi": 4.1,
+     "dir": "NE"
+    }
+   },
+   "towns": [
+    {
+     "name": "Rapid City",
+     "p": [
+      64.04,
+      46.66
+     ],
+     "pop": 1357
+    },
+    {
+     "name": "Mancelona",
+     "p": [
+      66.92,
+      45.54
+     ],
+     "pop": 1344
+    },
+    {
+     "name": "Bellaire",
+     "p": [
+      65.16,
+      44.32
+     ],
+     "pop": 1053
+    },
+    {
+     "name": "Alden",
+     "p": [
+      64.28,
+      45.95
+     ],
+     "pop": 123
+    }
+   ]
+  },
+  "shanty-creek": {
+   "d": "M65.49 44.99L65.25 44.97L65.19 45.06L65.07 45.09",
+   "dot": [
+    65.25,
+    44.97
+   ],
+   "box": [
+    65.07,
+    44.97,
+    65.49,
+    45.09
+   ],
+   "ends": {
+    "source": [
+     65.49,
+     44.99
+    ],
+    "mouth": [
+     65.07,
+     45.09
+    ],
+    "dropM": 9
+   },
+   "near": {
+    "source": {
+     "name": "Bellaire",
+     "mi": 2.9,
+     "dir": "SE"
+    },
+    "mouth": {
+     "name": "Bellaire",
+     "mi": 3,
+     "dir": "S"
+    },
+    "dot": {
+     "name": "Bellaire",
+     "mi": 2.6,
+     "dir": "S"
+    }
+   },
+   "towns": [
+    {
+     "name": "Mancelona",
+     "p": [
+      66.92,
+      45.54
+     ],
+     "pop": 1344
+    },
+    {
+     "name": "Bellaire",
+     "p": [
+      65.16,
+      44.32
+     ],
+     "pop": 1053
+    },
+    {
+     "name": "Alden",
+     "p": [
+      64.28,
+      45.95
+     ],
+     "pop": 123
     }
    ]
   }

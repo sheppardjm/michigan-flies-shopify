@@ -9,7 +9,7 @@
  */
 
 const API = "https://api.inaturalist.org/v1";
-const UA = "michiganflies.com photo fetch (contact via site)";
+const UA = "species-photo-fetch/1.0";
 export const MICHIGAN_PLACE_ID = 29;
 export const LICENSES = ["cc0", "cc-by", "cc-by-sa"] as const;
 
@@ -138,6 +138,17 @@ export async function searchObservations(taxonId: number, tier: (typeof TIERS)[n
     ...extra,
   });
   return toPhotos(r.results, tier.tier);
+}
+
+/** One photo by hand: [observation id, photo id]. The license is still checked. */
+export async function photoById([observation, photo]: readonly [number, number]): Promise<Photo> {
+  const r = await get<{ results: InatObservation[] }>("/observations", { id: observation });
+  const found = toPhotos(
+    r.results.map((o) => ({ ...o, photos: o.photos.filter((p) => p.id === photo) })),
+    3,
+  )[0];
+  if (!found) throw new Error(`iNaturalist photo ${photo} is gone or no longer under a license we take`);
+  return found;
 }
 
 /**

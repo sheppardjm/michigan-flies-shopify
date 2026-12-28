@@ -160,6 +160,10 @@ export const HAND_STOCKING_WATERS: Record<string, DnrWater[]> = {
   "rock-river": [],
   // The DNR plants Silver Creek Pond (waters_id 10300) at the head of this creek. The creek itself was last planted in 1964 (Report 0169).
   "silver-creek-luce": [],
+  // None of the Grass River creeks is in the DNR file, which starts in 1979. Its only Cold Creek plants are private ones in Mackinac County.
+  "finch-creek": [],
+  "cold-creek-antrim": [],
+  "shanty-creek": [],
 };
 
 /**

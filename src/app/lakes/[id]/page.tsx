@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FlyCard } from "@/components/fly-card";
+import { MasterAnglerSection } from "@/components/master-angler-section";
 import { PlantSiteList } from "@/components/plant-site-list";
 import { LakeProfilePlate, RiverMapDefs, lakePlants } from "@/components/river-map";
 import { RiverSection } from "@/components/river-section";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { REGION_LABELS, flyById, lakeById, lakes, riverById } from "@/data";
+import { lakeMasterCatches } from "@/lib/master-angler";
 
 const fmt = new Intl.NumberFormat("en-US");
 
@@ -92,6 +94,8 @@ export default async function LakePage({ params }: PageProps<"/lakes/[id]">) {
           />
         </RiverSection>
       ) : null}
+
+      <MasterAnglerSection catches={lakeMasterCatches(lake.id)} />
 
       <RiverSection id="planted" title="What went in" lead={<p>{lake.basis === "researched" ? "Fish planted by the state, all years we could find." : "Fish in the state's stocking file, 1979 on."}</p>}>
         {lake.plantings.length ? (

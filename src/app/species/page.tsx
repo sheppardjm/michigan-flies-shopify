@@ -9,7 +9,7 @@ import { getSpeciesPhotos } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: "Fish",
-  description: "How brown trout, brook trout, steelhead, and the salmon feed in Michigan rivers, and when they run and spawn.",
+  description: "How brown trout, brook trout, lake trout, splake, steelhead, and the salmon feed in Michigan rivers, and when they run and spawn.",
 };
 
 /** Photos that hold up in a wide crop, where the first on file does not. */
@@ -24,7 +24,7 @@ export default function SpeciesIndexPage() {
       <div className="page-head page-head-teal space-y-2">
         <h1 className="display display-page">Fish</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Eight species, four feeding models. One fish matches the hatch, one hunts sculpins, one keys on eggs, and one is only angry. Which one you are after decides the fly box more than the calendar does.
+          Ten species, four feeding models. One fish matches the hatch, one hunts sculpins, one keys on eggs, and one is only angry. Which one you are after decides the fly box more than the calendar does.
         </p>
       </div>
       <div className="grid gap-5 md:grid-cols-2">

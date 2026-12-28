@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { flyById, riverById } from "@/data";
+import { troutPlants } from "@/lib/lakes";
 import { searchSite } from "@/lib/search";
 import dnrLakes from "./dnr-lakes.json";
 import manifest from "./lake-manifest.json";
@@ -43,10 +44,21 @@ describe("lakes", () => {
     expect(searchSite("torch lake")[0].href).toBe("/lakes/torch-lake");
     expect(searchSite("elk lake")[0].href).toBe("/lakes/elk-lake");
   });
+  it("lists only lakes that were planted with trout or salmon, as the owner asked", () => {
+    expect(lakes.filter((l) => !troutPlants(l).length).map((l) => l.id)).toEqual([]);
+  });
   it("has a page for every lake in the manifest, once", () => {
     expect(dnrLakes.lakes.map((l) => l.id)).toEqual(manifest.lakes.map((l) => l.id));
     expect(new Set(lakes.map((l) => l.id)).size).toBe(lakes.length);
     expect(new Set(manifest.lakes.map((l) => l.waterId)).size).toBe(manifest.lakes.length);
+  });
+  it("files the lakes the state still plants under the right water", () => {
+    // Same names elsewhere in Michigan; size and county tell them apart.
+    expect(lakeById.get("thumb-lake")).toMatchObject({ locale: "Charlevoix County", acres: 510 });
+    expect(lakeById.get("green-lake")).toMatchObject({ locale: "Grand Traverse County", acres: 2000 });
+    expect(lakeById.get("brocky-lake")).toMatchObject({ locale: "Marquette County", acres: 92 });
+    for (const query of ["thumb lake", "brocky lake", "lake louise"]) expect(searchSite(query)[0].href, query).toMatch(/^\/lakes\/(thumb|brocky)-lake$/);
+    expect(searchSite("green lake").map((h) => h.href)).toContain("/lakes/green-lake");
   });
   it("lets the hand-written record take over and keeps the compiled size and outline", () => {
     const l = lakeById.get("lake-bellaire")!;

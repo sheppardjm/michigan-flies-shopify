@@ -54051,6 +54051,27 @@
    "species": [],
    "recentEvents": [],
    "totalEvents": 0
+  },
+  "finch-creek": {
+   "riverId": "finch-creek",
+   "waters": [],
+   "species": [],
+   "recentEvents": [],
+   "totalEvents": 0
+  },
+  "cold-creek-antrim": {
+   "riverId": "cold-creek-antrim",
+   "waters": [],
+   "species": [],
+   "recentEvents": [],
+   "totalEvents": 0
+  },
+  "shanty-creek": {
+   "riverId": "shanty-creek",
+   "waters": [],
+   "species": [],
+   "recentEvents": [],
+   "totalEvents": 0
   }
  }
 }

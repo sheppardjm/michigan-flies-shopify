@@ -11,171 +11,6 @@
   },
   "lakes": [
     {
-      "id": "beals-lake",
-      "name": "Beals Lake",
-      "waterId": 112596,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 16,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Beals Lake",
-          "url": "https://watershedcouncil.org/waterbody/beals-lake/"
-        }
-      }
-    },
-    {
-      "id": "scotts-lake",
-      "name": "Scotts Lake",
-      "waterId": 136566,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 35,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Scotts Lake",
-          "url": "https://watershedcouncil.org/waterbody/scotts-lake/"
-        }
-      }
-    },
-    {
-      "id": "six-mile-lake",
-      "name": "Six Mile Lake",
-      "waterId": 123987,
-      "stockingIds": [
-        9670
-      ],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 31,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Six Mile Lake",
-          "url": "https://watershedcouncil.org/waterbody/six-mile-lake/"
-        }
-      }
-    },
-    {
-      "id": "st-clair-lake",
-      "name": "St. Clair Lake",
-      "waterId": 126036,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 32,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: St. Clair Lake",
-          "url": "https://watershedcouncil.org/waterbody/st-clair-lake/"
-        }
-      }
-    },
-    {
-      "id": "ellsworth-lake",
-      "name": "Ellsworth Lake",
-      "waterId": 127879,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 42,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Ellsworth Lake",
-          "url": "https://watershedcouncil.org/waterbody/ellsworth-lake/"
-        }
-      }
-    },
-    {
-      "id": "wilson-lake",
-      "name": "Wilson Lake",
-      "waterId": 130821,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 48,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Wilson Lake",
-          "url": "https://watershedcouncil.org/waterbody/wilson-lake/"
-        }
-      }
-    },
-    {
-      "id": "benway-lake",
-      "name": "Benway Lake",
-      "waterId": 112731,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 42,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Benway Lake",
-          "url": "https://watershedcouncil.org/waterbody/ben-way-lake/"
-        }
-      }
-    },
-    {
-      "id": "hanley-lake",
-      "name": "Hanley Lake",
-      "waterId": 117523,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries.",
-        "Northern pike: up to 5 of any size, with only 1 that is 24 in or longer."
-      ],
-      "depth": {
-        "ft": 27,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Hanley Lake",
-          "url": "https://watershedcouncil.org/waterbody/hanley-lake/"
-        }
-      }
-    },
-    {
-      "id": "intermediate-lake",
-      "name": "Intermediate Lake",
-      "waterId": 120338,
-      "stockingIds": [
-        9614
-      ],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 46 in minimum on this lake and its tributaries."
-      ],
-      "depth": {
-        "ft": 69,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Intermediate Lake",
-          "url": "https://watershedcouncil.org/waterbody/intermediate-lake/"
-        }
-      }
-    },
-    {
       "id": "lake-bellaire",
       "name": "Lake Bellaire",
       "waterId": 137850,
@@ -188,23 +23,6 @@
         "source": {
           "title": "Tip of the Mitt Watershed Council: Lake Bellaire",
           "url": "https://watershedcouncil.org/waterbody/lake-bellaire/"
-        }
-      }
-    },
-    {
-      "id": "clam-lake",
-      "name": "Clam Lake",
-      "waterId": 140988,
-      "stockingIds": [],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 50 in minimum on this lake and its tributaries."
-      ],
-      "depth": {
-        "ft": 27,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Clam Lake",
-          "url": "https://watershedcouncil.org/waterbody/clam-lake/"
         }
       }
     },
@@ -228,25 +46,6 @@
       }
     },
     {
-      "id": "lake-skegemog",
-      "name": "Lake Skegemog",
-      "waterId": 101492,
-      "stockingIds": [
-        7822
-      ],
-      "system": "elk-river-chain",
-      "extraRules": [
-        "Muskellunge: 50 in minimum on this lake and its tributaries."
-      ],
-      "depth": {
-        "ft": 29,
-        "source": {
-          "title": "Tip of the Mitt Watershed Council: Lake Skegemog",
-          "url": "https://watershedcouncil.org/waterbody/skegemog-lake/"
-        }
-      }
-    },
-    {
       "id": "elk-lake",
       "name": "Elk Lake",
       "waterId": 129215,
@@ -264,6 +63,1247 @@
           "url": "https://watershedcouncil.org/waterbody/elk-lake/"
         }
       }
+    },
+    {
+      "id": "ackerman-lake",
+      "name": "Ackerman Lake",
+      "waterId": 136422,
+      "stockingIds": [
+        10152
+      ],
+      "launches": [
+        "Ackerman Lake"
+      ]
+    },
+    {
+      "id": "addis-lake",
+      "name": "Addis Lake",
+      "aliases": [
+        "Addis Lakes",
+        "Addis Ponds"
+      ],
+      "waterId": 129593,
+      "stockingIds": [
+        10233
+      ]
+    },
+    {
+      "id": "avalon-lake",
+      "name": "Avalon Lake",
+      "waterId": 103035,
+      "stockingIds": [
+        9626
+      ]
+    },
+    {
+      "id": "banana-lake",
+      "name": "Banana Lake",
+      "waterId": 120214,
+      "stockingIds": [
+        9887
+      ]
+    },
+    {
+      "id": "bass-lake",
+      "name": "Bass Lake",
+      "aliases": [
+        "West Bass Lake"
+      ],
+      "waterId": 133466,
+      "stockingIds": [
+        10171
+      ]
+    },
+    {
+      "id": "bear-den-lake",
+      "name": "Bear Den Lake",
+      "waterId": 114712,
+      "stockingIds": [
+        6957
+      ]
+    },
+    {
+      "id": "bear-lake-delta",
+      "name": "Bear Lake (Delta County)",
+      "waterId": 120037,
+      "stockingIds": [
+        9959
+      ]
+    },
+    {
+      "id": "bear-lake-hillsdale",
+      "name": "Bear Lake (Hillsdale County)",
+      "waterId": 130737,
+      "stockingIds": [
+        6701
+      ]
+    },
+    {
+      "id": "bear-lake-kalkaska",
+      "name": "Bear Lake (Kalkaska County)",
+      "waterId": 114514,
+      "stockingIds": [
+        9492
+      ]
+    },
+    {
+      "id": "beatons-lake",
+      "name": "Beatons Lake",
+      "waterId": 122157,
+      "stockingIds": [
+        6982
+      ]
+    },
+    {
+      "id": "bettes-pond",
+      "name": "Bette's Pond",
+      "waterId": 130537,
+      "stockingIds": [
+        10062
+      ]
+    },
+    {
+      "id": "big-chub-lake",
+      "name": "Big Chub Lake",
+      "waterId": 146473,
+      "stockingIds": [
+        9570
+      ]
+    },
+    {
+      "id": "big-trout-lake",
+      "name": "Big Trout Lake",
+      "waterId": 122739,
+      "stockingIds": [
+        10235
+      ]
+    },
+    {
+      "id": "big-twin-lake",
+      "name": "Big Twin Lake",
+      "aliases": [
+        "Twin Lake"
+      ],
+      "waterId": 141837,
+      "stockingIds": [
+        9540
+      ]
+    },
+    {
+      "id": "birch-lake",
+      "name": "Birch Lake",
+      "waterId": 144426,
+      "stockingIds": [
+        6726
+      ]
+    },
+    {
+      "id": "bird-lake",
+      "name": "Bird Lake",
+      "waterId": 143197,
+      "stockingIds": [
+        6693
+      ]
+    },
+    {
+      "id": "blue-lake",
+      "name": "Blue Lake",
+      "waterId": 115586,
+      "stockingIds": [
+        9538
+      ]
+    },
+    {
+      "id": "bridge-lake",
+      "name": "Bridge Lake",
+      "waterId": 146019,
+      "stockingIds": [
+        9572
+      ]
+    },
+    {
+      "id": "bright-lake",
+      "name": "Bright Lake",
+      "aliases": [
+        "Alexander Lakes"
+      ],
+      "waterId": 133064,
+      "stockingIds": [
+        9487
+      ]
+    },
+    {
+      "id": "brockies-pond",
+      "name": "Brockies Pond",
+      "waterId": 104048,
+      "stockingIds": [
+        10302
+      ],
+      "launches": [
+        "Brockies Trout Pond"
+      ]
+    },
+    {
+      "id": "brocky-lake",
+      "name": "Brocky Lake",
+      "waterId": 118468,
+      "stockingIds": [
+        10413
+      ]
+    },
+    {
+      "id": "bullhead-lake",
+      "name": "Bullhead Lake",
+      "waterId": 128213,
+      "stockingIds": [
+        10484
+      ]
+    },
+    {
+      "id": "camp-eight-lake",
+      "name": "Camp Eight Lake",
+      "waterId": 103948,
+      "stockingIds": [
+        10485
+      ]
+    },
+    {
+      "id": "cary-lake",
+      "name": "Cary Lake",
+      "waterId": 140801,
+      "stockingIds": [
+        6605
+      ]
+    },
+    {
+      "id": "castle-lake",
+      "name": "Castle Lake",
+      "waterId": 101099,
+      "stockingIds": [
+        10199
+      ]
+    },
+    {
+      "id": "center-lake",
+      "name": "Center Lake",
+      "waterId": 124009,
+      "stockingIds": [
+        9263
+      ]
+    },
+    {
+      "id": "cheryls-pond",
+      "name": "Cheryl's Pond",
+      "waterId": 103348,
+      "stockingIds": [
+        21329
+      ]
+    },
+    {
+      "id": "clear-lake-houghton",
+      "name": "Clear Lake (Houghton County)",
+      "waterId": 145643,
+      "stockingIds": [
+        10596
+      ]
+    },
+    {
+      "id": "clear-lake-montmorency",
+      "name": "Clear Lake (Montmorency County)",
+      "waterId": 104796,
+      "stockingIds": [
+        9655
+      ]
+    },
+    {
+      "id": "condon-lake",
+      "name": "Condon Lake",
+      "waterId": 126286,
+      "stockingIds": [
+        9143
+      ]
+    },
+    {
+      "id": "cornelia-lake",
+      "name": "Cornelia Lake",
+      "waterId": 133013,
+      "stockingIds": [
+        10207
+      ]
+    },
+    {
+      "id": "courtney-lake",
+      "name": "Courtney Lake",
+      "waterId": 114230,
+      "stockingIds": [
+        10573
+      ]
+    },
+    {
+      "id": "cox-pond",
+      "name": "Cox Pond",
+      "waterId": 138900,
+      "stockingIds": [
+        147892513
+      ]
+    },
+    {
+      "id": "crater-lake",
+      "name": "Crater Lake",
+      "waterId": 129964,
+      "stockingIds": [
+        9421
+      ]
+    },
+    {
+      "id": "crystal-lake",
+      "name": "Crystal Lake",
+      "waterId": 113180,
+      "stockingIds": [
+        9471
+      ]
+    },
+    {
+      "id": "dead-mans-lake",
+      "name": "Dead Mans Lake",
+      "waterId": 122487,
+      "stockingIds": [
+        9860
+      ]
+    },
+    {
+      "id": "deep-lake",
+      "name": "Deep Lake",
+      "waterId": 122771,
+      "stockingIds": [
+        6523
+      ]
+    },
+    {
+      "id": "deer-lake-alger",
+      "name": "Deer Lake (Alger County)",
+      "waterId": 132154,
+      "stockingIds": [
+        10331
+      ]
+    },
+    {
+      "id": "deer-lake-luce",
+      "name": "Deer Lake (Luce County)",
+      "waterId": 104407,
+      "stockingIds": [
+        10482
+      ]
+    },
+    {
+      "id": "duck-lake",
+      "name": "Duck Lake",
+      "waterId": 142672,
+      "stockingIds": [
+        9468
+      ]
+    },
+    {
+      "id": "dukes-lake",
+      "name": "Dukes Lake",
+      "waterId": 143171,
+      "stockingIds": [
+        10117
+      ]
+    },
+    {
+      "id": "emily-lake",
+      "name": "Emily Lake",
+      "waterId": 141490,
+      "stockingIds": [
+        10637
+      ]
+    },
+    {
+      "id": "farwell-lake",
+      "name": "Farwell Lake",
+      "waterId": 141253,
+      "stockingIds": [
+        6434
+      ]
+    },
+    {
+      "id": "ford-lake",
+      "name": "Ford Lake",
+      "waterId": 130569,
+      "stockingIds": [
+        9650
+      ]
+    },
+    {
+      "id": "forest-lake",
+      "name": "Forest Lake",
+      "waterId": 112386,
+      "stockingIds": [
+        10195
+      ]
+    },
+    {
+      "id": "fortune-pond",
+      "name": "Fortune Pond",
+      "waterId": 118206,
+      "stockingIds": [
+        9983
+      ]
+    },
+    {
+      "id": "glen-lake",
+      "name": "Glen Lake",
+      "waterId": 134139,
+      "stockingIds": [
+        9593
+      ]
+    },
+    {
+      "id": "golden-lake",
+      "name": "Golden Lake",
+      "waterId": 143170,
+      "stockingIds": [
+        10098
+      ]
+    },
+    {
+      "id": "green-lake",
+      "name": "Green Lake",
+      "waterId": 132272,
+      "stockingIds": [
+        9430
+      ]
+    },
+    {
+      "id": "grousehaven-lake",
+      "name": "Grousehaven Lake",
+      "waterId": 135600,
+      "stockingIds": [
+        9365
+      ]
+    },
+    {
+      "id": "guernsey-lake-barry",
+      "name": "Guernsey Lake (Barry County)",
+      "waterId": 131336,
+      "stockingIds": [
+        7530
+      ],
+      "launches": [
+        "Guernesey Lake SFCG"
+      ]
+    },
+    {
+      "id": "guernsey-lake-kalkaska",
+      "name": "Guernsey Lake (Kalkaska County)",
+      "waterId": 141839,
+      "stockingIds": [
+        9499
+      ],
+      "launches": [
+        "Guernesey Lake SFCG"
+      ]
+    },
+    {
+      "id": "harwood-lake",
+      "name": "Harwood Lake",
+      "waterId": 132578,
+      "stockingIds": [
+        6636
+      ]
+    },
+    {
+      "id": "heart-lake",
+      "name": "Heart Lake",
+      "waterId": 118606,
+      "stockingIds": [
+        9571
+      ]
+    },
+    {
+      "id": "hemlock-lake-cass",
+      "name": "Hemlock Lake (Cass County)",
+      "waterId": 118709,
+      "stockingIds": [
+        6538
+      ]
+    },
+    {
+      "id": "hemlock-lake-cheboygan",
+      "name": "Hemlock Lake (Cheboygan County)",
+      "waterId": 124664,
+      "stockingIds": [
+        9681
+      ]
+    },
+    {
+      "id": "higgins-lake",
+      "name": "Higgins Lake",
+      "waterId": 143472,
+      "stockingIds": [
+        9400
+      ]
+    },
+    {
+      "id": "high-banks-lake",
+      "name": "High Banks Lake",
+      "waterId": 115371,
+      "stockingIds": [
+        10221
+      ]
+    },
+    {
+      "id": "hike-lake",
+      "name": "Hike Lake",
+      "waterId": 144059,
+      "stockingIds": [
+        10061
+      ]
+    },
+    {
+      "id": "holland-lake",
+      "name": "Holland Lake",
+      "waterId": 113779,
+      "stockingIds": [
+        10478
+      ]
+    },
+    {
+      "id": "imp-lake",
+      "name": "Imp Lake",
+      "waterId": 144571,
+      "stockingIds": [
+        10100
+      ]
+    },
+    {
+      "id": "irwin-lake",
+      "name": "Irwin Lake",
+      "waterId": 126480,
+      "stockingIds": [
+        10065
+      ]
+    },
+    {
+      "id": "island-lake",
+      "name": "Island Lake",
+      "waterId": 140594,
+      "stockingIds": [
+        10180
+      ]
+    },
+    {
+      "id": "just-lake",
+      "name": "Just Lake",
+      "waterId": 138367,
+      "stockingIds": [
+        10189
+      ]
+    },
+    {
+      "id": "kays-pond",
+      "name": "Kay's Pond",
+      "waterId": 128377,
+      "stockingIds": [
+        10066
+      ]
+    },
+    {
+      "id": "killdeer-lake",
+      "name": "Killdeer Lake",
+      "waterId": 106225,
+      "stockingIds": [
+        10262
+      ]
+    },
+    {
+      "id": "kilpecker-pond",
+      "name": "Kilpecker Pond",
+      "waterId": 124928,
+      "stockingIds": [
+        9953
+      ]
+    },
+    {
+      "id": "kings-pond",
+      "name": "Kings Pond",
+      "waterId": 137704,
+      "stockingIds": [
+        10318
+      ]
+    },
+    {
+      "id": "kneff-lake",
+      "name": "Kneff Lake",
+      "waterId": 112750,
+      "stockingIds": [
+        9442
+      ]
+    },
+    {
+      "id": "lake-angeline",
+      "name": "Lake Angeline",
+      "waterId": 136358,
+      "stockingIds": [
+        10335
+      ]
+    },
+    {
+      "id": "lake-arfelin",
+      "name": "Lake Arfelin",
+      "waterId": 123550,
+      "stockingIds": [
+        7776
+      ]
+    },
+    {
+      "id": "lake-ellen",
+      "name": "Lake Ellen",
+      "waterId": 109863,
+      "stockingIds": [
+        10091
+      ]
+    },
+    {
+      "id": "lake-george",
+      "name": "Lake George",
+      "waterId": 108213,
+      "stockingIds": [
+        9291
+      ]
+    },
+    {
+      "id": "lake-macatawa",
+      "name": "Lake Macatawa",
+      "waterId": 146343,
+      "stockingIds": [
+        6511
+      ]
+    },
+    {
+      "id": "lake-on-three",
+      "name": "Lake On Three",
+      "waterId": 106944,
+      "stockingIds": [
+        10357
+      ]
+    },
+    {
+      "id": "lake-ottawa",
+      "name": "Lake Ottawa",
+      "waterId": 117835,
+      "stockingIds": [
+        7811
+      ]
+    },
+    {
+      "id": "lake-perrault",
+      "name": "Lake Perrault",
+      "waterId": 121558,
+      "stockingIds": [
+        10646
+      ]
+    },
+    {
+      "id": "lake-roland",
+      "name": "Lake Roland",
+      "waterId": 144326,
+      "stockingIds": [
+        10636
+      ]
+    },
+    {
+      "id": "little-paw-paw-lake",
+      "name": "Little Paw Paw Lake",
+      "waterId": 129883,
+      "stockingIds": [
+        6358
+      ]
+    },
+    {
+      "id": "little-shag-lake",
+      "name": "Little Shag Lake",
+      "waterId": 120111,
+      "stockingIds": [
+        10173
+      ]
+    },
+    {
+      "id": "loon-lake",
+      "name": "Loon Lake",
+      "waterId": 144784,
+      "stockingIds": [
+        9422
+      ]
+    },
+    {
+      "id": "lost-lake-keweenaw",
+      "name": "Lost Lake (Keweenaw County)",
+      "waterId": 111148,
+      "stockingIds": [
+        7978
+      ]
+    },
+    {
+      "id": "lost-lake-otsego",
+      "name": "Lost Lake (Otsego County)",
+      "waterId": 119438,
+      "stockingIds": [
+        9647
+      ]
+    },
+    {
+      "id": "lost-lake-schoolcraft",
+      "name": "Lost Lake (Schoolcraft County)",
+      "waterId": 109892,
+      "stockingIds": [
+        10321
+      ]
+    },
+    {
+      "id": "maceday-lake",
+      "name": "Maceday Lake",
+      "waterId": 126681,
+      "stockingIds": [
+        6309
+      ]
+    },
+    {
+      "id": "madelyn-lake",
+      "name": "Madelyn Lake",
+      "waterId": 130831,
+      "stockingIds": [
+        10259
+      ]
+    },
+    {
+      "id": "marl-lake",
+      "name": "Marl Lake",
+      "waterId": 128320,
+      "stockingIds": [
+        8990
+      ]
+    },
+    {
+      "id": "mccormick-lake",
+      "name": "McCormick Lake",
+      "waterId": 103168,
+      "stockingIds": [
+        9605
+      ]
+    },
+    {
+      "id": "millecoquins-pond",
+      "name": "Millecoquins Pond",
+      "waterId": 100557,
+      "stockingIds": [
+        10025
+      ]
+    },
+    {
+      "id": "mirror-lake-alger",
+      "name": "Mirror Lake (Alger County)",
+      "waterId": 125882,
+      "stockingIds": [
+        10141
+      ]
+    },
+    {
+      "id": "mirror-lake-ontonagon",
+      "name": "Mirror Lake (Ontonagon County)",
+      "waterId": 126162,
+      "stockingIds": [
+        10577
+      ]
+    },
+    {
+      "id": "moccasin-lake",
+      "name": "Moccasin Lake",
+      "waterId": 125657,
+      "stockingIds": [
+        10159
+      ]
+    },
+    {
+      "id": "moon-lake-gogebic",
+      "name": "Moon Lake (Gogebic County)",
+      "waterId": 131574,
+      "stockingIds": [
+        10107
+      ]
+    },
+    {
+      "id": "moon-lake-luce",
+      "name": "Moon Lake (Luce County)",
+      "waterId": 103868,
+      "stockingIds": [
+        10382
+      ]
+    },
+    {
+      "id": "naomikong-lake",
+      "name": "Naomikong Lake",
+      "waterId": 109710,
+      "stockingIds": [
+        10292
+      ]
+    },
+    {
+      "id": "naomikong-pond",
+      "name": "Naomikong Pond",
+      "waterId": 143763,
+      "stockingIds": [
+        10286
+      ]
+    },
+    {
+      "id": "neds-lake",
+      "name": "Neds Lake",
+      "waterId": 105392,
+      "stockingIds": [
+        10045
+      ]
+    },
+    {
+      "id": "nevins-lake",
+      "name": "Nevins Lake",
+      "waterId": 136931,
+      "stockingIds": [
+        7560
+      ]
+    },
+    {
+      "id": "nineteen-lake",
+      "name": "Nineteen Lake",
+      "aliases": [
+        "Bear Lake",
+        "Bear (19) Lake"
+      ],
+      "waterId": 107409,
+      "stockingIds": [
+        10052
+      ]
+    },
+    {
+      "id": "no-name-pond",
+      "name": "No Name Pond",
+      "waterId": 116950,
+      "stockingIds": [
+        10669
+      ]
+    },
+    {
+      "id": "north-blue-lake",
+      "name": "North Blue Lake",
+      "waterId": 138410,
+      "stockingIds": [
+        18133
+      ]
+    },
+    {
+      "id": "north-lake-leelanau",
+      "name": "North Lake Leelanau",
+      "waterId": 141268,
+      "stockingIds": [
+        9617
+      ],
+      "launches": [
+        "Lake Leelanau North",
+        "The Narrows"
+      ]
+    },
+    {
+      "id": "north-twin-lake",
+      "name": "North Twin Lake",
+      "waterId": 145894,
+      "stockingIds": [
+        9651
+      ]
+    },
+    {
+      "id": "norway-lake",
+      "name": "Norway Lake",
+      "waterId": 126082,
+      "stockingIds": [
+        9954
+      ]
+    },
+    {
+      "id": "penegor-lake",
+      "name": "Penegor Lake",
+      "waterId": 116250,
+      "stockingIds": [
+        10533
+      ]
+    },
+    {
+      "id": "pickerel-lake",
+      "name": "Pickerel Lake",
+      "waterId": 141409,
+      "stockingIds": [
+        9657
+      ]
+    },
+    {
+      "id": "pine-lake",
+      "name": "Pine Lake",
+      "waterId": 138014,
+      "stockingIds": [
+        9306
+      ]
+    },
+    {
+      "id": "pratt-lake",
+      "name": "Pratt Lake",
+      "waterId": 115858,
+      "stockingIds": [
+        10480
+      ]
+    },
+    {
+      "id": "pretty-lake",
+      "name": "Pretty Lake",
+      "waterId": 106820,
+      "stockingIds": [
+        10487
+      ]
+    },
+    {
+      "id": "redboat-lake",
+      "name": "Redboat Lake",
+      "waterId": 119753,
+      "stockingIds": [
+        10275
+      ]
+    },
+    {
+      "id": "reid-lake",
+      "name": "Reid Lake",
+      "waterId": 125013,
+      "stockingIds": [
+        9455
+      ]
+    },
+    {
+      "id": "rock-lake",
+      "name": "Rock Lake",
+      "waterId": 100640,
+      "stockingIds": [
+        10148
+      ]
+    },
+    {
+      "id": "roland-lake",
+      "name": "Roland Lake",
+      "waterId": 122577,
+      "stockingIds": [
+        10585
+      ]
+    },
+    {
+      "id": "sand-lake-no-1",
+      "name": "Sand Lake No. 1",
+      "aliases": [
+        "Sand Lake #1",
+        "Titus Lake"
+      ],
+      "waterId": 102335,
+      "stockingIds": [
+        9500
+      ]
+    },
+    {
+      "id": "section-13-lake",
+      "name": "Section 13 Lake",
+      "waterId": 121189,
+      "stockingIds": [
+        10506
+      ]
+    },
+    {
+      "id": "section-four-lake",
+      "name": "Section Four Lake",
+      "waterId": 125319,
+      "stockingIds": [
+        9649
+      ]
+    },
+    {
+      "id": "shafer-lake",
+      "name": "Shafer Lake",
+      "waterId": 112423,
+      "stockingIds": [
+        6368
+      ]
+    },
+    {
+      "id": "shupac-lake",
+      "name": "Shupac Lake",
+      "waterId": 104319,
+      "stockingIds": [
+        9525
+      ]
+    },
+    {
+      "id": "sid-lake",
+      "name": "Sid Lake",
+      "waterId": 128030,
+      "stockingIds": [
+        10479
+      ]
+    },
+    {
+      "id": "silver-lake",
+      "name": "Silver Lake",
+      "waterId": 143563,
+      "stockingIds": [
+        9685
+      ]
+    },
+    {
+      "id": "singer-lake",
+      "name": "Singer Lake",
+      "waterId": 124778,
+      "stockingIds": [
+        6649
+      ]
+    },
+    {
+      "id": "sitka-lake",
+      "name": "Sitka Lake",
+      "waterId": 142157,
+      "stockingIds": [
+        230737698
+      ]
+    },
+    {
+      "id": "skyline-lake",
+      "name": "Skyline Lake",
+      "waterId": 142158,
+      "stockingIds": [
+        10260
+      ]
+    },
+    {
+      "id": "south-hoist-lake",
+      "name": "South Hoist Lake",
+      "waterId": 139603,
+      "stockingIds": [
+        9451
+      ]
+    },
+    {
+      "id": "south-kidney-lake",
+      "name": "South Kidney Lake",
+      "waterId": 127195,
+      "stockingIds": [
+        10169
+      ]
+    },
+    {
+      "id": "south-twin-lake",
+      "name": "South Twin Lake",
+      "waterId": 117335,
+      "stockingIds": [
+        9652
+      ]
+    },
+    {
+      "id": "sporley-lake",
+      "name": "Sporley Lake",
+      "waterId": 118666,
+      "stockingIds": [
+        10236
+      ]
+    },
+    {
+      "id": "spree-lake",
+      "name": "Spree Lake",
+      "waterId": 114031,
+      "stockingIds": [
+        10261
+      ]
+    },
+    {
+      "id": "spring-lake",
+      "name": "Spring Lake",
+      "waterId": 123632,
+      "stockingIds": [
+        9969
+      ]
+    },
+    {
+      "id": "spring-mill-pond",
+      "name": "Spring Mill Pond",
+      "waterId": 110875,
+      "stockingIds": [
+        6034
+      ]
+    },
+    {
+      "id": "starvation-lake",
+      "name": "Starvation Lake",
+      "waterId": 146289,
+      "stockingIds": [
+        9537
+      ]
+    },
+    {
+      "id": "strawberry-lake",
+      "name": "Strawberry Lake",
+      "waterId": 122997,
+      "stockingIds": [
+        10333
+      ]
+    },
+    {
+      "id": "swains-lake",
+      "name": "Swains Lake",
+      "waterId": 135205,
+      "stockingIds": [
+        6436
+      ]
+    },
+    {
+      "id": "swanzy-lake",
+      "name": "Swanzy Lake",
+      "waterId": 103354,
+      "stockingIds": [
+        10162
+      ],
+      "launches": [
+        "Swaney Lake"
+      ]
+    },
+    {
+      "id": "syphon-lake",
+      "name": "Syphon Lake",
+      "waterId": 120266,
+      "stockingIds": [
+        10298
+      ]
+    },
+    {
+      "id": "tank-lake",
+      "name": "Tank Lake",
+      "waterId": 114166,
+      "stockingIds": [
+        10489
+      ]
+    },
+    {
+      "id": "thumb-lake",
+      "name": "Thumb Lake",
+      "aliases": [
+        "Lake Louise"
+      ],
+      "waterId": 116600,
+      "stockingIds": [
+        8856
+      ]
+    },
+    {
+      "id": "timber-lake",
+      "name": "Timber Lake",
+      "waterId": 136670,
+      "stockingIds": [
+        9996
+      ]
+    },
+    {
+      "id": "trueman-lake",
+      "name": "Trueman Lake",
+      "waterId": 136320,
+      "stockingIds": [
+        10138
+      ]
+    },
+    {
+      "id": "twilight-lake",
+      "name": "Twilight Lake",
+      "waterId": 143606,
+      "stockingIds": [
+        10047
+      ]
+    },
+    {
+      "id": "twin-lake",
+      "name": "Twin Lake",
+      "waterId": 138424,
+      "stockingIds": [
+        10190
+      ],
+      "launches": [
+        "Twin Lake"
+      ]
+    },
+    {
+      "id": "violet-lake",
+      "name": "Violet Lake",
+      "aliases": [
+        "Grants Lake"
+      ],
+      "waterId": 137811,
+      "stockingIds": [
+        10072
+      ]
+    },
+    {
+      "id": "ward-lake",
+      "name": "Ward Lake",
+      "waterId": 134259,
+      "stockingIds": [
+        10381
+      ]
+    },
+    {
+      "id": "weber-lake",
+      "name": "Weber Lake",
+      "waterId": 135450,
+      "stockingIds": [
+        9714
+      ]
+    },
+    {
+      "id": "west-johns-lake",
+      "name": "West Johns Lake",
+      "waterId": 105345,
+      "stockingIds": [
+        118481309
+      ]
+    },
+    {
+      "id": "west-lost-lake",
+      "name": "West Lost Lake",
+      "waterId": 115812,
+      "stockingIds": [
+        9648
+      ]
+    },
+    {
+      "id": "wintergreen-lake",
+      "name": "Wintergreen Lake",
+      "waterId": 125330,
+      "stockingIds": [
+        9961
+      ]
+    },
+    {
+      "id": "wolverine-lake",
+      "name": "Wolverine Lake",
+      "waterId": 117958,
+      "stockingIds": [
+        10299
+      ]
+    },
+    {
+      "id": "youngs-lake",
+      "name": "Youngs Lake",
+      "waterId": 121251,
+      "stockingIds": [
+        10296
+      ]
     }
   ]
 }

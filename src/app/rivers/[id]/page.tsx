@@ -17,12 +17,14 @@ import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
 import { StatusBadge } from "@/components/status-badge";
 import { REGION_LABELS, REGULATION_LABELS, STOCKED_STREAMS_META, flies, hatchById, riverById, rivers, speciesById, type EggSource, type River, type RiverNote } from "@/data";
+import { MasterAnglerSection } from "@/components/master-angler-section";
 import { StockingSection } from "@/components/stocking-section";
 import { FieldBanner } from "@/components/field-print";
 import { FieldGallery } from "@/components/field-gallery";
 import { fieldPhotosFor } from "@/data/field-photos";
 import { getRiverConditions } from "@/lib/conditions";
 import { getRiverTrends } from "@/lib/river-trends";
+import { riverMasterCatches } from "@/lib/master-angler";
 import { getHatchHero } from "@/lib/photos";
 import { eggMonthsOn, eggSourcesForRiver, eggStatusesForRiver, hatchStatusesForRiver, type EggStatus, type HatchStatus } from "@/lib/recommend";
 import { stretchVerdict } from "@/lib/open-today";
@@ -241,6 +243,20 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                 ],
               }))}
             />
+            {(["lake-trout", "splake"] as const).map((id) => {
+              const fish = id === "splake" ? "splake" : "lake trout";
+              const plants = getRiverStocking(river.id)?.species.find((p) => p.species.toLowerCase() === fish);
+              if (!plants || river.species.some((x) => x.speciesId === id)) return null;
+              return (
+                <p key={id} className="text-xs text-muted-foreground">
+                  The DNR lists {fish} plants here ({plants.firstYear === plants.lastYear ? plants.lastYear : `${plants.firstYear}–${plants.lastYear}`}). We found no record of one caught in the river, so{" "}
+                  <Link href={`/species/${id}`} className="underline underline-offset-4">
+                    {fish}
+                  </Link>{" "}
+                  have no row above.
+                </p>
+              );
+            })}
             {(() => {
               const extra = unmodeledStockedSpecies(getRiverStocking(river.id));
               if (!extra.length) return null;
@@ -379,6 +395,8 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
             <FieldGallery photos={prints} listClassName="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" sizes="(min-width: 1024px) 290px, (min-width: 640px) 33vw, 50vw" />
           </section>
         ) : null}
+
+        <MasterAnglerSection catches={riverMasterCatches(river.id)} />
 
         <StockingSection stocking={getRiverStocking(river.id)} plants={riverPlants(river.id)} />
 

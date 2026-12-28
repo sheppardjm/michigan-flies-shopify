@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { River, RiverList } from "./schema";
 import { COPPERSMITH_RIVERS, DNR_ADDITIONS, DNR_SOURCES } from "./dnr-additions";
+import { withMasterAnglerFish } from "./master-angler-fish";
 import stockedStreams from "./stocked-streams.json";
 import { FISH_BALDWIN_COHO, SANBORN_CREEK, wildTroutRivers } from "./wild-trout-rivers";
 
@@ -279,6 +280,10 @@ const S = {
   dnrWkSep25: { title: "MDNR weekly fishing report, September 17, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3f30d9c", year: 2025 },
   dnrWkOct25: { title: "MDNR weekly fishing report, October 15, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3f7335a", year: 2025 },
   dnrWkOct26: { title: "MDNR weekly fishing report, October 28, 2026", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/430c1d6", year: 2026 },
+  dnrWkOct2925: { title: "MDNR weekly fishing report, October 29, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3f925e2", year: 2025 },
+  dnrWkMay26: { title: "MDNR weekly fishing report, May 13, 2026", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/41716da", year: 2026 },
+  dnrWkJun1825: { title: "MDNR weekly fishing report, June 18, 2025", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/3e5b0bb", year: 2025 },
+  dnrWkNov22: { title: "MDNR weekly fishing report, November 2, 2022", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/335cc1f", year: 2022 },
   dnrWkSep14: { title: "MDNR weekly fishing report, September 18, 2014", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/cfeb34", year: 2014 },
   dnrOldAuSable: { title: "MDNR statewide fishing report, undated spring issue, republished by Old Au Sable Fly Shop", url: "https://www.oldausable.com/dnr-statewide-fishing-reports" },
   tipRapid: { title: "Tip of the Mitt Watershed Council: Rapid River", url: "https://watershedcouncil.org/waterbody/rapid-river/" },
@@ -777,6 +782,7 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "stocked", confidence: "A", notes: "Notable late-October fishery (MDNR); 82,000 stocked in 2023." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [3, 4, 5, 6], origin: "mixed", confidence: "B", notes: "Resident browns fish best from spring steelhead season until early July; lake-run browns October-November are uncommon." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6], origin: "unknown", confidence: "C", notes: "Resident rainbows inferred from the year-round rainbow possession rule." },
+      { speciesId: "lake-trout", months: [11], origin: "unknown", confidence: "B", notes: "The DNR had them above and below the coffer dam at Tippy in its November 2, 2022 report. That is the only one we found, so November is all we list." },
     ],
     signatureHatches: ["midge", "blue-winged-olive", "hex"],
     hatchOverrides: [
@@ -788,7 +794,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     absentHatches: [],
     localShops: [SHOP.currentWorks, SHOP.hawkinsManistee, SHOP.schmidt, SHOP.schaub, SHOP.bettsManistee, SHOP.chromeseekers],
-    sources: [S.digest2026, S.cwLowerManistee, S.hubTippy, S.hexHub, S.mfgFallSalmon, S.bettsManistee, S.glaSummer, S.mdnrCoho, S.seaGrantWild, S.bridgeBag, S.fffMI],
+    sources: [S.dnrWkNov22, S.digest2026, S.cwLowerManistee, S.hubTippy, S.hexHub, S.mfgFallSalmon, S.bettsManistee, S.glaSummer, S.mdnrCoho, S.seaGrantWild, S.bridgeBag, S.fffMI],
   },
   {
     id: "little-manistee",
@@ -985,17 +991,17 @@ const raw: z.input<typeof RiverList> = [
         sources: [S.dnrElkLake],
       },
       {
-        title: "Lake trout, and the fish we left out",
+        title: "Lake trout, and the fish we are not sure of",
         paragraphs: [
-          "Lake trout may be the surest fish here after steelhead. DNR reports have them below the dam in April and June 2025, and in the river in September 2025 and October 2026. We don't have a lake trout page, so they are not in the fish table.",
-          "Coho are likely, since the DNR has reported them in the nearby Boardman, but we found no report that names them in the Elk. We found nothing on pink salmon. The DNR lists brook trout for the river without saying whether that means below the dam.",
+          "Lake trout may be the surest fish here after steelhead. DNR reports have them below the dam in April and June 2025, and in the river in September and October 2025 and again in 2026.",
+          "Coho are in the table on the strength of one fish, from January 2023. The DNR has reported them in the nearby Boardman, but we found no weekly report that names them in the Elk. We found nothing on pink salmon. The DNR lists brook trout for the river without saying whether that means below the dam.",
         ],
         sources: [S.dnrWkApr25, S.dnrWkJun25, S.dnrWkSep25, S.dnrWkOct26, S.dnrWkSep14, S.dnrBetterWaters],
       },
       {
         title: "Mostly a bait fishery",
         paragraphs: [
-          "The trout and salmon catches in these DNR reports came on spawn, beads, minnows or jigs. None mentions a fly. Egg patterns drifted deep are the closest match, and that is our suggestion rather than something a source reports.",
+          "The trout and salmon catches in these DNR reports came on spawn, beads, minnows or jigs. None mentions a fly. The Master Angler list does. The 38 inch lake trout from November 2025 is down as caught fly fishing, and it doesn't say what fly. Egg patterns drifted deep are the closest match, and that is our suggestion rather than something a source reports.",
         ],
         sources: [S.dnrWkJun25, S.dnrWkOct25, S.dnrWkOct26, S.dnrOldAuSable],
       },
@@ -1018,6 +1024,13 @@ const raw: z.input<typeof RiverList> = [
         origin: "stocked",
         confidence: "B",
         notes: "The DNR plants them here, most recently 7,300 in April 2026. Its reports have them below the dam in April and June 2025. The other months are inferred from nearby Lake Michigan rivers.",
+      },
+      {
+        speciesId: "lake-trout",
+        months: [4, 5, 6, 9, 10, 11],
+        origin: "unknown",
+        confidence: "B",
+        notes: "DNR reports have them at or below the dam from late April to mid-June and in September and October, on spawn bags, beads and minnows. The November fish is a 38 incher on the DNR's Master Angler list, caught fly fishing in 2025.",
       },
       {
         speciesId: "chinook",
@@ -1046,7 +1059,7 @@ const raw: z.input<typeof RiverList> = [
     absentHatches: [],
     absentEggs: ["brown-trout-eggs", "atlantic-salmon-eggs"],
     localShops: [],
-    sources: [S.dnrStocking, S.dnrElkLake, S.dnrBetterWaters, S.dnrRegsLayer, S.dnrWkOct26, S.dnrWkOct25, S.dnrWkSep25, S.dnrWkJun25, S.dnrWkApr25, S.dnrOldAuSable, S.dnrWkSep14],
+    sources: [S.dnrWkOct2925, S.dnrWkMay26, S.dnrWkJun1825, S.dnrStocking, S.dnrElkLake, S.dnrBetterWaters, S.dnrRegsLayer, S.dnrWkOct26, S.dnrWkOct25, S.dnrWkSep25, S.dnrWkJun25, S.dnrWkApr25, S.dnrOldAuSable, S.dnrWkSep14],
   },
   {
     id: "rapid-river-kalkaska",
@@ -1775,12 +1788,13 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "chinook", months: [9, 10, 11], peakMonths: [10], origin: "mixed", confidence: "C", notes: "September through mid-November." },
       { speciesId: "coho", months: [9, 10, 11], peakMonths: [10, 11], origin: "stocked", confidence: "A", notes: "248,000 stocked in 2023." },
       { speciesId: "brown-trout", months: [10], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Occasional lake-run browns, peak October." },
+      { speciesId: "lake-trout", months: [9], origin: "unknown", confidence: "B", notes: "Even a few, the DNR said of Grand Rapids in September 2014. We found nothing newer, so don't plan a trip around it." },
     ],
     signatureHatches: [],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.nomad, SHOP.bettsGrand, SHOP.riverTrek, SHOP.glffc],
-    sources: [S.digest2026, S.diyGrand, S.nomadGR, S.mfgFallSalmon, S.glaCoho, S.tsSummer],
+    sources: [S.dnrWkSep14, S.digest2026, S.diyGrand, S.nomadGR, S.mfgFallSalmon, S.glaCoho, S.tsSummer],
   },
 
   /* ------------------------------------------------------------------ */
@@ -2617,12 +2631,13 @@ const raw: z.input<typeof RiverList> = [
       { speciesId: "coho", months: [9, 10], peakMonths: [9, 10], origin: "stocked", confidence: "A", notes: "MDNR: the best U.P. coho fishing is in the Anna River watershed; coho smolts are stocked here." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "unknown", confidence: "A", notes: "DNR RR1759 diet study: small browns caddis-dominant, large browns piscivorous on coho smolts and sculpins." },
       { speciesId: "steelhead", months: [4, 5, 10, 11, 12], peakMonths: [4, 5], origin: "unknown", confidence: "C", notes: "Inferred from Lake Superior basin timing. As on the Huron River in Baraga County, where Michigan DNR trapped the run from 1966 to 1970, fall fish keep entering until ice-up and hold over the winter in the lower river." },
+      { speciesId: "splake", months: [5, 6, 9, 10], origin: "unknown", confidence: "B", notes: "At the mouth, off the dock and the fishing pier in Munising, in the DNR's reports for 2025 and 2026. Spawn, spoons and spinners took them. We found no report of one farther up the river." },
     ],
     signatureHatches: ["tan-caddis", "little-sister-caddis"],
     hatchOverrides: [],
     absentHatches: [],
     localShops: [SHOP.superiorFlies],
-    sources: [S.mdnrCoho, S.rr1759, S.digest2026, S.miller1974, S.dnrRegsLayer],
+    sources: [S.dnrWkOct26, S.dnrWkMay26, S.dnrWkJun1825, S.mdnrCoho, S.rr1759, S.digest2026, S.miller1974, S.dnrRegsLayer],
   },
   {
     id: "salmon-trout",
@@ -2657,7 +2672,7 @@ const raw: z.input<typeof RiverList> = [
 ];
 
 /** The rivers above, researched by hand. */
-export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRivers]);
+export const researchedRivers: River[] = RiverList.parse([...raw, ...wildTroutRivers]).map(withMasterAnglerFish);
 
 /**
  * Streams the Michigan DNR plants with trout that have no hand-written record,
@@ -2679,7 +2694,7 @@ export const stockedStreamRivers: River[] = RiverList.parse(
       absentEggs: more.absentEggs ?? river.absentEggs,
     };
   }),
-);
+).map(withMasterAnglerFish);
 
 /** When the generated streams were built, the plant window that qualified them, and how fresh the DNR regulation layer was. */
 export const STOCKED_STREAMS_META = {

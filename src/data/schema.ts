@@ -50,6 +50,8 @@ export const SpeciesId = z.enum([
   "coho",
   "pink-salmon",
   "atlantic-salmon",
+  "lake-trout",
+  "splake",
 ]);
 export type SpeciesId = z.infer<typeof SpeciesId>;
 
