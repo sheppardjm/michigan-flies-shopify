@@ -168,7 +168,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       },
     ],
     sections: [
-      { name: "Brule Lake to US-2", regulation: "general", notes: "Type 1 water under the Michigan-Wisconsin boundary rules, open for trout from the last Saturday in April through September 30. Check the boundary-water pages of the current Michigan digest before you keep a fish." },
+      { name: "Brule Lake to US-2", regulation: "general", notes: "Type 1 water under the Michigan-Wisconsin boundary rules, open for trout from the last Saturday in April through September 30. Five fish a day. Brook trout must be 8 in and brown trout 12 in. No fishing of any kind the rest of the year (2026 Guide, p. 25)." },
       { name: "Below US-2", regulation: "general", openAllYear: true, notes: "Mostly warmwater fish. Boundary rules apply, and some reaches are open for trout all year." },
     ],
     species: [
@@ -723,7 +723,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     notes: [{
       title: "Getting on it",
       paragraphs: [
-        "The last half mile runs through the Grass River Natural Area, where the trail bridges cross it. A 2001 book on these waters says there is no other public land along the creek. We could not find the Natural Area's rules on fishing, so ask them before you go.",
+        "The last half mile runs through the Grass River Natural Area, where the trail bridges cross it. A 2001 book on these waters says there is no other public land along the creek. Call its office about fishing there, (231) 533-8314.",
         "The 1981 survey said the creeks here don't grow a lot of trout. There is too little spawning gravel, and too little cover for big fish.",
       ],
       sources: [S.ercol, S.grassSurvey],
@@ -760,7 +760,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     notes: [{
       title: "Getting on it",
       paragraphs: [
-        "Alden Highway, Comfort Road and Tyler Road cross the creek. About the last half mile runs through the Grass River Natural Area. We could not find the Natural Area's rules on fishing, so ask them before you go. We did not find who owns the banks upstream.",
+        "Alden Highway, Comfort Road and Tyler Road cross the creek. About the last half mile runs through the Grass River Natural Area. Call its office about fishing there, (231) 533-8314. Upstream, treat the banks as private unless a sign says otherwise.",
       ],
       sources: [S.ercol],
     }],
@@ -796,7 +796,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     notes: [{
       title: "Getting on it",
       paragraphs: [
-        "The lowest quarter mile runs through swamp. Part of that is in the Grass River Natural Area and open to the public. We could not find the Natural Area's rules on fishing, so ask them before you go. M-88 crosses the creek higher up, and we did not find who owns the banks there.",
+        "The lowest quarter mile runs through swamp. Part of that is in the Grass River Natural Area and open to the public. Call its office about fishing there, (231) 533-8314. M-88 crosses the creek higher up. Treat the banks there as private unless a sign says otherwise.",
       ],
       sources: [S.ercol],
     }],

@@ -37,7 +37,6 @@ export interface AtlasRule {
   allYear: boolean;
   season?: string;
   catchAndRelease: boolean;
-  verify: boolean;
 }
 
 /** What a lake's card shows in place of fish by month and gear rules. */
@@ -212,7 +211,6 @@ export function buildAtlasData(regulationLayerEdited: string | null): AtlasData 
         allYear: s.openAllYear,
         ...(s.season ? { season: s.season } : {}),
         catchAndRelease: s.catchAndRelease,
-        verify: s.needsVerification,
       })),
     });
   }

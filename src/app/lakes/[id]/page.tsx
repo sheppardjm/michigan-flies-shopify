@@ -152,7 +152,7 @@ export default async function LakePage({ params }: PageProps<"/lakes/[id]">) {
         </RiverSection>
       ) : null}
 
-      <RiverSection id="rules" title="Rules and access" lead={<p>From the 2026 digest, good through {lake.rules.validThrough}. Check the DNR&apos;s current digest before you go.</p>}>
+      <RiverSection id="rules" title="Rules and access" lead={<p>From the 2026 digest, good through {lake.rules.validThrough}. Rules can change in season, and the DNR&apos;s own decide.</p>}>
         <ul className="max-w-prose list-disc space-y-2 pl-5">
           {lake.rules.items.map((r) => (
             <li key={r}>{r}</li>

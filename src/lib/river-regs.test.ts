@@ -126,8 +126,8 @@ describe("the data", () => {
     for (const [id, { reaches }] of Object.entries(RIVER_REGS.rivers)) for (const r of reaches) expect(r.name.length > 2 && !/undefined|null/.test(`${r.name} ${r.sizes} ${r.limit} ${r.tackle}`), `${id}: ${r.name}`).toBe(true);
   });
   // Weirs that go in and out, boundary water where the layer and the digest differ, and a river that is not an inland stream.
-  it("leaves only these seasons unread", () => {
-    const unread = Object.entries(RIVER_REGS.rivers).flatMap(([id, { reaches }]) => reaches.filter((r) => r.type !== "Lake" && !(r.fishing && r.keep && r.closures)).map((r) => `${id}: ${r.name}`));
+  it("leaves only these stretches off the calendar, each with its own words", () => {
+    const unread = Object.entries(RIVER_REGS.rivers).flatMap(([id, { reaches }]) => reaches.filter((r) => r.type !== "Lake" && !(r.fishing && r.keep && r.closures)).map((r) => (expect(r.todayNote, id).toBeTruthy(), `${id}: ${r.name}`)));
     expect(unread).toEqual([
       "boardman: Front Street Bridge to the pedestrian bridge by the weir",
       "brule-river: US-2 bridge to the Menominee River",
@@ -135,7 +135,6 @@ describe("the data", () => {
       "platte: Within 300 feet above the upper (hatchery) weir",
       "platte: Within 300 feet below the upper (hatchery) weir",
       "platte: Within 300 feet of the lower weir",
-      "st-marys-rapids: The whole river on this map",
     ]);
   });
 });

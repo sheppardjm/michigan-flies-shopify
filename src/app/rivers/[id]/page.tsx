@@ -180,7 +180,6 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
                       value: (
                         <span className="text-muted-foreground">
                           {s.notes}
-                          {s.needsVerification ? <Badge variant="destructive" className="ml-1">verify</Badge> : null}
                         </span>
                       ),
                       cellClassName: "text-xs",

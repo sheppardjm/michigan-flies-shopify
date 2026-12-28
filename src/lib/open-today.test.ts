@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rivers } from "@/data";
+import { RIVER_REGS, describeToday, reachToday } from "./river-regs";
 import { verdictWords, riverToday, riverWord, stateMap, thin } from "./open-today";
 
 describe("the state today", () => {
@@ -15,6 +16,11 @@ describe("the state today", () => {
   it("says check for every river once the digest runs out", () => {
     const day = new Date("2027-04-01T00:00:00Z");
     expect(rivers.every((r) => riverToday(r.id, day) === "check")).toBe(true);
+  });
+  it("gives every stretch its own words while the digest is good", () => {
+    const day = new Date("2026-12-28T00:00:00Z");
+    expect(rivers.filter((r) => riverToday(r.id, day) === "check").map((r) => r.id)).toEqual([]);
+    for (const { reaches } of Object.values(RIVER_REGS.rivers)) for (const r of reaches) expect(describeToday(reachToday(r, day))).not.toMatch(/check/i);
   });
   it("draws open water in July and closed water in winter", () => {
     expect(stateMap(new Date("2026-07-15T00:00:00Z")).lines.open).not.toBe("");
@@ -33,9 +39,9 @@ describe("verdictWords", () => {
     expect(verdictWords(["closed"], false)).toBe("Closed");
   });
   it("never counts unread water as open or closed", () => {
-    expect(verdictWords([], false)).toBe("Check the DNR guide");
-    expect(verdictWords(["check"], true)).toBe("Check the DNR guide");
-    expect(verdictWords(["open"], true)).toBe("Open. Check the DNR guide for the part we could not read");
-    expect(verdictWords(["closed", "check"], false)).toBe("Closed on 1 of 2 stretches. Check the DNR guide for the part we could not read");
+    expect(verdictWords([], false)).toBe("No rule shown on the DNR’s map");
+    expect(verdictWords(["check"], true)).toBe("Special rules, listed below");
+    expect(verdictWords(["open"], true)).toBe("Open, where the DNR’s map shows a rule");
+    expect(verdictWords(["closed", "check"], false)).toBe("Closed on 1 of 2 stretches. Special rules on the rest");
   });
 });

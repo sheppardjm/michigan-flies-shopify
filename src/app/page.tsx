@@ -24,7 +24,7 @@ import { formatDate, toIsoDate } from "@/lib/season";
 export const revalidate = 1800;
 
 const REGION_ORDER: Region[] = ["northwest-lp", "northeast-lp", "southwest-lp", "southeast-lp", "upper-peninsula"];
-const WORDS: RiverToday[] = ["open", "part", "closed", "check"];
+const WORDS: RiverToday[] = ["open", "part", "closed", "special", "check"];
 
 export default function HomePage() {
   const now = new Date();
@@ -71,6 +71,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 max-w-xl text-lg font-medium">
               {formatDate(rulesDay)}. Of the {rivers.length} rivers and streams on this site, {count("open")} are open on every stretch, {count("part")} are open on some, and {count("closed")} are closed to fishing.
+              {count("special") ? ` ${count("special")} ${count("special") === 1 ? "has" : "have"} special rules.` : ""}
               {count("check") ? ` For ${count("check")}, check the DNR guide.` : ""}
             </p>
             <Link href="/rivers/map" className="mt-6 block" aria-label="Open the river map">

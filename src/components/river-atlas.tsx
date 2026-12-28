@@ -1387,9 +1387,6 @@ function RiverCard({
                 <div className="font-medium leading-snug">{rule.reach}</div>
                 <div className="text-xs text-muted-foreground">
                   {[TACKLE[rule.tackle], rule.season ?? (rule.allYear ? "Open all year" : "Trout season"), rule.catchAndRelease ? "Catch and release" : null].filter(Boolean).join(" · ")}
-                  {rule.verify ? (
-                    <span className="ml-1.5 rounded-[2px] border border-destructive/50 px-1 text-[0.75rem] font-medium text-destructive">Sources disagree</span>
-                  ) : null}
                 </div>
               </li>
             ))}

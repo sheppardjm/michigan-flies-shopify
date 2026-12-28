@@ -1,5 +1,5 @@
 import { REACH_CORE_WIDTH, REACH_STYLE } from "@/lib/reach-style";
-import { RIVER_REGS, STATUS_WORDS, describeToday, reachToday, type ReachStatus, type RegReach, type RiverRegs } from "@/lib/river-regs";
+import { RIVER_REGS, describeToday, reachToday, type ReachStatus, type RegReach, type RiverRegs } from "@/lib/river-regs";
 
 const LONG_DAY = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 const DAY = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -8,7 +8,7 @@ const GUIDE = "https://www.michigan.gov/dnr/managing-resources/laws/regulations/
 
 /** The rule behind today's status, a line to a fact. */
 export function reachDetails(reach: RegReach): string[] {
-  if (reach.type === "Lake") return ["Lakes and ponds have their own rules, which this map does not carry."];
+  if (reach.type === "Lake") return ["Lakes and ponds have their own rules. This map covers the river."];
   const season = reach.closureText ? reach.season.replace("Open to fishing all year.", "Open to fishing all year, except for the closure below.") : reach.season;
   return [season, reach.closureText, reach.sizes && `${reach.sizes}.`, reach.limit && `Daily limit: ${reach.limit}`, reach.tackle && `Tackle: ${reach.tackle}`].filter((t): t is string => !!t).map((t) => t.replace(/\.\.$/, "."));
 }
@@ -102,8 +102,8 @@ export function RiverRegsToday({ regs, day, verdict }: { regs: RiverRegs; day: D
                   <ReachMark status="check" />
                 </div>
                 <div className="min-w-0">
-                  <p className="font-bold leading-snug">{STATUS_WORDS.check}.</p>
-                  <p className="text-sm">{regs.bareNote ?? "We could not tie a rule to it."}</p>
+                  <p className="font-bold leading-snug">No rule shown.</p>
+                  <p className="text-sm">{regs.bareNote ?? "The DNR’s regulation map shows no rule on this part of the line."}</p>
                 </div>
               </li>
             ) : null}

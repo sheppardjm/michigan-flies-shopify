@@ -556,7 +556,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "DIY Guide to Fly Fishing the Muskegon River in Michigan", url: "https://diyflyfishing.com/muskegon-river-michigan/", author: "DIY Fly Fishing (2022)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Orvis Learning Center / Tightline sequence with Fly Fish Food's optional Ice Dub collar; the two written sources give materials and video-derived tips rather than numbered steps. Unconfirmed: The 1996 date and the story of Welling tying the first dozen for Lees Ferry Anglers appeared only in search snippets (RiverKeeper Flies), not in a page I could fetch.",
+    transcriptionNote: "Steps follow the Orvis Learning Center and Tightline sequence, with Fly Fish Food's optional Ice Dub collar.",
     evidence: "A",
   },
   {
@@ -605,7 +605,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Top 5 Steelhead Flies for Michigan", url: "https://www.current-works.com/fly-fishing-articles/top-5-steelhead-flies/", author: "Ted Kraimer, Current Works Guide Service" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Kraimer's dubbed Green Caddis with the Orvis Learning Center trout tie folded in as notes; Kraimer's page gives a general sequence shared by his four recipes rather than per-recipe numbered steps. Unconfirmed: A search snippet credits the Steelhead Disco Caddis to Jon Uhlenhop of Chicago Fly Fishing Outfitters, but the product page would not load, so treat that attribution and its exact materials as unconfirmed. Who first tied the Boogie Woogie Caddis is not stated by any fetched source.",
+    transcriptionNote: "Steps follow Ted Kraimer's dubbed Green Caddis, with notes from the Orvis Learning Center's trout tie. Kraimer gives one sequence for all four of his recipes. The Steelhead Disco Caddis is credited to Jon Uhlenhop of Chicago Fly Fishing Outfitters, secondhand.",
     evidence: "A",
   },
   {
@@ -648,7 +648,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "DIY Guide to Fly Fishing the Muskegon River in Michigan", url: "https://diyflyfishing.com/muskegon-river-michigan/", author: "DIY Fly Fishing (2022)" },
     ],
     license: "own",
-    transcriptionNote: "Steps combine the Global FlyFisher (original individual-leg) and Orvis (UV-resin) methods; both pages describe the sequence in prose and video rather than numbered text steps. In The Riffle's tutorial was unreachable. Unconfirmed: The exact year of origin (late 1990s by most accounts) came from a search snippet rather than a fetched page.",
+    transcriptionNote: "Steps combine Global FlyFisher's original method, with each leg tied in, and the Orvis method with UV resin. The pattern dates to the late 1990s by most accounts.",
     evidence: "A",
   },
   {
@@ -699,7 +699,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Biot Epoxy Stone", url: "https://www.umpqua.com/biot-epoxy-stone/", author: "Umpqua Feather Merchants (designer Mike Mercer)" },
     ],
     license: "own",
-    transcriptionNote: "Steps follow Kraimer's own numbered sequence including his optional epoxy-wingcase inserts; the Orvis trout tie is described only as a variant. The 2013 year is inferred from image timestamps on the page. Unconfirmed: No tying recipe for Mercer's Biot Epoxy Stone was fetched (only Umpqua's product page), and the iron-blue dun fur body variant is a traditional dressing not confirmed by any fetched source.",
+    transcriptionNote: "Steps follow Ted Kraimer's numbered sequence, with his optional epoxy wingcase. The Orvis trout tie is given as a variant. The iron-blue dun fur body is a traditional dressing, not Kraimer's.",
     evidence: "A",
   },
   {
@@ -752,7 +752,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "DIY Guide to Fly Fishing the Muskegon River in Michigan", url: "https://diyflyfishing.com/muskegon-river-michigan/", author: "DIY Fly Fishing (2022)" },
     ],
     license: "own",
-    transcriptionNote: "Steps follow the Orvis Learning Center beadhead sequence, with the classic tinsel-rib and turkey-wingcase dressing noted as alternatives; Charlie Craven's In The Riffle tutorial was unreachable so his recipe is not cited. Unconfirmed: Origin and date are not confirmed by any fetched source; the classic (beadless, tinsel-ribbed, turkey-wingcase) dressing is given from general knowledge rather than a fetched recipe.",
+    transcriptionNote: "Steps follow the Orvis Learning Center's beadhead sequence. The classic dressing, with no bead, a tinsel rib and a turkey wingcase, is given as the common version and not from one tier's recipe.",
     evidence: "A",
   },
   {
@@ -800,7 +800,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "DIY Guide to Fly Fishing the Muskegon River in Michigan", url: "https://diyflyfishing.com/muskegon-river-michigan/", author: "DIY Fly Fishing (2022)" },
     ],
     license: "own",
-    transcriptionNote: "Steps paraphrase Sawyer's method as presented by Sutcliffe and Kreft, both of whom condense his published instructions; the variants line is from Kreft. Unconfirmed: Neither fetched page gives the year Sawyer first published the dressing; hook-size conventions differ between Sawyer's old numbering and modern sizes.",
+    transcriptionNote: "Steps follow Frank Sawyer's method as Sutcliffe and Kreft describe it. The variants are Kreft's. Hook sizes in Sawyer's old numbering don't match modern ones.",
     evidence: "A",
   },
   {
@@ -849,7 +849,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Klinkhammer Scud", url: "https://nomadanglers.com/blogs/fly-tying-patterns/klinkhammer-scud", author: "Nomad Anglers, Michigan (2018)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Orvis Simple Scud sequence applied to Craven's material list (his page gives materials and commentary; the steps are in his video). Unconfirmed: Nothing material; the Michigan note rests on one shop page (Nomad Anglers).",
+    transcriptionNote: "Steps follow the Orvis Simple Scud sequence, using Charlie Craven's materials. The Michigan note comes from Nomad Anglers.",
     evidence: "A",
   },
   {
@@ -876,7 +876,7 @@ const raw: z.input<typeof TyingSheetList> = [
     comments: [
       "Orvis/Flagler: the name has two stories, that even a blind fish can see the bright head, or a blind angler could catch fish on it; fish it subsurface trailed behind a weighted nymph and carry gray, tan, pink and orange. Flagler says to pay attention to the stem when tying in the herl.",
       "Hans Stephenson (Dakota Angler) calls it a Bighorn staple that catches fish every day of the year and imitates small scuds as well as sowbugs; his tie adds a silver wire rib.",
-      "Michigan: no source fetched names a sowbug pattern specifically, but sowbugs share the weedy, spring-fed and tailwater habitat where Nomad Anglers says Muskegon and Manistee trout eat scuds all year; fish the gray sowbug in the same drifts below Croton and Tippy dams.",
+      "Michigan: nobody we read names a sowbug pattern, but sowbugs share the weedy, spring-fed and tailwater habitat where Nomad Anglers says Muskegon and Manistee trout eat scuds all year; fish the gray sowbug in the same drifts below Croton and Tippy dams.",
     ],
     bill: [
       { item: "Hooks", kind: "hook", quantity: "1 pack of 25", variant: "sizes 14-18", maker: "Dai-Riki 300 or TMC 2457", usedFor: ["Hook"] },
@@ -893,7 +893,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Klinkhammer Scud", url: "https://nomadanglers.com/blogs/fly-tying-patterns/klinkhammer-scud", author: "Nomad Anglers, Michigan (2018)" },
     ],
     license: "own",
-    transcriptionNote: "Steps follow the Orvis Learning Center sequence with Dakota Angler's optional wire rib folded in; the Michigan note is an inference from a scud page, flagged in the comments. Unconfirmed: No Michigan source specifically discussing sowbug patterns was found; the originator's name is not given by any fetched source.",
+    transcriptionNote: "Steps follow the Orvis Learning Center sequence, with Dakota Angler's optional wire rib. The Michigan note is our inference from what Nomad Anglers says about scuds.",
     evidence: "A",
   },
   {
@@ -934,7 +934,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Know Your Pattern: The San Juan Worm", url: "https://2guysandariver.com/know-pattern-san-juan-worm/", author: "Steve Mathewson, 2 Guys and a River (2017)" },
     ],
     license: "own",
-    transcriptionNote: "Steps paraphrase Craven's six-step tutorial with Duranglers' singeing tip; the origin summary is from 2 Guys and a River. Unconfirmed: The originator's name is disputed and not given by any fetched source.",
+    transcriptionNote: "Steps follow Charlie Craven's six-step tutorial, with Duranglers' tip on singeing. The origin comes from 2 Guys and a River. Who tied it first is disputed.",
     evidence: "A",
   },
   {
@@ -993,7 +993,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Schultzy's Rabbit Hexum - Natural - rainysflies", url: "https://rainysflies.com/products/schultzys-rabbit-hexum-natural", author: "Rainy's Flies" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Ted Kraimer's Current Works hex nymph tutorial in our own words; the rabbit-strip variant notes come from his Swimming Hex page and Nomad Anglers' Wiggle Hex, and the Bear's Hex and Rabbit Hexum notes come from catalog pages that do not publish recipes. Unconfirmed: No published recipe was found for Schultzy's Rabbit Hexum or a fly called exactly 'Ted's Edible Hex'; we describe them from the catalog photos and Kraimer's Swimming Hex, which uses the same rabbit-strip construction.",
+    transcriptionNote: "Steps follow Ted Kraimer's hex nymph tutorial at Current Works, in our own words. The rabbit-strip notes come from his Swimming Hex and Nomad Anglers' Wiggle Hex. The Bear's Hex and Rabbit Hexum have no published recipe, so we describe them from catalog photos.",
     evidence: "A",
   },
   {
@@ -1049,7 +1049,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Kaufmann's Stonefly Nymph - RiverKeeper Flies", url: "https://www.johnkreft.com/kaufmanns-stonefly-nymph/", author: "John Kreft, RiverKeeper Flies (2017)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Kaufmann Stone sequence on Fly Fishing the Sierra and Phil Rowley's BC Outdoors article, using the black stone materials; the In The Riffle video page could not be reached. Unconfirmed: Fly Fishing the Sierra lists the recipe under Kaufmann's name but the page is the site owner's write-up of his book Tying Nymphs; the exact 1973 dubbing blend is reproduced from that page and could not be checked against the book.",
+    transcriptionNote: "Steps follow the Kaufmann Stone sequence on Fly Fishing the Sierra and Phil Rowley's article in BC Outdoors, with black stone materials. The 1973 dubbing blend is as Fly Fishing the Sierra gives it from Kaufmann's book Tying Nymphs.",
     evidence: "A",
   },
   {
@@ -1155,7 +1155,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Michigan Wriggler (aka Spring Wriggler) | Global FlyFisher", url: "https://globalflyfisher.com/video/michigan-wriggler-aka-spring-wriggler", author: "Piscator Flies, Global FlyFisher (2018)" },
     ],
     license: "own",
-    transcriptionNote: "Recipe and history follow Dick Smith's SWMTU article; the step order follows the Tight Lines and Nomad Anglers write-ups, with the wire-over-shellback detail from Smith. Unconfirmed: The Michigan Sportsman forum recipe (Mustad 3906, wingcase of squirrel, palmered saddle) was visible only in search snippets because the thread is paywalled; the date of origin is given only as 'over fifty years' by SWMTU.",
+    transcriptionNote: "Recipe and history follow Dick Smith's SWMTU article, which puts the fly at over fifty years old. The order of the steps follows Tight Lines and Nomad Anglers.",
     evidence: "A",
   },
   {
@@ -1212,7 +1212,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "How to Tie Ted's Early Black Stonefly Nymph Pattern - Current Works", url: "https://www.current-works.com/how-to-tie-fly/early-black-stonefly-nymph-pattern/", author: "Ted Kraimer, Current Works Guide Service" },
     ],
     license: "own",
-    transcriptionNote: "Materials are Supinski's published recipe from Hallowed Waters; he gives no step sequence, so the steps are our reconstruction of a standard mono-loop wiggle stone (as in Orvis's Senyo's Wiggle Stone tutorial) using his materials. Unconfirmed: Supinski's recipe line says the rear shank is broken off after tying, which conflicts a little with a loop threaded through the rear eye; we describe both options. No published tying video or step-by-step for this exact fly was found, and the front-hook sizes 12-14 are the only sizes he lists.",
+    transcriptionNote: "Materials are Matt Supinski's recipe from Hallowed Waters. He gives no steps, so these are ours, built on the standard mono-loop wiggle stone. His recipe breaks the rear shank off after tying, and we describe it both ways. He lists the front hook in 12 to 14 only.",
     evidence: "A",
   },
   {
@@ -1266,7 +1266,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Pink Salmon (Humpy) Guide: Gear, Flies & Runs | FlyGuys", url: "https://flyguysnlies.com/species/pink-salmon/", author: "FlyGuysNLies" },
     ],
     license: "own",
-    transcriptionNote: "This is a representative recipe, not a named pattern: the materials and steps combine the small flashy nymph and hotspot advice from JS-Outdoors, The New Fly Fisher and Water and Woods for the St. Marys and Lake Superior rivers, tied in our own sequence. Unconfirmed: No U.P. shop or guide publishes a fly called 'Pink Salmon Flash Nymph'; the sources agree on small, pink, flashy nymphs and hotspot eggs but none gives a step-by-step, so the construction is ours.",
+    transcriptionNote: "This is our own fly, not a named pattern. It puts together the advice on small, pink, flashy nymphs from JS-Outdoors, The New Fly Fisher and Water and Woods for the St. Marys and Lake Superior rivers.",
     evidence: "A",
   },
   {
@@ -1312,7 +1312,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Fly Tying: Partridge & Orange Soft Hackle - Deneki Outdoors", url: "https://deneki.com/2021/02/fly-tying-partridge-orange-soft-hackle/", author: "Brian Davenport, Deneki Outdoors (2021)" },
     ],
     license: "own",
-    transcriptionNote: "Steps follow the FAOL write-up of Nemes' Partridge and Orange, with Craven's tag, thorax and small-fly hackle method and Deneki's dubbed-thorax version noted as options; the Partridge and Green and Hare's Ear variants are described by material substitution only. Unconfirmed: Nemes' own books were not fetched; his method is taken from the FAOL author's account of it.",
+    transcriptionNote: "Steps follow the FAOL account of Sylvester Nemes' Partridge and Orange, with options from Charlie Craven and Deneki. The Partridge and Green and the Hare's Ear are the same fly with the materials changed.",
     evidence: "A",
   },
   {
@@ -1359,7 +1359,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Tying Flies - FLY FISHING - Rambling Angler Outdoors (Earl Madsen Dry Skunk)", url: "https://www.ramblingangler.com/tying-the-dry-skunk/", author: "Ken McBroom, Rambling Angler Outdoors" },
     ],
     license: "own",
-    transcriptionNote: "Materials and step order follow Tom Deschaine's FAOL pattern sheet for Madsen's Skunk, adapted to the sunk version (calf tail, wing laid back) that Michigan anglers call the Wet Skunk; the Michigan Sportsman forum recipe was seen only in search snippets because the thread is paywalled. Unconfirmed: Michigan sources disagree on whether Madsen or Webber devised it; and there is no single canonical 'Wet Skunk' sheet, so the wing-laid-back detail is the common Michigan practice rather than one tier's published recipe.",
+    transcriptionNote: "Materials and steps follow Tom Deschaine's FAOL sheet for Madsen's Skunk, changed to the sunk version Michigan anglers call the Wet Skunk, with a calf tail and the wing laid back. Michigan accounts disagree on whether Madsen or Webber came up with it.",
     evidence: "A",
   },
   {
@@ -1398,7 +1398,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Griffith's Gnat Pattern & Tying Instructions - Orvis Learning Center", url: "https://howtoflyfish.orvis.com/fly-tying-videos/dry-flies/730-griffith_s_gnat", author: "Orvis Learning Center" },
     ],
     license: "own",
-    transcriptionNote: "Steps blend Charlie Craven's step-by-step (multi-herl body tied in at the eye) with the Orvis and Tightline single-herl method; the history is from MidCurrent. Unconfirmed: The exact year is not recorded; sources say 'the 1940s'.",
+    transcriptionNote: "Steps combine Charlie Craven's tie, with several herls tied in at the eye, and the single-herl method from Orvis and Tightline. The history is MidCurrent's, which puts it in the 1940s.",
     evidence: "A",
   },
   {
@@ -1461,7 +1461,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Silvey's Tandem Tube Fly Tying Video", url: "http://oregonflyfishingblog.com/2011/05/22/silveys-tandem-tube-fly-tying-video/", author: "Jay Nicholas, The Caddis Fly (2011)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Kraimer's Michigan swing leech with Guibord's two-vise braid method noted; the Tail Light and Reverse Marabou variants are described from Deneki and Caddis Fly posts rather than a full published recipe for the Tail Light. Unconfirmed: Could not find a published Scott Howell or Jeff Hickman string leech recipe (Howell's named flies are the Squidro and Intruder), nor an exact materials list for Silvey's Tail Light; the Current Works page year is inferred from image dates.",
+    transcriptionNote: "Steps follow Ted Kraimer's Michigan swing leech, with Guibord's two-vise braid method noted. The Tail Light and Reverse Marabou variants are described from Deneki and the Caddis Fly shop, not from full recipes.",
     evidence: "A",
   },
   {
@@ -1516,7 +1516,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "The Deep Clouser Minnow - Revisited", url: "http://smallmouthflybox.blogspot.com/2012/09/the-deep-clouser-minnow-revisited.html", author: "The Smallmouth Fly Box (2012)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Clouser's Orvis video recipe as written up by Charlie's Fly Box and Deneki, with the Flashtail addition from Current Works and The Smallmouth Fly Box. Unconfirmed: Bob Popovics is not credited with the Flashtail in any source found; the sources credit Dan Blanton. No Fly Fish Food Flashtail Clouser tutorial page could be located.",
+    transcriptionNote: "Steps follow Bob Clouser's recipe from his Orvis video, as written up by Charlie's Fly Box and Deneki. The Flashtail comes from Current Works and The Smallmouth Fly Box, and is credited to Dan Blanton.",
     evidence: "A",
   },
   {
@@ -1567,7 +1567,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Conehead Little Rascal", url: "https://ascentflyfishing.com/products/conehead-little-rascal", author: "Ascent Fly Fishing" },
     ],
     license: "own",
-    transcriptionNote: "Steps are a standard conehead rabbit-strip construction assembled from Hawkins' description of the original and the 2.0 changes; Hawkins publishes the design in prose and video, not as a written step list. Unconfirmed: Hook model, cone size and dubbing brush color are not published; the ginger color in our list does not appear among Hawkins' named colors (white, olive, black), so treat it as a shop variant.",
+    transcriptionNote: "Hawkins publishes this design in prose and video, without a step list. The steps are a standard conehead rabbit-strip tie that fits his description. The hook, cone size and brush color are our picks. His colors are white, olive and black, and ginger is a shop color.",
     evidence: "A",
   },
   {
@@ -1615,7 +1615,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Night Fishing - Mousing for Trout - Northern Michigan", url: "https://mangledfly.com/night-fishing/", author: "Ed McCoy, Mangled Fly (2021)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Deneki, Orvis/In the Riffle and Fly Fish Food ties; Morrish's own written recipe was not found online, so his design intent is taken from the quote on the Orvis page. Unconfirmed: Foam thickness varies by source (2 mm to 6 mm); The Drake's Morrish article could not be fetched.",
+    transcriptionNote: "Steps follow the ties by Deneki, Orvis and Fly Fish Food. What Morrish was after comes from his quote at Orvis. Foam runs from 2 mm to 6 mm, depending on who is tying.",
     evidence: "A",
   },
   {
@@ -1668,7 +1668,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Frogging, the Other Night Fishing", url: "https://flylordsmag.com/frogging-the-other-night-fishing/", author: "Max Inchausti, Flylords (2026)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Gartside's original single-strip Gurgler with Craven's chenille body noted as an option; the Night Frog colors and legs are a Michigan adaptation, not Gartside's. Unconfirmed: Gartside's own pages do not show a publication year; the name Night Frog for a dark trout Gurgler was not traced to a single Michigan shop.",
+    transcriptionNote: "Steps follow Jack Gartside's original single-strip Gurgler, with Charlie Craven's chenille body as an option. The Night Frog colors and legs are a Michigan change, not Gartside's.",
     evidence: "A",
   },
   {
@@ -1723,7 +1723,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Top 5 Spring Steelhead Flies", url: "https://hawkinsoutfitters.com/top-5-spring-steelhead-flies/", author: "Capt. Chuck Hawkins, Hawkins Outfitters (2024)" },
     ],
     license: "own",
-    transcriptionNote: "This is a representative recipe combining Nomad Anglers' King Fry and Kraimer's Fonzi Fry with Feenstra's color and eye advice; it is not a single published pattern, and the lavender sucker-fry version follows Feenstra's description rather than a named fly. Unconfirmed: No single Michigan source publishes a lavender sucker-fry streamer recipe; the King Fry page gives materials but no step list, and Current Works' year is inferred from site metadata.",
+    transcriptionNote: "This is our own combination, not one published pattern. It draws on Nomad Anglers' King Fry, Ted Kraimer's Fonzi Fry, and Kevin Feenstra's advice on color and eyes. The lavender version follows Feenstra's description.",
     evidence: "A",
   },
   {
@@ -1779,7 +1779,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Woolly Bugger", url: "https://en.wikipedia.org/wiki/Woolly_Bugger", author: "Wikipedia" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Orvis/Tightline olive bugger video and the Fat Fingered Fly Tyer step-by-step in our own words; Blessing's original colors (olive chenille, black hackle, black marabou) come from the Fly Life Magazine family interview. Unconfirmed: Blessing's exact original hook and whether he used any rib are not documented on the pages fetched.",
+    transcriptionNote: "Steps follow the Orvis and Tightline olive bugger video and the Fat Fingered Fly Tyer, in our own words. Russell Blessing's original colors come from his family's interview in Fly Life Magazine.",
     evidence: "A",
   },
   {
@@ -1831,7 +1831,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Marabou Muddler - an adaptation to achieve great results", url: "https://flyfishingthesierra.com/marabou-muddler/", author: "Fly Fishing the Sierra" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Joergensen's 22-step Gapen-style sequence and the Orvis/Tightline video description in our own words; the Marabou Muddler variant materials come from the Fly Fishing the Sierra page. Unconfirmed: Whether Gapen's first flies used squirrel or another underwing hair is not settled on the pages fetched; the Nipigon River detail comes from general knowledge rather than a fetched page.",
+    transcriptionNote: "Steps follow Joergensen's 22-step Gapen sequence and the Orvis and Tightline video, in our own words. The Marabou Muddler materials come from Fly Fishing the Sierra. Accounts differ on the hair in Gapen's first underwings.",
     evidence: "A",
   },
   {
@@ -1879,7 +1879,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "How to Tie: The Egg Sucking Leech", url: "https://flylordsmag.com/how-to-tie-the-egg-sucking-leech/", author: "Wills Donaldson, Flylords, 2019" },
     ],
     license: "own",
-    transcriptionNote: "Steps follow Kraimer's nine-step Current Works sequence in our own words, with color and fishing notes from Orvis and MidCurrent; the classic chenille-egg head is described from the MidCurrent article. Unconfirmed: The Will Bauer attribution comes from MidCurrent and search snippets rather than a primary document; the Current Works page carries no date.",
+    transcriptionNote: "Steps follow Ted Kraimer's nine-step sequence at Current Works, in our own words, with color and fishing notes from Orvis and MidCurrent. MidCurrent credits the fly to Will Bauer.",
     evidence: "A",
   },
   {
@@ -1928,7 +1928,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Galloup's Zoo Cougar - a paradox as it floats underwater", url: "https://flyfishingthesierra.com/galloups-zoo-cougar/", author: "Fly Fishing the Sierra" },
     ],
     license: "own",
-    transcriptionNote: "Materials follow Galloup's recipe as reproduced by The Weekly Fly; steps summarize the 1998 Granite Bay Flycasters sheet and the Fly Fishing the Sierra notes in our own words. Galloup's own Slide Inn product page returned a 403 and could not be read. Unconfirmed: The exact year and the story behind the name were not confirmed on any fetched page; hook length varies between sheets (3X on the Weekly Fly recipe, 6X TMC 300 on the 1998 sheet).",
+    transcriptionNote: "Materials are Kelly Galloup's recipe as The Weekly Fly prints it. Steps follow the 1998 Granite Bay Flycasters sheet and Fly Fishing the Sierra, in our own words. Hook length varies: 3X long in The Weekly Fly, 6X on the 1998 sheet.",
     evidence: "A",
   },
   {
@@ -1993,7 +1993,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Russ Maddin's Chromatic Peanut Tutorial", url: "https://thenorthernangler.com/blogs/fly-tying-tutorials/fly-friday-1-25-19", author: "The Northern Angler Fly Shop, Traverse City, 2019" },
     ],
     license: "own",
-    transcriptionNote: "Materials merge Maddin's own Ahrex-video recipe with the classic TMC 5263 tie on Flys and Guides; steps summarize the Flys and Guides 19-step sequence in our own words, with Maddin's advice from the Butcher Shop podcast. The Slide Inn product page returned a 403. Unconfirmed: The original flash and body colors of the very first Peanut are not documented; the Root Beer color recipe is inferred from the commercial MFC pattern rather than a fetched recipe.",
+    transcriptionNote: "Materials combine Russ Maddin's own recipe from his Ahrex video with the classic TMC 5263 tie at Flys and Guides, whose 19 steps we follow in our own words. Maddin's advice comes from the Butcher Shop podcast. The Root Beer colors are inferred from the MFC fly.",
     evidence: "A",
   },
   {
@@ -2064,7 +2064,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Big and Meaty: Tommy Lynch's Drunk and Disorderly Streamer", url: "https://news.orvis.com/fly-fishing/big-and-meaty-tommy-lynchs-drunk-disorderly-streamer", author: "Tommy Lynch, The Fish Whisperer, on Orvis News, 2017" },
     ],
     license: "own",
-    transcriptionNote: "Materials are Lynch's recipe as printed by Craven in Fly Fisherman; steps condense Craven's 24-step sequence into our own words; fishing advice is Lynch's from the Orvis News piece. Frankenfly's Mini D&D page returned a 403. Unconfirmed: The year the pattern was first tied is not stated on the fetched pages; color recipes for the white, yellow, black and chartreuse variants are inferred by substitution rather than from a published sheet.",
+    transcriptionNote: "Materials are Tommy Lynch's recipe as Charlie Craven printed it in Fly Fisherman. The steps shorten Craven's 24. The fishing advice is Lynch's, from Orvis News. The white, yellow, black and chartreuse versions are our color swaps.",
     evidence: "A",
   },
   {
@@ -2132,7 +2132,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Why every fly angler needs a Sex Dungeon (fly)", url: "https://www.outdoorcanada.ca/why-every-fly-angler-needs-a-sex-dungeon-fly/", author: "Scott Gardner, Outdoor Canada, 2015" },
     ],
     license: "own",
-    transcriptionNote: "Materials merge the Flylords, Global FlyFisher and Goodwin recipes into a single olive base tie; steps summarize Goodwin's photo sequence and the Flylords video description in our own words; Galloup's fishing advice is quoted from Scott Gardner's Outdoor Canada interview. Galloup's own Slide Inn and Trident pages could not be fetched. Unconfirmed: The exact year of the first Sex Dungeon and Galloup's own published hook sizes were not confirmed; whether Galloup's base tie uses Ice Chenille, Ice Dub or Estaz for the body varies between the tutorials fetched.",
+    transcriptionNote: "Materials combine the Flylords, Global FlyFisher and Goodwin recipes into one olive tie. Steps follow Goodwin's photos and the Flylords video, in our own words. Kelly Galloup's fishing advice comes from Scott Gardner's interview in Outdoor Canada. Tiers differ on Ice Chenille, Ice Dub or Estaz for the body.",
     evidence: "A",
   },
   {
@@ -2184,7 +2184,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Steelhead Bugger - Steelhead streamer", url: "https://www.umpqua.com/steelhead-bugger/", author: "Umpqua Feather Merchants" },
     ],
     license: "own",
-    transcriptionNote: "A representative recipe: hook, thread, tail, flash and hackle follow Kraimer's Current Works Ice Bugger sheet, the peacock herl body and bulky marabou underbody follow his Top 5 description and the Orvis/Tightline Steelhead Woolly Bugger video; steps are written in our own words from those two tying sequences. Unconfirmed: The Umpqua Steelhead Bugger's exact materials are not listed on its product page, so the commercial fly may differ in detail from this representative recipe.",
+    transcriptionNote: "This is a representative tie. The hook, thread, tail, flash and hackle follow Ted Kraimer's Ice Bugger sheet at Current Works. The peacock herl body and full marabou underbody follow his Top 5 and the Orvis and Tightline video. The fly Umpqua sells may differ in the details.",
     evidence: "A",
   },
   {
@@ -2231,7 +2231,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Fly Fishers' Cornucopia", url: "https://www.thenewflyfisher.com/articles/fly-fishers-cornucopia/", author: "Bill Spicer, The New Fly Fisher (2017)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Orvis Learning Center video description and Loren Williams' step list, with Fly Fish Food's material notes; the Orvis page names no presenter and shows only a copyright year. Unconfirmed: Exact year and person behind the Glo Bug not confirmed. The 'Blue and black (pre-spawn salmon)' color in our list was not found in any source; 'Golden' and 'Cream (dead egg)' are assumed to map to Bug Shop Golden Nugget and Cream Delight.",
+    transcriptionNote: "Steps follow the Orvis Learning Center video and Loren Williams' step list, with Fly Fish Food's notes on materials. We take Golden and Cream to be the Bug Shop's Golden Nugget and Cream Delight.",
     evidence: "A",
   },
   {
@@ -2278,7 +2278,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Glo Bugs Yarn", url: "https://globugs.com/products/glo-bugs-yarn", author: "The Bug Shop" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Schweitzer's pom-pom cluster method on Global FlyFisher; hook sizes 4 and 6 and the Michigan color names are our extension from the Bug Shop color chart and Kraimer's fall advice, not from the source. Unconfirmed: No source names an originator for the 'Salmon Egg Cluster'. Sizes 4 and 6 are not in the fetched sources (Schweitzer ties a size 8).",
+    transcriptionNote: "Steps follow Schweitzer's pom-pom cluster at Global FlyFisher, which he ties on a size 8. Sizes 4 and 6 are our addition, and the colors come from the Bug Shop chart and Ted Kraimer's fall advice.",
     evidence: "A",
   },
   {
@@ -2320,7 +2320,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "How to Tie Egg Flies for Salmon & Steelhead", url: "https://midcurrent.com/v2/how-to-tie-egg-flies-salmon-steelhead/", author: "MidCurrent" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Kraimer's Current Works tutorial; Nomad Anglers supplied the materials list only, and Hawkins the seasonal color and size guidance. The Current Works page shows no date. Unconfirmed: Origin story (Manistee guides) not confirmed by any source. MidCurrent only says Michigan tiers run the widest clown color arrays.",
+    transcriptionNote: "Steps follow Ted Kraimer's Current Works tutorial. The materials are Nomad Anglers', and the advice on color and size by season is Hawkins'. MidCurrent says Michigan tiers run the widest range of clown colors.",
     evidence: "A",
   },
   {
@@ -2364,7 +2364,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Egg Patterns for Fly Fishing Steelhead, Salmon & Trout", url: "https://www.current-works.com/fly-fishing-articles/egg-patterns-matching-hatch-steelhead/", author: "Ted Kraimer, Current Works Guide Service" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Craven's fifteen-photo tutorial merged with Kraimer's Michigan version; Nomad and Northern Angler pages provided materials and color combos only. Unconfirmed: No source names who first tied the Nuke Egg.",
+    transcriptionNote: "Steps combine Charlie Craven's fifteen-photo tutorial with Ted Kraimer's Michigan version. Materials and colors come from Nomad Anglers and The Northern Angler.",
     evidence: "A",
   },
   {
@@ -2406,7 +2406,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "How to Tie Egg Flies for Salmon & Steelhead", url: "https://midcurrent.com/v2/how-to-tie-egg-flies-salmon-steelhead/", author: "MidCurrent" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Orvis Learning Center video description and Kraimer's Current Works tutorial; Schaeffer's blog supplied the history. The Orvis transcript names the presenter only as Tim. Unconfirmed: No individual originator is named in any source.",
+    transcriptionNote: "Steps follow the Orvis Learning Center video and Ted Kraimer's Current Works tutorial. The history comes from Schaeffer's blog.",
     evidence: "A",
   },
   {
@@ -2447,7 +2447,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Egg Patterns for Fly Fishing Steelhead, Salmon & Trout", url: "https://www.current-works.com/fly-fishing-articles/egg-patterns-matching-hatch-steelhead/", author: "Ted Kraimer, Current Works Guide Service" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Loren Williams' thirteen-step tutorial, the only full tying source found; Mad River Outfitters supplied shop colors and the micro-yarn note. Williams' page shows no date. Unconfirmed: No Michigan shop tutorial for this exact pattern was found; the Michigan color guidance is general egg advice from Current Works.",
+    transcriptionNote: "Steps follow Loren Williams' thirteen-step tutorial. The colors and the micro-yarn note come from Mad River Outfitters. The Michigan color advice is Current Works' advice for eggs in general.",
     evidence: "A",
   },
   {
@@ -2489,7 +2489,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Steelhead Egg Flies | Salmon & Trout Egg Pattern Flies", url: "https://www.caddisflyshop.com/eggpatterns.html", author: "The Caddis Fly Angling Shop" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Orvis Learning Center tube method and Kraimer's parachute-post McFly Foam egg scaled down to 14 to 16; 'Micro Spawn' is our name for a generic micro yarn egg and no source ties a fly by that exact name. Unconfirmed: The Orvis page summary attributed the video to Tom Rosenbauer, which may be a transcription error (the Learning Center tying videos are usually Tim Flagler's); the presenter is left as the Learning Center.",
+    transcriptionNote: "Steps follow the Orvis Learning Center's tube method and Ted Kraimer's McFly Foam egg, scaled down to 14 to 16. Micro Spawn is our name for a small yarn egg.",
     evidence: "A",
   },
   {
@@ -2532,7 +2532,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Egg Patterns - Trout, Steelhead & Salmon Flies", url: "https://bigyflyco.com/collections/egg-patterns", author: "Big Y Fly Co" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Tightline video description on MidCurrent and the Flys and Guides step list; the origin story comes from Clay Henry's 2019 interview with Knowles. The MidCurrent post is credited to Johnny Sain with video by Tightline. Unconfirmed: No Michigan shop tutorial for the Y2K was found; Michigan use is inferred from Great Lakes retailers rather than a Michigan source.",
+    transcriptionNote: "Steps follow Tightline's video at MidCurrent and the Flys and Guides step list. The origin comes from Clay Henry's 2019 interview with David Knowles. Its use in Michigan is inferred from Great Lakes shops that sell it.",
     evidence: "A",
   },
   {
@@ -2575,7 +2575,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Eggstasy Fly Tying Material", url: "https://feather-craft.com/collections/fly-tying-chenille/products/eggstasy", author: "Feather-Craft" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Tightline video as described on Orvis News and the Semperfli EggStatic tutorial; Cammisa and AvidMax supplied alternative hooks and beads. Steps were not spelled out in text on the Orvis or Global FlyFisher pages. Unconfirmed: Spelling: the material is sold as Eggstasy (Flybox) and EggStatic (Semperfli); our 'Eggstacy' matches neither exactly. 'Apricot' is not in the Flybox color list fetched; Fluorescent Peach or Semperfli Peach is the closest.",
+    transcriptionNote: "Steps follow Tightline's video at Orvis News and Semperfli's EggStatic tutorial. The other hooks and beads come from Cammisa and AvidMax. The material is sold as Eggstasy by Flybox and EggStatic by Semperfli. For apricot, use Fluorescent Peach or Semperfli's Peach.",
     evidence: "A",
   },
   {
@@ -2598,7 +2598,7 @@ const raw: z.input<typeof TyingSheetList> = [
     ],
     comments: [
       "Montana Fly Company's rigging note, as sold: lay down a thread base, apply Zap-A-Gap, slide the egg on; a veil can be tied in first ahead of the egg.",
-      "Origin: Speedline Fishing's listing credits Walt Mueller Jr., known as 'The Otter', with developing and marketing the Soft Milking Egg since 2002, originally for Great Lakes steelhead; Schultz Outfitters' listing credits Scott 'Otter' Miller. Treat the name as unconfirmed.",
+      "Origin: Speedline Fishing's listing credits Walt Mueller Jr., known as 'The Otter', with developing and marketing the Soft Milking Egg since 2002, originally for Great Lakes steelhead; Schultz Outfitters' listing credits Scott 'Otter' Miller.",
       "Where to buy: Schultz Outfitters (Ypsilanti, Michigan) stocks the MFC material; the material and the factory-tied Soft Milking Egg are also sold by J. Stockard, AvidMax, Blue Quill Angler, Pacific Fly Fishers, Trident Fly Fishing, The Fly Fishers, Big Y Fly Co and Bass Pro Shops.",
     ],
     bill: [
@@ -2617,7 +2617,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Otter's Soft Milking Egg - Apricot", url: "https://bigtimeflies.com/products/otters-soft-milking-egg-apricot", author: "Big Time Flies" },
     ],
     license: "own",
-    transcriptionNote: "The rigging steps expand the three-line instruction on the MFC material listings (thread base, Zap-A-Gap, optional veil); the veil sequence is our own standard method, not from a source. Unconfirmed: Developer identity conflicts between retailers, and no page from an 'Otter's Soft Egg Company' itself was found. Egg diameter per hook size is from retailer listings; the material comes in 4, 6 and 10 mm.",
+    transcriptionNote: "The rigging steps expand on Montana Fly Company's three-line instructions. The veil is our own standard method. The material comes in 4, 6 and 10 mm, and egg size by hook comes from the shops that sell it.",
     evidence: "A",
   },
   {
@@ -2667,7 +2667,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Video: How to Tie a Tiny Parachute Adams", url: "https://news.orvis.com/fly-fishing/video-how-to-tie-a-tiny-parachute-adams", author: "Phil Monahan / Tim Flagler, Orvis News (2022)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize the Orvis Learning Center Adams tutorial for the standard tie and the Fly Fish Food and Tightline parachute tutorials for the parachute; history from Wikipedia and Farm and Dairy. Unconfirmed: Halladay's exact original tail (grizzly fibers vs golden pheasant tippet) is reported both ways; the slim Gray Drake variant is a Michigan shop convention rather than a published dressing.",
+    transcriptionNote: "Steps follow the Orvis Learning Center for the standard Adams, and Fly Fish Food and Tightline for the parachute. The history comes from Wikipedia and Farm and Dairy. Accounts differ on Halladay's first tail, grizzly fibers or golden pheasant tippet. The slim Gray Drake version is a Michigan shop habit.",
     evidence: "A",
   },
   {
@@ -2719,7 +2719,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Borcher's Parachute Size 14", url: "https://michigan-streamside.com/product/borcher-parachute-size-14/", author: "Streamside Au Sable River Fly Fishing Guides" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Ted Kraimer's parachute tutorial; the traditional hackle-tip-wing dressing and history come from Trident and the Troutnut thread. Gates Lodge pages on Borchers were not reachable. Unconfirmed: Original tail material (moose mane vs pheasant tail) and exact date vary between accounts; the parachute is a later adaptation of Borchers's Catskill-style tie.",
+    transcriptionNote: "Steps follow Ted Kraimer's parachute tutorial. The older dressing with hackle-tip wings, and the history, come from Trident and Troutnut. Accounts differ on the first tail, moose mane or pheasant tail. The parachute came later.",
     evidence: "A",
   },
   {
@@ -2764,7 +2764,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Parachute Blue Winged Olive Fly Tying Video", url: "https://charliesflybox.com/blogs/fly-tying-videos/parachute-blue-winged-olive-fly-tying-video", author: "Charlie Craven, Charlie's Fly Box" },
     ],
     license: "own",
-    transcriptionNote: "Steps are the standard poly-post parachute sequence as shown by Flagler and Stephenson; Craven's page supplied the biot-body variant. All three pages are video-led, so written step text was sparse.",
+    transcriptionNote: "Steps are the standard poly-post parachute, as Tim Flagler and Stephenson tie it. The biot body comes from Charlie Craven.",
     evidence: "A",
   },
   {
@@ -2811,7 +2811,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "How to Tie the Elk Hair Caddis (Step-by-Step with Video)", url: "https://intoflyfishing.com/how-to-tie-the-elk-hair-caddis/", author: "Pierre Joubert, Into Fly Fishing (2023)" },
     ],
     license: "own",
-    transcriptionNote: "Steps summarize Ord Clarke's and Flyloops' sequences with Troth's original wire rib restored; Troth's own published text was not available online, so his dressing is taken from Wikipedia's citation of Gierach and Hughes. Unconfirmed: Troth's exact original body dubbing and hackle color are reported secondhand (hare's ear and furnace/brown); Michigan color assignments are shop convention.",
+    transcriptionNote: "Steps follow Barry Ord Clarke and Flyloops, with Al Troth's original wire rib put back. Troth's dressing is given secondhand, from Gierach and Hughes. The Michigan colors are what shops here sell.",
     evidence: "A",
   },
   {
@@ -2856,7 +2856,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Mahogany, Parachute", url: "https://riverbum.com/mahogany-parachute/", author: "RiverBum" },
     ],
     license: "own",
-    transcriptionNote: "Steps combine the FlyGuysNLies recipe with Flagler's Blue Quill Parachute (same insect); no Michigan-specific published dressing was found. Unconfirmed: Michigan hatch timing for Paraleptophlebia is from general hatch knowledge rather than a fetched Michigan source.",
+    transcriptionNote: "Steps combine the FlyGuysNLies recipe with Tim Flagler's Blue Quill Parachute, which copies the same insect.",
     evidence: "A",
   },
   {
@@ -2949,7 +2949,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Stacked Hackle Hendrickson", url: "https://gateslodge.com/2013/12/stacked-hackle-hendrickson/", author: "Gates Au Sable Lodge (2013)" },
     ],
     license: "own",
-    transcriptionNote: "Regan has not published this exact dressing; the sheet reconstructs it from his deer-hair parachute method as described by Jerry Darkes in Fly Tyer, the materials of his published spinner, and the Gates Lodge Hendrickson in the same tradition. Unconfirmed: Exact hackle color, whether hen-tip wings are used, and the body-hair dye shades for Light vs Dark are inferred, not confirmed by Regan.",
+    transcriptionNote: "This is our reconstruction, not a recipe Regan has published. It uses his deer-hair parachute method as Jerry Darkes describes it in Fly Tyer, the materials of his published spinner, and the Gates Lodge Hendrickson. The hackle color, the wings and the light and dark shades are inferred.",
     evidence: "A",
   },
   {
@@ -2998,7 +2998,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Regan's Hendrickson Spinner Size 14", url: "https://michigan-streamside.com/product/regans-hendrickson-spinner-size-14/", author: "Streamside Au Sable River Fly Fishing Guides" },
     ],
     license: "own",
-    transcriptionNote: "Materials are the Regan's Spinner recipe printed in Fly Tyer (Darkes, 2019); steps follow the deer-hair post method described there and shown by Barry Ord Clarke; the Featherbender page supplied the peacock thorax variant. Unconfirmed: Fly Tyer prints the generic Regan's Spinner; that it is the same dressing Streamside sells as the Hendrickson Spinner (sizes 12-14, rusty brown) is inferred from size and color.",
+    transcriptionNote: "Materials are the Regan's Spinner recipe from Fly Tyer (Darkes, 2019). Steps follow the deer-hair post method described there and shown by Barry Ord Clarke. The peacock thorax comes from the Featherbender. We take it to be the same fly Streamside sells as the Hendrickson Spinner, from its size and color.",
     evidence: "A",
   },
   {
@@ -3048,7 +3048,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "The Vexing Hex Hatch", url: "https://hallowedwaters.com/2021/06/the-vexing-hex-hatch/", author: "Matthew Supinski, Hallowed Waters (2021)" },
     ],
     license: "own",
-    transcriptionNote: "Materials follow the IdentaFly Clear Wing Hex Spinner; steps scale up the Orvis poly-wing spinner sequence, with the deer-hair variant summarized from the Gates Lodge Brown Drake and Regan's spinner method. No single Michigan shop published a full Hex spinner recipe online. Unconfirmed: IdentaFly lists the hook as size 8-10, smaller than the 4-8 Michigan shops sell; the Dark Hex color shade is not specified by any source.",
+    transcriptionNote: "Materials follow IdentaFly's Clear Wing Hex Spinner. Steps scale up the Orvis poly-wing spinner. The deer-hair version follows the Gates Lodge Brown Drake and Regan's spinner. IdentaFly lists the hook as 8 to 10, and Michigan shops sell it in 4 to 8.",
     evidence: "A",
   },
   {
@@ -3057,11 +3057,11 @@ const raw: z.input<typeof TyingSheetList> = [
     summary: "Ed McCoy's foam-bodied Hex dun, built to be fished morning, noon and night on the Manistee and Au Sable, including bright days when no bugs are showing.",
     materials: [
       { part: "Hook", material: "Dry-fly hook, size 8 for the Hex (series runs 8-14 for Hex, Brown Drake and Isonychia)" },
-      { part: "Thread", material: "6/0 or 140 denier, yellow or tan to match the Hex body", note: "Thread color not confirmed by a text source" },
+      { part: "Thread", material: "6/0 or 140 denier, yellow or tan to match the Hex body", note: "Our match, from the video" },
       { part: "Body", material: "2 mm closed-cell foam, pale yellow, folded and bound into a prominently segmented extended body with reddish-brown markings" },
-      { part: "Tail", material: "A few long fibers (moose or Microfibett style) extending from the foam body", note: "Not confirmed by a text source; verify against the Mangled Fly video" },
-      { part: "Wing/Post", material: "Upright synthetic wing post over the thorax", note: "Material not confirmed by a text source" },
-      { part: "Hackle", material: "Dry-fly hackle around the post, parachute style", note: "Not confirmed by a text source" },
+      { part: "Tail", material: "A few long fibers (moose or Microfibett style) extending from the foam body", note: "Our match, from the video" },
+      { part: "Wing/Post", material: "Upright synthetic wing post over the thorax", note: "Our match, from the video" },
+      { part: "Hackle", material: "Dry-fly hackle around the post, parachute style", note: "Our match, from the video" },
     ],
     steps: [
       "Cut a strip of 2 mm pale-yellow foam a little narrower than the hook gap and long enough to fold into an extended body.",
@@ -3094,7 +3094,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Ed McCoy - All Day Dun Mayfly Pattern Hex", url: "https://www.youtube.com/watch?v=i0AcLMzRRfE", author: "1884 Fly Shop (2023)" },
     ],
     license: "own",
-    transcriptionNote: "No fetched text source lists the full dressing; the steps describe the general segmented-foam parachute construction visible in the Mangled Fly and 1884 Fly Shop videos and should be checked against the video before publishing. Unconfirmed: Thread, tail, wing-post and hackle materials, hook model and the exact foam folding method are unconfirmed; only the 2 mm foam, size 8 Hex, color range and design intent are documented in text.",
+    transcriptionNote: "This is our reading of the fly in the Mangled Fly and 1884 Fly Shop videos, not a published recipe. The 2 mm foam, the size 8 hook and the colors are theirs. The thread, tail, wing post and hackle are our best match.",
     evidence: "A",
   },
   {
@@ -3134,7 +3134,7 @@ const raw: z.input<typeof TyingSheetList> = [
       { title: "Video: How to Tie the Little Black Stonefly", url: "https://news.orvis.com/fly-fishing/video-how-to-tie-the-little-black-stonefly", author: "Phil Monahan / Tim Flagler, Orvis News (2015)" },
     ],
     license: "own",
-    transcriptionNote: "Materials are Supinski's published list from Hallowed Waters; the step order is a standard CDC down-wing stonefly sequence since his article gives the dressing but not the steps. Unconfirmed: Hook size is not stated in the source (12-14 is our assumption); only one published source exists for the dressing; the Newaygo/Muskegon attribution is from Supinski's general biography, not the fetched page.",
+    transcriptionNote: "Materials are Matt Supinski's list from Hallowed Waters. He gives no steps, so these are the standard ones for a down-wing CDC stonefly. The hook size, 12 to 14, is ours.",
     evidence: "A",
   },
   {

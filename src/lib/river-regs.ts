@@ -34,6 +34,8 @@ export interface RegReach {
   sizes: string;
   limit: string;
   tackle: string;
+  /** What to say today where no calendar settles it: a weir that comes and goes, or a season for trout alone. */
+  todayNote?: string;
   /** Plate path, in the units of river-maps.json. */
   d: string;
   /** A point on the stretch, about halfway along. */
@@ -55,6 +57,8 @@ export interface ReachToday {
   status: ReachStatus;
   /** Fish that must go back today. */
   release: string[];
+  /** The stretch's own words, where it is neither simply open nor shut. */
+  note?: string;
   /** The next day the status changes, when the printed rules reach that far. */
   change?: { on: Date; to: ReachStatus };
 }
@@ -98,7 +102,7 @@ export function inWindow({ from, to }: RegWindow, day: Date): boolean {
   return a <= b ? t >= a && t <= b : t >= a || t <= b;
 }
 
-type Rules = Pick<RegReach, "fishing" | "keep" | "closures">;
+type Rules = Pick<RegReach, "fishing" | "keep" | "closures" | "todayNote"> & { type?: string };
 
 function statusOn(reach: Rules, day: Date): { status: ReachStatus; release: string[] } {
   const on = (windows: RegWindow[]) => windows.some((w) => inWindow(w, day));
@@ -115,7 +119,9 @@ export function reachToday(reach: Rules, day: Date, valid: { validFrom: string; 
   const first = Date.parse(`${valid.validFrom}T00:00:00Z`);
   const last = Date.parse(`${valid.validThrough}T00:00:00Z`);
   if (day.getTime() < first || day.getTime() > last) return { status: "check", release: [] };
-  const now = statusOn(reach, day);
+  const now: ReachToday = statusOn(reach, day);
+  const note = reach.todayNote ?? (reach.type === "Lake" ? "Lake rules apply here." : undefined);
+  if (now.status === "check" && note) now.note = note;
   for (let t = day.getTime() + DAY_MS; t <= last; t += DAY_MS) {
     const { status } = statusOn(reach, new Date(t));
     if (status !== now.status) return { ...now, change: { on: new Date(t), to: status } };
@@ -132,7 +138,8 @@ const CHANGE_WORDS: Record<ReachStatus, string> = {
 };
 
 /** Today's rule for a stretch in a sentence or two. */
-export function describeToday({ status, release, change }: ReachToday): string {
+export function describeToday({ status, release, note, change }: ReachToday): string {
+  if (note) return note;
   const list = release.join(" and ");
   const now = {
     open: "Open.",
@@ -145,13 +152,6 @@ export function describeToday({ status, release, change }: ReachToday): string {
   const words = change.to === "release" && status === "open" ? "Some fish must go back from" : CHANGE_WORDS[change.to];
   return `${now} ${words} ${DAY.format(change.on)}.`;
 }
-
-export const STATUS_WORDS: Record<ReachStatus, string> = {
-  open: "Open",
-  release: "Open, some fish must go back",
-  closed: "Closed to fishing",
-  check: "Check the DNR guide",
-};
 
 export function getRiverRegs(riverId: string): RiverRegs | undefined {
   return RIVER_REGS.rivers[RIVER_REGS.sameLine[riverId] ?? riverId];

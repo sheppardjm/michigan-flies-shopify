@@ -103,7 +103,7 @@ const CLOSURES: Record<string, RegWindow[]> = {
   // The digest: November 16 to July 31 within 100 feet, August 1 to November 15 within 300 feet. Together, all year.
   "Closed to fishing August 1 - July 31: Within 100 feet upstream and downstream of lamprey barrier and fish passage facility.": ALL,
   "Research Area - Closed to All Fishing": ALL,
-  // Two closures hang on whether a weir is in place, which no calendar says. They stay unlisted, so the page says to check:
+  // Two closures hang on whether a weir is in place, which no calendar says. They stay unlisted, and those stretches carry WEIR_NOTE instead:
   // the Boardman at Front Street, and the Platte within 300 feet of its weirs.
   "Closed to fishing year round within 300 feet of DNR weir.": ALL,
   "Closed to fishing year round: Foote Dam to the downstream edge of the dam apron.": ALL,
@@ -121,6 +121,9 @@ const flies = (type: 1 | 2, from: string, open: string, sizes: string): Partial<
 });
 const TYPE_1_SIZES = "Minimum size: brook trout 7 in, brown trout 8 in, other trout and salmon 10 in";
 const BOUNDARY = "Michigan-Wisconsin boundary water.";
+const WEIR_NOTE = "Closed whenever the weir is in place. When it is out, the season below applies.";
+/** The St. Marys, which the layer leaves out. From the 2026 digest, page 18. */
+const GREAT_LAKES = {"type": "Great Lakes rules", "fishing": [{"from": "01-01", "to": "12-31"}], "keep": [{"fish": "trout and salmon", "windows": [{"from": "01-01", "to": "12-31"}]}], "closures": [], "season": "Open to fishing all year. Trout and salmon may be kept all year. The St. Marys joins two Great Lakes, so it carries Great Lakes rules and not inland trout stream rules.", "sizes": "Minimum size: trout and salmon 10 in. Lake trout and splake have their own", "limit": "5 trout and salmon, with no more than 3 of any one kind, except that all 5 may be coho, Chinook or pink salmon. 5 more pink salmon from the last Saturday in April to September 30. Lake trout and splake have a limit of their own.", "tackle": ""} satisfies Partial<RegReach>;
 
 /** Rules the layer's columns do not carry whole, or carry wrong. From the 2026 digest, pages 24, 25, 45 and 46. */
 const SPECIAL: Record<string, Partial<RegReach>> = {
@@ -154,7 +157,8 @@ const SPECIAL: Record<string, Partial<RegReach>> = {
     keep: null,
     closures: null,
     closureText: undefined,
-    season: `${BOUNDARY} Trout and salmon may be kept from the last Saturday in April to September 30. Other fish have seasons of their own, on pages 24 and 25 of the digest.`,
+    season: `${BOUNDARY} Trout and salmon may be kept from the last Saturday in April to September 30. Other fish have seasons of their own.`,
+    todayNote: "Trout and salmon season runs from the last Saturday in April to September 30. Other fish have seasons of their own.",
     sizes: "Minimum size: trout and salmon 7 in",
     limit: "5 fish.",
   },
@@ -539,9 +543,9 @@ function build(id: string, steps: Step[], main: string, log: (s: string) => void
     const one = { ...longest, name: `Lakes and ponds on the line: ${names.slice(0, -1).join(", ")} and ${names.at(-1)}`, miles: Number(lakes.reduce((t, l) => t + l.miles, 0).toFixed(1)), d: lakes.map((l) => l.d).join("") };
     reaches.splice(0, reaches.length, ...reaches.filter((r) => r.type !== "Lake"), one);
   }
-  // Water the layer leaves out is one stretch that says to check, not a blank.
-  if (!reaches.length) return { bareMiles: 0, reaches: [{ type: "Own rules", name: "The whole river on this map", miles: Number((steps.reduce((t, s) => t + s.km, 0) / MILE).toFixed(1)), d: draw(steps, steps.map((_, i) => i)), mid: steps[Math.floor(steps.length / 2)].a, fishing: null, keep: null, closures: null, season: given.bareNote ?? "", sizes: "", limit: "", tackle: "" }] };
-  return { bareMiles, ...(given.bareNote ? { bareNote: given.bareNote } : {}), reaches: reaches.map(({ top: _top, ...r }) => r) };
+  // Water the layer leaves out is one stretch under Great Lakes rules. Only the St. Marys is.
+  if (!reaches.length) return { bareMiles: 0, reaches: [{ ...GREAT_LAKES, name: "The whole river on this map", miles: Number((steps.reduce((t, s) => t + s.km, 0) / MILE).toFixed(1)), d: draw(steps, steps.map((_, i) => i)), mid: steps[Math.floor(steps.length / 2)].a, }] };
+  return { bareMiles, ...(given.bareNote ? { bareNote: given.bareNote } : {}), reaches: reaches.map(({ top: _top, ...r }) => (r.type !== "Lake" && !r.closures && !r.todayNote ? { ...r, todayNote: WEIR_NOTE } : r)) };
 }
 
 /**

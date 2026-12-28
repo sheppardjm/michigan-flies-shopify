@@ -343,7 +343,7 @@ export const NAMES: Record<string, RiverNames> = {
   },
   "menominee-river": { names: { "Non Designated - MWBS": "Above the first dam", "Non Designated - MWBS, all year": "The first dam to Lake Michigan" } },
   // Great Lake connecting water, which the stream layer refers to the guide. Two side channels carry a stray inland rule.
-  "st-marys-rapids": { as: { Unclassified: "", "Frechette Creek: Unclassified": "" }, bareNote: "The St. Marys joins two Great Lakes. It is not an inland trout stream, and the guide covers it separately." },
+  "st-marys-rapids": { as: { Unclassified: "", "Frechette Creek: Unclassified": "" } },
   "blind-sucker": {
     noLine: [
       { name: "Upstream of the Blind Sucker Flooding Dam", type: "Unclassified" },
