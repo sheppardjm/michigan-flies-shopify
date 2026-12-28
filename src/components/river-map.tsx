@@ -517,7 +517,7 @@ export function RiverProfilePlate({ riverId, name, region, dotLabel, regs, day, 
   const view = plateWindow(river.box, WIDE_FRAME);
   const reaches = (regs?.reaches ?? []).map((reach, i): MapReach & { d: string } => {
     const today = reachToday(reach, day);
-    return { lineId: `${lineId}-${i}`, n: i + 1, type: reach.type, name: reach.name, status: today.status, today: describeToday(today), details: reachDetails(reach), mid: reach.mid, short: reach.miles < 0.75, d: reach.d };
+    return { lineId: `${lineId}-${i}`, n: i + 1, type: reach.type, name: reach.name, status: today.status, today: describeToday(today), details: reachDetails(reach), mid: reach.mid, short: reach.miles < 0.75 && !reach.only, d: reach.d };
   });
   const mapReaches = reaches.map(({ d: _d, ...r }) => r);
 

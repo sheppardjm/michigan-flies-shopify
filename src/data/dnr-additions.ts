@@ -96,6 +96,9 @@ interface DnrAddition {
   notes?: z.input<typeof RiverNote>[];
 }
 
+const FISH_ATLAS = { title: "Michigan DNR Fish Atlas (dated survey records)", url: "https://services3.arcgis.com/Jdnp1TjADvSDxMAX/arcgis/rest/services/DNRFisheriesDataOPENDATA/FeatureServer/0" };
+const STOCKING_FILE = { title: "Michigan DNR Fish Stocking Database (plants 1979 to present)", url: "https://www.michigandnr.com/fishstock/", year: 2026 };
+
 export const DNR_ADDITIONS: Record<string, DnrAddition> = {
   "au-train-river": {
     character:
@@ -426,15 +429,15 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
         title: "Hart Dam",
         paragraphs: [
           "The dam makes electricity for the city of Hart and holds back Hart Lake, about 240 acres. A 2023 survey by the Friends of the Pentwater River Watershed says it stops all fish migration to the other 90% of the South Branch watershed. That means Russell, Chippewa, Huftile and Donaldson creeks too.",
-          "Fish can pile up below a dam. We don't know how many stop below this one, or how well they bite. We have no report from the water right under it.",
-          "We found no public fishing access listed at the dam. The city's 2025-2029 recreation plan has new access and parking for fishermen at Hydroelectric Park as a thing it wants to build. Check with the city and read the signs before you walk in. Stay away from the spillway and the powerhouse. The dam controls the flow.",
+          "Fish can pile up below a dam. We don't know how many stop below this one, or how well they bite.",
+          "There is no public fishing access listed at the dam. The city's 2025-2029 recreation plan has new access and parking for fishermen at Hydroelectric Park as a thing it wants to build. Read the signs before you walk in. Stay away from the spillway and the powerhouse. The dam controls the flow.",
         ],
         sources: [PENTWATER.crossings, PENTWATER.restoration, PENTWATER.hartPlan],
       },
       {
         title: "Down to the marsh",
         paragraphs: [
-          "Lambricks Creek comes in just west of US-31. The 2023 survey called it excellent, except that the crossing at Harrison Road cuts off the upper 40%. Farther down is Big Sandy Bend, a bare bank 30 feet high that drops about 34 tons of sand a year into the river. A 2023 report drew up plans to hold it in place. We don't know if the work was done. The bend and the marsh below it are in the Pentwater State Game Area.",
+          "Lambricks Creek comes in just west of US-31. The 2023 survey called it excellent, except that the crossing at Harrison Road cuts off the upper 40%. Farther down is Big Sandy Bend, a bare bank 30 feet high that drops about 34 tons of sand a year into the river. A 2023 report drew up plans to hold it in place. The bend and the marsh below it are in the Pentwater State Game Area.",
           "At Longbridge Road, where the river meets Pentwater Lake, the survey found it 130 feet wide, 8 feet deep and 51°F over sand. That was one reading in spring 2023.",
         ],
         sources: [PENTWATER.crossings, PENTWATER.restoration],
@@ -612,5 +615,17 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "wild", confidence: "C", notes: "The federal Wild and Scenic Rivers page gives the Whitefish a significant run of wild Chinook, and Dan Coppersmith says salmon run up both branches. Run months are copied from the Escanaba River." },
     ],
     sources: [D.trails, WHITEFISH_WSR, COPPERSMITH_RIVERS.whitefish],
+  },
+  "pine-river-isabella": {
+    notes: [{
+      title: "Pony Creek",
+      paragraphs: [
+        "Pony Creek comes in from the north, less than a mile from the Blanchard Road plant site and upstream of it. The lowest three miles or so are designated trout water, Type 1, under the same rules as the Pine here. Above that the DNR does not designate it as trout water.",
+        "The proof is thin and old. The only trout we found on record in the creek are brook trout collected in 1927. In 1992 brook and brown trout turned up in the Pine about a third of a mile below its mouth. The state's stocking file, which starts in 1979, shows no plants in the creek. There may be wild brook trout in it still. No recent survey says either way. We know of no public access, so ask before you cross anybody's land.",
+      ],
+      sources: [D.regs, FISH_ATLAS, STOCKING_FILE],
+    }],
+    species: [],
+    sources: [FISH_ATLAS],
   },
 };

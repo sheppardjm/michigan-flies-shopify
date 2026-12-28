@@ -428,7 +428,6 @@ export const RiverSection = z.object({
   season: z.string().optional(),
   notes: z.string().optional(),
   /** Flag when the 2026 digest and another source disagree; must be verified with DNR. */
-  needsVerification: z.boolean().default(false),
 });
 export type RiverSection = z.infer<typeof RiverSection>;
 

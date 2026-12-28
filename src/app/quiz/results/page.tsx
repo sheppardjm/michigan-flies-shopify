@@ -284,7 +284,6 @@ async function Results({
                       {REGULATION_LABELS[s.regulation]}
                       {s.catchAndRelease ? " · catch and release" : ""}
                       {s.season ? ` · ${s.season}` : s.openAllYear ? " · open all year" : ""}
-                      {s.needsVerification ? " · conflicting sources" : ""}
                     </p>
                   </li>
                 ))}

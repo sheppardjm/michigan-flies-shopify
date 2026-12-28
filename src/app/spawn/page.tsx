@@ -178,8 +178,8 @@ export default function SpawnPage() {
         </p>
         <p className="max-w-3xl leading-relaxed">
           Spawn on a fly rod is not fly fishing under Michigan&apos;s rules. The guide says an artificial fly may not have bait attached, so a hook carrying eggs is
-          bait whatever rod it is cast with. In our research we found no Michigan
-          guide or shop describing spawn on a fly rod.
+          bait whatever rod it is cast with. No Michigan guide or shop we
+          have read describes spawn on a fly rod.
         </p>
       </section>
 
@@ -227,7 +227,7 @@ export default function SpawnPage() {
           <li>
             <span className="font-medium">Fish eggs on the river they came from.</span> The guide says bait you collect yourself{" "}
             <q>shall only be used for fishing purposes in the original waters of collection and must be used on a hook</q>. That sentence names baitfish and fish, not
-            eggs, and we could not find a rule that settles it for roe, so we treat roe the same way <EvidenceBadge evidence="I" className="mx-0.5 align-middle" />:
+            eggs, and the guide does not say about roe. We treat roe the same way <EvidenceBadge evidence="I" className="mx-0.5 align-middle" />:
             eggs from a Manistee fish get fished on the Manistee.
           </li>
         </ul>
@@ -276,7 +276,7 @@ export default function SpawnPage() {
         />
         <p className="max-w-3xl text-sm text-muted-foreground">
           The table covers the reaches named, on rivers this site covers. Other reaches of the same river can carry different rules, and dam and weir closures
-          change with the season. We did not check state park, national forest or tribal rules, or Ontario&apos;s rules on the St. Marys.
+          change with the season. These are the state&apos;s rules. Parks, forests and tribal waters can have their own, and so does Ontario on the St. Marys.
         </p>
       </section>
 

@@ -187,7 +187,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
                     <Link href={`/collections/${collection.id}`} className="underline underline-offset-4">
                       {collection.title}
                     </Link>
-                    . Months the fly finder calls for this pattern here, for {entry.forSpecies.map((s) => speciesById.get(s)?.name.toLowerCase() ?? s).join(", ")}.
+                    . Months we would fish it here, for {entry.forSpecies.map((s) => speciesById.get(s)?.name.toLowerCase() ?? s).join(", ")}.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>

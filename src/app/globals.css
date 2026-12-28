@@ -2141,6 +2141,9 @@ a:focus-visible > .map-dot {
 .today-mark-half {
   fill: var(--marine);
 }
+.today-mark-special {
+  stroke: var(--marine);
+}
 .today-mark-closed {
   stroke: oklch(0.45 0.17 27);
 }

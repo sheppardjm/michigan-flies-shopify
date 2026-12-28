@@ -447,7 +447,7 @@ const raw: z.input<typeof ForageList> = [
     months: ALL_YEAR,
     eatenBy: ["brook-trout", "brown-trout", "rainbow-trout", "steelhead", "pink-salmon"],
     description:
-      "Scuds are the crustaceans the DNR has in mind when it says brook trout feed on crustaceans, and they are abundant in Michigan's weedy, groundwater-fed trout streams year-round. Supinski lists scuds with Hex nymphs, caddis and stones as winter steelhead nymphs on the Pere Marquette, Muskegon, Au Sable and Platte, and Minnesota's Lake Superior pink salmon guidance includes scuds in the size 12 to 20 nymph box. No Michigan-specific scud pattern guidance was located; olive, tan and orange scuds in sizes 12 to 18 are a generic recommendation.",
+      "Scuds are the crustaceans the DNR has in mind when it says brook trout feed on crustaceans, and they are abundant in Michigan's weedy, groundwater-fed trout streams year-round. Supinski lists scuds with Hex nymphs, caddis and stones as winter steelhead nymphs on the Pere Marquette, Muskegon, Au Sable and Platte, and Minnesota's Lake Superior pink salmon guidance includes scuds in the size 12 to 20 nymph box. Nobody we read names a scud pattern for Michigan. Olive, tan and orange scuds in sizes 12 to 18 are a generic recommendation.",
     evidence: "A",
     sources: [SRC.mdnrBrook, SRC.supinski, SRC.mnDnrPink],
   },

@@ -8,7 +8,7 @@ import { FlyMark } from "@/components/brand/fly-mark";
 import { FlyCard } from "@/components/fly-card";
 import { MonthGrid } from "@/components/month-grid";
 import { CATEGORY_LABELS, FlyCategory, flyById, riverById, speciesById } from "@/data";
-import { collectionById, collections } from "@/data/collections";
+import { boxCount, collectionById, collections } from "@/data/collections";
 import { fieldPhotosFor } from "@/data/field-photos";
 import { FieldBanner } from "@/components/field-print";
 import { getProductsByHandles } from "@/lib/shopify/products";
@@ -48,11 +48,11 @@ export default async function CollectionPage({ params }: PageProps<"/collections
         <h1 className="display display-page">{collection.title}</h1>
         <p className="max-w-3xl text-muted-foreground">{collection.description}</p>
         <div className="flex flex-wrap gap-2">
-          <Badge variant="secondary">{collection.flies.length} patterns</Badge>
+          <Badge variant="secondary">{boxCount(collection)}</Badge>
           {collection.status === "coming-soon" ? <Badge>Tying now, in the shop soon</Badge> : null}
           {river ? (
             <Button asChild size="sm" variant="outline">
-              <Link href={`/rivers/${river.id}`}>{river.name} profile</Link>
+              <Link href={`/rivers/${river.id}`}>About this river</Link>
             </Button>
           ) : null}
           {river ? (
@@ -69,11 +69,11 @@ export default async function CollectionPage({ params }: PageProps<"/collections
           <CardHeader>
             <CardTitle className="text-base">Why these flies</CardTitle>
             <CardDescription>
-              Each pattern ranked in the top four for at least one month, fish, and setup on the {river.name}. The rest stayed home. The month strip shows when the fly finder calls for it here.
+              {collection.why}
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm sm:grid-cols-2">
-            {river.species.map((s) => (
+            {river.species.filter((s) => collection.flies.some((f) => f.forSpecies.includes(s.speciesId))).map((s) => (
               <div key={s.speciesId} className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
                 <span className="font-medium">{speciesById.get(s.speciesId)?.name}</span>
                 <MonthGrid active={s.months} peak={s.peakMonths} compact className="w-40" />
@@ -96,8 +96,12 @@ export default async function CollectionPage({ params }: PageProps<"/collections
               const fly = flyById.get(item.flyId);
               if (!fly) return null;
               return (
-                <div key={fly.id} className="grid grid-rows-[1fr_auto] gap-1.5">
+                <div key={fly.id} className="grid grid-rows-[1fr_auto_auto] gap-1.5">
                   <FlyCard fly={fly} product={products.get(fly.shopifyHandle ?? fly.id) ?? null} primary="shop" />
+                  <p className="px-1 text-sm">
+                    <span className="font-medium">{item.count} in the box</span>
+                    {item.caughtHere ? ". Has caught fish here." : null}
+                  </p>
                   <div className="flex items-center gap-2 px-1">
                     <MonthGrid active={item.months} compact className="flex-1" />
                     <span className="text-[0.75rem] text-muted-foreground">{item.forSpecies.map((s) => speciesById.get(s)?.name.split(" ")[0] ?? s).join(" · ")}</span>

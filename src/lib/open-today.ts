@@ -7,18 +7,19 @@ import { RIVER_REGS, getRiverRegs, reachToday, type ReachStatus, type RiverRegs 
  * size, and one word for each river.
  */
 
-/** "part" is open on some stretches and closed on others. */
-export type RiverToday = "open" | "part" | "closed" | "check";
+/** "part" is open on some stretches and closed on others. "special" has a stretch no calendar settles. "check" is for when the printed rules have run out. */
+export type RiverToday = "open" | "part" | "closed" | "special" | "check";
 
 export const RIVER_TODAY_WORDS: Record<RiverToday, string> = {
   open: "Open",
   part: "Part open, part closed",
   closed: "Closed to fishing",
+  special: "Special rules",
   check: "Check the DNR guide",
 };
 
 /** One word from the stretches' own. Anything unread keeps the river from being called open or closed. */
-export function riverWord(statuses: ReachStatus[]): RiverToday {
+export function riverWord(statuses: ReachStatus[]): Exclude<RiverToday, "special"> {
   const fishable = statuses.some((s) => s === "open" || s === "release");
   const closed = statuses.includes("closed");
   if (fishable && closed) return "part";
@@ -29,16 +30,22 @@ export function riverWord(statuses: ReachStatus[]): RiverToday {
 export function riverToday(riverId: string, day: Date): RiverToday {
   // Lakes on the line have rules of their own, which this data does not carry.
   const reaches = getRiverRegs(riverId)?.reaches.filter((r) => r.type !== "Lake") ?? [];
-  return riverWord(reaches.map((r) => reachToday(r, day).status));
+  const word = riverWord(reaches.map((r) => reachToday(r, day).status));
+  return word === "check" && reaches.length && rulesInForce(day) ? "special" : word;
 }
 
-/** How many of a river's stretches can be fished, in words. Stretches nobody could read are counted apart, never as open or closed. */
+function rulesInForce(day: Date): boolean {
+  return day >= new Date(`${RIVER_REGS.validFrom}T00:00:00Z`) && day <= new Date(`${RIVER_REGS.validThrough}T00:00:00Z`);
+}
+
+/** How many of a river's stretches can be fished, in words. Stretches with special rules, and line the DNR's map has no rule on, are never counted as open or closed. */
 export function verdictWords(statuses: ReachStatus[], unread: boolean): string {
   const total = statuses.length;
   const fishable = statuses.filter((s) => s === "open" || s === "release").length;
   const unknown = statuses.filter((s) => s === "check").length;
-  if (!total || unknown === total) return "Check the DNR guide";
-  const rest = unread || unknown ? ". Check the DNR guide for the part we could not read" : "";
+  if (!total) return "No rule shown on the DNR’s map";
+  if (unknown === total) return "Special rules, listed below";
+  const rest = `${unread ? ", where the DNR’s map shows a rule" : ""}${unknown ? ". Special rules on the rest" : ""}`;
   const known = total - unknown;
   if (known === 1 && total === 1) return `${fishable ? "Open" : "Closed"}${rest}`;
   if (fishable === total) return `Open on ${total === 2 ? "both" : `all ${total}`} stretches${rest}`;
@@ -47,6 +54,7 @@ export function verdictWords(statuses: ReachStatus[], unread: boolean): string {
 }
 
 export function stretchVerdict(regs: RiverRegs, day: Date): string {
+  if (!rulesInForce(day)) return "These rules have run out. The DNR has a new guide";
   return verdictWords(regs.reaches.filter((r) => r.type !== "Lake").map((r) => reachToday(r, day).status), !!regs.bareMiles);
 }
 

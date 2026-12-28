@@ -10,10 +10,8 @@ import { FISH_BALDWIN_COHO, SANBORN_CREEK, wildTroutRivers } from "./wild-trout-
  * `reports/Michigan river flies and hatch timing.md` or the research notes
  * under `research_notes/Michigan river flies and hatch timing/`.
  * Regulation sections are transcribed from the 2026 Michigan Fishing
- * Regulations digest (rules April 1, 2026 - March 31, 2027) as captured in
- * `river_by_river_hatch_calendars.md`; `needsVerification` marks reaches
- * where the digest text and another source disagree or where the two-column
- * PDF may have interleaved boundaries.
+ * Regulations digest (rules April 1, 2026 - March 31, 2027) and checked in
+ * December 2026 against the DNR's regulation map layer.
  */
 
 type Src = { title: string; url: string; year?: number };
@@ -541,7 +539,7 @@ const raw: z.input<typeof RiverList> = [
     species: [
       { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "wild", confidence: "B", notes: "Small brook trout were 30-61 percent of brown trout diet in the DNR study, which implies an abundant population." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "wild", confidence: "A", notes: "DNR RR1855: North Branch browns are 70-80 percent piscivorous." },
-      { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "unknown", confidence: "C", notes: "Listed by Old Au Sable Fly Shop; abundance not sourced." },
+      { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "unknown", confidence: "C", notes: "Listed by Old Au Sable Fly Shop; how many is not known." },
     ],
     signatureHatches: ["hendrickson", "sulphur-invaria", "brown-drake", "hex", "isonychia", "trico"],
     hatchOverrides: [],
@@ -771,13 +769,12 @@ const raw: z.input<typeof RiverList> = [
         name: "Tippy Dam to Railroad Bridge below M-55",
         regulation: "hook-rules",
         openAllYear: true,
-        notes: "Bait allowed all year (2026 Guide, p. 59). Type 3 with a year-round limit that shall not include more than one rainbow trout (verify wording); Manistee County special artificial-lure (single-hook) regulations apply; listed salmon river with single-hook terminal-gear rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
-        needsVerification: true,
+        notes: "Bait allowed all year. Type 3. The daily limit may include only one rainbow trout, steelhead included, all year. Aug. 1 - Nov. 15, hooks and jigs must be single-pointed and 1/2 in or less from point to shank, or trebles 3/8 in or less on an artificial lure. (2026 Guide, pp. 8, 59.)",
       },
     ],
     gauges: [G.manWellston],
     species: [
-      { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Fall fish arrive late September; March through early May brings the heaviest concentrations; summer-run fish June-September are reported on Indiana-sourced Skamania stock (angler media, lower confidence). 1-fish limit Mar. 15 - May 15." },
+      { speciesId: "steelhead", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Fall fish arrive late September; March through early May brings the heaviest concentrations; summer-run fish June-September are reported on Indiana-sourced Skamania stock (angler media). Only one a day may be kept, all year." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9, 10], origin: "wild", confidence: "A", notes: "Kings dominate Labor Day through late September; peak second week of September through first week of October; significant natural reproduction (Michigan Sea Grant)." },
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "stocked", confidence: "A", notes: "Notable late-October fishery (MDNR); 82,000 stocked in 2023." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [3, 4, 5, 6], origin: "mixed", confidence: "B", notes: "Resident browns fish best from spring steelhead season until early July; lake-run browns October-November are uncommon." },
@@ -818,8 +815,7 @@ const raw: z.input<typeof RiverList> = [
         name: "Johnson Rd. to Manistee Lake",
         regulation: "hook-rules",
         openAllYear: true,
-        notes: "Bait allowed where open (2026 Guide, p. 30). Type 4; weir closures 300 ft each side all year; above weir to Spencer's closed Jan. 1 - Mar. 31; below weir to mouth closed Sep. 1 - Nov. 14 and Jan. 1 - Mar. 31; river-wide special artificial-lure definition (body bait, plug, spinner or spoon) and single-hook rules; listed salmon river.",
-        needsVerification: true,
+        notes: "Bait allowed where open. Type 4. The daily limit may include only one rainbow trout, steelhead included. Closed all year within 300 ft of the DNR weir. Above the weir to Spencer's Bridge, closed Jan. 1 - Mar. 31. Below the weir to Manistee Lake, closed Sep. 1 - Nov. 14 and Jan. 1 - Mar. 31. Aug. 1 - Nov. 15, hooks and jigs must be single-pointed and 1/2 in or less from point to shank, or trebles 3/8 in or less on an artificial lure. (2026 Guide, pp. 8, 30, 59.)",
       },
     ],
     gauges: [G.littleManisteeNineMile],
@@ -853,16 +849,15 @@ const raw: z.input<typeof RiverList> = [
       {
         name: "Elm Flats Public Access Site downstream (Lake County)",
         regulation: "general",
-        notes: "Type 2 per the 2026 county listing (end point not cleanly captured). Hawkins Outfitters describes the Pine as flies-only, catch-and-release, which the 2026 gear-restricted list does not support.",
-        needsVerification: true,
+        notes: "Type 2, from Elm Flats to the Tippy Dam backwater. All tackle allowed, bait included. It is not flies-only water.",
       },
     ],
     gauges: [G.pineHoxeyville],
     species: [
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7, 8, 9], origin: "wild", confidence: "B", notes: "Wild McCloud-strain rainbows; more resident rainbows than any other Lower Michigan stream." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7, 8, 9], origin: "wild", confidence: "B", notes: "Browns take Pteronarcys nymphs and sculpin streamers." },
-      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Cold headwater habitat; presence inferred, not sourced river-wide." },
-      { speciesId: "steelhead", months: [3, 4, 6, 7, 8, 9], peakMonths: [4], origin: "unknown", confidence: "C", notes: "Summer-run fish reported alongside the Big Manistee (angler media); low confidence." },
+      { speciesId: "brook-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [6, 7, 8], origin: "wild", confidence: "C", notes: "Cold headwater habitat; inferred from that, not from a survey." },
+      { speciesId: "steelhead", months: [3, 4, 6, 7, 8, 9], peakMonths: [4], origin: "unknown", confidence: "C", notes: "Summer-run fish reported alongside the Big Manistee (angler media), and thinly." },
     ],
     signatureHatches: ["giant-black-stone", "gray-drake", "light-cahill", "sulphur-invaria", "little-yellow-sally", "golden-stone"],
     hatchOverrides: [],
@@ -888,11 +883,10 @@ const raw: z.input<typeof RiverList> = [
       "The Adams dry fly was born here. It is a relatively small freestone-type stream with wild brook and brown trout, described as cold and clear with lighter pressure. Brown Bridge (2012), Boardman (2017) and Sabin (2018) dams came out, and FishPass replaced the Union Street Dam in 2025, reconnecting over 160 miles. A river does better without dams. Hendricksons and black caddis in May, Sulphurs, Brown Drakes and Isonychia in June, Gray Drakes and Hex in late June and July, then terrestrials, Tricos and Baetis late July into August.",
     sections: [
       {
-        name: "Boardman River (Grand Traverse County) Type 4 reach",
+        name: "Beitner Road to Lake Michigan",
         regulation: "general",
         openAllYear: true,
-        notes: "Type 4; boundaries not cleanly captured from the two-column digest. Closed to fishing whenever the weir is in place between the Front Street Bridge and the pedestrian bridge.",
-        needsVerification: true,
+        notes: "Type 4. Closed to fishing whenever the weir is in place between the Front Street Bridge and the pedestrian bridge.",
       },
     ],
     gauges: [],
@@ -1078,7 +1072,7 @@ const raw: z.input<typeof RiverList> = [
       paragraphs: [
         "Rugg Pond Dam went up in 1904 to make electricity for Kalkaska, and it has been out of use since the early 1950s. It sits where the Little Rapid meets the Rapid, and it is the only barrier to fish on the river.",
         "Taking it out would open 21.6 miles of water upstream to trout and to the lake-run fish that now stop at the dam. The pond behind it is 84% full of sediment, and it warms the river below.",
-        "Design and permitting were under way in fall 2026. We found no date for the removal itself. Check with Kalkaska County before planning a trip around the pond.",
+        "Design and permitting were under way in fall 2026, with no removal date published that we know of. Kalkaska County runs the project. Don't plan a trip around the pond.",
       ],
       sources: [S.kalkaskaRugg, S.craRapid],
     },
@@ -1201,8 +1195,7 @@ const raw: z.input<typeof RiverList> = [
         name: "Last quarter mile or so, to the Intermediate River",
         regulation: "general",
         openAllYear: true,
-        notes: "Shown as non-designated on the DNR's map layer. The break falls near Division Street; check the DNR map for the exact spot.",
-        needsVerification: true,
+        notes: "Shown as non-designated on the DNR's map layer. The change comes near Division Street in Bellaire.",
       },
     ],
     gauges: [],
@@ -1256,8 +1249,7 @@ const raw: z.input<typeof RiverList> = [
         name: "Pine Grove Campground Stairs downstream",
         regulation: "general",
         openAllYear: true,
-        notes: "Type 4 per the county listing (verify boundary).",
-        needsVerification: true,
+        notes: "Type 4, down to East Mullett Road.",
       },
     ],
     gauges: [],
@@ -1498,13 +1490,13 @@ const raw: z.input<typeof RiverList> = [
         regulation: "hook-rules",
         openAllYear: true,
         season: "Sep. 1 to the Fri. before the last Sat. in April",
-        notes: "Type 4 rules with exceptions, so bait is allowed (2026 Guide, p. 46). Possession: 1 rainbow, and no brook or brown trout. The Pere Marquette single-hook rules apply Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        notes: "Type 4 rules with exceptions, so bait is allowed (2026 Guide, p. 46). Possession: 1 rainbow, and no brook or brown trout. The Pere Marquette single-hook rules apply Aug. 1 - Nov. 15.",
       },
       {
         name: "Rainbow Rapids to Old US-31",
         regulation: "hook-rules",
         openAllYear: true,
-        notes: "Type 4 from Rainbow Rapids to Reek Rd. (Indian Bridge), Type 3 from there to Old US-31; bait allowed (2026 Guide, pp. 57, 60). On all Pere Marquette waters an artificial lure is defined as a body bait, plug, spinner or spoon, and the special single-hook rules apply Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
+        notes: "Type 4 from Rainbow Rapids to Reek Rd. (Indian Bridge), Type 3 from there to Old US-31; bait allowed. The daily limit may include only one rainbow trout, steelhead included, all year (2026 Guide, pp. 57, 60). On all Pere Marquette waters an artificial lure is defined as a body bait, plug, spinner or spoon, and the special single-hook rules apply Aug. 1 - Nov. 15.",
       },
     ],
     gauges: [G.pmBaldwin, G.pmScottville],
@@ -1512,7 +1504,7 @@ const raw: z.input<typeof RiverList> = [
     proxyTempSiteName: "Little Manistee River at Nine Mile Bridge near Freesoil",
     species: [
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "wild", confidence: "A", notes: "MDNR names the PM among the premier brown trout rivers; lake-run browns follow salmon late October-November but are uncommon." },
-      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Wild and stocked; 1-fish limit Mar. 15 - May 15; summer fish June-September are angler-reported only." },
+      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Wild and stocked. Only one a day may be kept, all year. Summer fish June-September are angler-reported only." },
       { speciesId: "chinook", months: [8, 9, 10], peakMonths: [9, 10], origin: "wild", confidence: "A", notes: "MDNR lists the PM among the best inland Chinook streams; significant natural reproduction." },
       { speciesId: "coho", months: [9, 10, 11], peakMonths: [10], origin: "wild", confidence: "B", notes: "A Baldwin fly shop reports a few by mid-September, more in October, and fresh fish into November. It called the 2025 run bigger than normal. The DNR found young wild coho in Sanborn Creek, part of this system, in 2015." },
       { speciesId: "rainbow-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6], origin: "unknown", confidence: "C", notes: "Resident rainbows inferred; the Gleason's-Rainbow Rapids rules allow one rainbow." },
@@ -1548,11 +1540,10 @@ const raw: z.input<typeof RiverList> = [
       "A rich, alkaline tailwater over gravel, rock and vegetation, with more kinds of bugs than you have boxes for. It runs warmer than northern rivers, which puts its Hex (June 8-20) among the state's first, while midges, scuds and BWOs stay active all winter. Gray Drake spinner flights come off every evening from the third week of May to the third week of July. Sulphurs come from the third week of May, Isonychia and Stenonema June through September, Tricos at dawn, and Pseudocloeon to November. It is also a wild-Chinook river and a major steelhead fishery, with surface feeding beginning at 50-60 F in May-June.",
     sections: [
       {
-        name: "Croton Dam downstream (Newaygo County)",
+        name: "Croton Dam to M-120",
         regulation: "hook-rules",
         openAllYear: true,
-        notes: "Bait allowed all year (2026 Guide, p. 62). Type 3 with up to five rainbow trout allowed (boundary likely Croton Dam downstream; verify); special artificial-lure rules Croton Dam downstream; listed salmon river with single-hook rules Aug. 1 - Nov. 15; steelhead limit 1 fish Mar. 15 - May 15.",
-        needsVerification: true,
+        notes: "Bait allowed all year. Type 3. Five fish a day, with no more than three trout 15 in or longer and only one rainbow trout, steelhead included, 20 in or longer. Aug. 1 - Nov. 15, hooks and jigs must be single-pointed and 1/2 in or less from point to shank, or trebles 3/8 in or less on an artificial lure. (2026 Guide, pp. 8, 62.)",
       },
       {
         name: "US-10 to River Bend Bluffs",
@@ -1563,7 +1554,7 @@ const raw: z.input<typeof RiverList> = [
     ],
     gauges: [G.muskCroton, G.muskOxbow, G.muskStanwood, G.muskBigRapids, G.littleMuskegon],
     species: [
-      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Prime late February through April; 1-fish limit Mar. 15 - May 15; summer fish possible (angler media)." },
+      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [11, 3, 4], origin: "mixed", confidence: "A", notes: "Prime late February through April. Only one a day 20 in or longer may be kept, all year. Summer fish possible (angler media)." },
       { speciesId: "chinook", months: [8, 9, 10, 11], peakMonths: [9, 10], origin: "wild", confidence: "A", notes: "September through November; significant natural reproduction." },
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "stocked", confidence: "A", notes: "37,000 stocked in 2023." },
       { speciesId: "brown-trout", months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], peakMonths: [5, 6, 7], origin: "unknown", confidence: "C", notes: "Resident browns below Croton year-round; lake-run browns late September to March are occasional." },
@@ -1743,7 +1734,7 @@ const raw: z.input<typeof RiverList> = [
         name: "Rockford Dam to Grand River",
         regulation: "general",
         openAllYear: true,
-        notes: "Type 4 (per eRegulations 2025).",
+        notes: "Type 4. Five fish a day, with no more than three trout 15 in or longer and only one rainbow trout, steelhead included, 20 in or longer (2026 Guide, p. 56).",
       },
     ],
     gauges: [],
@@ -1778,8 +1769,7 @@ const raw: z.input<typeof RiverList> = [
         name: "Sixth Street Dam to Lake Michigan",
         regulation: "general",
         openAllYear: true,
-        notes: "No inland trout stream Type captured for this reach; streams not classified by Type and not gear restricted are open all year with general limits. Verify against the DNR county listing.",
-        needsVerification: true,
+        notes: "Not one of the numbered trout stream types, so it is open all year and trout and salmon may be kept all year. Five fish a day, with no more than three trout 15 in or longer. In November, about 2.5 miles near the lower end are limited to one single-pointed, unweighted hook, 1/2 in or less from point to shank.",
       },
     ],
     gauges: [G.grandGR],
@@ -1969,11 +1959,10 @@ const raw: z.input<typeof RiverList> = [
         notes: "Last Sat. April - Sep. 30; 2 trout; all trout 14 in.",
       },
       {
-        name: "Clinton River (Oakland/Macomb) Type 4 reach",
+        name: "Yates Dam to Lake St. Clair",
         regulation: "general",
         openAllYear: true,
-        notes: "Type 4; boundaries not captured from the two-column digest. Clinton cut-off channel hook rules Mar. 16 to the Friday before the last Sat. in April.",
-        needsVerification: true,
+        notes: "Type 4. In the cut-off channel, from the spillway weir to the Harper Rd. Bridge, use only unweighted single-pointed hooks from Mar. 16 to the Friday before the last Sat. in April.",
       },
     ],
     gauges: [G.clintonSterling, G.clintonMtClemens],
@@ -2116,8 +2105,7 @@ const raw: z.input<typeof RiverList> = [
         regulation: "flies-only",
         catchAndRelease: true,
         openAllYear: true,
-        notes: "Last Sat. April - Sep. 30 Type 1 (all baits); Oct. 1 to the Friday before the last Sat. in April gear restricted with zero possession. The 2026 PDF text reads artificial flies only for the off-season; eRegulations' 2025 summary rendered it artificial lures only. Re-verify with DNR.",
-        needsVerification: true,
+        notes: "Last Sat. April - Sep. 30, Type 1, all baits, and trout may be kept. From Oct. 1 to the Friday before the last Sat. in April, artificial flies only and no trout may be kept, except one for children under 12 (2026 Guide, p. 45).",
       },
     ],
     gauges: [],
@@ -2271,18 +2259,17 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.05, lon: -84.75 },
     locale: "St. Ignace, Mackinac County",
     character:
-      "A southeastern U.P. tributary of Lake Huron, named with the St. Marys as Michigan's best pink salmon water. The pinks run late August through September, and odd years are strongest. Steelhead are present October through May, and the river is one of six where the NRC cut the spring limit to one fish March 15 to May 15 in 2022. No hatch chart was located.",
+      "A southeastern U.P. tributary of Lake Huron, named with the St. Marys as Michigan's best pink salmon water. The pinks run late August through September, and odd years are strongest. Steelhead are present October through May. We know of no hatch chart for it.",
     sections: [
       {
         name: "Carp River (Mackinac County)",
         regulation: "general",
-        notes: "Type 4 (2026 Guide, Mackinac County); steelhead limit 1 fish Mar. 15 - May 15.",
-        needsVerification: true,
+        notes: "Type 4, from Trout Lake to Lake Huron. Five fish a day, with no more than three trout 15 in or longer (2026 Guide, Mackinac County).",
       },
     ],
     gauges: [],
     species: [
-      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [4, 5], origin: "mixed", confidence: "A", notes: "1-fish limit Mar. 15 - May 15 (NRC 2022)." },
+      { speciesId: "steelhead", months: [10, 11, 12, 1, 2, 3, 4, 5], peakMonths: [4, 5], origin: "mixed", confidence: "A", notes: "In the river from October through May, most in April and May." },
       { speciesId: "pink-salmon", months: [8, 9], peakMonths: [9], origin: "wild", confidence: "B", notes: "Late August-September; odd years strongest." },
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
       { speciesId: "coho", months: [10, 11], peakMonths: [10], origin: "unknown", confidence: "C", notes: "Inferred from basin statements." },
@@ -2342,7 +2329,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.85, lon: -88.15 },
     locale: "Skanee, Baraga County",
     character:
-      "A Lake Superior brook trout river in the Huron Mountains, and one of the 2015 coaster brook trout restoration areas (20-inch minimum, one fish). Coasters begin moving into streams to spawn in mid-July. Wild spring steelhead peak April to early May, with a November fall window. No hatch chart was located.",
+      "A Lake Superior brook trout river in the Huron Mountains, and one of the 2015 coaster brook trout restoration areas (20-inch minimum, one fish). Coasters begin moving into streams to spawn in mid-July. Wild spring steelhead peak April to early May, with a November fall window. We know of no hatch chart for it.",
     sections: [
       {
         name: "Big Eric's Bridge to Lake Superior",
@@ -2403,7 +2390,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.65, lon: -89.75 },
     locale: "Wakefield and the Porcupine Mountains, Gogebic County",
     character:
-      "A western U.P. Lake Superior river holding brown, rainbow and lake trout, with coho, pink and king salmon running after mid-August. Wild spring steelhead peak April to early May, with November fall fish. The USGS gauge near Connorville reports water temperature. No hatch chart was located.",
+      "A western U.P. Lake Superior river holding brown, rainbow and lake trout, with coho, pink and king salmon running after mid-August. Wild spring steelhead peak April to early May, with November fall fish. The USGS gauge near Connorville reports water temperature. We know of no hatch chart for it.",
     notes: [
       {
         title: "Above the falls",
@@ -2466,7 +2453,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.65, lon: -88.55 },
     locale: "Alston and Baraga, Baraga and Houghton Counties",
     character:
-      "A designated Blue Ribbon trout stream and one of the finest steelhead rivers in the U.P. It goes through the Sturgeon River Gorge to Portage Lake and the Keweenaw Waterway. The USGS gauge near Alston reports water temperature. No hatch chart was located.",
+      "A designated Blue Ribbon trout stream and one of the finest steelhead rivers in the U.P. It goes through the Sturgeon River Gorge to Portage Lake and the Keweenaw Waterway. The USGS gauge near Alston reports water temperature. We know of no hatch chart for it.",
     notes: [
       {
         title: "The West Branch",
@@ -2521,8 +2508,7 @@ const raw: z.input<typeof RiverList> = [
         name: "St. Marys Rapids and river (Michigan waters)",
         regulation: "general",
         openAllYear: true,
-        notes: "Great Lakes-type seasons apply rather than inland trout stream Types; verify current limits in the digest's Great Lakes section.",
-        needsVerification: true,
+        notes: "Great Lakes rules, not inland trout stream rules. Open all year, 10 in minimum. Five trout and salmon a day, with no more than three of any one kind, except that all five may be coho, Chinook or pink salmon. Five more pink salmon are allowed from the last Sat. in April to Sep. 30. Lake trout and splake have a limit of their own (2026 Guide, pp. 18, 21).",
       },
     ],
     gauges: [],
@@ -2618,7 +2604,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.4, lon: -86.6 },
     locale: "Munising, Alger County",
     character:
-      "The Munising Bay tributary that MDNR calls the best coho fishing in the U.P., with the run in September-October. A DNR diet study here found brown trout under 11.8 inches fed primarily on caddis (Trichoptera). The larger ones ate mostly fish, picking stocked coho smolts in May and slimy sculpins June-October. No hatch chart was located.",
+      "The Munising Bay tributary that MDNR calls the best coho fishing in the U.P., with the run in September-October. A DNR diet study here found brown trout under 11.8 inches fed primarily on caddis (Trichoptera). The larger ones ate mostly fish, picking stocked coho smolts in May and slimy sculpins June-October. We know of no hatch chart for it.",
     sections: [
       {
         name: "Anna River (Alger County)",
@@ -2650,7 +2636,7 @@ const raw: z.input<typeof RiverList> = [
     centroid: { lat: 46.8, lon: -87.8 },
     locale: "Big Bay, Marquette County",
     character:
-      "Often cited as the only remaining stream on Lake Superior's south shore with a significant coaster brook trout population. Adult numbers are up about 70 percent since 2002 but remain small, and they are protected by an 18-inch, one-fish rule and a shortened season ending August 14. There are not many of these fish left. Be careful with them. Coaster migrations begin in mid-July. Two USGS gauges report water temperature. No hatch chart was located.",
+      "Often cited as the only remaining stream on Lake Superior's south shore with a significant coaster brook trout population. Adult numbers are up about 70 percent since 2002 but remain small, and they are protected by an 18-inch, one-fish rule and a shortened season ending August 14. There are not many of these fish left. Be careful with them. Coaster migrations begin in mid-July. Two USGS gauges report water temperature. We know of no hatch chart for it.",
     sections: [
       {
         name: "Salmon Trout River (Marquette County)",

@@ -30,6 +30,7 @@ export function TodayMark({ word }: { word: RiverToday }) {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false" className={`today-mark today-mark-${word}`}>
       {word === "check" ? <path d="M5 5.5a3 3 0 1 1 4.300 2.700C8.400 8.700 8 9.200 8 10.400M8 13v1" /> : <circle cx="8" cy="8" r="5.800" />}
+      {word === "special" ? <circle cx="8" cy="8" r="1.500" /> : null}
       {word === "part" ? <path d="M8 2.200a5.800 5.800 0 0 0 0 11.600z" className="today-mark-half" /> : null}
       {word === "closed" ? <path d="M4.200 11.800L11.800 4.200" /> : null}
     </svg>

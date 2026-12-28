@@ -56,6 +56,7 @@ const S = {
   otterTrail: trail("TT2017055", "West Branch Otter River"),
   otter1973: { title: "Michigan DNR Fisheries Technical Report 73-20: The Otter River (Trout Streams of Michigan No. 8), Raymond P. Juetten", url: `${LIB}/TechnicalReports/TR73-20.pdf`, year: 1973 },
   ercol: { title: "Tip of the Mitt Watershed Council: Fish of the Elk River Chain of Lakes, a Watershed Perspective (Douglas R. Fuller), pages 129-131", url: "https://elk-skegemog.org/documents/Fish%20of%20the%20ERCOL.pdf", year: 2001 },
+  grassOrdinance: { title: "Antrim County Ordinance No. 1 of 1988: Grass River Natural Area, sections 1, 3 and 15", url: "https://www.antrimcountymi.gov/Administration_Planning/Ordinances/Grass%20River%20Natural%20Area.pdf" },
   grassSurvey: { title: "Thomas M. Kelly: A Fish Survey of the Grass River Natural Area", url: "https://dspace.nmc.edu/server/api/core/bitstreams/9a5668b8-e165-45f1-93bb-0e73e21196e5/content", year: 1981 },
   cedar: { title: "MDNR: Cedars for the Cedar, Gladwin County trout benefit from partnership", url: "https://content.govdelivery.com/accounts/MIDNR/bulletins/b9c405", year: 2014 },
   pineTrail: trail("TT2017111", "Upper West Branch Pine River"),
@@ -168,7 +169,7 @@ export const wildTroutRivers: z.input<typeof River>[] = [
       },
     ],
     sections: [
-      { name: "Brule Lake to US-2", regulation: "general", notes: "Type 1 water under the Michigan-Wisconsin boundary rules, open for trout from the last Saturday in April through September 30. Check the boundary-water pages of the current Michigan digest before you keep a fish." },
+      { name: "Brule Lake to US-2", regulation: "general", notes: "Type 1 water under the Michigan-Wisconsin boundary rules, open for trout from the last Saturday in April through September 30. Five fish a day. Brook trout must be 8 in and brown trout 12 in. No fishing of any kind the rest of the year (2026 Guide, p. 25)." },
       { name: "Below US-2", regulation: "general", openAllYear: true, notes: "Mostly warmwater fish. Boundary rules apply, and some reaches are open for trout all year." },
     ],
     species: [
@@ -723,10 +724,11 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     notes: [{
       title: "Getting on it",
       paragraphs: [
-        "The last half mile runs through the Grass River Natural Area, where the trail bridges cross it. A 2001 book on these waters says there is no other public land along the creek. We could not find the Natural Area's rules on fishing, so ask them before you go.",
+        "The last half mile runs through the Grass River Natural Area, where the trail bridges cross it. A 2001 book on these waters says there is no other public land along the creek.",
+        "A county ordinance sets the fishing there. Anyone may fish from the old railroad trestle downstream about 2,000 feet, to the wood footbridge east of the parking lot. Below that footbridge the creek is open only to children 10 and under, people 65 and older, and people with disabilities, and only from the boardwalks and bridges. The natural area is closed from dusk to dawn. State seasons and limits still apply.",
         "The 1981 survey said the creeks here don't grow a lot of trout. There is too little spawning gravel, and too little cover for big fish.",
       ],
-      sources: [S.ercol, S.grassSurvey],
+      sources: [S.grassOrdinance, S.ercol, S.grassSurvey],
     }],
     sections: [{ name: "Finch Creek", regulation: "general", notes: `${TYPE1} Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.` }],
     inlandLakeRun: true,
@@ -760,9 +762,9 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     notes: [{
       title: "Getting on it",
       paragraphs: [
-        "Alden Highway, Comfort Road and Tyler Road cross the creek. About the last half mile runs through the Grass River Natural Area. We could not find the Natural Area's rules on fishing, so ask them before you go. We did not find who owns the banks upstream.",
+        "Alden Highway, Comfort Road and Tyler Road cross the creek. About the last half mile runs through the Grass River Natural Area, where a county ordinance allows fishing under state rules. The natural area is closed from dusk to dawn. Upstream, treat the banks as private unless a sign says otherwise.",
       ],
-      sources: [S.ercol],
+      sources: [S.grassOrdinance, S.ercol],
     }],
     sections: [{ name: "Cold Creek", regulation: "general", notes: `${TYPE1} Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.` }],
     inlandLakeRun: true,
@@ -796,9 +798,9 @@ export const wildTroutRivers: z.input<typeof River>[] = [
     notes: [{
       title: "Getting on it",
       paragraphs: [
-        "The lowest quarter mile runs through swamp. Part of that is in the Grass River Natural Area and open to the public. We could not find the Natural Area's rules on fishing, so ask them before you go. M-88 crosses the creek higher up, and we did not find who owns the banks there.",
+        "The lowest quarter mile runs through swamp. Part of that is in the Grass River Natural Area, where a county ordinance allows fishing under state rules. The natural area is closed from dusk to dawn. M-88 crosses the creek higher up. Treat the banks there as private unless a sign says otherwise.",
       ],
-      sources: [S.ercol],
+      sources: [S.grassOrdinance, S.ercol],
     }],
     sections: [{ name: "Shanty Creek", regulation: "general", notes: `${TYPE1} Minimum size: brook trout 7 in, brown trout 8 in, rainbow trout 10 in.` }],
     inlandLakeRun: true,
