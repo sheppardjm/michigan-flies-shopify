@@ -27,6 +27,8 @@ export const DNR_SOURCES = {
   sep17: W("September 17, 2025", "3f30d9c", 2025),
   sep24y25: W("September 24, 2025", "3f41b68", 2025),
   oct1y25: W("October 1, 2025", "3f5314a", 2025),
+  nov15y18: W("November 15, 2018", "21b6c74", 2018),
+  nov22y17: W("November 22, 2017", "1c6804b", 2017),
   oct8y25: W("October 8, 2025", "3f6328e", 2025),
   may20: W("May 20, 2026", "41827ed", 2026),
   mann: { title: "Michigan DNR Status of the Fishery Resource Report 0074: Mann Creek", url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/StatusoftheFisheryResourceReports/0074_2001_MannCreek.pdf", year: 2001 },
@@ -175,8 +177,9 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
   "black-river-south-haven": {
     species: [
       { speciesId: "coho", months: [9, 10], origin: "unknown", confidence: "B", notes: "Reported in the river in September 2026 and October 2025, per the DNR." },
+      { speciesId: "lake-trout", months: [11], origin: "unknown", confidence: "B", notes: "Six on the DNR's Master Angler list, 34 to 36 inches, all caught in November from 2022 through 2025. The DNR reported a few in November 2018 too. Its October reports have people trying for them and not getting many." },
     ],
-    sources: [D.sep23, D.oct8y25],
+    sources: [D.sep23, D.oct8y25, D.nov15y18, { title: "Michigan DNR: Master Angler entries, map data behind the program's viewer", url: "https://www.michigan.gov/dnr/things-to-do/fishing/master-angler" }],
   },
   "boyne-river": {
     species: [
@@ -531,8 +534,9 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
   "thunder-bay-river": {
     species: [
       { speciesId: "chinook", months: [9, 10], peakMonths: [9, 10], origin: "unknown", confidence: "B", notes: "Reported near the 9th Street Dam in Alpena through September and October 2026. By late October they were dark and past spawning." },
+      { speciesId: "lake-trout", months: [11], origin: "unknown", confidence: "B", notes: "In the river at Alpena, below the Ninth Street Dam, in the DNR's November reports for 2017 and 2018. We found none newer." },
     ],
-    sources: [D.sep23, D.oct14, D.oct28, D.recommended],
+    sources: [D.nov15y18, D.nov22y17, D.sep23, D.oct14, D.oct28, D.recommended],
   },
   "driggs-river": {
     character:

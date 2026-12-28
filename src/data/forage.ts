@@ -19,6 +19,14 @@ import { ForageList, type Forage } from "./schema";
 const ALL_YEAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 const SRC = {
+  mdnrLakeTrout: {
+    title: "MDNR: Lake trout",
+    url: "https://www.michigan.gov/dnr/education/michigan-species/fish-species/lake-trout",
+  },
+  usgsLakeTroutDiet: {
+    title: "Luo and others: Shifting diets of Lake Trout in northeastern Lake Michigan (2016 stomachs)",
+    url: "https://pubs.usgs.gov/publication/70204872",
+  },
   rr1855: {
     title: "MDNR Fisheries Research Report 1855: Diet of large brown trout, North Branch Au Sable (Alexander)",
     url: "https://www2.dnr.state.mi.us/publications/pdfs/DNRFishLibrary/ResearchReports/RR1801-RR1900/RR1855.pdf",
@@ -253,11 +261,11 @@ const raw: z.input<typeof ForageList> = [
     name: "Sculpin (slimy and mottled)",
     kind: "baitfish",
     months: ALL_YEAR,
-    eatenBy: ["brown-trout", "steelhead", "rainbow-trout", "brook-trout"],
+    eatenBy: ["brown-trout", "steelhead", "rainbow-trout", "brook-trout", "lake-trout"],
     description:
       "The always-available baitfish of Michigan trout rivers. In the Anna River slimy sculpins were about 90 percent of available prey and the fish most often eaten by large brown trout from June to October, although browns selected salmonids over sculpins when both were present; mottled sculpin co-occur with brown trout in west Michigan streams. Sculpins have no swim bladder, so they dart a short distance and sink back to the bottom, which is why Feenstra names them the winter forage for steelhead and lake-run browns in olive and tan. Imitated by the Muddler, Zoo Cougar in olive, tan, yellow, white and black (sizes 2 to 6), Woolly Sculpin, Sex Dungeon natural or olive, Feenstra's Aqua Nuisance and Psycho Sculpin, and the Shrew for drop-back steelhead. Brook trout use is a reasonable extension of the DNR note that they eat fish.",
     evidence: "S",
-    sources: [SRC.rr1759, SRC.gvsuSculpin, SRC.feenstraAnchored, SRC.feenstraGamefish, SRC.riverKeeperZoo, SRC.tridentAquaNuisance, SRC.orvisSpring],
+    sources: [SRC.mdnrLakeTrout, SRC.rr1759, SRC.gvsuSculpin, SRC.feenstraAnchored, SRC.feenstraGamefish, SRC.riverKeeperZoo, SRC.tridentAquaNuisance, SRC.orvisSpring],
   },
   {
     id: "darter",
@@ -319,33 +327,33 @@ const raw: z.input<typeof ForageList> = [
     name: "Alewife",
     kind: "baitfish",
     months: [8, 9, 10, 11],
-    eatenBy: ["steelhead", "chinook", "coho", "atlantic-salmon", "brown-trout"],
+    eatenBy: ["steelhead", "chinook", "coho", "atlantic-salmon", "brown-trout", "lake-trout"],
     description:
       "The dominant lake prey: Lake Michigan steelhead diets were more than 90 percent alewife in 2017 to 2019, Chinook diets about 99 percent, and coho and Atlantics feed on alewife and smelt in the lake. Alewife are a lake fish rather than a river resident, so their relevance to the river angler is at the mouths and lower reaches where fresh-run salmon and steelhead have just left the alewife schools; Feenstra describes migratory fish switching from lake alewife to river shiners once inside. A 4-to-6-inch white or silver baitfish streamer stripped on a sink tip for fresh chrome fish near the mouth is the application. The month window is an inference from the fall run calendar.",
     evidence: "I",
-    sources: [SRC.seaGrantDiet, SRC.mdnrSteelhead, SRC.mdnrChinook, SRC.mdnrCoho, SRC.feenstraAnchored, SRC.cwSalmon],
+    sources: [SRC.usgsLakeTroutDiet, SRC.seaGrantDiet, SRC.mdnrSteelhead, SRC.mdnrChinook, SRC.mdnrCoho, SRC.feenstraAnchored, SRC.cwSalmon],
   },
   {
     id: "smelt",
     name: "Rainbow smelt",
     kind: "baitfish",
     months: [4, 5, 6, 7],
-    eatenBy: ["atlantic-salmon", "brown-trout", "steelhead"],
+    eatenBy: ["atlantic-salmon", "brown-trout", "steelhead", "lake-trout"],
     description:
       "Smelt are a lake staple for steelhead, Chinook, coho and Atlantic salmon, and they are the first thing St. Marys Atlantics encounter when they arrive in late June, when stripping large baitfish patterns on sink tips produces exciting strikes until the baitfish schools leave and the mid-July Hex hatch turns the fish to insects. Michigan TU also recommends casting an alevin or smelt pattern in spring on rivers that had a fall salmon run, and Torch Lake Atlantics grow on a smelt and cisco prey base. Imitate with 3-to-5-inch white and silver Clousers or Deceivers; no Michigan-specific smelt pattern was sourced.",
     evidence: "A",
-    sources: [SRC.riversNorthAtlantic, SRC.fishSens, SRC.bettsAtlantic, SRC.michiganTU, SRC.fr017, SRC.mdnrSteelhead],
+    sources: [SRC.mdnrLakeTrout, SRC.riversNorthAtlantic, SRC.fishSens, SRC.bettsAtlantic, SRC.michiganTU, SRC.fr017, SRC.mdnrSteelhead],
   },
   {
     id: "round-goby",
     name: "Round goby",
     kind: "baitfish",
     months: [11, 12, 1, 2, 3, 4],
-    eatenBy: ["steelhead", "brown-trout", "rainbow-trout"],
+    eatenBy: ["steelhead", "brown-trout", "rainbow-trout", "lake-trout"],
     description:
       "An invasive bottom fish that has become winter and early-spring forage on the larger Lake Michigan tributaries. Feenstra groups gobies with sculpins and darters as the winter baitfish of Muskegon steelhead, noting gobies sit more visibly on rocks than sculpins, and Hawkins fishes Feenstra's Shrew post-runoff for drop-back steelhead specifically to match gobies, sculpins and chubs. Round gobies were an important East Basin prey for Lake Erie steelhead in the 2004 lake study. Fish olive, tan or brown sculpin-style patterns dead slow on the bottom.",
     evidence: "A",
-    sources: [SRC.feenstraAnchored, SRC.orvisSpring, SRC.glfcErieDiet, SRC.michiganTU],
+    sources: [SRC.usgsLakeTroutDiet, SRC.feenstraAnchored, SRC.orvisSpring, SRC.glfcErieDiet, SRC.michiganTU],
   },
   {
     id: "salmon-fry",

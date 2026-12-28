@@ -244,17 +244,15 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
               }))}
             />
             {(() => {
-              const lakers = riverMasterCatches(river.id).filter((c) => c.fish === "Lake trout");
-              if (!lakers.length) return null;
-              const months = [...new Set(lakers.map((c) => Number(c.date.slice(5, 7))))].sort((a, b) => a - b).map((m) => MONTH_NAMES[m - 1]);
+              const plants = getRiverStocking(river.id)?.species.find((p) => p.species === "Lake trout");
+              if (!plants || river.species.some((x) => x.speciesId === "lake-trout")) return null;
               return (
                 <p className="text-xs text-muted-foreground">
-                  Lake trout have been caught here too, {lakers.length === 1 ? "one" : lakers.length} on the DNR&apos;s Master Angler list, in {joinAnd(months)}. We keep no lake trout page yet, so they have no row
-                  above. The catches are under{" "}
-                  <a href="#master-angler" className="underline underline-offset-4">
-                    Big fish on record
-                  </a>
-                  .
+                  The DNR lists lake trout plants here ({plants.firstYear === plants.lastYear ? plants.lastYear : `${plants.firstYear}–${plants.lastYear}`}). We found no record of one caught in the river, so{" "}
+                  <Link href="/species/lake-trout" className="underline underline-offset-4">
+                    lake trout
+                  </Link>{" "}
+                  have no row above.
                 </p>
               );
             })()}

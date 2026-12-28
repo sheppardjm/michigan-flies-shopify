@@ -12,7 +12,9 @@ import { FlyCard } from "@/components/fly-card";
 import { MonthGrid } from "@/components/month-grid";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
-import { SpeciesId, eggSources, flies, riverById, rivers, species, speciesById } from "@/data";
+import { SpeciesId, eggSources, flies, lakes, riverById, rivers, species, speciesById } from "@/data";
+import { lakesHolding } from "@/lib/lakes";
+import { STOCKING_RECENT_FROM } from "@/lib/stocking";
 import { getSpeciesPhotos } from "@/lib/photos";
 import { monthName } from "@/lib/recommend";
 
@@ -36,6 +38,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
   const where = rivers.filter((r) => r.species.some((x) => x.speciesId === s.id));
   const eggsEaten = eggSources.filter((e) => e.eatenBy.includes(s.id));
   const photos = getSpeciesPhotos(s.id);
+  const inLakes = s.id === "lake-trout" ? lakesHolding(lakes, "Lake trout", STOCKING_RECENT_FROM) : [];
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-8 px-4 lg:px-8 py-8 sm:py-12">
@@ -78,7 +81,7 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
           </section>
 
           <section className="space-y-3">
-            <h2 className="display display-sm">What they eat in the river</h2>
+            <h2 className="display display-sm">{s.id === "lake-trout" ? "What they eat, and what they take" : "What they eat in the river"}</h2>
             <p className="text-sm text-muted-foreground">{s.dietSummary}</p>
             <RowTable
               titleLabel="Food"
@@ -131,7 +134,13 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
           </section>
 
           <section className="space-y-3">
-            <h2 className="display display-sm">Staple flies</h2>
+            <h2 className="display display-sm">{s.id === "lake-trout" ? "Flies to try" : "Staple flies"}</h2>
+            {s.id === "lake-trout" ? (
+              <p className="text-sm text-muted-foreground">
+                Clousers and Deceivers are what a <cite>Fly Fisherman</cite> writer and a Lake Huron guide throw at them, mostly in lakes and harbors. The other baitfish are our pick, for what the fish eat. So are the egg flies, because so many
+                river fish come on spawn and beads.
+              </p>
+            ) : null}
             <div className="grid gap-4 sm:grid-cols-2">
               {topFlies.map((f) => (
                 <FlyCard key={f.id} fly={f} />
@@ -160,10 +169,29 @@ export default async function SpeciesPage({ params }: PageProps<"/species/[id]">
               </ul>
             </CardContent>
           </Card>
+          {inLakes.length ? (
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-base">Inland lakes that have them</CardTitle>
+                <CardDescription>Planted or caught since {STOCKING_RECENT_FROM}, or wild.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <ul className="columns-2 space-y-1 text-sm">
+                  {inLakes.map((l) => (
+                    <li key={l.id}>
+                      <Link href={`/lakes/${l.id}`} className="underline-offset-4 hover:underline">
+                        {l.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ) : null}
           {eggsEaten.length ? (
             <Card>
               <CardHeader>
-                <CardTitle className="text-base">Eggs they key on</CardTitle>
+                <CardTitle className="text-base">{s.id === "lake-trout" ? "Eggs they may take" : "Eggs they key on"}</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">

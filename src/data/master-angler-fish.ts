@@ -10,8 +10,8 @@ import type { River, RiverSpecies, Source } from "./schema";
  * A catch proves the fish and its month, no more. Salmon and lake-run browns
  * get the months they were caught in; resident trout get the river's open
  * season. Neither says the fish spawns there, so none of these brings its eggs
- * into the drift. The site keeps no record for lake trout; the river page says
- * in words where they were caught.
+ * into the drift. Lake trout are not here: DNR reports back them up, so their
+ * rows sit with the rivers' own records.
  */
 const YEAR = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const SEASON = [4, 5, 6, 7, 8, 9];

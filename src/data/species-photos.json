@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-09-29T02:06:28.805Z",
+ "fetchedAt": "2026-12-28T14:11:32.835Z",
  "species": {
   "brown-trout": {
    "speciesId": "brown-trout",
@@ -886,6 +886,83 @@
      "tier": 3,
      "width": 2048,
      "height": 1152
+    }
+   ]
+  },
+  "lake-trout": {
+   "speciesId": "lake-trout",
+   "taxonName": "Salvelinus namaycush",
+   "taxonId": 111991,
+   "adults": [
+    {
+     "photoId": 211810775,
+     "observationId": 124932067,
+     "observationUrl": "https://www.inaturalist.org/observations/124932067",
+     "baseUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/211810775/",
+     "ext": "jpg",
+     "license": "cc-by",
+     "attribution": "(c) Lythronax246, some rights reserved (CC BY)",
+     "observer": "Lythronax246",
+     "observedOn": "2022-07-04",
+     "place": "Kulik Lake, AK, US",
+     "taxonName": "Salvelinus namaycush",
+     "lifeStage": "adult",
+     "tier": 3,
+     "width": 2048,
+     "height": 1107
+    },
+    {
+     "photoId": 688191839,
+     "observationId": 376396832,
+     "observationUrl": "https://www.inaturalist.org/observations/376396832",
+     "baseUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/688191839/",
+     "ext": "jpg",
+     "license": "cc0",
+     "attribution": "no rights reserved",
+     "observer": "Matthew Barbour",
+     "observedOn": "2026-06-28",
+     "place": "MI, US",
+     "taxonName": "Salvelinus namaycush",
+     "lifeStage": "adult",
+     "tier": 3,
+     "width": 1799,
+     "height": 1181
+    },
+    {
+     "photoId": 89615862,
+     "observationId": 56243818,
+     "observationUrl": "https://www.inaturalist.org/observations/56243818",
+     "baseUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/89615862/",
+     "ext": "jpg",
+     "license": "cc-by",
+     "attribution": "(c) Henrique Pacheco, some rights reserved (CC BY)",
+     "observer": "Henrique Pacheco",
+     "observedOn": "2020-08-11",
+     "place": "Cache Lake, ON, CA",
+     "taxonName": "Salvelinus namaycush",
+     "lifeStage": "adult",
+     "tier": 3,
+     "width": 2048,
+     "height": 1103
+    }
+   ],
+   "juveniles": [
+    {
+     "photoId": 323028436,
+     "observationId": 185003567,
+     "observationUrl": "https://www.inaturalist.org/observations/185003567",
+     "baseUrl": "https://inaturalist-open-data.s3.amazonaws.com/photos/323028436/",
+     "ext": "jpg",
+     "license": "cc-by",
+     "attribution": "(c) Kathleen Houlahan Chayer, some rights reserved (CC BY)",
+     "observer": "Kathleen Houlahan Chayer",
+     "observedOn": "2023-09-13",
+     "place": "Manitoulin, CA-ON, CA",
+     "taxonName": "Salvelinus namaycush",
+     "lifeStage": "juvenile",
+     "tier": 3,
+     "width": 1536,
+     "height": 2048
     }
    ]
   }

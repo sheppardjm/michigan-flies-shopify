@@ -13,7 +13,7 @@
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { species } from "../src/data/species";
-import { LIFE_STAGE, TIERS, pick, resolveTaxon, searchObservations, type Photo } from "./inat";
+import { LIFE_STAGE, TIERS, photoById, pick, resolveTaxon, searchObservations, type Photo } from "./inat";
 
 const PER_STAGE = 3;
 const MAX_PER_OBSERVER = 2;
@@ -28,6 +28,15 @@ const TAXA: Record<string, { taxon: string; extra?: Record<string, string>; avoi
   coho: { taxon: "Oncorhynchus kisutch" },
   "pink-salmon": { taxon: "Oncorhynchus gorbuscha" },
   "atlantic-salmon": { taxon: "Salmo salar" },
+  "lake-trout": { taxon: "Salvelinus namaycush" },
+};
+
+/** Chosen by eye, [observation, photo], where the search turned up dead fish on a beach. */
+const CHOSEN: Record<string, { adults: [number, number][]; juveniles: [number, number][] }> = {
+  "lake-trout": {
+    adults: [[124932067, 211810775], [376396832, 688191839], [56243818, 89615862]],
+    juveniles: [[185003567, 323028436]],
+  },
 };
 
 type Entry = { speciesId: string; taxonName: string; taxonId: number; adults: Photo[]; juveniles: Photo[] };
@@ -56,8 +65,14 @@ async function main() {
     if (!taxon) throw new Error(`No iNaturalist taxon for ${cfg.taxon}`);
     const avoided = cfg.avoid ? out.species[cfg.avoid] : undefined;
     const skip = new Set([...(avoided?.adults ?? []), ...(avoided?.juveniles ?? [])].map((p) => p.photoId));
-    const adults = await fetchStage(taxon.id, LIFE_STAGE.adult, cfg.extra, skip);
-    const juveniles = await fetchStage(taxon.id, LIFE_STAGE.juvenile, cfg.extra, skip);
+    const chosen = CHOSEN[s.id];
+    const byHand = async (ids: [number, number][]) => {
+      const out: Photo[] = [];
+      for (const id of ids) out.push(await photoById(id));
+      return out;
+    };
+    const adults = chosen ? await byHand(chosen.adults) : await fetchStage(taxon.id, LIFE_STAGE.adult, cfg.extra, skip);
+    const juveniles = chosen ? await byHand(chosen.juveniles) : await fetchStage(taxon.id, LIFE_STAGE.juvenile, cfg.extra, skip);
     out.species[s.id] = { speciesId: s.id, taxonName: taxon.name, taxonId: taxon.id, adults, juveniles };
     console.log(`${s.id.padEnd(16)} ${taxon.name}: adults ${adults.map((p) => p.tier).join("")}  juveniles ${juveniles.map((p) => p.tier).join("")}`);
     writeFileSync(OUT, JSON.stringify(out, null, 1) + "\n");

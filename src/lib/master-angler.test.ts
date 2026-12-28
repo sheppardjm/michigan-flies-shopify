@@ -1,7 +1,8 @@
 import { expect, it } from "vitest";
 import data from "@/data/master-angler.json";
-import { lakeById, riverById, rivers } from "@/data";
-import { eggSourcesForRiver } from "./recommend";
+import { lakeById, lakes, riverById, rivers } from "@/data";
+import { lakesHolding } from "./lakes";
+import { eggSourcesForRiver, recommend } from "./recommend";
 import { lakeMasterCatches, masterByFish, riverMasterCatches } from "./master-angler";
 
 const all = [...Object.values(data.rivers), ...Object.values(data.lakes)].flat();
@@ -34,12 +35,25 @@ it("sums up each fish", () => {
   expect(masterByFish([c("2023-01-01", 26, "Fly fishing"), c("2024-01-01", 25)])).toMatchObject([{ count: 2, onFly: 1, longest: { inches: 26 }, latest: { inches: 25 } }]);
 });
 
-it("lists every fish caught on a river's chart, lake trout aside", () => {
-  const ids: Record<string, string[]> = { "Brown trout": ["brown-trout"], "Brook trout": ["brook-trout"], "Rainbow trout or steelhead": ["steelhead", "rainbow-trout"], "Chinook salmon": ["chinook"], "Coho salmon": ["coho"], "Pink salmon": ["pink-salmon"], "Atlantic salmon": ["atlantic-salmon"], "Lake trout": [] };
+it("lists every fish caught on a river's chart", () => {
+  const ids: Record<string, string[]> = { "Brown trout": ["brown-trout"], "Brook trout": ["brook-trout"], "Rainbow trout or steelhead": ["steelhead", "rainbow-trout"], "Chinook salmon": ["chinook"], "Coho salmon": ["coho"], "Pink salmon": ["pink-salmon"], "Atlantic salmon": ["atlantic-salmon"], "Lake trout": ["lake-trout"] };
   const missing = rivers.flatMap((r) => masterByFish(riverMasterCatches(r.id)).filter((f) => ids[f.fish].length && !r.species.some((s) => ids[f.fish].includes(s.speciesId))).map((f) => `${r.id}: ${f.fish}`));
   expect(missing).toEqual([]);
 });
 
 it("does not take one big fish for a spawning run", () => {
   expect(eggSourcesForRiver(riverById.get("huron-se")!).map((e) => e.speciesId)).not.toContain("chinook");
+});
+
+it("keeps lake trout to rivers where one was caught, and finds flies for them there", () => {
+  expect(rivers.filter((r) => r.species.some((s) => s.speciesId === "lake-trout")).map((r) => r.id).sort()).toEqual(["black-river-south-haven", "elk-river", "grand-sixth-street", "manistee-below-tippy", "thunder-bay-river"]);
+  const out = recommend({ riverId: "elk-river", date: new Date(Date.UTC(2026, 9, 25)), speciesId: "lake-trout", setup: { techniques: ["streamer"], other: false } });
+  expect(out.speciesPresence.present).toBe(true);
+  expect(out.recommendations.map((r) => r.fly.id)).toContain("clouser-minnow");
+});
+
+it("lists lakes with lake trout now, not the ones that lost them", () => {
+  const ids = lakesHolding(lakes, "Lake trout", 2022).map((l) => l.id);
+  expect(ids).toEqual(expect.arrayContaining(["elk-lake", "torch-lake", "higgins-lake"]));
+  expect(ids).not.toContain("lake-bellaire");
 });
