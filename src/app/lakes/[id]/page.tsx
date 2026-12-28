@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FlyCard } from "@/components/fly-card";
-import { LakeOutlinePlate } from "@/components/lake-outline";
+import { PlantSiteList } from "@/components/plant-site-list";
+import { LakeProfilePlate, RiverMapDefs, lakePlants } from "@/components/river-map";
 import { RiverSection } from "@/components/river-section";
 import { RowTable } from "@/components/row-table";
 import { SourceList } from "@/components/source-list";
@@ -34,9 +35,10 @@ export default async function LakePage({ params }: PageProps<"/lakes/[id]">) {
   const flies = (lake.flies?.flyIds ?? []).map((f) => flyById.get(f)).filter((f) => f !== undefined);
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-12 px-4 lg:px-8 py-8 sm:py-12">
-      <div className="page-head grid gap-8 md:grid-cols-[minmax(0,1fr)_16rem] lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="space-y-3">
+    <div className="river-page">
+      <RiverMapDefs />
+      <div className="band pt-8 sm:pt-12">
+        <div className="page-head space-y-3">
           <p className="text-sm text-muted-foreground">
             <Link href="/lakes" className="hover:underline">
               Lakes
@@ -60,8 +62,11 @@ export default async function LakePage({ params }: PageProps<"/lakes/[id]">) {
             </p>
           ) : null}
         </div>
-        <LakeOutlinePlate lake={lake} className="h-64 rounded-lg md:h-96" />
       </div>
+
+      <LakeProfilePlate lakeId={lake.id} name={lake.name} region={lake.region} names={lakeById} />
+
+      <div className="band space-y-12 py-12">
 
       {lake.coldwaterFish.length ? (
         <RiverSection id="coldwater" title="Trout and salmon" lead={<p>Planted is not the same as here. This is what the records show for each fish, and where they stop.</p>}>
@@ -118,6 +123,7 @@ export default async function LakePage({ params }: PageProps<"/lakes/[id]">) {
         ) : (
           <p className="max-w-prose">We found no plants for this lake.</p>
         )}
+        <PlantSiteList plants={lakePlants(lake.id)} />
         <p className="max-w-prose text-sm text-muted-foreground">{lake.plantingsNote}</p>
       </RiverSection>
 
@@ -187,6 +193,7 @@ export default async function LakePage({ params }: PageProps<"/lakes/[id]">) {
       ) : null}
 
       <SourceList sources={lake.sources} title="All sources" />
+      </div>
     </div>
   );
 }

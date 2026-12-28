@@ -1,15 +1,16 @@
 /**
- * Build the terrain photographs behind the river maps.
+ * Build the terrain photographs behind the river and lake maps.
  *
- *   pnpm exec tsx scripts/build-river-terrain.ts [river ids] [--force] [--cards | --plates]
+ *   pnpm exec tsx scripts/build-river-terrain.ts [river or lake ids] [--force] [--cards | --plates]
  *
  * For the cards on /rivers, one 640 by 400 WebP per river in
  * `public/photos/terrain/`. For the plate on a river's own page, two AVIFs in
  * `public/photos/terrain/plates/`: `<id>.avif` for wide screens and
  * `<id>-phone.avif`. Each is framed exactly as its map (`plateWindow` with
  * CARD_FRAME, WIDE_FRAME or PROFILE_FRAME), so the river line the page draws
- * over it lands on its own valley. Files already built are skipped unless the
- * river is named or forced.
+ * over it lands on its own valley. A lake's page gets the same pair, in
+ * `public/photos/terrain/lakes/`, framed with the LAKE frames; its card has
+ * none. Files already built are skipped unless the water is named or forced.
  *
  * Each is a satellite and aerial photograph lightened toward the site's paper,
  * with its hills brought out by shading (Michigan is flat: relief is
@@ -24,7 +25,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { CARD_FRAME, PROFILE_FRAME, WIDE_FRAME, plateToLatLon, plateWindow, type PlateWindow } from "../src/lib/river-plate";
+import { LAKE_PHONE_FRAME, LAKE_WIDE_FRAME } from "../src/lib/lake-map";
+import { CARD_FRAME, PROFILE_FRAME, WIDE_FRAME, plateToLatLon, plateWindow, type PlateFrame, type PlateWindow } from "../src/lib/river-plate";
 
 /** The little of sharp used here. It is Next's own copy: the site has no direct dependency on it, so no types either. */
 interface Img {
@@ -64,6 +66,7 @@ const maps = JSON.parse(readFileSync("src/data/river-maps.json", "utf8")) as {
   outline: string;
   rivers: Record<string, { box: [number, number, number, number] }>;
 };
+const lakes = (JSON.parse(readFileSync("src/data/lake-maps.json", "utf8")) as { lakes: Record<string, { box: [number, number, number, number] }> }).lakes;
 const shores = JSON.parse(readFileSync("src/data/atlas-shores.json", "utf8")) as { land: { d: string }[]; isleRoyale: string };
 
 async function download(url: string, params: Record<string, string>, file: string): Promise<Buffer> {
@@ -171,20 +174,20 @@ async function buildCard(id: string): Promise<number> {
   return (await sharp(ground, { raw: { width: w, height: h, channels: 3 } }).webp({ quality: 62, effort: 6 }).toFile(cardFile(id))).size;
 }
 
-/** Both plates come out of one rendering of the window that holds the two of them, so a river is asked for once. */
-async function buildPlates(id: string): Promise<number> {
-  const wide = plateWindow(maps.rivers[id].box, WIDE_FRAME);
-  const phone = plateWindow(maps.rivers[id].box, PROFILE_FRAME);
+/** Both plates come out of one rendering of the window that holds the two of them, so a water is asked for once. */
+async function buildPlates(tag: string, box: [number, number, number, number], [wideFrame, phoneFrame]: [PlateFrame, PlateFrame], files: string[]): Promise<number> {
+  const wide = plateWindow(box, wideFrame);
+  const phone = plateWindow(box, phoneFrame);
   const x = Math.min(wide.x, phone.x);
   const y = Math.min(wide.y, phone.y);
   const all = { x, y, w: Math.max(wide.x + wide.w, phone.x + phone.w) - x, h: Math.max(wide.y + wide.h, phone.y + phone.h) - y };
   const perUnit = WIDE.w / wide.w;
   const [w, h] = [Math.round(all.w * perUnit), Math.round(all.h * perUnit)];
-  const ground = await render(id, all, w, h, true);
+  const ground = await render(tag, all, w, h, true);
   let bytes = 0;
   for (const [win, size, file] of [
-    [wide, WIDE, plateFiles(id)[0]],
-    [phone, PHONE, plateFiles(id)[1]],
+    [wide, WIDE, files[0]],
+    [phone, PHONE, files[1]],
   ] as const) {
     const left = Math.max(0, Math.round((win.x - x) * perUnit));
     const top = Math.max(0, Math.round((win.y - y) * perUnit));
@@ -196,19 +199,25 @@ async function buildPlates(id: string): Promise<number> {
 
 const cardFile = (id: string) => path.join(OUT, `${id}.webp`);
 const plateFiles = (id: string) => [path.join(OUT, "plates", `${id}.avif`), path.join(OUT, "plates", `${id}-phone.avif`)];
+const lakeFiles = (id: string) => [path.join(OUT, "lakes", `${id}.avif`), path.join(OUT, "lakes", `${id}-phone.avif`)];
+const buildRiver = (id: string) => buildPlates(id, maps.rivers[id].box, [WIDE_FRAME, PROFILE_FRAME], plateFiles(id));
+const buildLake = (id: string) => buildPlates(`lake-${id}`, lakes[id].box, [LAKE_WIDE_FRAME, LAKE_PHONE_FRAME], lakeFiles(id));
 
 async function main() {
   const args = process.argv.slice(2);
   const named = args.filter((x) => !x.startsWith("--"));
-  const unknown = named.filter((id) => !maps.rivers[id]);
-  if (unknown.length) throw new Error(`No river ${unknown.join(", ")} in river-maps.json`);
+  const unknown = named.filter((id) => !maps.rivers[id] && !lakes[id]);
+  if (unknown.length) throw new Error(`No river or lake ${unknown.join(", ")} in river-maps.json or lake-maps.json`);
   mkdirSync(path.join(OUT, "plates"), { recursive: true });
+  mkdirSync(path.join(OUT, "lakes"), { recursive: true });
   mkdirSync(CACHE, { recursive: true });
-  const ids = named.length ? named : Object.keys(maps.rivers);
+  const ids = named.length ? named.filter((id) => maps.rivers[id]) : Object.keys(maps.rivers);
+  const lakeIds = named.length ? named.filter((id) => lakes[id]) : Object.keys(lakes);
   const again = named.length > 0 || args.includes("--force");
   const todo = [
     ...(args.includes("--plates") ? [] : ids.filter((id) => again || !existsSync(cardFile(id))).map((id) => ({ id, build: buildCard }))),
-    ...(args.includes("--cards") ? [] : ids.filter((id) => again || !plateFiles(id).every((f) => existsSync(f))).map((id) => ({ id, build: buildPlates }))),
+    ...(args.includes("--cards") ? [] : ids.filter((id) => again || !plateFiles(id).every((f) => existsSync(f))).map((id) => ({ id, build: buildRiver }))),
+    ...(args.includes("--cards") ? [] : lakeIds.filter((id) => again || !lakeFiles(id).every((f) => existsSync(f))).map((id) => ({ id, build: buildLake }))),
   ];
   let bytes = 0;
   const failed: string[] = [];

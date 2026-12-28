@@ -14,6 +14,7 @@
     "build-river-regs": "tsx scripts/build-river-regs.ts",
     "add-lake": "tsx scripts/build-lakes.ts add",
     "build-lakes": "tsx scripts/build-lakes.ts build",
+    "build-plant-sites": "tsx scripts/build-plant-sites.ts",
     "fetch-stocking": "tsx scripts/fetch-stocking.ts",
     "fetch-photos": "tsx scripts/fetch-inat-photos.ts",
     "fetch-fly-photos": "tsx scripts/fetch-fly-photos.ts",

@@ -4,9 +4,13 @@ import { RiverPlateStage } from "@/components/river-plate-stage";
 import { Button } from "@/components/ui/button";
 import atlasPlaces from "@/data/atlas-places.json";
 import riverLines from "@/data/river-lines.json";
+import lakeMaps from "@/data/lake-maps.json";
 import maps from "@/data/river-maps.json";
 import type { Region } from "@/data";
+import plantSites from "@/data/plant-sites.json";
 import { reachDetails } from "@/components/river-regs";
+import { LAKE_PHONE_FRAME, LAKE_WIDE_FRAME, type LakeMap } from "@/lib/lake-map";
+import { plantYears, type PlantSite, type PlantSites } from "@/lib/plant-sites";
 import { REACH_CORE_WIDTH, REACH_STYLE, type MapReach } from "@/lib/reach-style";
 import { describeToday, reachToday, type RiverRegs } from "@/lib/river-regs";
 import { CARD_FRAME, PROFILE_FRAME, WIDE_FRAME, describePlace, googleMapsUrl, plateToLatLon, plateWindow, type PlaceRef, type PlateFrame, type PlateWindow } from "@/lib/river-plate";
@@ -25,7 +29,8 @@ import { cn } from "@/lib/utils";
  * <RiverMap /> is the small plate on a river card. <RiverProfilePlate /> is
  * the centerpiece of a river's own page: the full width of the page, with the
  * ends of the river marked, the nearest towns named and a scale bar, over a
- * key that says in words where the river begins and ends.
+ * key that says in words where the river begins and ends. <LakeProfilePlate />
+ * is the same plate for a lake. Both mark where the state put fish in.
  */
 
 type Point = [number, number];
@@ -39,7 +44,13 @@ type RiverShape = {
   towns?: { name: string; p: Point; pop: number }[];
 };
 const RIVERS = maps.rivers as unknown as Record<string, RiverShape>;
+const LAKES = lakeMaps.lakes as unknown as Record<string, LakeMap>;
+const RIVER_PLANTS = plantSites.rivers as unknown as Record<string, PlantSite[]>;
 const LAND_ID = "mi-land";
+
+/** Where the state put fish in this river, for the plate and the list under it. */
+export const riverPlants = (id: string): PlantSites => ({ recentFrom: plantSites.recentFrom, sites: RIVER_PLANTS[id] ?? [] });
+export const lakePlants = (id: string): PlantSites => ({ recentFrom: lakeMaps.recentFrom, sites: LAKES[id]?.plants ?? [] });
 /** The custom property behind each region's `.map-dot` color. */
 const REGION_COLOR: Record<Region, string> = {
   "upper-peninsula": "--region-up",
@@ -153,6 +164,8 @@ interface Sheet {
 }
 const PHONE_SHEET: Sheet = { frame: PROFILE_FRAME, w: 400, h: 400 / PROFILE_FRAME.aspect, letter: 14, mark: 1, inset: 0.22, towns: 5 };
 const WIDE_SHEET: Sheet = { frame: WIDE_FRAME, w: 1120, h: 1120 / WIDE_FRAME.aspect, letter: 18, mark: 1.3, inset: 0.12, towns: 9 };
+const LAKE_PHONE_SHEET: Sheet = { ...PHONE_SHEET, frame: LAKE_PHONE_FRAME };
+const LAKE_WIDE_SHEET: Sheet = { ...WIDE_SHEET, frame: LAKE_WIDE_FRAME };
 const MILES_PER_KM = 0.6214;
 
 interface Box {
@@ -172,6 +185,8 @@ interface PlacedLabel {
   caps: boolean;
   /** A rule type, set heavier than a town. */
   strong?: boolean;
+  /** A lake's name, in the water's color. */
+  water?: boolean;
 }
 
 /**
@@ -202,19 +217,88 @@ function placeLabel(sheet: Sheet, key: string, text: string, at: Point, caps: bo
 /** A round number of miles that makes a bar a modest part of the sheet wide. */
 function scaleBar(sheet: Sheet, unitsPerSheetUnit: number): { miles: number; length: number } {
   const milesPerSheetUnit = unitsPerSheetUnit * maps.kmPerUnit * MILES_PER_KM;
-  const miles = [100, 50, 20, 10, 5, 2, 1].find((m) => m / milesPerSheetUnit <= sheet.w * (sheet === WIDE_SHEET ? 0.14 : 0.24)) ?? 1;
+  const miles = [100, 50, 20, 10, 5, 2, 1, 0.5, 0.25].find((m) => m / milesPerSheetUnit <= sheet.w * (sheet.w > 400 ? 0.14 : 0.24)) ?? 0.25;
   return { miles, length: miles / milesPerSheetUnit };
 }
 
+/** A plant site's diamond, filled while the plants go on and hollow once they have stopped, or a launch's square. */
+function SiteMark({ kind, at: [x, y], r }: { kind: "planted" | "earlier" | "launch"; at: Point; r: number }) {
+  const shape = kind === "launch" ? `M${x - r * 0.8} ${y - r * 0.8}h${r * 1.6}v${r * 1.6}h${-r * 1.6}Z` : `M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`;
+  return (
+    <>
+      <path d={shape} fill="none" className="stroke-card" strokeWidth={r * 0.75} strokeLinejoin="round" />
+      <path d={shape} fill={kind === "planted" ? "var(--gold)" : kind === "earlier" ? "var(--card)" : "var(--ink)"} className="stroke-ink" strokeWidth={r * 0.28} strokeLinejoin="round" />
+    </>
+  );
+}
+
+type KeyKind = "source" | "mouth" | "dot" | "planted" | "earlier" | "launch";
+
 /** The marks the plate and its key share, drawn in a 12-unit box. */
-function KeyMark({ kind, region }: { kind: "source" | "mouth" | "dot"; region: Region }) {
+function KeyMark({ kind, region }: { kind: KeyKind; region: Region }) {
   return (
     <svg viewBox="0 0 12 12" aria-hidden className="mt-[0.3em] size-3 shrink-0">
       {kind === "source" ? <circle cx="6" cy="6" r="3.9" className="fill-card stroke-ink" strokeWidth="1.8" /> : null}
       {kind === "mouth" ? <circle cx="6" cy="6" r="4.6" className="fill-ink" /> : null}
       {kind === "dot" ? <circle cx="6" cy="6" r="4.6" className={`map-dot map-dot-${region}`} style={{ strokeWidth: 1 }} /> : null}
+      {kind === "planted" || kind === "earlier" || kind === "launch" ? <SiteMark kind={kind} at={[6, 6]} r={4.4} /> : null}
     </svg>
   );
+}
+
+const sitesWord = (n: number) => `${n} ${n === 1 ? "site" : "sites"}`;
+
+/** The key's lines for plant sites, by whether the plants go on. */
+function plantRows({ sites, recentFrom }: PlantSites): KeyRow[] {
+  const recent = sites.filter((s) => s.last >= recentFrom).length;
+  const earlier = sites.length - recent;
+  return [
+    ...(recent ? [{ kind: "planted" as const, term: `Fish planted since ${recentFrom}`, text: sitesWord(recent) }] : []),
+    ...(earlier ? [{ kind: "earlier" as const, term: `Last planted before ${recentFrom}`, text: sitesWord(earlier) }] : []),
+  ];
+}
+
+interface KeyRow {
+  kind: KeyKind;
+  term: string;
+  text: string;
+}
+
+function PlateKey({ intro, rows, region, plants, none }: { intro: string; rows: KeyRow[]; region: Region; plants: PlantSites; none?: string }) {
+  return (
+    <div className="space-y-1">
+      <span className="sr-only">{intro} </span>
+      <dl className="flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-6">
+        {rows.map((row) => (
+          <div key={row.kind} className="flex items-start gap-2">
+            <KeyMark kind={row.kind} region={region} />
+            <dt className="shrink-0 font-medium">{row.term}</dt>
+            <dd className="min-w-0 text-pretty text-muted-foreground">{row.text}</dd>
+          </div>
+        ))}
+      </dl>
+      {plants.sites.length ? <p className="text-pretty text-muted-foreground">Plant sites are good to about a mile. The DNR files them by survey section.</p> : null}
+      {none ? <p className="text-pretty text-muted-foreground">{none}</p> : null}
+    </div>
+  );
+}
+
+function MapsLink({ at }: { at: Point }) {
+  return (
+    <Button asChild variant="outline">
+      <a href={googleMapsUrl(plateToLatLon(at, maps))} target="_blank" rel="noreferrer">
+        Open in Google Maps
+        <ExternalLink aria-hidden data-icon="inline-end" />
+        <span className="sr-only">(opens in a new tab)</span>
+      </a>
+    </Button>
+  );
+}
+
+/** What a lake's plate draws that a river's does not. */
+interface LakeMarks {
+  launches: LakeMap["launches"];
+  names: { name: string; p: Point }[];
 }
 
 /** A stretch in its status's color and pattern. */
@@ -229,8 +313,8 @@ function StatusLine({ lineId, status, width }: { lineId: string; status: MapReac
   );
 }
 
-/** One drawing of the plate on its sheet, laid over the photograph. `lineId` is the river's path, defined once for both sheets. */
-function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { river: RiverShape; region: Region; sheet: Sheet; lineId: string; reaches: MapReach[]; className: string }) {
+/** One drawing of the plate on its sheet, laid over the photograph. `lineId` is the river's path or the lake's shore, defined once for both sheets. */
+function PlateDrawing({ river, region, sheet, lineId, reaches, plants, lake, className }: { river: RiverShape; region: Region; sheet: Sheet; lineId: string; reaches: MapReach[]; plants: PlantSites; lake?: LakeMarks; className: string }) {
   const { letter, mark } = sheet;
   const view = plateWindow(river.box, sheet.frame);
   const scale = sheet.w / view.w;
@@ -254,7 +338,20 @@ function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { ri
   const mouth = river.ends ? toSheet(river.ends.mouth) : null;
   const around = (p: Point, r: number): Box => ({ x: p[0] - r, y: p[1] - r, w: 2 * r, h: 2 * r });
   const barClear: Box = { x: barBox.x - 8, y: barBox.y - 4, w: barBox.w + 16, h: barBox.h + 8 };
-  const taken: Box[] = [insetBox, barClear, around(dot, 11 * mark), ...(source ? [around(source, 7 * mark)] : []), ...(mouth ? [around(mouth, 7 * mark)] : [])];
+  const taken: Box[] = [insetBox, barClear, ...(lake ? [] : [around(dot, 11 * mark)]), ...(source ? [around(source, 7 * mark)] : []), ...(mouth ? [around(mouth, 7 * mark)] : [])];
+  const onSheet = ([x, y]: Point) => x > 8 * mark && x < sheet.w - 8 * mark && y > 8 * mark && y < sheet.h - 8 * mark && ![insetBox, barClear].some((b) => overlaps(around([x, y], 6 * mark), b));
+  const launches = (lake?.launches ?? []).map((l) => ({ ...l, at: toSheet(l.p) })).filter((l) => onSheet(l.at));
+  // The earlier sites first, so one still in use lies on top.
+  const planted = plants.sites
+    .map((s) => {
+      const [x, y] = toSheet(s.p);
+      // Fish go in at the ramp: the diamond stands above the square, not over it.
+      const stacked = launches.some((l) => Math.hypot(l.at[0] - x, l.at[1] - y) < 8 * mark);
+      return { ...s, recent: s.last >= plants.recentFrom, at: [x, stacked ? y - 11 * mark : y] as Point };
+    })
+    .filter((s) => onSheet(s.at))
+    .sort((a, b) => a.last - b.last);
+  for (const { at } of [...launches, ...planted]) taken.push(around(at, 6 * mark));
 
   const line = (river.d.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number).reduce<Point[]>((pts, n, i, all) => (i % 2 ? pts : [...pts, toSheet([n, all[i + 1]])]), []);
   const labels: PlacedLabel[] = [];
@@ -263,6 +360,22 @@ function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { ri
   };
   if (mouth) add(placeLabel(sheet, "mouth", "Ends", mouth, true, 11 * mark, taken, line));
   if (source) add(placeLabel(sheet, "source", "Begins", source, true, 11 * mark, taken, line));
+  const lakeNames: Box[] = [];
+  for (const [i, n] of (lake?.names ?? []).entries()) {
+    const width = n.name.length * letter * 0.62;
+    const [cx, cy] = toSheet(n.p);
+    // The page's own lake slides along its water until its name clears the marks; a neighbor's fits or is left off.
+    const spots: Point[] = i ? [[cx, cy]] : [0, 1, -1, 2, -2, 3, -3, 4, -4].flatMap((down) => [0, -1, 1].map((over): Point => [cx + over * letter * 1.5, cy + down * letter * 1.4]));
+    const boxAt = ([x, y]: Point): Box => ({ x: x - width / 2, y: y - letter * 0.65, w: width, h: letter * 1.3 });
+    const at = spots.find((p) => {
+      const box = boxAt(p);
+      return box.x >= 6 && box.y >= 6 && box.x + box.w <= sheet.w - 6 && box.y + box.h <= sheet.h - 6 && !taken.some((t) => overlaps(box, t));
+    });
+    if (!at) continue;
+    taken.push(boxAt(at));
+    lakeNames.push(boxAt(at));
+    labels.push({ key: `lake-${n.name}`, text: n.name, x: at[0], y: at[1] + letter * 0.36, anchor: "middle", caps: false, strong: true, water: true });
+  }
   // Numbered as in the list under the map. The page's own water is lettered first; a stretch that finds no room is still in the list.
   const fromDot = (r: MapReach) => Math.hypot(r.mid[0] - river.dot[0], r.mid[1] - river.dot[1]);
   for (const reach of reaches.filter((r) => !r.short && r.type !== "Lake").sort((a, b) => fromDot(a) - fromDot(b))) {
@@ -273,11 +386,11 @@ function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { ri
   const inKey = new Set([river.near?.source?.name, river.near?.mouth?.name, river.near?.dot?.name]);
   const own = river.towns ?? [];
   const known = new Set(own.map((t) => t.name));
-  const all = sheet === WIDE_SHEET ? [...own, ...(atlasPlaces.towns as unknown as typeof own).filter((t) => !known.has(t.name))].sort((a, b) => b.pop - a.pop) : own;
+  const all = sheet === WIDE_SHEET || lake ? [...own, ...(atlasPlaces.towns as unknown as typeof own).filter((t) => !known.has(t.name))].sort((a, b) => b.pop - a.pop) : own;
   const margin = 10 * mark;
   const towns = all
     .map((t) => ({ ...t, at: toSheet(t.p) }))
-    .filter((t) => t.at[0] > margin && t.at[0] < sheet.w - margin && t.at[1] > margin && t.at[1] < sheet.h - margin && !overlaps(around(t.at, 3 * mark), insetBox) && !overlaps(around(t.at, 3 * mark), barClear));
+    .filter((t) => t.at[0] > margin && t.at[0] < sheet.w - margin && t.at[1] > margin && t.at[1] < sheet.h - margin && !overlaps(around(t.at, 3 * mark), insetBox) && !overlaps(around(t.at, 3 * mark), barClear) && !lakeNames.some((b) => overlaps(around(t.at, 4 * mark), b)));
   const shown: typeof towns = [];
   for (const town of [...towns.filter((t) => inKey.has(t.name)), ...towns.filter((t) => !inKey.has(t.name))]) {
     if (shown.length >= sheet.towns) break;
@@ -292,9 +405,9 @@ function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { ri
       <svg viewBox={`0 0 ${sheet.w} ${sheet.h}`} className="block size-full">
         {river.d ? (
           <g transform={`scale(${scale}) translate(${-view.x} ${-view.y})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <use href={`#${lineId}`} className="stroke-card" strokeWidth={8 * mark} />
+            <use href={`#${lineId}`} className="stroke-card" strokeWidth={(lake ? 4 : 8) * mark} />
             {/* With rules to show, river that has none is drawn as unknown. */}
-            {reaches.length ? <StatusLine lineId={lineId} status="check" width={4 * mark} /> : <use href={`#${lineId}`} stroke="var(--marine)" strokeWidth={4 * mark} />}
+            {reaches.length ? <StatusLine lineId={lineId} status="check" width={4 * mark} /> : <use href={`#${lineId}`} stroke="var(--marine)" strokeWidth={(lake ? 1.8 : 4) * mark} />}
             {reaches.map((r) => (
               <use key={r.lineId} href={`#${r.lineId}`} className="stroke-card" strokeWidth={8 * mark} strokeLinecap="butt" />
             ))}
@@ -306,9 +419,20 @@ function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { ri
         {shown.map((t) => (
           <circle key={`${t.name} ${t.p}`} cx={t.at[0]} cy={t.at[1]} r={2.8 * mark} className="fill-card stroke-ink" strokeWidth={1.4 * mark} />
         ))}
-        {/* The page's own reach or plant site, in the region's color as on every other plate. */}
-        <circle cx={dot[0]} cy={dot[1]} r={11 * mark} className="fill-card" />
-        <circle cx={dot[0]} cy={dot[1]} r={8 * mark} className={`map-dot map-dot-${region}`} style={{ strokeWidth: 1.6 * mark }} />
+        {launches.map((l) => (
+          <SiteMark key={`${l.name} ${l.p}`} kind="launch" at={l.at} r={5 * mark} />
+        ))}
+        {/* A river can have thirty old sites on a line that also carries its rules, so there they are drawn small. */}
+        {planted.map((s) => (
+          <SiteMark key={`${s.name} ${s.p}`} kind={s.recent ? "planted" : "earlier"} at={s.at} r={(s.recent || lake ? 6 : 3.8) * mark} />
+        ))}
+        {/* The page's own reach or plant site, in the region's color as on every other plate. A lake needs no dot to be found. */}
+        {lake ? null : (
+          <>
+            <circle cx={dot[0]} cy={dot[1]} r={11 * mark} className="fill-card" />
+            <circle cx={dot[0]} cy={dot[1]} r={8 * mark} className={`map-dot map-dot-${region}`} style={{ strokeWidth: 1.6 * mark }} />
+          </>
+        )}
         {source ? <circle cx={source[0]} cy={source[1]} r={5.2 * mark} className="fill-card stroke-ink" strokeWidth={2.2 * mark} /> : null}
         {mouth ? <circle cx={mouth[0]} cy={mouth[1]} r={6 * mark} className="fill-ink stroke-card" strokeWidth={1.4 * mark} /> : null}
         {/* The halo is what makes ink lettering hold over fields and forest alike. */}
@@ -319,13 +443,13 @@ function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { ri
               x={l.x}
               y={l.y}
               textAnchor={l.anchor}
-              style={l.caps ? { fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" } : { fontWeight: l.strong ? 700 : 500 }}
+              style={l.caps ? { fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase" } : { fontWeight: l.strong ? 700 : 500, ...(l.water ? { fill: "var(--marine)" } : {}) }}
             >
               {l.text}
             </text>
           ))}
           <text x={barBox.x + bar.length / 2} y={barBox.y + letter} textAnchor="middle" style={{ fontWeight: 500 }}>
-            {bar.miles} mi
+            {bar.miles === 0.5 ? "½" : bar.miles === 0.25 ? "¼" : bar.miles} mi
           </text>
         </g>
         {[
@@ -335,17 +459,17 @@ function PlateDrawing({ river, region, sheet, lineId, reaches, className }: { ri
           <path key={stroke} d={`M${barBox.x} ${sheet.h - barInset - 6}v6h${bar.length}v-6`} fill="none" className={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" />
         ))}
       </svg>
-      <Locator view={view} dot={river.dot} region={region} corner={corner} className={sheet === WIDE_SHEET ? "w-[12%]" : undefined} />
+      <Locator view={view} dot={river.dot} region={region} corner={corner} className={sheet.w > 400 ? "w-[12%]" : undefined} />
     </div>
   );
 }
 
 /** The photograph under the plate: one file for phones, one for wider screens, and a browser fetches only its own. */
-function PlateGround({ riverId }: { riverId: string }) {
+function PlateGround({ file }: { file: string }) {
   // Built at the plate's size already, so both skip the image optimizer.
   const common = { alt: "", unoptimized: true, loading: "lazy" as const };
-  const wide = getImageProps({ ...common, src: `/photos/terrain/plates/${riverId}.avif`, width: 1280, height: 571 }).props;
-  const phone = getImageProps({ ...common, src: `/photos/terrain/plates/${riverId}-phone.avif`, width: 800, height: 600 }).props;
+  const wide = getImageProps({ ...common, src: `/photos/terrain/${file}.avif`, width: 1280, height: 571 }).props;
+  const phone = getImageProps({ ...common, src: `/photos/terrain/${file}-phone.avif`, width: 800, height: 600 }).props;
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet={wide.src} />
@@ -353,6 +477,9 @@ function PlateGround({ riverId }: { riverId: string }) {
     </picture>
   );
 }
+
+/** Plant sites as the live map and its cards read them. */
+const livePlants = ({ sites, recentFrom }: PlantSites) => sites.map((s) => ({ name: s.name, p: s.p, years: plantYears(s), fish: s.fish, recent: s.last >= recentFrom }));
 
 /**
  * A river's own plate, the full width of its page: where it runs, where it
@@ -367,10 +494,12 @@ export function RiverProfilePlate({ riverId, name, region, dotLabel, regs, day, 
   // The cards' line is true to about 190 meters, which shows at this size; the page has its own, true to about 20.
   const river: RiverShape = { ...plate, d: (riverLines.lines as Record<string, string>)[riverId] ?? plate.d };
   const lineId = `river-line-${riverId}`;
-  const rows: { kind: "source" | "mouth" | "dot"; term: string; text: string }[] = [
+  const plants = riverPlants(riverId);
+  const rows: KeyRow[] = [
     ...(river.near?.source ? [{ kind: "source" as const, term: "Begins", text: describePlace(river.near.source) }] : []),
     ...(river.near?.mouth ? [{ kind: "mouth" as const, term: "Ends", text: describePlace(river.near.mouth) }] : []),
     { kind: "dot", term: dotLabel, text: river.near?.dot ? describePlace(river.near.dot) : "" },
+    ...plantRows(plants),
   ];
 
   const view = plateWindow(river.box, WIDE_FRAME);
@@ -394,36 +523,58 @@ export function RiverProfilePlate({ riverId, name, region, dotLabel, regs, day, 
       <RiverPlateStage
         still={
           <>
-            <PlateGround riverId={riverId} />
-            <PlateDrawing river={river} region={region} sheet={PHONE_SHEET} lineId={lineId} reaches={mapReaches} className="md:hidden" />
-            <PlateDrawing river={river} region={region} sheet={WIDE_SHEET} lineId={lineId} reaches={mapReaches} className="max-md:hidden" />
+            <PlateGround file={`plates/${riverId}`} />
+            <PlateDrawing river={river} region={region} sheet={PHONE_SHEET} lineId={lineId} reaches={mapReaches} plants={plants} className="md:hidden" />
+            <PlateDrawing river={river} region={region} sheet={WIDE_SHEET} lineId={lineId} reaches={mapReaches} plants={plants} className="max-md:hidden" />
           </>
         }
-        legend={
-          <div>
-            <span className="sr-only">Where the river runs. </span>
-            <dl className="flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-x-6">
-              {rows.map((row) => (
-                <div key={row.kind} className="flex items-start gap-2">
-                  <KeyMark kind={row.kind} region={region} />
-                  <dt className="shrink-0 font-medium">{row.term}</dt>
-                  <dd className="min-w-0 text-pretty text-muted-foreground">{row.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+        legend={<PlateKey intro="Where the river runs." rows={rows} region={region} plants={plants} />}
+        // The pin lands on the plate's own dot, not the river's looser centroid.
+        link={<MapsLink at={river.dot} />}
+        map={{ name, lineId, plants: livePlants(plants), reaches: mapReaches, view, ground: { kmPerUnit: maps.kmPerUnit, origin: maps.origin }, dot: river.dot, dotColor: REGION_COLOR[region], dotLabel, ends: river.ends && { source: river.ends.source, mouth: river.ends.mouth } }}
+      />
+    </figure>
+  );
+}
+
+/**
+ * A lake's own plate: its shore over the same photograph, its boat launches,
+ * where the state put fish in, and the lakes and towns around it. Opens into
+ * the same live map.
+ */
+export function LakeProfilePlate({ lakeId, name, region, names, className }: { lakeId: string; name: string; region: Region; names: ReadonlyMap<string, { name: string }>; className?: string }) {
+  const lake = LAKES[lakeId];
+  if (!lake) return null;
+  const plants = lakePlants(lakeId);
+  const lineId = `lake-shore-${lakeId}`;
+  const shape: RiverShape = { d: lake.d, dot: lake.label, box: lake.box };
+  const marks: LakeMarks = {
+    launches: lake.launches,
+    // Its own name first, then its neighbors' where they fit.
+    names: [lakeId, ...Object.keys(LAKES).filter((id) => id !== lakeId)].flatMap((id) => (names.has(id) ? [{ name: names.get(id)!.name, p: LAKES[id].label }] : [])),
+  };
+  const rows: KeyRow[] = [...(lake.launches.length ? [{ kind: "launch" as const, term: lake.launches.length > 1 ? "Boat launches" : "Boat launch", text: lake.launches.map((l) => `${l.name}${l.carryDown ? " (carry-down)" : ""}`).join(", ") }] : []), ...plantRows(plants)];
+  const missing = [...(lake.launches.length ? [] : ["no boat launch"]), ...(plants.sites.length ? [] : ["no fish plants"])];
+  const none = missing.length ? `The DNR's records show ${missing.join(" and ")} here.` : undefined;
+
+  return (
+    <figure data-slot="lake-plate" className={cn("river-plate overflow-hidden bg-card text-sm text-card-foreground", className)}>
+      <svg aria-hidden width="0" height="0" className="absolute">
+        <defs>
+          <path id={lineId} d={lake.d} vectorEffect="non-scaling-stroke" />
+        </defs>
+      </svg>
+      <RiverPlateStage
+        still={
+          <>
+            <PlateGround file={`lakes/${lakeId}`} />
+            <PlateDrawing river={shape} region={region} sheet={LAKE_PHONE_SHEET} lineId={lineId} reaches={[]} plants={plants} lake={marks} className="md:hidden" />
+            <PlateDrawing river={shape} region={region} sheet={LAKE_WIDE_SHEET} lineId={lineId} reaches={[]} plants={plants} lake={marks} className="max-md:hidden" />
+          </>
         }
-        link={
-          // The pin lands on the plate's own dot, not the river's looser centroid.
-          <Button asChild variant="outline">
-            <a href={googleMapsUrl(plateToLatLon(river.dot, maps))} target="_blank" rel="noreferrer">
-              Open in Google Maps
-              <ExternalLink aria-hidden data-icon="inline-end" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </Button>
-        }
-        map={{ name, lineId, reaches: mapReaches, view, ground: { kmPerUnit: maps.kmPerUnit, origin: maps.origin }, dot: river.dot, dotColor: REGION_COLOR[region], dotLabel, ends: river.ends && { source: river.ends.source, mouth: river.ends.mouth } }}
+        legend={<PlateKey intro="Where the lake is." rows={rows} region={region} plants={plants} none={none} />}
+        link={<MapsLink at={lake.label} />}
+        map={{ name, lineId, lake: true, launches: lake.launches, plants: livePlants(plants), reaches: [], view: plateWindow(lake.box, LAKE_WIDE_FRAME), ground: { kmPerUnit: maps.kmPerUnit, origin: maps.origin }, dotColor: REGION_COLOR[region] }}
       />
     </figure>
   );

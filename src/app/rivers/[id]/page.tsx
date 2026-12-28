@@ -9,7 +9,7 @@ import { LiveConditionsPlate, LiveConditionsPlateSkeleton } from "@/components/l
 import { RiverTrendsPanel } from "@/components/river-trends-panel";
 import { MonthGrid } from "@/components/month-grid";
 import { MonthPicker } from "@/components/month-picker";
-import { RiverMapDefs, RiverProfilePlate } from "@/components/river-map";
+import { RiverMapDefs, RiverProfilePlate, riverPlants } from "@/components/river-map";
 import { InsectThumb, PhotoCredit } from "@/components/insect-photo";
 import { RiverRegsToday } from "@/components/river-regs";
 import { RiverSection } from "@/components/river-section";
@@ -380,7 +380,7 @@ export default async function RiverPage({ params, searchParams }: PageProps<"/ri
           </section>
         ) : null}
 
-        <StockingSection stocking={getRiverStocking(river.id)} />
+        <StockingSection stocking={getRiverStocking(river.id)} plants={riverPlants(river.id)} />
 
         {river.notes.map((n, i) => (
           <RiverNoteSection key={n.title} note={n} id={`note-${i + 1}`} />

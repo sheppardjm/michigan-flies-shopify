@@ -18,6 +18,12 @@
  *   region                       DNR Fishing Report Zones
  *   plants                       DNR Fish Stocking Database, 1979 on
  *   launches                     DNR Boat Launches, by name and location
+ *   plant sites                  the survey section on each plant, a mile
+ *                                square, moved to the lake
+ *
+ * The lake's map (shoreline, launches, plant sites) goes to
+ * src/data/lake-maps.json. Then `pnpm exec tsx scripts/build-river-terrain.ts`
+ * makes the photograph under it.
  *
  * The deep points give the deepest contour drawn, which can be far short of
  * the deepest water (Intermediate Lake: 20 ft there, 69 ft in truth). A depth
@@ -33,9 +39,12 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import type { z } from "zod";
 import { Lake, type LakePlanting, type Region } from "../src/data/schema";
+import type { LakeMap } from "../src/lib/lake-map";
+import { RECENT_FROM, fetchSections, nearest, sectionId, toPlate, toSites, type SiteRow } from "./plant-sites";
 
 const MANIFEST = "src/data/lake-manifest.json";
 const OUT = "src/data/dnr-lakes.json";
+const MAPS = "src/data/lake-maps.json";
 const DIGEST = {
   validThrough: "March 31, 2027",
   title: "2026 Michigan Fishing Regulations",
@@ -101,10 +110,7 @@ interface LakeRow {
   Shape__Area: number;
   [size: string]: string | number | null;
 }
-interface PlantRow {
-  SPEC_COMM_Alt: string;
-  stocking_date: number;
-  Number_Fish_Stocked: number | null;
+interface PlantRow extends SiteRow {
   Operation: string | null;
 }
 
@@ -192,6 +198,62 @@ function outlineOf(rings: Pt[][]) {
     .map((ring) => `M${ring.slice(0, -1).map(([x, y]) => `${r(x)} ${r(y)}`).join("L")}Z`)
     .join("");
   return { d, width: r((e - w) * cos * scale), height: r((n - s) * scale) };
+}
+
+/** A spot well out on the water, to letter the lake's name at: the grid point farthest from any shore. */
+function openWater(rings: Pt[][]): Pt {
+  const [w, s, e, n] = bounds(rings);
+  const steps = 40;
+  let best: Pt = [(w + e) / 2, (s + n) / 2];
+  let most = -1;
+  const flat = (r: Pt[][]) => r.map((ring) => ring.map(([x, y]): Pt => [x * Math.cos((s * Math.PI) / 180), y]));
+  const shore = flat([...rings].map((r) => simplify(r, 0.0003)));
+  for (let i = 1; i < steps; i++)
+    for (let j = 1; j < steps; j++) {
+      const p: Pt = [w + ((e - w) * i) / steps, s + ((n - s) * j) / steps];
+      if (!inRings(p, rings)) continue;
+      const { off } = nearest(flat([[p]])[0][0], shore);
+      if (off > most) [best, most] = [p, off];
+    }
+  return best;
+}
+
+/**
+ * The lake on the plates' own ground. A plant is filed under a survey section:
+ * it goes to the lake's boat launch in that section when the names agree or
+ * the DNR calls the site an access site, else to the middle of the section, or
+ * the nearest shore if that is dry ground.
+ */
+async function mapOf(m: ManifestLake, rings: Pt[][], launches: { name: string; carryDown: boolean; at: Pt }[], plants: PlantRow[]): Promise<LakeMap> {
+  const ground = JSON.parse(readFileSync("src/data/river-maps.json", "utf8")) as { kmPerUnit: number; origin: { lat: number; lon: number } };
+  const fit = toPlate(ground);
+  const r = (v: number, places = 4) => Number(v.toFixed(places));
+  const shore = rings.map((ring) => ring.map(fit));
+  const [x0, y0, x1, y1] = bounds(shore);
+  // Ten meters, finer than a screen pixel until well after the drawn shore has faded from the live map.
+  const d = shore
+    .map((ring) => simplify(ring, 0.01 / ground.kmPerUnit))
+    .filter((ring) => ring.length > 3)
+    .map((ring) => `M${ring.slice(0, -1).map(([x, y]) => `${r(x)} ${r(y)}`).join("L")}Z`)
+    .join("");
+  const words = (s: string) => s.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && !["lake", "park", "road", "access", "site", "township"].includes(w));
+  const mine = plants.filter((p) => !PRIVATE.test(p.Operation ?? ""));
+  const { sites, unplaced } = toSites(mine, await fetchSections([...new Set(mine.map(sectionId))]), (section, name) => {
+    const here = launches.filter((l) => inRings(l.at, section.rings));
+    const launch = here.find((l) => words(l.name).some((w) => words(name).includes(w))) ?? (/\bP\.?A\.?S\b/i.test(name) || /township park/i.test(name) ? here[0] : undefined);
+    if (launch) return fit(launch.at);
+    const middle = fit(section.center);
+    return inRings(middle, shore) ? middle : nearest(middle, shore).at;
+  });
+  if (unplaced.length) console.log(`${m.id}: no survey section found, left off the map: ${unplaced.join(", ")}`);
+  const label = fit(openWater(rings));
+  return {
+    d,
+    box: [r(x0), r(y0), r(x1), r(y1)],
+    label: [r(label[0]), r(label[1])],
+    launches: launches.map((l) => ({ name: l.name, carryDown: l.carryDown, p: fit(l.at).map((v) => r(v)) as Pt })),
+    plants: sites,
+  };
 }
 
 /* -------------------------------------------------------------- words */
@@ -321,7 +383,7 @@ async function compile(m: ManifestLake, manifest: Manifest, zones: Zone[], today
     m.stockingIds.length
       ? arc<PlantRow>(URLS.stocking, {
           where: `waters_id IN (${m.stockingIds.join(",")})`,
-          outFields: "SPEC_COMM_Alt,stocking_date,Number_Fish_Stocked,Operation",
+          outFields: "SPEC_COMM_Alt,stocking_date,Number_Fish_Stocked,Operation,sitename,town,range,sec",
           orderByFields: "stocking_date ASC,ObjectID ASC",
           returnGeometry: "false",
         })
@@ -408,7 +470,14 @@ async function compile(m: ManifestLake, manifest: Manifest, zones: Zone[], today
     `    plants: ${plantings.map((p) => `${p.species} ${lastOf(p)}`).join(", ") || "none found"}\n` +
     `    launches: ${sites.join(", ") || "none"}${notOurs.length ? `  | near, under another name: ${notOurs.join(", ")}` : ""}`,
   );
-  return Lake.parse(record);
+  const map = await mapOf(
+    m,
+    rings,
+    ours.map((l) => ({ name: l.attributes.SiteName, carryDown: l.attributes.CarryDown === "Yes", at: [l.geometry!.x!, l.geometry!.y!] as Pt })),
+    plants.map((p) => p.attributes),
+  );
+  console.log(`    planted at: ${map.plants.map((p) => `${p.name} ${p.first}-${p.last}`).join(", ") || "none"}`);
+  return { lake: Lake.parse(record), map };
 }
 
 /* ------------------------------------------------------------------ add */
@@ -477,6 +546,7 @@ async function main() {
   const today = new Date();
   let targets = manifest.lakes;
   let previous: Lake[] = [];
+  let mapped: Record<string, LakeMap> = {};
   if (mode === "add") {
     const flag = args.indexOf("--system");
     const system = flag >= 0 ? args.splice(flag, 2)[1] : undefined;
@@ -489,6 +559,7 @@ async function main() {
       targets.push(lake);
     }
     previous = (JSON.parse(readFileSync(OUT, "utf8")) as { lakes: Lake[] }).lakes;
+    mapped = (JSON.parse(readFileSync(MAPS, "utf8")) as { lakes: Record<string, LakeMap> }).lakes;
   } else if (mode !== "build") throw new Error("Usage: build-lakes.ts build | add <lakes>");
 
   const zones = (await arc<{ FishingReportArea: string }>(URLS.zones, { outFields: "FishingReportArea", maxAllowableOffset: "0.002" })).flatMap((z): Zone[] => {
@@ -497,12 +568,17 @@ async function main() {
   });
   const built: Lake[] = [...previous];
   // A few at a time: quick, and easy on the DNR's servers. The order stays the manifest's.
-  for (let i = 0; i < targets.length; i += 4) built.push(...(await Promise.all(targets.slice(i, i + 4).map((m) => compile(m, manifest, zones, today)))));
+  for (let i = 0; i < targets.length; i += 4)
+    for (const { lake, map } of await Promise.all(targets.slice(i, i + 4).map((m) => compile(m, manifest, zones, today)))) {
+      built.push(lake);
+      mapped[lake.id] = map;
+    }
 
   if (mode === "add") writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + "\n");
   writeFileSync(OUT, JSON.stringify({ lakes: built }, null, 1) + "\n");
-  console.log(`\nWrote ${built.length} lakes to ${OUT}.`);
-  if (mode === "add") console.log(`Next: look for ${targets.map((t) => t.name).join(", ")} in the digest's muskie, pike and walleye exceptions, and put any in extraRules. Add a sourced depth if you have one. Then pnpm build-lakes && pnpm validate-data && pnpm test.`);
+  writeFileSync(MAPS, JSON.stringify({ recentFrom: RECENT_FROM, lakes: mapped }) + "\n");
+  console.log(`\nWrote ${built.length} lakes to ${OUT} and ${MAPS}.`);
+  if (mode === "add") console.log(`Next: look for ${targets.map((t) => t.name).join(", ")} in the digest's muskie, pike and walleye exceptions, and put any in extraRules. Add a sourced depth if you have one. Then pnpm build-lakes && pnpm exec tsx scripts/build-river-terrain.ts --plates && pnpm validate-data && pnpm test.`);
 }
 
 main().catch((e) => {
