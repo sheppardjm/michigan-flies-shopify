@@ -84,9 +84,10 @@ const GENERATED = new Map((stockedStreams.streams as GeneratedStream[]).map((s) 
  * Hand-written rivers drawn from the DNR's lines, as the generated streams are:
  * added while the USGS server was timing out. The site is a point on the river.
  * `regs` reads the regulation layer first, for rivers the hydrography layer
- * leaves stretches out of.
+ * leaves stretches out of. `link` is a short stretch of the river's own channel
+ * that the layer draws but does not name, in its coordinates.
  */
-const FROM_DNR: Record<string, GeneratedStream & { regs?: boolean }> = {
+const FROM_DNR: Record<string, GeneratedStream & { regs?: boolean; link?: Pt[] }> = {
   "elk-river": { river: { id: "elk-river" }, mapNames: ["Elk River"], sites: [{ lat: 44.89734, lon: -85.40705 }] },
   "rapid-river-kalkaska": { river: { id: "rapid-river-kalkaska" }, mapNames: ["Rapid River"], sites: [{ lat: 44.8222, lon: -85.2413 }] },
   "cedar-river-antrim": { river: { id: "cedar-river-antrim" }, mapNames: ["Cedar River"], sites: [{ lat: 44.96945, lon: -85.13895 }] },
@@ -101,7 +102,13 @@ const FROM_DNR: Record<string, GeneratedStream & { regs?: boolean }> = {
   "big-creek-oscoda": { river: { id: "big-creek-oscoda" }, mapNames: ["Big Creek", "East Branch Big Creek", "West Branch Big Creek"], sites: [{ lat: 44.6386, lon: -84.2628 }] },
   "gilchrist-creek": { river: { id: "gilchrist-creek" }, mapNames: ["Gilchrist Creek"], sites: [{ lat: 44.9106, lon: -84.0455 }] },
   "hunt-creek": { river: { id: "hunt-creek" }, mapNames: ["Hunt Creek"], sites: [{ lat: 44.915, lon: -84.0837 }] },
-  "baldwin-river": { river: { id: "baldwin-river" }, mapNames: ["Baldwin River"], sites: [{ lat: 43.9308, lon: -85.7987 }] },
+  // The hydrography layer calls the river Baldwin Creek from Sanborn Creek down to the Pere Marquette, and names nothing for 500 meters in the village between.
+  "baldwin-river": {
+    river: { id: "baldwin-river" },
+    mapNames: ["Baldwin River", "Baldwin Creek"],
+    sites: [{ lat: 43.9308, lon: -85.7987 }],
+    link: [[-85.84558, 43.89296], [-85.84565, 43.89277], [-85.84583, 43.89259], [-85.84672, 43.89235], [-85.84687, 43.89214], [-85.84663, 43.89172], [-85.84614, 43.89166], [-85.84615, 43.89135], [-85.84588, 43.89117], [-85.84518, 43.89125], [-85.84516, 43.89083], [-85.84513, 43.89067], [-85.8451, 43.89053], [-85.8447, 43.89009]],
+  },
   "rock-river": { river: { id: "rock-river" }, mapNames: ["Rock River"], sites: [{ lat: 46.3992, lon: -86.8957 }] },
   "sucker-river": { river: { id: "sucker-river" }, mapNames: ["Sucker River", "West Branch Sucker River"], sites: [{ lat: 46.5802, lon: -85.9929 }] },
   "otter-river": { river: { id: "otter-river" }, mapNames: ["Otter River", "North Branch Otter River", "West Branch Otter River"], sites: [{ lat: 46.861, lon: -88.6197 }] },
@@ -327,7 +334,7 @@ async function dnrLines(layer: { url: string; field: string }, names: string[], 
  * river, whose impoundments run longer. The box doubles until the stream no
  * longer reaches its edge.
  */
-async function dnrStem(stream: GeneratedStream & { regs?: boolean }, offsetDeg = 0.0004): Promise<Pt[][]> {
+async function dnrStem(stream: GeneratedStream & { regs?: boolean; link?: Pt[] }, offsetDeg = 0.0004): Promise<Pt[][]> {
   const sites = stream.sites.filter((s) => s.lat !== null && s.lon !== null).map((s): Pt => [s.lon!, s.lat!]);
   if (!sites.length) return [];
   const bridge = stream.mapNames.some((n) => /river$/i.test(n)) ? 8 : 2;
@@ -356,7 +363,7 @@ async function dnrStem(stream: GeneratedStream & { regs?: boolean }, offsetDeg =
       const atEdge = kept.some((l) => l.some((p) => p[0] < box[0] + margin / COS || p[0] > box[2] - margin / COS || p[1] < box[1] + margin || p[1] > box[3] - margin));
       if (!atEdge || pad > 3) break;
     }
-    if (kept.length) return kept;
+    if (kept.length) return stream.link ? [...kept, stream.link] : kept;
   }
   return [];
 }
