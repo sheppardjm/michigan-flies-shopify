@@ -41,6 +41,15 @@ export function SiteFooter() {
             . Insect photographs are Creative Commons from iNaturalist observers, credited on each page. Stocking history is from the Michigan DNR
             Fish Stocking Database.
           </p>
+          <p>
+            <Link href="/privacy" className="underline">
+              Privacy
+            </Link>
+            {" · "}
+            <Link href="/terms" className="underline">
+              Terms
+            </Link>
+          </p>
         </div>
       </div>
       <p className="footer-name" aria-hidden="true">

@@ -65,7 +65,16 @@ export default async function CartPage() {
             <Button asChild className="w-full" size="lg">
               <a href={cart!.checkoutUrl}>Checkout</a>
             </Button>
-            <p className="text-center text-xs text-muted-foreground">Checkout is handled securely by Shopify.</p>
+            <p className="text-center text-xs text-muted-foreground">
+              Checkout is handled securely by Shopify. Allow 1 to 2 business days for processing before your order ships.{" "}
+              <Link href="/terms" className="underline">
+                Terms
+              </Link>
+              {" · "}
+              <Link href="/privacy" className="underline">
+                Privacy
+              </Link>
+            </p>
           </CardContent>
         </Card>
       )}
