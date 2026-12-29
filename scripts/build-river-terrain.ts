@@ -64,7 +64,7 @@ const maps = JSON.parse(readFileSync("src/data/river-maps.json", "utf8")) as {
   kmPerUnit: number;
   origin: { lat: number; lon: number };
   outline: string;
-  rivers: Record<string, { box: [number, number, number, number] }>;
+  rivers: Record<string, { box: [number, number, number, number]; photoBox?: [number, number, number, number] }>;
 };
 const lakes = (JSON.parse(readFileSync("src/data/lake-maps.json", "utf8")) as { lakes: Record<string, { box: [number, number, number, number] }> }).lakes;
 const shores = JSON.parse(readFileSync("src/data/atlas-shores.json", "utf8")) as { land: { d: string }[]; isleRoyale: string };
@@ -235,6 +235,12 @@ async function main() {
     }),
   );
   console.log(`${todo.length - failed.length} of ${todo.length} built, ${(bytes / 1024 / Math.max(1, todo.length - failed.length)).toFixed(0)} KB each`);
+  // A card and a plate built just now are framed to the line as it is, so an older frame kept for the last ones is done with.
+  const reframed = args.includes("--cards") || args.includes("--plates") ? [] : ids.filter((id) => maps.rivers[id].photoBox && again && !failed.some((f) => f.startsWith(`${id} (`)));
+  if (reframed.length) {
+    for (const id of reframed) delete maps.rivers[id].photoBox;
+    writeFileSync("src/data/river-maps.json", JSON.stringify(maps, null, 1) + "\n");
+  }
   if (failed.length) throw new Error(`Run again for: ${failed.join("; ")}`);
 }
 
