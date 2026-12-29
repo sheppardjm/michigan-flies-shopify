@@ -258,6 +258,8 @@ export const NAMES: Record<string, RiverNames> = {
   "salmon-trout": { names: { "Type 1": "Upstream of the Lower Falls", "Type 1 - BTRA STR / Closed to fishing August 15 - Friday before the last Saturday in April: From lower falls to mouth.": "Lower Falls to Lake Superior" } },
   "augusta-creek": { names: { "Type 4": "Little Gilkey and Fair lakes outlets to Knappen Mills Dam" } },
   "au-train-river": { names: { "Type 4": "Powerhouse below M-94 to Lake Superior" } },
+  // The layer calls the last 6 miles, below where Sanborn Creek comes in, Sanborn Creek. One rule covers both.
+  "baldwin-river": { fold: ["Sanborn Creek"] },
   // The layer has the last few hundred feet, below Lake Street Dam, as Type 1. The digest types it with the rest.
   "bear-river": { as: { "Type 1": "Type 4" }, names: { "Type 4": "Walloon Lake to the foot bridge north of Lake Street" } },
   // The digest types the whole river. The layer misses a mile and a half near Dryden.

@@ -38,6 +38,8 @@ type RiverShape = {
   d: string;
   dot: Point;
   box: [number, number, number, number];
+  /** What the river's photographs are framed to, while they are older than its line. Rebuilding them (scripts/build-river-terrain.ts) takes it out. */
+  photoBox?: [number, number, number, number];
   /** Source and mouth of the drawn line, where the build could tell them apart by elevation. */
   ends?: { source: Point; mouth: Point; dropM: number };
   near?: { source?: PlaceRef; mouth?: PlaceRef; dot?: PlaceRef };
@@ -104,7 +106,7 @@ function quietCorner({ d, dot }: RiverShape, view: PlateWindow, share = 0.27): C
 export function RiverMap({ riverId, region, className, first = false }: { riverId: string; region: Region; className?: string; first?: boolean }) {
   const river = RIVERS[riverId];
   if (!river) return null;
-  const view = plateWindow(river.box, CARD_FRAME);
+  const view = plateWindow(river.photoBox ?? river.box, CARD_FRAME);
   // Keep the dot a constant size on screen whatever the zoom.
   const unit = view.w / 100;
   return (
@@ -320,7 +322,7 @@ function StatusLine({ lineId, status, width }: { lineId: string; status: MapReac
 /** One drawing of the plate on its sheet, laid over the photograph. `lineId` is the river's path or the lake's shore, defined once for both sheets. */
 function PlateDrawing({ river, region, sheet, lineId, reaches, plants, branches = [], lake, className }: { river: RiverShape; region: Region; sheet: Sheet; lineId: string; reaches: MapReach[]; plants: PlantSites; branches?: string[]; lake?: LakeMarks; className: string }) {
   const { letter, mark } = sheet;
-  const view = plateWindow(river.box, sheet.frame);
+  const view = plateWindow(river.photoBox ?? river.box, sheet.frame);
   const scale = sheet.w / view.w;
   const toSheet = ([x, y]: Point): Point => [(x - view.x) * scale, (y - view.y) * scale];
   const corner = quietCorner(river, view, sheet.inset + 0.05);
