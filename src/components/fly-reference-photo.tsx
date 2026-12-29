@@ -44,7 +44,7 @@ export function FlyPhotoCredit({ photo, className }: { photo: FlyPhoto; classNam
 export function FlyReferenceThumb({ photo, alt, className }: { photo: FlyPhoto; alt: string; className?: string }) {
   return (
     <div className={cn("relative aspect-[4/3] overflow-hidden bg-muted", className)}>
-      <Image src={flyPhotoSrc(photo, "thumb")} alt={`${alt} (reference photo)`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+      <Image src={flyPhotoSrc(photo, "thumb")} alt={`${alt} (reference photo)`} fill sizes="(min-width: 1280px) 420px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
       <Badge variant="secondary" className="absolute left-2 top-2 text-[0.75rem]">
         Reference photo
       </Badge>
