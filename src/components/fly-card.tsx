@@ -53,7 +53,7 @@ export function FlyCard({
       <div className="relative">
         {product?.featuredImage ? (
           <Link href={`/shop/${product.handle}`} className="relative z-10 block aspect-[4/3] bg-muted">
-            <Image src={product.featuredImage.url} alt={product.featuredImage.altText ?? product.title} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+            <Image src={product.featuredImage.url} alt={product.featuredImage.altText ?? product.title} fill sizes="(min-width: 1280px) 420px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
           </Link>
         ) : referencePhoto ? (
           <div className="block">

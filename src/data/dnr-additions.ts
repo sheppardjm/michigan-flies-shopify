@@ -274,7 +274,7 @@ export const DNR_ADDITIONS: Record<string, DnrAddition> = {
       {
         title: "The upper river, around Ralph",
         paragraphs: [
-          "Dan Coppersmith calls the upper section strictly brook trout water, with fish to 18 inches possible. At Ralph the river is deep and the banks are brushy, and he says to fish it from a canoe. Turner Road reaches many miles of river above there. So does a railroad grade, which he says only looks abandoned. The bottom is sand and the water is still deep, but you can wade it in places, and he likes it for the larger brook trout.",
+          "Dan Coppersmith calls the upper section strictly brook trout water, with fish to 18 inches possible. At Ralph the river is deep and the banks are brushy, and he says to fish it from a canoe. Turner Road reaches many miles of river above there. A railroad grade runs there too. He says it only looks abandoned, so stay off it. Railroad property is private. The bottom is sand and the water is still deep, but you can wade it in places, and he likes it for the larger brook trout.",
           "Farther up, in the Copper Country State Forest, the river gets shallow and steep and runs over gravel and cobble.",
           "The Ford gets warm in summer. The brook trout leave for the headwaters and the small tributaries, and you should look for them there.",
         ],

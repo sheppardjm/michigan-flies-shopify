@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
     "/opengraph-image": ["./src/assets/fonts/*.ttf", "./public/brand/oxbow-badge.svg"],
   },
   images: {
+    // AVIF first, WebP for browsers without it.
+    formats: ["image/avif", "image/webp"],
+    // Vercel keys local images by content, so a replaced photo still updates on deploy.
+    // Dev keeps a short life so a photo swapped under the same filename shows up.
+    minimumCacheTTL: process.env.NODE_ENV === "production" ? 2678400 : 60,
     remotePatterns: [
       { protocol: "https", hostname: "cdn.shopify.com" },
       // iNaturalist open-data bucket serves only CC-licensed photos.

@@ -125,7 +125,11 @@ export default async function ProductPage({ params }: PageProps<"/shop/[handle]"
 
           {!product && !isShopifyConfigured() ? (
             <p className="text-xs text-muted-foreground">
-              Checkout opens when the first batch is tied. Prices shown are provisional. Hand-tied to order in Michigan.
+              Checkout opens when the first batch is tied. Prices shown are provisional. Hand-tied to order in Michigan. Once checkout opens, allow 1 to 2 business days
+              for processing before your order ships.{" "}
+              <Link href="/terms#shipping" className="underline">
+                Shipping and refunds
+              </Link>
             </p>
           ) : null}
 

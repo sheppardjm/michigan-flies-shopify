@@ -1367,7 +1367,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "A soft translucent egg with a milking veil that closely resembles a real egg, sold in #14 in Apricot, Kiwi Opaque and Tangerine Opaque. Supinski names 'Otter Eggs' among Great Lakes winter steelhead staples; fish #14 apricot for pressured fish in low clear water from November through the May sucker spawn.",
+      "A soft translucent egg with a milking veil that closely resembles a real egg, sold in #14 in Apricot, Kiwi Opaque and Tangerine Opaque. Supinski names 'Otter Eggs' among Great Lakes winter steelhead staples; fish #14 apricot for pressured fish in low clear water from November through the May sucker spawn. The soft egg is glued on, and the DNR says a fly's materials are attached with thread, so keep it off flies-only water.",
     sources: [S.otters, S.supinski],
   },
   {
@@ -2816,7 +2816,7 @@ const raw: z.input<typeof FlyList> = [
     priority: 2,
     evidence: "A",
     description:
-      "Marabou on a small jig head, hung under a float. The current moves the feathers and you mostly stand there. Ours have taken steelhead and a late coho on the Big Sable. Winter steelhead won't go far for a meal, so drift it slowly, right at them, and now and then twitch the rod tip. Matt Straw fishes 1/32 to 1/16 oz jigs on large rivers and had a day on the Big Manistee when the fish took pink jigs and refused yellow, green, black and purple. Great Lakes Angler says marabou jigs work with bait or without. Tip one with a waxworm or a spawn bag and it is bait, so do that only where bait is legal.",
+      "Marabou on a small jig head, hung under a float. The current moves the feathers and you mostly stand there. Ours have taken steelhead and late coho on the Big Sable. Winter steelhead won't go far for a meal, so drift it slowly, right at them, and now and then twitch the rod tip. Matt Straw fishes 1/32 to 1/16 oz jigs on large rivers and had a day on the Big Manistee when the fish took pink jigs and refused yellow, green, black and purple. Great Lakes Angler says marabou jigs work with bait or without. Tip one with a waxworm or a spawn bag and it is bait, so do that only where bait is legal. The DNR's definition of an artificial fly does not mention jig heads, so keep this one off flies-only water.",
     sources: [S.glaRigs, S.gfWintering, S.gfFloatRigs, S.ifJets],
   },
 ];

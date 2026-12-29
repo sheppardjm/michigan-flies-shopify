@@ -48,6 +48,8 @@ const PAGES: { title: string; subtitle: string; href: string; keywords: string[]
   { title: "FAQ and glossary", subtitle: "Setups, rigging, water, bugs and fish", href: "/faq", keywords: ["questions", "help", "glossary", "terms", "rigging"] },
   { title: "Spawn sacs and skein", subtitle: "Float rigs, where bait is legal, and how to tie a sac", href: "/spawn", keywords: ["spawn", "spawn bag", "roe", "eggs", "skein", "bait", "centerpin", "float fishing", "chumming"] },
   { title: "About the data", subtitle: "Sources and how the calendar works", href: "/about-the-data", keywords: ["sources", "methodology", "evidence"] },
+  { title: "Privacy", subtitle: "What the site collects and who sees it", href: "/privacy", keywords: ["privacy policy", "cookies", "analytics", "data"] },
+  { title: "Terms", subtitle: "Processing time, shipping and refunds", href: "/terms", keywords: ["terms", "shipping", "returns", "refund", "cancel", "processing"] },
   { title: "Cart", subtitle: "Your order", href: "/cart", keywords: ["checkout", "bag", "basket"] },
 ];
 
