@@ -1666,7 +1666,7 @@ const raw: z.input<typeof RiverList> = [
         peakMonths: [10],
         origin: "stocked",
         confidence: "A",
-        notes: "DNR State Park plants of about 31,000 Michigan-strain coho in spring 2026. The run peaks in October and late fish hang on into December: Wisconsin DNR has coho entering Lake Michigan tributaries from September through December, and Michigan DNR Technical Report 75-7 found stragglers spawning in December in Lake Superior streams. No study was found for December coho on the Big Sable itself; our December photograph on this page shows one.",
+        notes: "DNR State Park plants of about 31,000 Michigan-strain coho in spring 2026. The run peaks in October and late fish hang on into December: Wisconsin DNR has coho entering Lake Michigan tributaries from September through December, and Michigan DNR Technical Report 75-7 found stragglers spawning in December in Lake Superior streams. No study was found for December coho on the Big Sable itself; our December photographs on this page show two.",
       },
       {
         speciesId: "steelhead",

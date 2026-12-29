@@ -376,7 +376,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     caption: "A dark Chinook and a muddy bank.",
     alt: "An angler in sunglasses and a muddy vest kneeling on the bank with a large dark Chinook salmon",
     credit: "friends on the trip",
-    roles: ["river"],
+    roles: ["species", "river"],
     peopleVisible: true,
     // Species read from the photo. Took a fly we tied (the owner, December 2026).
   },
@@ -393,7 +393,7 @@ const raw: z.input<typeof FieldPhoto>[] = [
     caption: "A Chinook on the rope.",
     alt: "An angler standing in the river with a fly rod in one hand and a large dark Chinook salmon hanging from a yellow rope in the other",
     credit: "friends on the trip",
-    roles: ["river"],
+    roles: ["species", "river"],
     peopleVisible: true,
     // Species read from the photo. Took a fly we tied (the owner, December 2026).
   },
@@ -447,21 +447,23 @@ const raw: z.input<typeof FieldPhoto>[] = [
     tookOurFly: false,
   },
   {
-    id: "steelhead-dark-hen",
+    id: "coho-dark-hen",
 
     subject: "fish",
-    file: "/photos/field/big-sable/steelhead-dark-hen.jpg",
+    file: "/photos/field/big-sable/coho-dark-hen.jpg",
     width: 1200,
     height: 1600,
     takenOn: "2026-12-1x",
     riverId: "big-sable-below-hamlin",
-    speciesIds: ["steelhead"],
+    speciesIds: ["coho"],
     flyId: "marabou-jig",
-    caption: "A dark winter hen on a marabou jig we tied.",
-    alt: "A dark hen steelhead hanging by the jaw from a yellow rope beside wooden pilings and rock riprap at the water's edge",
+    caption: "A dark coho hen, late in the run, on a marabou jig we tied.",
+    alt: "A dark hen coho salmon hanging by the jaw from a yellow rope beside wooden pilings and rock riprap at the water's edge",
     roles: ["species", "river"],
     focus: "50% 45%",
     // Took a marabou jig we tied (the owner, December 2026). Carried as found, not caught, until then.
+    // First labeled a steelhead; the owner changed it to coho in December 2026. The mouth agrees: light gums with
+    // black beside them. The tail is out of the frame.
   },
   {
     id: "steelhead-spawn-sac",
