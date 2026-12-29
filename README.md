@@ -17,6 +17,7 @@ Hatch calendar, fly finder, and storefront for hand-tied flies built for Michiga
 | `src/data/schema.ts` | Zod schema for hatches, species, egg sources, forage, flies, rivers, region offsets |
 | `src/data/*.ts` | Seed data (34 hatches, 8 species, 11 egg sources, 29 forage items, 130 flies, 44 river reaches profiled by hand) |
 | `src/data/stocked-streams.json` | River records generated for every other stream the DNR plants with trout (`pnpm build-stocked-streams`); merged into `rivers` with `basis: "dnr-records"` |
+| `src/data/eat-safe.json` | The state health department's 2026 Eat Safe Fish tables for the rivers on the site. `src/lib/eat-safe.ts` decides which a river's page shows. New guides come out each spring |
 | `src/data/lake-manifest.json` | The lakes on the site, by DNR id. `src/data/dnr-lakes.json` is compiled from it; a record in `src/data/lakes.ts` with the same id takes over |
 | `src/lib/season.ts` | Window math: baseline "MM-DD" windows shifted by river/region offsets, wrap-around aware |
 | `src/lib/gdd.ts` | gridMET point fetch + GDD accumulation at bases 32/42/50 °F |

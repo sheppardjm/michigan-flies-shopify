@@ -1,0 +1,866 @@
+{
+ "source": "Michigan Department of Health and Human Services, Eat Safe Fish Guides, 2026: Northwest, Southwest, Northeast, Southeast and Upper Peninsula. Copied from the printed tables, December 29, 2026.",
+ "waters": {
+  "lake-michigan": {
+   "guide": "NW", "page": "16-17", "name": "Lake Michigan",
+   "rows": [
+    ["Brown trout", "PCBs", "", "L"],
+    ["Burbot", "PCBs", "", "1x"],
+    ["Carp", "PCBs", "", "N"],
+    ["Chinook salmon", "PCBs", "", "6yx"],
+    ["Coho salmon", "PCBs", "", "1x"],
+    ["Lake herring", "PCBs, PFOS", "", "2"],
+    ["Lake trout", "Dioxins", "<24", "6yx"],
+    ["Lake trout", "Dioxins", ">24", "L"],
+    ["Lake whitefish", "Dioxins, PCBs", "", "6yx"],
+    ["Largemouth bass", "Mercury, PCBs", "<18", "2"],
+    ["Largemouth bass", "Mercury", ">18", "1"],
+    ["Rainbow trout", "PCBs", "", "1x"],
+    ["Smallmouth bass", "Mercury, PCBs", "<18", "2"],
+    ["Smallmouth bass", "Mercury", ">18", "1"],
+    ["Smelt", "PFOS", "", "1"],
+    ["Steelhead", "PCBs", "", "1x"],
+    ["Suckers", "PCBs", "", "6yx"],
+    ["Walleye", "Mercury, PCBs, PFOS", "<18", "2"],
+    ["Walleye", "PCBs", "18-22", "6yx"],
+    ["Walleye", "PCBs", ">22", "L"],
+    ["Yellow perch", "PCBs", "<10", "4x"],
+    ["Yellow perch", "Mercury, PCBs", ">10", "4"]
+   ]
+  },
+  "lake-huron": {
+   "guide": "UP", "page": "16-17", "name": "Lake Huron",
+   "rows": [
+    ["Atlantic salmon", "Dioxins", "", "2x"],
+    ["Brown trout", "PCBs", "", "6yx"],
+    ["Carp", "Dioxins, PCBs", "", "N"],
+    ["Catfish", "Dioxins", "", "L"],
+    ["Chinook salmon", "PCBs", "", "6yx"],
+    ["Coho salmon", "PCBs", "", "6yx"],
+    ["Freshwater drum", "Mercury", "", "1"],
+    ["Lake herring", "PFOS", "", "2"],
+    ["Lake trout", "Dioxins, PCBs", "<20", "1x"],
+    ["Lake trout", "PCBs", "20-24", "6yx"],
+    ["Lake trout", "PCBs", ">24", "L"],
+    ["Lake whitefish", "Dioxins", "", "6yx"],
+    ["Northern pike", "PCBs", "", "1x"],
+    ["Rainbow trout", "PFOS", "", "1"],
+    ["Smelt", "PFOS", "", "2"],
+    ["Steelhead", "PFOS", "", "1"],
+    ["Suckers", "PCBs", "", "2x"],
+    ["Walleye", "Dioxins", "", "6yx"],
+    ["White (silver) bass", "Dioxins, PCBs", "", "L"],
+    ["White perch", "PCBs", "", "6yx"],
+    ["Yellow perch", "Dioxins", "", "2x"]
+   ]
+  },
+  "saginaw-bay": {
+   "guide": "UP", "page": "18", "name": "Saginaw Bay",
+   "rows": [
+    ["Carp", "Dioxins, PCBs", "", "N"],
+    ["Catfish", "Dioxins", "", "L"],
+    ["Freshwater drum", "Mercury", "", "1"],
+    ["Lake trout", "Dioxins, PCBs", "<20", "1x"],
+    ["Lake trout", "PCBs", "20-24", "6yx"],
+    ["Lake trout", "PCBs", ">24", "L"],
+    ["Walleye", "Dioxins", "", "6yx"],
+    ["White (silver) bass", "Dioxins, PCBs", "", "N"],
+    ["Yellow perch", "Dioxins", "", "2x"],
+    ["All other species", "Dioxins, PCBs", "", "6yx"]
+   ]
+  },
+  "lake-superior": {
+   "guide": "UP", "page": "21-22", "name": "Lake Superior",
+   "rows": [
+    ["Brown trout", "PCBs", "", "1x"],
+    ["Burbot", "Mercury", "", "2"],
+    ["Chinook salmon", "PCBs", "", "6yx"],
+    ["Coho salmon", "PCBs, toxaphene", "", "4x"],
+    ["Lake herring", "PFOS", "", "4"],
+    ["Lake trout", "PCBs, toxaphene", "<24", "2x"],
+    ["Lake trout", "PCBs", "24-28", "1x"],
+    ["Lake trout", "PCBs", ">28", "6yx"],
+    ["Lake whitefish", "Dioxins", "", "1x"],
+    ["Northern pike", "Mercury", "", "2"],
+    ["Rainbow trout", "PCBs", "", "2x"],
+    ["Siscowet", "PCBs, toxaphene", "", "L"],
+    ["Smelt", "PFOS", "", "8"],
+    ["Steelhead", "PCBs", "", "2x"],
+    ["Suckers", "Toxaphene", "", "2x"],
+    ["Walleye", "Mercury", "", "2"],
+    ["Yellow perch", "Mercury", "", "2"]
+   ]
+  },
+  "statewide": {
+   "guide": "NW", "page": "9", "name": "Statewide Safe Fish Guidelines",
+   "rows": [
+    ["Brown trout", "Mercury", "", "4"]
+   ]
+  },
+  "bear-river": {
+   "guide": "NW", "page": "23-24", "name": "Bear River",
+   "rows": [
+    ["Bullhead", "Mercury", "", "8"],
+    ["Largemouth bass", "Mercury", "<18", "2"],
+    ["Largemouth bass", "Mercury", ">18", "1"],
+    ["Northern pike", "Mercury", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"],
+    ["Rainbow trout", "Mercury, PCBs", "", "4"],
+    ["Rock bass", "Mercury", "", "4"],
+    ["Smallmouth bass", "Mercury", "<18", "2"],
+    ["Smallmouth bass", "Mercury", ">18", "1"],
+    ["Suckers", "Mercury", "", "4"],
+    ["Walleye", "Mercury", "<22", "2"],
+    ["Walleye", "Mercury", ">22", "1"],
+    ["Yellow perch", "Mercury", "", "4"]
+   ]
+  },
+  "boyne": {
+   "guide": "NW", "page": "24", "name": "Boyne River", "reach": "upstream of the Hydroelectric Dam, with the north branch, and the south branch up to the Boyne Falls Dam",
+   "rows": [
+    ["Brown trout", "Mercury", "", "12"]
+   ]
+  },
+  "maple": {
+   "guide": "NW", "page": "32", "name": "Maple River", "reach": "including West and East Branches",
+   "rows": [
+    ["Brook trout", "PFOS", "", "2"]
+   ]
+  },
+  "boardman": {
+   "guide": "NW", "page": "34", "name": "Boardman River", "reach": "upstream of the Union Street Dam",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"],
+    ["Suckers", "Mercury", "", "2"],
+    ["Walleye", "Mercury", "<20", "1"],
+    ["Walleye", "Mercury", ">20", "6y"],
+    ["Yellow perch", "Mercury", "<10", "4"],
+    ["Yellow perch", "Mercury", ">10", "2"]
+   ]
+  },
+  "pere-marquette": {
+   "guide": "NW", "page": "39-40, 48", "name": "Pere Marquette River", "reach": "including Sanborn Creek and Baldwin River",
+   "rows": [
+    ["Bluegill", "PFOS", "", "N"],
+    ["Brown trout", "PCBs", "", "1x"],
+    ["Northern pike", "Mercury, PCBs", "<30", "2"],
+    ["Northern pike", "PCBs", ">30", "6yx"],
+    ["Rock bass", "PFOS", "", "N"],
+    ["Suckers", "Mercury, PCBs", "<18", "4"],
+    ["Suckers", "PCBs", ">18", "6yx"],
+    ["Sunfish", "PFOS", "", "N"],
+    ["Yellow perch", "PFOS", "", "N"]
+   ]
+  },
+  "manistee-above-tippy": {
+   "guide": "NW", "page": "45", "name": "Manistee River", "reach": "upstream of Tippy Dam",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Rock bass", "PFOS", "", "1"]
+   ]
+  },
+  "manistee-below-tippy": {
+   "guide": "NW", "page": "45", "name": "Manistee River", "reach": "downstream of Tippy Dam, including Manistee Lake",
+   "rows": [
+    ["Black crappie", "PFOS", "", "1"],
+    ["Bluegill", "PCBs", "", "2x"],
+    ["Largemouth bass", "PCBs", "", "1x"],
+    ["Rock bass", "Mercury", "", "2"],
+    ["Smallmouth bass", "PCBs", "", "1x"],
+    ["Sunfish", "PCBs", "", "2x"],
+    ["White crappie", "PFOS", "", "1"]
+   ]
+  },
+  "clam": {
+   "guide": "NW", "page": "49", "name": "Clam River", "reach": "Falmouth Dam to Lake Cadillac Dam",
+   "rows": [
+    ["Brook trout", "PFOS", "", "2"],
+    ["Suckers", "Mercury", "", "8"]
+   ]
+  },
+  "falls": {
+   "guide": "UP", "page": "27", "name": "Falls River",
+   "rows": [
+    ["Rock bass", "PFOS", "", "6y"]
+   ]
+  },
+  "st-marys": {
+   "guide": "UP", "page": "32", "name": "St. Marys River",
+   "rows": [
+    ["Bluegill", "PFOS", "", "4"],
+    ["Carp", "PCBs", "", "L"],
+    ["Largemouth bass", "Mercury", "<18", "2"],
+    ["Largemouth bass", "Mercury", ">18", "1"],
+    ["Northern pike", "Mercury", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"],
+    ["Rock bass", "Mercury, PFOS", "<9", "4"],
+    ["Rock bass", "Mercury", ">9", "2"],
+    ["Smallmouth bass", "Mercury", "<18", "2"],
+    ["Smallmouth bass", "Mercury", ">18", "1"],
+    ["Suckers", "Mercury", "", "4"],
+    ["Sunfish", "PFOS", "", "4"],
+    ["Walleye", "Mercury, PCBs, PFOS", "<22", "2"],
+    ["Walleye", "Mercury", ">22", "1"],
+    ["White bass", "Mercury, PFOS", "<12", "4"],
+    ["White bass", "Mercury", ">12", "2"],
+    ["White perch", "Mercury", "<11", "4"],
+    ["White perch", "Mercury", ">11", "2"],
+    ["Yellow perch", "Mercury", "", "4"]
+   ]
+  },
+  "tahquamenon": {
+   "guide": "UP", "page": "33, 62", "name": "Tahquamenon River",
+   "rows": [
+    ["Brook trout", "Mercury", "", "2"],
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Suckers", "Mercury", "", "4"],
+    ["Walleye", "Mercury", "", "1"],
+    ["Yellow perch", "Mercury", "", "2"]
+   ]
+  },
+  "escanaba-upper": {
+   "guide": "UP", "page": "34, 68", "name": "Escanaba River", "reach": "from Gwinn to Boney Falls Dam",
+   "rows": [
+    ["Brook trout", "Selenium", "", "4"],
+    ["Rock bass", "Mercury", "", "2"],
+    ["Suckers", "Selenium", "", "4"]
+   ]
+  },
+  "escanaba-boney": {
+   "guide": "UP", "page": "34", "name": "Escanaba River", "reach": "between Boney Falls Dam and Dam 3",
+   "rows": [
+    ["Rock bass", "Mercury", "", "2"]
+   ]
+  },
+  "escanaba-dam3": {
+   "guide": "UP", "page": "35", "name": "Escanaba River", "reach": "between Dam 3 and Dam 1",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"],
+    ["Suckers", "Mercury", "", "2"],
+    ["Yellow perch", "Mercury", "", "4"]
+   ]
+  },
+  "escanaba-mouth": {
+   "guide": "UP", "page": "35", "name": "Escanaba River", "reach": "from Dam 1 to the river mouth at Green Bay",
+   "rows": [
+    ["Carp", "PCBs", "", "N"],
+    ["Walleye", "Mercury, PCBs", "<18", "2"],
+    ["Walleye", "PCBs", ">18", "L"]
+   ]
+  },
+  "escanaba-branches": {
+   "guide": "UP", "page": "68", "name": "Escanaba River, East Branch", "reach": "upstream of Gwinn, including Warner Creek, Goose Lake Outlet, Goose Lake Inlet, Schweitzer Creek, Ely Creek and other tributaries",
+   "rows": [
+    ["Brook trout", "Selenium", "", "4"],
+    ["Suckers", "Selenium", "", "4"]
+   ]
+  },
+  "iron": {
+   "guide": "UP", "page": "53", "name": "Iron River",
+   "rows": [
+    ["Brook trout", "PCBs", "", "1x"]
+   ]
+  },
+  "carp-marquette": {
+   "guide": "UP", "page": "66", "name": "Carp River", "reach": "downstream of Deer Lake",
+   "rows": [
+    ["Brook trout", "PFOS", "", "1"],
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Suckers", "Mercury", "", "2"]
+   ]
+  },
+  "chocolay": {
+   "guide": "UP", "page": "67", "name": "Chocolay River",
+   "rows": [
+    ["Brown trout", "PFOS", "", "N"],
+    ["Northern pike", "Mercury", "<30", "6y"],
+    ["Northern pike", "Mercury", ">30", "N"],
+    ["Suckers", "Mercury, PFOS", "", "2"]
+   ]
+  },
+  "dead": {
+   "guide": "UP", "page": "67", "name": "Dead River", "reach": "including the Silver Lake Basin, Dead River Basin/Hoist Basin, McClure Basin, Forestville Basin and Tourist Park Basin",
+   "rows": [
+    ["Largemouth bass", "Mercury", "<18", "1"],
+    ["Largemouth bass", "Mercury", ">18", "6y"],
+    ["Northern pike", "Mercury", "<30", "6y"],
+    ["Northern pike", "Mercury", ">30", "N"],
+    ["Smallmouth bass", "Mercury", "<18", "1"],
+    ["Smallmouth bass", "Mercury", ">18", "6y"],
+    ["Walleye", "Mercury", "<20", "1"],
+    ["Walleye", "Mercury", ">20", "6y"]
+   ]
+  },
+  "menominee-mouth": {
+   "guide": "UP", "page": "76", "name": "Menominee River", "reach": "between the Menominee Dam and Green Bay",
+   "rows": [
+    ["Black crappie", "Mercury", "<9", "8"],
+    ["Black crappie", "Mercury, PCBs", ">9", "4"],
+    ["Bluegill", "Mercury", "", "8"],
+    ["Carp", "PCBs", "", "N"],
+    ["Largemouth bass", "Mercury, PCBs", "", "1"],
+    ["Northern pike", "Mercury", "", "1"],
+    ["Smallmouth bass", "Mercury, PCBs", "", "1"],
+    ["Sunfish", "Mercury", "", "8"],
+    ["White crappie", "Mercury", "<9", "8"],
+    ["White crappie", "Mercury, PCBs", ">9", "4"],
+    ["Yellow perch", "Mercury", "", "4"]
+   ]
+  },
+  "ontonagon": {
+   "guide": "UP", "page": "78", "name": "Ontonagon River", "reach": "main branch, east branch up to Lower Dam, west branch up to Victoria Dam and middle branch up to Bond Falls",
+   "rows": [
+    ["Rock bass", "Mercury", "<8", "2"],
+    ["Rock bass", "Mercury", ">8", "1"],
+    ["Suckers", "Mercury", "", "2"],
+    ["Walleye", "Mercury", "<20", "4"],
+    ["Walleye", "Mercury", ">20", "2"]
+   ]
+  },
+  "indian": {
+   "guide": "UP", "page": "81", "name": "Indian River", "reach": "downstream from Intake Park Dam",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Rock bass", "Mercury, PCBs", "", "2"],
+    ["Suckers", "Mercury", "", "2"]
+   ]
+  },
+  "manistique-upper": {
+   "guide": "UP", "page": "82", "name": "Manistique River", "reach": "Manistique Lake Dam to Manistique Papers Dam",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Rock bass", "Mercury, PCBs", "", "2"],
+    ["Suckers", "Mercury", "", "2"]
+   ]
+  },
+  "manistique-lower": {
+   "guide": "UP", "page": "82", "name": "Manistique River", "reach": "downstream from Manistique Papers Dam",
+   "rows": [
+    ["Bluegill", "PCBs", "", "2x"],
+    ["Carp", "PCBs", "", "N"],
+    ["Catfish", "PCBs", "", "L"],
+    ["Largemouth bass", "PFOS", "", "1"],
+    ["Rock bass", "Mercury, PCBs", "", "2"],
+    ["Smallmouth bass", "PFOS", "", "1"],
+    ["Suckers", "PCBs", "", "1x"],
+    ["Sunfish", "PCBs", "", "2x"],
+    ["Walleye", "PCBs", "", "1x"]
+   ]
+  },
+  "stutts": {
+   "guide": "UP", "page": "82", "name": "Stutts Creek",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Rock bass", "Mercury, PCBs", "", "2"],
+    ["Suckers", "Mercury", "", "2"]
+   ]
+  },
+  "thunder-bay": {
+   "guide": "NE", "page": "25", "name": "Thunder Bay River, Main Branch", "reach": "in Montmorency Co. to Lake Huron",
+   "rows": [
+    ["Bluegill", "Mercury, PFOS", "", "4"],
+    ["Bullhead", "Mercury", "", "4"],
+    ["Carp", "PCBs", "", "6yx"],
+    ["Largemouth bass", "Mercury", "<18", "2"],
+    ["Largemouth bass", "Mercury", ">18", "1"],
+    ["Northern pike", "Mercury", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"],
+    ["Rock bass", "Mercury", "<8", "4"],
+    ["Rock bass", "Mercury", ">8", "2"],
+    ["Smallmouth bass", "Mercury", "<18", "2"],
+    ["Smallmouth bass", "Mercury", ">18", "1"],
+    ["Suckers", "Mercury", "<14", "8"],
+    ["Suckers", "Mercury", ">14", "4"],
+    ["Sunfish", "Mercury, PFOS", "", "4"],
+    ["Walleye", "Mercury", "<18", "2"],
+    ["Walleye", "Mercury", ">18", "1"],
+    ["Yellow perch", "Mercury", "<10", "4"],
+    ["Yellow perch", "Mercury", ">10", "2"]
+   ]
+  },
+  "rifle": {
+   "guide": "NE", "page": "27", "name": "Rifle River", "reach": "downstream of Devoe Lake Dam",
+   "rows": [
+    ["Rock bass", "Mercury", "<6", "8"],
+    ["Rock bass", "Mercury", "6-9", "4"],
+    ["Rock bass", "Mercury", ">9", "2"],
+    ["Suckers", "Mercury", "", "4"]
+   ]
+  },
+  "black-tower": {
+   "guide": "NE", "page": "29", "name": "Black River", "reach": "upstream of Tower Dam",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"]
+   ]
+  },
+  "au-sable-above-mio": {
+   "guide": "NE", "page": "32, 48", "name": "Au Sable River", "reach": "upstream of Mio Dam, including the North Branch",
+   "rows": [
+    ["Brown trout", "Mercury", "", "4"],
+    ["Northern pike", "Mercury", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"]
+   ]
+  },
+  "au-sable-south": {
+   "guide": "NE", "page": "32, 55", "name": "Au Sable River, South Branch", "reach": "including Robinson Creek",
+   "rows": [
+    ["Brown trout", "Mercury", "<16", "4"],
+    ["Brown trout", "Mercury", ">16", "2"]
+   ]
+  },
+  "au-sable-mio-foote": {
+   "guide": "NE", "page": "38, 48", "name": "Au Sable River", "reach": "between Mio Dam and Foote Dam",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Walleye", "Mercury", "", "1"]
+   ]
+  },
+  "au-sable-below-foote": {
+   "guide": "NE", "page": "38", "name": "Au Sable River", "reach": "downstream of Foote Dam; includes Van Etten Creek",
+   "rows": [
+    ["Bluegill", "PFOS", "", "N"],
+    ["Brown trout", "PCBs", "", "6yx"],
+    ["Carp", "PCBs", "", "L"],
+    ["Chinook salmon", "PCBs", "", "6yx"],
+    ["Coho salmon", "PCBs", "", "6yx"],
+    ["Largemouth bass", "PFOS", "", "N"],
+    ["Rainbow trout", "PCBs", "", "6yx"],
+    ["Rock bass", "PFOS", "", "N"],
+    ["Smallmouth bass", "PFOS", "", "N"],
+    ["Steelhead", "PCBs", "", "6yx"],
+    ["Suckers", "PFOS", "", "N"],
+    ["Sunfish", "PFOS", "", "N"],
+    ["Walleye", "Dioxins", "", "6yx"],
+    ["Yellow perch", "PFOS", "", "N"],
+    ["All other species", "PFOS", "", "N"]
+   ]
+  },
+  "tawas": {
+   "guide": "NE", "page": "40", "name": "Tawas River",
+   "rows": [
+    ["Suckers", "Mercury", "", "2"]
+   ]
+  },
+  "cheboygan": {
+   "guide": "NE", "page": "30", "name": "Cheboygan River", "reach": "downstream from Cheboygan Dam",
+   "rows": [
+    ["Rock bass", "PFOS", "<10", "2"],
+    ["Rock bass", "Mercury, PFOS", ">10", "2"]
+   ]
+  },
+  "black-south-haven": {
+   "guide": "SW", "page": "18, 112", "name": "Black River", "reach": "including the North, Middle and South Branches and all tributaries",
+   "rows": [
+    ["Carp", "PCBs", "", "L"],
+    ["Suckers", "Mercury, PCBs", "<16", "4"],
+    ["Suckers", "Mercury", ">16", "2"]
+   ]
+  },
+  "kalamazoo-above-allegan": {
+   "guide": "SW", "page": "20", "name": "Kalamazoo River", "reach": "upstream of Allegan Dam to Morrow Dam, including Lake Allegan",
+   "rows": [
+    ["Black crappie", "PCBs", "", "N"],
+    ["Bluegill", "PCBs, PFOS", "", "N"],
+    ["Carp", "PCBs", "", "N"],
+    ["Catfish", "PCBs", "", "N"],
+    ["Largemouth bass", "PCBs, PFOS", "", "N"],
+    ["Northern pike", "PCBs", "", "N"],
+    ["Rock bass", "PCBs", "", "N"],
+    ["Smallmouth bass", "PCBs, PFOS", "", "N"],
+    ["Suckers", "PCBs", "", "N"],
+    ["Sunfish", "PCBs, PFOS", "", "N"],
+    ["Walleye", "PCBs", "", "N"],
+    ["White crappie", "PCBs", "", "N"],
+    ["All other species", "PCBs", "", "N"]
+   ]
+  },
+  "kalamazoo-below-allegan": {
+   "guide": "SW", "page": "21", "name": "Kalamazoo River", "reach": "downstream of Allegan Dam, including Kalamazoo Lake",
+   "rows": [
+    ["Black crappie", "PFOS", "", "N"],
+    ["Bluegill", "PFOS", "", "N"],
+    ["Brown trout", "PCBs", "", "N"],
+    ["Carp", "Dioxins, PCBs", "", "N"],
+    ["Catfish", "PCBs", "", "N"],
+    ["Freshwater drum", "PCBs", "", "N"],
+    ["Largemouth bass", "PFOS", "", "N"],
+    ["Northern pike", "PCBs", "", "N"],
+    ["Rainbow trout", "PCBs", "", "N"],
+    ["Rock bass", "PCBs", "", "L"],
+    ["Smallmouth bass", "PFOS", "", "N"],
+    ["Steelhead", "PCBs", "", "N"],
+    ["Suckers", "PCBs", "", "L"],
+    ["Sunfish", "PFOS", "", "N"],
+    ["Walleye", "PCBs", "", "L"],
+    ["White crappie", "PFOS", "", "N"],
+    ["Yellow perch", "PCBs", "", "L"],
+    ["All other species", "PCBs", "", "L"]
+   ]
+  },
+  "pine-creek": {
+   "guide": "SW", "page": "23", "name": "Pine Creek and Impoundment", "reach": "upstream of Jefferson Road Dam",
+   "rows": [
+    ["Bluegill", "PCBs", "", "4x"],
+    ["Carp", "PCBs", "", "1x"],
+    ["Largemouth bass", "Mercury", "<17", "2"],
+    ["Largemouth bass", "Mercury", ">17", "1"],
+    ["Smallmouth bass", "Mercury", "<17", "2"],
+    ["Smallmouth bass", "Mercury", ">17", "1"],
+    ["Sunfish", "PCBs", "", "4x"]
+   ]
+  },
+  "rabbit": {
+   "guide": "SW", "page": "23", "name": "Rabbit River", "reach": "upstream of Hamilton Dam, including the Hamilton Impoundment",
+   "rows": [
+    ["Carp", "PCBs", "", "L"],
+    ["Rock bass", "Mercury, PCBs", "", "4"],
+    ["Suckers", "Mercury", "<16", "4"],
+    ["Suckers", "Mercury", ">16", "2"]
+   ]
+  },
+  "galien": {
+   "guide": "SW", "page": "29", "name": "Galien River",
+   "rows": [
+    ["Carp", "PCBs", "", "6yx"]
+   ]
+  },
+  "paw-paw": {
+   "guide": "SW", "page": "30, 113", "name": "Paw Paw River", "reach": "main branch, north branch and south branch downstream of the Maple Lake Dam",
+   "rows": [
+    ["Bluegill", "PFOS", "", "6y"],
+    ["Carp", "PCBs", "", "L"],
+    ["Largemouth bass", "PCBs, PFOS", "<18", "1"],
+    ["Largemouth bass", "Mercury, PCBs, PFOS", ">18", "1"],
+    ["Northern pike", "Mercury, PFOS", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"],
+    ["Rock bass", "PFOS", "", "6y"],
+    ["Smallmouth bass", "PCBs, PFOS", "<18", "1"],
+    ["Smallmouth bass", "Mercury, PCBs, PFOS", ">18", "1"],
+    ["Suckers", "Mercury, PFOS", "", "2"],
+    ["Sunfish", "PFOS", "", "6y"],
+    ["Walleye", "PCBs", "", "2x"]
+   ]
+  },
+  "st-joseph-above-berrien": {
+   "guide": "SW", "page": "31", "name": "St. Joseph River", "reach": "between the Mottville Dam and the Berrien Springs Dam, including Lake Chapin",
+   "rows": [
+    ["Bluegill", "PFOS", "", "1"],
+    ["Carp", "PCBs", "", "6yx"],
+    ["Largemouth bass", "PCBs, PFOS", "<18", "1"],
+    ["Largemouth bass", "Mercury, PCBs, PFOS", ">18", "1"],
+    ["Smallmouth bass", "PCBs, PFOS", "<18", "1"],
+    ["Smallmouth bass", "Mercury, PCBs, PFOS", ">18", "1"],
+    ["Sunfish", "PFOS", "", "1"]
+   ]
+  },
+  "st-joseph-below-berrien": {
+   "guide": "SW", "page": "31-32", "name": "St. Joseph River", "reach": "downstream of the Berrien Springs Dam",
+   "rows": [
+    ["Bluegill", "PFOS", "", "6y"],
+    ["Carp", "PCBs", "", "L"],
+    ["Largemouth bass", "PCBs, PFOS", "<18", "1"],
+    ["Largemouth bass", "Mercury, PCBs, PFOS", ">18", "1"],
+    ["Northern pike", "Mercury, PFOS", "<30", "2"],
+    ["Northern pike", "Mercury", ">30", "1"],
+    ["Rock bass", "PFOS", "", "6y"],
+    ["Smallmouth bass", "PCBs, PFOS", "<18", "1"],
+    ["Smallmouth bass", "Mercury, PCBs, PFOS", ">18", "1"],
+    ["Suckers", "Mercury, PFOS", "", "2"],
+    ["Sunfish", "PFOS", "", "6y"],
+    ["Walleye", "PCBs", "", "2x"]
+   ]
+  },
+  "dowagiac": {
+   "guide": "SW", "page": "41", "name": "Dowagiac River",
+   "rows": [
+    ["Carp", "PCBs", "", "1x"]
+   ]
+  },
+  "grand-upper": {
+   "guide": "SW", "page": "60", "name": "Grand River", "reach": "between Moores Park Dam and Webber Dam",
+   "rows": [
+    ["Bluegill", "PFOS", "", "2"],
+    ["Carp", "PCBs", "", "L"],
+    ["Largemouth bass", "PFOS", "<18", "1"],
+    ["Largemouth bass", "Mercury, PFOS", ">18", "1"],
+    ["Rock bass", "PFOS", "", "2"],
+    ["Smallmouth bass", "PFOS", "<18", "1"],
+    ["Smallmouth bass", "Mercury, PFOS", ">18", "1"],
+    ["Sunfish", "PFOS", "", "2"]
+   ]
+  },
+  "grand-lower": {
+   "guide": "SW", "page": "60, 77", "name": "Grand River", "reach": "between Webber Dam and Grand Haven",
+   "rows": [
+    ["Bluegill", "PFOS", "", "1"],
+    ["Carp", "PFOS", "", "N"],
+    ["Catfish", "PCBs", "", "1x"],
+    ["Largemouth bass", "PFOS", "", "6y"],
+    ["Northern pike", "PCBs", "<30", "2x"],
+    ["Northern pike", "Mercury, PCBs", ">30", "2"],
+    ["Rock bass", "PFOS", "", "1"],
+    ["Smallmouth bass", "PFOS", "", "6y"],
+    ["Suckers", "PCBs", "", "1x"],
+    ["Sunfish", "PFOS", "", "1"],
+    ["Walleye", "PCBs", "", "6yx"]
+   ]
+  },
+  "red-cedar": {
+   "guide": "SW", "page": "58", "name": "Red Cedar River", "reach": "between East Lansing and Webberville",
+   "rows": [
+    ["Carp", "PCBs", "", "L"],
+    ["Largemouth bass", "Mercury, PCBs", "<18", "2"],
+    ["Largemouth bass", "Mercury", ">18", "1"],
+    ["Northern pike", "Mercury, PCBs", "<30", "4"],
+    ["Northern pike", "Mercury", ">30", "2"],
+    ["Rock bass", "Mercury", "", "4"],
+    ["Smallmouth bass", "Mercury, PCBs", "<18", "2"],
+    ["Smallmouth bass", "Mercury", ">18", "1"]
+   ]
+  },
+  "chippewa": {
+   "guide": "SW", "page": "63", "name": "Chippewa River", "reach": "downstream of Lake Isabella Dam",
+   "rows": [
+    ["Carp", "Dioxins, PCBs", "", "L"],
+    ["Rock bass", "Mercury, PFOS", "<8", "4"],
+    ["Rock bass", "Mercury", ">8", "2"],
+    ["Suckers", "Mercury", "<13", "4"],
+    ["Suckers", "Mercury", ">13", "2"]
+   ]
+  },
+  "portage-lower": {
+   "guide": "SW", "page": "71", "name": "Portage Creek", "reach": "downstream of Monarch Mill Dam, including Bryant Millpond",
+   "rows": [
+    ["Carp", "PCBs", "", "L"],
+    ["Suckers", "PCBs", "", "6yx"],
+    ["All other species", "PCBs", "", "N"]
+   ]
+  },
+  "portage-upper": {
+   "guide": "SW", "page": "71", "name": "Portage Creek", "reach": "upstream of Monarch Mill Dam, including Monarch Millpond and Hampton Lake",
+   "rows": [
+    ["Carp", "PCBs", "", "1x"]
+   ]
+  },
+  "flat-belding": {
+   "guide": "SW", "page": "76", "name": "Flat River", "reach": "between Belding Dam and Fallasburg/Burroughs Dam",
+   "rows": [
+    ["Bluegill", "PFOS", "", "1"],
+    ["Carp", "PCBs", "", "1"],
+    ["Rock bass", "PFOS", "", "N"],
+    ["Suckers", "PCBs", "", "2x"],
+    ["Sunfish", "PFOS", "", "1"]
+   ]
+  },
+  "flat-lowell": {
+   "guide": "SW", "page": "76", "name": "Flat River", "reach": "between Fallasburg/Burroughs Dam and Lowell Dam",
+   "rows": [
+    ["Bluegill", "PFOS", "", "1"],
+    ["Carp", "PCBs", "", "1x"],
+    ["Largemouth bass", "Mercury, PFOS", "<18", "2"],
+    ["Largemouth bass", "Mercury", ">18", "1"],
+    ["Rock bass", "PFOS", "", "2"],
+    ["Smallmouth bass", "Mercury, PFOS", "<18", "2"],
+    ["Smallmouth bass", "Mercury", ">18", "1"],
+    ["Suckers", "Mercury", "", "8"],
+    ["Sunfish", "PFOS", "", "1"]
+   ]
+  },
+  "rogue-upper": {
+   "guide": "SW", "page": "81-82", "name": "Rogue River", "reach": "upstream of Rockford Dam",
+   "rows": [
+    ["Brown trout", "PFOS", "", "N"],
+    ["Largemouth bass", "PFOS", "", "N"],
+    ["Smallmouth bass", "PFOS", "", "N"],
+    ["Suckers", "PFOS", "", "6y"]
+   ]
+  },
+  "rogue-lower": {
+   "guide": "SW", "page": "82", "name": "Rogue River", "reach": "downstream of Rockford Dam",
+   "rows": [
+    ["Brown trout", "PFOS", "", "N"],
+    ["Crayfish", "Mercury, PFOS", "", "8"],
+    ["Rock bass", "PFOS", "", "6y"]
+   ]
+  },
+  "muskegon-croton-rogers": {
+   "guide": "SW", "page": "85", "name": "Muskegon River", "reach": "upstream from Croton Dam to Rogers Dam",
+   "rows": [
+    ["Northern pike", "Mercury", "<30", "1"],
+    ["Northern pike", "Mercury", ">30", "6y"],
+    ["Rock bass", "Mercury", "<9", "4"],
+    ["Rock bass", "Mercury", ">9", "2"],
+    ["Suckers", "Mercury, PCBs", "<18", "4"],
+    ["Suckers", "Mercury", ">18", "2"],
+    ["Walleye", "Mercury", "", "1"],
+    ["Yellow perch", "Mercury", "", "4"]
+   ]
+  },
+  "muskegon-above-rogers": {
+   "guide": "SW", "page": "85", "name": "Muskegon River", "reach": "upstream of Rogers Dam",
+   "rows": [
+    ["Bluegill", "PFOS", "", "4"],
+    ["Carp", "Mercury", "", "2"],
+    ["Largemouth bass", "Mercury", "<18", "1"],
+    ["Largemouth bass", "Mercury", ">18", "6y"],
+    ["Smallmouth bass", "Mercury", "<18", "1"],
+    ["Smallmouth bass", "Mercury", ">18", "6y"],
+    ["Sunfish", "PFOS", "", "4"]
+   ]
+  },
+  "muskegon-below-croton": {
+   "guide": "SW", "page": "98", "name": "Muskegon River", "reach": "downstream from Croton Dam",
+   "rows": [
+    ["Suckers", "Mercury", "", "2"],
+    ["Walleye", "PCBs", "", "6yx"]
+   ]
+  },
+  "pine-isabella": {
+   "guide": "SW", "page": "51", "name": "Pine River", "reach": "upstream of Alma Dam, including the Alma Impoundment",
+   "rows": [
+    ["Bluegill", "Mercury", "", "8"],
+    ["Carp", "PCBs", "", "6yx"],
+    ["Catfish", "Mercury", "<26", "4"],
+    ["Catfish", "Mercury", ">26", "2"],
+    ["Largemouth bass", "Mercury", "<17", "2"],
+    ["Largemouth bass", "Mercury", ">17", "1"],
+    ["Rock bass", "Mercury", "<10", "4"],
+    ["Rock bass", "Mercury", ">10", "2"],
+    ["Smallmouth bass", "Mercury", "<17", "2"],
+    ["Smallmouth bass", "Mercury", ">17", "1"],
+    ["Suckers", "Mercury", "", "4"],
+    ["Sunfish", "Mercury", "", "8"]
+   ]
+  },
+  "kearsley": {
+   "guide": "SE", "page": "26", "name": "Kearsley Creek and Reservoir",
+   "rows": [
+    ["Bluegill", "PFOS", "", "8"],
+    ["Carp", "PCBs", "", "1x"],
+    ["Largemouth bass", "PFOS", "", "1"],
+    ["Smallmouth bass", "PFOS", "", "1"],
+    ["Sunfish", "PFOS", "", "8"]
+   ]
+  },
+  "clinton-lower": {
+   "guide": "SE", "page": "49", "name": "Clinton River", "reach": "downstream of Yates Dam, including the North Branch, Middle Branch and Red Run",
+   "rows": [
+    ["Bluegill", "PFOS", "", "1"],
+    ["Carp", "PCBs", "", "L"],
+    ["Largemouth bass", "PFOS", "", "6y"],
+    ["Rock bass", "PFOS", "", "N"],
+    ["Smallmouth bass", "PFOS", "", "6y"],
+    ["Suckers", "Mercury, PCBs", "", "8"],
+    ["Sunfish", "PFOS", "", "1"],
+    ["Walleye", "PCBs", "<24", "1x"],
+    ["Walleye", "Mercury, PCBs", ">24", "1"]
+   ]
+  },
+  "clinton-upper": {
+   "guide": "SE", "page": "49", "name": "Clinton River", "reach": "upstream of Yates Dam to Crystal Lake Dam, including Stony Creek up to the Winkler Pond Dam",
+   "rows": [
+    ["Rock bass", "PFOS", "", "1"]
+   ]
+  },
+  "paint-creek": {
+   "guide": "SE", "page": "69", "name": "Paint Creek",
+   "rows": [
+    ["Brown trout", "PFOS", "", "1"],
+    ["Suckers", "PCBs", "", "4x"]
+   ]
+  },
+  "huron-1": {
+   "guide": "SE", "page": "65", "name": "Huron River (1)", "reach": "downstream of N. Wixom Road to where the river crosses US-23 in Green Oak Township, including Norton Creek, Hubbell Pond (Mill Pond) and Kent Lake",
+   "rows": [
+    ["All species", "PFOS", "", "N"]
+   ]
+  },
+  "huron-3": {
+   "guide": "SE", "page": "92", "name": "Huron River (3), Chain of Lakes", "reach": "from US-23 in Green Oak Township to the Flook Dam",
+   "rows": [
+    ["Bluegill", "PFOS", "", "1"],
+    ["Largemouth bass", "PFOS", "", "N"],
+    ["Rock bass", "PFOS", "", "6y"],
+    ["Smallmouth bass", "PFOS", "", "N"],
+    ["Sunfish", "PFOS", "", "1"],
+    ["All other species", "PFOS", "", "N"]
+   ]
+  },
+  "huron-4": {
+   "guide": "SE", "page": "92", "name": "Huron River (4)", "reach": "downstream of the Flook Lake Dam to Ford Lake Dam, including Barton Pond, Geddes Pond, Argo Pond and Ford Lake",
+   "rows": [
+    ["Walleye", "PFOS", "", "6y"],
+    ["All other species", "PFOS", "", "N"]
+   ]
+  },
+  "huron-5": {
+   "guide": "SE", "page": "98", "name": "Huron River (5)", "reach": "downstream of Ford Lake Dam to where the river crosses I-275, including Belleville Lake",
+   "rows": [
+    ["Bluegill", "PFOS", "", "6y"],
+    ["Carp", "PFOS", "", "N"],
+    ["Catfish", "PFOS", "", "N"],
+    ["Gizzard shad", "PFOS", "", "N"],
+    ["Largemouth bass", "PFOS", "", "N"],
+    ["Rock bass", "PFOS", "", "2"],
+    ["Smallmouth bass", "PFOS", "", "N"],
+    ["Suckers", "PFOS", "", "N"],
+    ["Sunfish", "PFOS", "", "6y"],
+    ["Walleye", "PFOS", "", "6y"],
+    ["All other species", "PFOS", "", "N"]
+   ]
+  },
+  "belle": {
+   "guide": "SE", "page": "81", "name": "Belle River",
+   "rows": [
+    ["Bluegill", "PFOS", "", "2"],
+    ["Rock bass", "PFOS", "<7", "2"],
+    ["Rock bass", "Mercury, PFOS", ">7", "2"],
+    ["Sunfish", "PFOS", "", "2"],
+    ["Yellow perch", "PFOS", "", "2"]
+   ]
+  },
+  "lake-erie": {
+   "guide": "SE", "page": "16-17", "name": "Lake Erie",
+   "rows": [
+    ["Carp", "PCBs", "", "N"],
+    ["Catfish", "Dioxins, PCBs", "", "L"],
+    ["Chinook salmon", "PCBs", "", "L"],
+    ["Coho salmon", "PCBs", "", "L"],
+    ["Freshwater drum", "PCBs", "", "L"],
+    ["Lake whitefish", "PCBs", "<16", "6yx"],
+    ["Lake whitefish", "PCBs", ">16", "L"],
+    ["Largemouth bass", "PCBs", "", "L"],
+    ["Rainbow trout", "PCBs", "", "L"],
+    ["Smallmouth bass", "PCBs", "", "L"],
+    ["Steelhead", "PCBs", "", "L"],
+    ["Walleye", "Dioxins, PCBs, PFOS", "", "6y"],
+    ["White (silver) bass", "PCBs", "", "L"],
+    ["White perch", "PCBs", "", "L"],
+    ["Yellow perch", "PCBs", "", "2x"]
+   ]
+  },
+  "huron-6": {
+   "guide": "SE", "page": "56, 98", "name": "Huron River (6)", "reach": "from I-275 to Lake Erie, including the Flat Rock Impoundment",
+   "rows": [
+    ["Bluegill", "PFOS", "", "4"],
+    ["Carp", "Dioxins, PCBs", "<28", "L"],
+    ["Carp", "Dioxins, PCBs", ">28", "N"],
+    ["Catfish", "PCBs", "", "1x"],
+    ["Largemouth bass", "Mercury, PCBs, PFOS", "", "4"],
+    ["Rock bass", "PFOS", "", "N"],
+    ["Smallmouth bass", "Mercury, PCBs, PFOS", "", "4"],
+    ["Sunfish", "PFOS", "", "4"]
+   ]
+  }
+ }
+}
