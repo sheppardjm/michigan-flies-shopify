@@ -107,3 +107,24 @@ export function stateMap(day: Date): { width: number; height: number; land: stri
   }
   return { width: maps.width, height: maps.height, land, lines };
 }
+
+/** What the fly finder says before it recommends anything on this date, or nothing when the whole river is open. */
+export function closureWarning(river: { id: string; name: string }, day: Date): string | undefined {
+  const on = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(day);
+  const name = /Creek$/.test(river.name) ? river.name : `the ${river.name}`;
+  const start = name[0].toUpperCase() + name.slice(1);
+  switch (riverToday(river.id, day)) {
+    case "closed":
+      return getRiverRegs(river.id)?.bareMiles
+        ? `${start} is closed to fishing on ${on} everywhere the DNR’s map shows a rule. Do not fish it then. The river page has the open dates.`
+        : `${start} is closed to fishing on ${on}. Do not fish it then. The river page has the open dates.`;
+    case "part":
+      return `Part of ${name} is closed to fishing on ${on}. The river page shows which stretches are open.`;
+    case "special":
+      return `Special rules apply on ${name}. Read them on the river page before you fish.`;
+    case "check":
+      return `We can’t say whether ${name} is open to fishing on ${on}. Check the current DNR fishing guide before you go.`;
+    default:
+      return undefined;
+  }
+}

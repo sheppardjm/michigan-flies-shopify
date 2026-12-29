@@ -19,6 +19,7 @@ import { REGION_LABELS, REGULATION_LABELS, SpeciesId, TECHNIQUE_LABELS, riverByI
 import { getRiverConditions } from "@/lib/conditions";
 import { PRESENCE_EVIDENCE } from "@/lib/presence-evidence";
 import { ANY_FISH, describeSetup, parseSetup, recommendMulti, resolveSpecies, serializeSetup, type Setup } from "@/lib/recommend";
+import { closureWarning } from "@/lib/open-today";
 import { formatDate, formatPeak, formatWindow, parseIsoDate, toUtcDay } from "@/lib/season";
 import { getProductsByHandles } from "@/lib/shopify/products";
 
@@ -40,6 +41,8 @@ export default async function ResultsPage({ searchParams }: PageProps<"/quiz/res
   if (!parsed) notFound();
   const { river, speciesIds, setup, date, any } = parsed;
   const speciesNames = speciesIds.map((id) => speciesById.get(id)?.name ?? id);
+
+  const closure = closureWarning(river, date);
 
   // Live conditions only help when the trip is within the forecast horizon.
   const daysOut = Math.round((date.getTime() - toUtcDay(new Date()).getTime()) / 86_400_000);
@@ -75,6 +78,18 @@ export default async function ResultsPage({ searchParams }: PageProps<"/quiz/res
           <Link href={editHref}>Change answers</Link>
         </Button>
       </div>
+
+      {closure ? (
+        <Alert variant="destructive" className="mb-8">
+          <AlertTitle>Fishing season</AlertTitle>
+          <AlertDescription>
+            <p>
+              {closure}{" "}
+              <Link href={`/rivers/${river.id}`}>Rules for this river</Link>
+            </p>
+          </AlertDescription>
+        </Alert>
+      ) : null}
 
       <Suspense fallback={<ResultsLoading river={river.name} live={useLive} />}>
         <Results river={river} speciesIds={speciesIds} setup={setup} date={date} useLive={useLive} />
